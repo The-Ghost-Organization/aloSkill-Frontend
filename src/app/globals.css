@@ -1,17 +1,25 @@
 @import "tailwindcss";
 
 /*
- * Font tokens. The --font-inter / --font-playfair / --font-hind variables come
- * from next/font (src/styles/fonts.ts) and are set on <html> in app/layout.tsx.
+ * Font tokens. The --font-* variables come from next/font (src/styles/fonts.ts)
+ * and are set on <html> in app/layout.tsx. --site-font-body / --site-font-heading
+ * are written by the root layout from the admin Appearance settings
+ * (src/lib/appearance); the fallbacks here are the defaults when they are unset.
  * `inline` makes utilities use these values directly, so they resolve on the
  * element that uses them.
  */
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-playfair), ui-serif, Georgia, serif;
-  --font-bangla: var(--font-hind), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-sans: var(--site-font-body, var(--font-inter), var(--font-hind), ui-sans-serif, system-ui, sans-serif);
+  --font-heading: var(--site-font-heading, var(--font-playfair), var(--font-hind), ui-serif, Georgia, serif);
+  --font-bangla: var(--font-hind), var(--site-font-body, var(--font-inter)), ui-sans-serif, sans-serif;
 }
 
+/*
+ * Brand colors below are defaults. The admin Appearance settings override
+ * --color-orange, --color-orange-light, --color-orange-dark, --color-navy and
+ * --color-navy-deep on :root, so use these tokens (bg-orange, text-navy, …)
+ * rather than hard-coded hex values for anything that should follow the theme.
+ */
 @theme {
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
