@@ -14,6 +14,7 @@ import {
   Languages,
   ShieldCheck,
   ShoppingCart,
+  Star,
   Tag,
   Truck,
   User,
@@ -29,6 +30,9 @@ import { useSessionContext } from "../../../contexts/SessionContext";
 import type { BookDetailsResponse, BookResponse } from "../Books.type";
 
 import BookCard from "../components/BookCard";
+
+import BookReviews from "./BookReviews.tsx";
+import PdfPreviewModal from "./PdfPreviewModal";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
@@ -315,6 +319,11 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
   const [cartItems, setCartItems] = useState<CartStorageItem[]>([]);
   const [updateCart, setUpdateCart] = useState(false);
   const [activeTab, setActiveTab] = useState<TabKey>("description");
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+  const [reviewSummary, setReviewSummary] = useState({
+    average: Number(book.ratings ?? 0),
+    count: book.reviewCount ?? 0,
+  });
 
   const [selectedFormat, setSelectedFormat] = useState<FormatKey | null>(null);
 
@@ -554,6 +563,11 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
     availableFormats.has(format)
   );
 
+  const previewFile = useMemo(
+    () => book.files?.find(file => file.fileType?.toUpperCase() === "PREVIEW") ?? null,
+    [book.files]
+  );
+
   useEffect(() => {
     setSelectedFormat(previous => {
       if (previous === "PHYSICAL" && hasPhysical) return previous;
@@ -766,6 +780,17 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
                 {book.stock > 0 && <p className='text-sm text-slate-500'>{book.stock} available</p>}
               </div>
 
+              {previewFile && (
+                <button
+                  type='button'
+                  onClick={() => setIsPreviewOpen(true)}
+                  className='flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-orange-200 bg-orange-50 px-4 text-sm font-bold text-orange-600 transition-all hover:border-orange-300 hover:bg-orange-100 active:scale-[0.99]'
+                >
+                  <BookOpen className='h-4 w-4' />
+                  একটু পড়ে দেখুন
+                </button>
+              )}
+
               <div className='hidden flex-col gap-2 rounded-xl border border-slate-200 bg-white/80 p-3.5 shadow-sm backdrop-blur-sm sm:flex'>
                 <div className='flex items-center gap-2.5 text-sm text-slate-500'>
                   <ShieldCheck className='h-3.5 w-3.5 shrink-0 text-orange-500' />
@@ -819,7 +844,17 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
               {/* Author */}
 
               <p className='mb-6 text-base leading-relaxed text-slate-500'>
-                by <span className='font-semibold text-slate-800'>{book.author}</span>
+                by{" "}
+                {book.authorProfile?.slug ? (
+                  <Link
+                    href={`/authors/${book.authorProfile.slug}`}
+                    className='font-semibold text-slate-800 underline decoration-orange-300 underline-offset-4 hover:text-orange-600'
+                  >
+                    {book.authorProfile.name || book.author}
+                  </Link>
+                ) : (
+                  <span className='font-semibold text-slate-800'>{book.author}</span>
+                )}
                 {book.translator && (
                   <>
                     {" "}
@@ -841,6 +876,22 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
                   </>
                 )}
               </p>
+
+              <div className='mb-6 flex flex-wrap items-center gap-2 text-sm'>
+                <div className='flex items-center gap-1'>
+                  <Star className='h-4 w-4 fill-amber-400 text-amber-400' />
+                  <span className='font-black text-slate-900'>
+                    {reviewSummary.average.toFixed(1)}
+                  </span>
+                </div>
+                <span className='text-slate-300'>•</span>
+                <a
+                  href='#book-reviews'
+                  className='font-semibold text-slate-500 hover:text-orange-600'
+                >
+                  {reviewSummary.count} {reviewSummary.count === 1 ? "review" : "reviews"}
+                </a>
+              </div>
 
               {/* Quick stats */}
 
@@ -1018,10 +1069,14 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
                     <div className='p-5 sm:p-6'>
                       <div className='flex flex-col gap-5 sm:flex-row sm:items-start'>
                         <div className='flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-white bg-orange-50 shadow-md ring-1 ring-orange-100'>
-                          {book.owner?.avatarUrl ? (
+                          {book.authorProfile?.photoUrl || book.owner?.avatarUrl ? (
                             <Image
-                              src={book.owner.avatarUrl}
-                              alt={book.owner.instructorProfile?.displayName || book.author}
+                              src={book.authorProfile?.photoUrl || book.owner.avatarUrl!}
+                              alt={
+                                book.authorProfile?.name ||
+                                book.owner.instructorProfile?.displayName ||
+                                book.author
+                              }
                               width={80}
                               height={80}
                               className='h-full w-full object-cover'
@@ -1040,12 +1095,27 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
                           </p>
 
                           <h3 className='mt-1 text-xl font-black text-slate-900'>
-                            {book.owner?.instructorProfile?.displayName || book.author}
+                            {book.authorProfile?.slug ? (
+                              <Link
+                                href={`/authors/${book.authorProfile.slug}`}
+                                className='hover:text-orange-600'
+                              >
+                                {book.authorProfile.name}
+                              </Link>
+                            ) : (
+                              book.author
+                            )}
                           </h3>
 
                           {book.owner?.instructorProfile?.qualifications && (
                             <p className='mt-1 text-sm font-medium text-slate-500'>
                               {book.owner.instructorProfile.qualifications}
+                            </p>
+                          )}
+
+                          {book.authorProfile?.bio && (
+                            <p className='mt-3 text-sm leading-relaxed text-slate-600'>
+                              {book.authorProfile.bio}
                             </p>
                           )}
 
@@ -1066,6 +1136,16 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
                               </p>
                             )}
                           </div>
+
+                          {book.authorProfile?.slug && (
+                            <Link
+                              href={`/authors/${book.authorProfile.slug}`}
+                              className='mt-4 inline-flex items-center gap-2 rounded-lg bg-orange-500 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-600'
+                            >
+                              View author profile
+                              <ChevronRight className='h-4 w-4' />
+                            </Link>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -1113,6 +1193,15 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
             </div>
           </div>
         </section>
+
+        <div id='book-reviews'>
+          <BookReviews
+            bookId={book.id}
+            initialRating={Number(book.ratings ?? 0)}
+            initialReviewCount={book.reviewCount ?? 0}
+            onSummaryChange={setReviewSummary}
+          />
+        </div>
 
         {/* ═════════════════════════════════════════════════════════════════════
             Related Books
@@ -1189,6 +1278,14 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
           </div>
         </div>
       </div>
+
+      {isPreviewOpen && previewFile && (
+        <PdfPreviewModal
+          url={previewFile.url}
+          fileName={previewFile.name || `${book.title} preview.pdf`}
+          onClose={() => setIsPreviewOpen(false)}
+        />
+      )}
     </main>
   );
 }

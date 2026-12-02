@@ -13,7 +13,7 @@ export type EbookFormat = "PDF" | "EPUB" | "MOBI";
 
 export interface TimelineStep {
   label: string;
-  date?: string; // ISO date, undefined if not reached yet
+  date?: string;
   completed: boolean;
 }
 
@@ -23,16 +23,18 @@ interface BaseBook {
   author: string;
   coverUrl?: string;
   orderId: string;
-  purchaseDate: string; // ISO date
+  purchaseDate: string;
   price: number;
-  currency?: string; // defaults to "৳"
+  currency?: string;
 }
 
 export interface EbookItem extends BaseBook {
   type: "ebook";
   format: EbookFormat;
-  fileSizeMb: number;
-  downloadUrl: string;
+  fileName?: string;
+  fileSizeMb?: number;
+  downloadUrl?: string;
+  readUrl?: string;
 }
 
 export interface PhysicalBookItem extends BaseBook {
@@ -40,14 +42,14 @@ export interface PhysicalBookItem extends BaseBook {
   status: PhysicalStatus;
   trackingId?: string;
   courier?: string;
-  estimatedDelivery?: string; // ISO date
+  estimatedDelivery?: string;
   address?: string;
   timeline: TimelineStep[];
 }
 
 export type BookState = {
   orderItemId: string;
-  createdAt: Date;
+  createdAt: Date | string;
   orderId: string;
   orderStatus: string;
   shippingAddress: {
@@ -58,6 +60,7 @@ export type BookState = {
     postalCode: string;
     country: string;
     phone: string;
+    deliveryArea: string | null;
   } | null;
   book: {
     id: string | undefined;
@@ -65,6 +68,11 @@ export type BookState = {
     coverImage: string | undefined;
     format: string;
     price: number;
+    author: string | undefined;
+    ebookAccess?: {
+      available: boolean;
+      fileName: string | null;
+    } | null;
   };
   delivery: {
     status: string;
@@ -73,7 +81,6 @@ export type BookState = {
     shippedAt: string | null;
     deliveredAt: string | null;
   } | null;
-  downloadUrls: never[] | null;
 }[];
 
 export type BookItem = EbookItem | PhysicalBookItem;
