@@ -67,7 +67,6 @@ export default function BookReviewDetail({ book }: { book: BookDetail }) {
             </div>
             <h2
               className="text-xl font-extrabold text-slate-100 mb-2 leading-tight"
-              style={{ fontFamily: "'Syne', sans-serif" }}
             >
               {book.title}
             </h2>
@@ -79,7 +78,7 @@ export default function BookReviewDetail({ book }: { book: BookDetail }) {
           >
             <div
               className="text-2xl font-extrabold"
-              style={{ fontFamily: "'Syne', sans-serif", color: "#da7c36" }}
+              style={{ color: "#da7c36" }}
             >
               ${book.price}
             </div>
@@ -103,7 +102,6 @@ export default function BookReviewDetail({ book }: { book: BookDetail }) {
             >
               <div
                 className="text-lg font-bold text-slate-100"
-                style={{ fontFamily: "'Syne', sans-serif" }}
               >
                 {s.v}
               </div>

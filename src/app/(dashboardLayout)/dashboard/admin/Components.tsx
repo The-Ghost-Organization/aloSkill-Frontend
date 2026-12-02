@@ -25,7 +25,7 @@ export function Avatar({
     <div
       className={`
         rounded-[10px] flex items-center justify-center font-bold text-white shrink-0
-        font-(family-name:--font-syne) bg-linear-${gradient}
+        font-sans bg-linear-${gradient}
       `}
       style={{
         width: size,
@@ -81,7 +81,7 @@ export function Toggle({ on }: { on: boolean }) {
     <div
       className={`
         w-10.5 h-5.75 rounded-full cursor-pointer relative transition-colors duration-200 shrink-0
-        ${on ? "bg-(--color-accent)" : "bg-bg-navy-border"}
+        ${on ? "bg-orange" : "bg-navy-border"}
       `}
     >
       <div
@@ -100,11 +100,11 @@ export function Toggle({ on }: { on: boolean }) {
 // ═══════════════════════════════════════════════════════
 export function ProgressBar({ value, color }: { value: number; color?: string }) {
   return (
-    <div className='h-[5px] rounded-full overflow-hidden flex-1 bg-bg-navy-border'>
+    <div className='h-[5px] rounded-full overflow-hidden flex-1 bg-navy-border'>
       <div
         className={`
           h-full rounded-full transition-all duration-600 ease-in-out
-          ${!color ? "bg-linear-to-r from-[#074079] to-(--color-accent)" : ""}
+          ${!color ? "bg-linear-to-r from-[#074079] to-orange" : ""}
         `}
         style={{
           width: `${value}%`,
@@ -123,7 +123,7 @@ export function KpiCard({
   value,
   sub,
   icon,
-  accentColor = "var(--color-accent)",
+  accentColor = "var(--color-orange)",
   trend,
   trendUp,
 }: {

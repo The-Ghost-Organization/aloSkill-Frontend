@@ -12,7 +12,7 @@ export default function CoursesPage() {
         action={
           <Link
             href='/dashboard/admin/courses/create-course'
-            className="inline-flex items-center gap-2 rounded-lg bg-linear-to-br from-orange-500 to-orange-600 px-4 py-2.5 font-['Outfit'] text-sm font-semibold text-white transition hover:from-orange-400 hover:to-orange-500"
+            className="inline-flex items-center gap-2 rounded-lg bg-linear-to-br from-orange-500 to-orange-600 px-4 py-2.5 font-sans text-sm font-semibold text-white transition hover:from-orange-400 hover:to-orange-500"
           >
             <Plus size={16} /> Add Course
           </Link>

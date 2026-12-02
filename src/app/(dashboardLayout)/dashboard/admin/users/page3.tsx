@@ -44,7 +44,7 @@
 //         title='Student Management'
 //         sub={`${STUDENTS.length} registered students`}
 //         action={
-//           <button className="inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded-lg bg-linear-to-br from-orange-500 to-orange-700 text-white font-['Outfit'] font-semibold text-[13px] shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:-translate-y-px transition-all cursor-pointer border-none">
+//           <button className="inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded-lg bg-linear-to-br from-orange-500 to-orange-700 text-white font-sans font-semibold text-[13px] shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:-translate-y-px transition-all cursor-pointer border-none">
 //             <Plus
 //               size={14}
 //               color='white'
@@ -69,7 +69,7 @@
 //           filter={filter}
 //         />
 
-//         <select className="bg-slate-950 border border-slate-800 rounded-lg py-2.5 px-3.5 pr-9 text-[13.5px] text-slate-100 font-['Outfit'] outline-none focus:border-orange-500 cursor-pointer appearance-none bg-[url('data:image/svg+xml,%3Csvg_xmlns=%22http://www.w3.org/2000/svg%22_width=%2212%22_height=%228%22_viewBox=%220_0_12_8%22%3E%3Cpath_d=%22M1_1l5_5_5-5%22_stroke=%22%233d5a80%22_stroke-width=%221.5%22_fill=%22none%22_stroke-linecap=%22round%22/%3E%3C/svg%3E')] bg-no-repeat bg-[right_12px_center]">
+//         <select className="bg-slate-950 border border-slate-800 rounded-lg py-2.5 px-3.5 pr-9 text-[13.5px] text-slate-100 font-sans outline-none focus:border-orange-500 cursor-pointer appearance-none bg-[url('data:image/svg+xml,%3Csvg_xmlns=%22http://www.w3.org/2000/svg%22_width=%2212%22_height=%228%22_viewBox=%220_0_12_8%22%3E%3Cpath_d=%22M1_1l5_5_5-5%22_stroke=%22%233d5a80%22_stroke-width=%221.5%22_fill=%22none%22_stroke-linecap=%22round%22/%3E%3C/svg%3E')] bg-no-repeat bg-[right_12px_center]">
 //           <option>Sort: Enrollments</option>
 //           <option>Sort: Spend</option>
 //           <option>Sort: Completion</option>
@@ -189,7 +189,7 @@
 //               size={56}
 //             />
 //             <div>
-//               <div className="font-bold text-lg text-slate-100 font-['Syne']">{panel.name}</div>
+//               <div className="font-bold text-lg text-slate-100 font-sans">{panel.name}</div>
 //               <div className='text-[13px] text-slate-500'>{panel.email}</div>
 //               <div className='flex gap-2 mt-2'>
 //                 <Badge variant={panel.status === "Active" ? "green" : "red"}>{panel.status}</Badge>
@@ -208,7 +208,7 @@
 //                 key={s.l}
 //                 className='bg-slate-900 border border-slate-800 rounded-xl p-3.5 text-center'
 //               >
-//                 <div className="font-['Syne'] text-xl font-bold text-orange-500">{s.v}</div>
+//                 <div className="font-sans text-xl font-bold text-orange-500">{s.v}</div>
 //                 <div className='font-mono text-[10px] uppercase tracking-wider text-slate-500 mt-1'>
 //                   {s.l}
 //                 </div>
@@ -242,7 +242,7 @@
 //           </div>
 
 //           <div className='grid grid-cols-2 gap-2 mb-3'>
-//             <button className="flex justify-center items-center gap-1.5 px-4 py-2.5 rounded-lg bg-linear-to-br from-orange-500 to-orange-700 text-white font-['Outfit'] font-semibold text-[13px] shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 transition-all cursor-pointer">
+//             <button className="flex justify-center items-center gap-1.5 px-4 py-2.5 rounded-lg bg-linear-to-br from-orange-500 to-orange-700 text-white font-sans font-semibold text-[13px] shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 transition-all cursor-pointer">
 //               Manual Enroll
 //             </button>
 //             <button className='flex justify-center items-center gap-1.5 px-4 py-2.5 rounded-lg bg-transparent text-slate-400 border border-slate-800 hover:bg-slate-900 hover:text-slate-100 transition-all cursor-pointer'>
@@ -261,11 +261,11 @@
 //               Admin Note (Private)
 //             </div>
 //             <textarea
-//               className="w-full bg-slate-950 border border-slate-800 rounded-lg p-3.5 text-[13.5px] text-slate-100 font-['Outfit'] outline-none focus:border-orange-500 transition-all resize-none"
+//               className="w-full bg-slate-950 border border-slate-800 rounded-lg p-3.5 text-[13.5px] text-slate-100 font-sans outline-none focus:border-orange-500 transition-all resize-none"
 //               rows={3}
 //               placeholder='Add internal note...'
 //             />
-//             <button className="w-full mt-2 inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-linear-to-br from-orange-500 to-orange-700 text-white font-['Outfit'] font-semibold text-[13px] shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 transition-all cursor-pointer">
+//             <button className="w-full mt-2 inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-linear-to-br from-orange-500 to-orange-700 text-white font-sans font-semibold text-[13px] shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 transition-all cursor-pointer">
 //               Save Note
 //             </button>
 //           </div>

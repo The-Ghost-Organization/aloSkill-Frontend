@@ -15,7 +15,7 @@ export const StudentStatusFilter = ({
       {["all", "active", "suspended"].map(f => (
         <button
           key={f}
-          className={`px-4.5 py-2 rounded-lg text-[13px] font-semibold transition-all cursor-pointer font-['Outfit'] ${
+          className={`px-4.5 py-2 rounded-lg text-[13px] font-semibold transition-all cursor-pointer font-sans ${
             filter === f
               ? "bg-slate-900 text-orange-400 border border-orange-500/25 shadow-md"
               : "bg-transparent text-slate-500 hover:text-slate-300"
@@ -49,7 +49,7 @@ export const StudentEyeViewButton = ({
 export const StudentSearchInput = ({ search }: { search: string }) => {
   return (
     <input
-      className="w-full bg-slate-950 border border-slate-800 rounded-lg py-2.5 pl-9 pr-3.5 text-[13.5px] text-slate-100 font-['Outfit'] outline-none transition-all placeholder:text-slate-600 focus:border-orange-500 focus:ring-3 focus:ring-orange-500/10"
+      className="w-full bg-slate-950 border border-slate-800 rounded-lg py-2.5 pl-9 pr-3.5 text-[13.5px] text-slate-100 font-sans outline-none transition-all placeholder:text-slate-600 focus:border-orange-500 focus:ring-3 focus:ring-orange-500/10"
       placeholder='Search students...'
       value={search}
       onChange={e => (search = e.target.value)}

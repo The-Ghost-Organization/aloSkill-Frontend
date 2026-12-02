@@ -119,7 +119,6 @@ export default function ApprovalActionPanel({ approval }: Props) {
         <div>
           <div
             className='text-lg font-extrabold text-slate-100 mb-1'
-            style={{ fontFamily: "'Syne', sans-serif" }}
           >
             Approved Successfully
           </div>
@@ -157,7 +156,6 @@ export default function ApprovalActionPanel({ approval }: Props) {
         <div>
           <div
             className='text-lg font-extrabold text-slate-100 mb-1'
-            style={{ fontFamily: "'Syne', sans-serif" }}
           >
             Message Sent
           </div>
@@ -192,7 +190,6 @@ export default function ApprovalActionPanel({ approval }: Props) {
         </div>
         <div
           className='text-[14px] font-bold text-slate-100'
-          style={{ fontFamily: "'Syne', sans-serif" }}
         >
           {approval.title}
         </div>

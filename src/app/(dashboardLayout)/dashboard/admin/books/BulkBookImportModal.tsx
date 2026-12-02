@@ -209,7 +209,7 @@ export default function BulkBookImportModal() {
       <button
         type='button'
         onClick={() => setIsOpen(true)}
-        className="inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded border border-slate-700 bg-slate-900 text-slate-200 font-['Outfit'] font-semibold text-[13px] hover:bg-slate-800 hover:border-slate-600 transition-all cursor-pointer"
+        className="inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded border border-slate-700 bg-slate-900 text-slate-200 font-sans font-semibold text-[13px] hover:bg-slate-800 hover:border-slate-600 transition-all cursor-pointer"
       >
         <FileSpreadsheet size={14} />
         Import Excel
@@ -232,7 +232,7 @@ export default function BulkBookImportModal() {
             >
               <header className='flex shrink-0 items-start justify-between border-b border-slate-800 px-6 py-5'>
                 <div>
-                  <h2 className="font-['Syne'] text-xl font-bold text-white">
+                  <h2 className="font-sans text-xl font-bold text-white">
                     Import Books From Excel
                   </h2>
                   <p className='mt-1 text-sm text-slate-400'>Upload up to 500 books in one file.</p>

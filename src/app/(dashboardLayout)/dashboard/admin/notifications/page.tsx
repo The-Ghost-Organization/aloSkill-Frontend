@@ -47,7 +47,7 @@ export default function NotificationsPage() {
       <div className='grid grid-cols-1 lg:grid-cols-2 gap-5'>
         {/* Compose Section */}
         <div className='bg-slate-900 border border-slate-800 rounded-2xl p-6 relative overflow-hidden before:absolute before:inset-0 before:bg-linear-to-br before:from-white/5 before:to-transparent before:pointer-events-none'>
-          <div className="font-['Syne'] font-bold text-[15px] text-slate-100 mb-5">
+          <div className="font-sans font-bold text-[15px] text-slate-100 mb-5">
             Compose & Send
           </div>
 
@@ -121,7 +121,7 @@ export default function NotificationsPage() {
 
         {/* History Section */}
         <div className='bg-slate-900 border border-slate-800 rounded-2xl p-6 relative overflow-hidden before:absolute before:inset-0 before:bg-linear-to-br before:from-white/5 before:to-transparent before:pointer-events-none'>
-          <div className="font-['Syne'] font-bold text-[15px] text-slate-100 mb-5">
+          <div className="font-sans font-bold text-[15px] text-slate-100 mb-5">
             Recent Broadcasts
           </div>
           <div className='flex flex-col gap-2.5'>

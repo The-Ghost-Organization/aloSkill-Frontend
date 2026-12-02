@@ -62,17 +62,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang='en'>
-      <body
-        className={`antialiased ${inter.variable} ${playfair.variable} ${hindSiliguri.variable}`}
-        style={
-          {
-            "--font-body": "var(--font-inter)",
-            "--font-heading": "var(--font-playfair)",
-            "--font-bangla": "var(--font-hind)",
-          } as React.CSSProperties
-        }
-      >
+    <html lang='en' className={`${inter.variable} ${playfair.variable} ${hindSiliguri.variable}`}>
+      <body className='antialiased'>
         <SessionProvider>
           <main>{children}</main>
         </SessionProvider>

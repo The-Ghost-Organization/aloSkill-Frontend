@@ -33,7 +33,7 @@ export default function CMSPage() {
             </div>
 
             {/* Title */}
-            <div className="font-['Syne'] font-bold text-base text-slate-100 mb-1.5">{s.title}</div>
+            <div className="font-sans font-bold text-base text-slate-100 mb-1.5">{s.title}</div>
 
             {/* Description */}
             <div className='text-xs text-slate-500 mb-3.5 leading-relaxed'>{s.desc}</div>
@@ -41,7 +41,7 @@ export default function CMSPage() {
             {/* Footer */}
             <div className='flex justify-between items-center'>
               {s.count !== null ? <Badge variant='gray'>{s.count} items</Badge> : <div />}
-              <button className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-['Outfit'] text-xs font-semibold transition-all bg-transparent text-slate-400 border border-slate-800 hover:bg-slate-950 hover:text-slate-100 hover:border-slate-700 ml-auto cursor-pointer">
+              <button className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-sans text-xs font-semibold transition-all bg-transparent text-slate-400 border border-slate-800 hover:bg-slate-950 hover:text-slate-100 hover:border-slate-700 ml-auto cursor-pointer">
                 Manage →
               </button>
             </div>

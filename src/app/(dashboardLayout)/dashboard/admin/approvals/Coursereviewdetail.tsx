@@ -120,7 +120,7 @@ function LessonModal({
                   {lesson.content.split("\n").map((line, i) => {
                     if (line.startsWith("## "))
                       return (
-                        <h2 key={i} className="text-[15px] font-bold text-slate-100 mt-5 mb-2" style={{ fontFamily: "'Syne', sans-serif" }}>
+                        <h2 key={i} className="text-[15px] font-bold text-slate-100 mt-5 mb-2">
                           {line.replace("## ", "")}
                         </h2>
                       );
@@ -365,11 +365,11 @@ export default function CourseReviewDetail({ course }: { course: CourseDetail })
                 <span className="inline-flex items-center px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold" style={{ background: "rgba(255,193,7,0.1)", border: "1px solid rgba(255,193,7,0.2)", color: "#ffc107" }}>{course.level}</span>
                 <span className="inline-flex items-center px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold" style={{ background: "rgba(122,156,196,0.08)", border: "1px solid rgba(122,156,196,0.15)", color: "#7a9cc4" }}>{course.language}</span>
               </div>
-              <h2 className="text-xl font-extrabold text-slate-100 mb-2 leading-tight" style={{ fontFamily: "'Syne', sans-serif" }}>{course.title}</h2>
+              <h2 className="text-xl font-extrabold text-slate-100 mb-2 leading-tight">{course.title}</h2>
               <p className="text-[13px] text-slate-400 leading-relaxed">{course.description}</p>
             </div>
             <div className="rounded-xl p-4 text-center min-w-25 shrink-0" style={{ background: "rgba(218,124,54,0.08)", border: "1px solid rgba(218,124,54,0.2)" }}>
-              <div className="text-2xl font-extrabold" style={{ fontFamily: "'Syne', sans-serif", color: "#da7c36" }}>${course.price}</div>
+              <div className="text-2xl font-extrabold" style={{ color: "#da7c36" }}>${course.price}</div>
               <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500 mt-1">Price</div>
             </div>
           </div>
@@ -381,7 +381,7 @@ export default function CourseReviewDetail({ course }: { course: CourseDetail })
               { l: "Files", v: course.sections.length },
             ].map(s => (
               <div key={s.l} className="rounded-xl p-3 text-center" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" }}>
-                <div className="text-lg font-bold text-slate-100" style={{ fontFamily: "'Syne', sans-serif" }}>{s.v}</div>
+                <div className="text-lg font-bold text-slate-100">{s.v}</div>
                 <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500 mt-0.5">{s.l}</div>
               </div>
             ))}
