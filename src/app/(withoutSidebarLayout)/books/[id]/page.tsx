@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import TrackView from "@/components/content/TrackView";
 
 import { getAllBooks, getBookDetails } from "../bookAction";
 import type { BookDetailsResponse } from "../Books.type";
@@ -101,9 +102,12 @@ export default async function BookDetailPage({ params }: PageProps) {
   }
 
   return (
-    <BookDetailsClient
-      book={book}
-      relatedBooks={relatedBooks}
-    />
+    <>
+      <TrackView entityType='BOOK' entityId={id} />
+      <BookDetailsClient
+        book={book}
+        relatedBooks={relatedBooks}
+      />
+    </>
   );
 }
