@@ -30,10 +30,10 @@ export default function AnalyticsPage() {
         sub='Deep insights and downloadable CSV reports'
         action={
           <div className='flex gap-3'>
-            <button className="inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded-lg font-sans text-sm font-semibold cursor-pointer transition-all duration-150 bg-transparent text-soft border border-slate-800 hover:bg-slate-900 hover:text-text hover:border-slate-700">
+            <button className="inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded-lg font-sans text-[13px] font-semibold cursor-pointer transition-all duration-150 bg-transparent text-slate-400 border border-slate-800 hover:bg-slate-900 hover:text-slate-100 hover:border-slate-700">
               <Download size={13} /> Export CSV
             </button>
-            <button className="inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded-lg font-sans text-sm font-semibold cursor-pointer transition-all duration-150 border-none bg-linear-to-br from-orange-500 to-orange-700 text-white shadow-lg shadow-orange-500/25 hover:shadow-orange-500/45 hover:-translate-y-px">
+            <button className="inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded-lg font-sans text-[13px] font-semibold cursor-pointer transition-all duration-150 border-none bg-linear-to-br from-orange-500 to-orange-700 text-white shadow-lg shadow-orange-500/25 hover:shadow-orange-500/45 hover:-translate-y-px">
               <Download
                 size={13}
                 color='white'
@@ -56,7 +56,7 @@ export default function AnalyticsPage() {
                 {r.size} · {r.updated}
               </div>
             </div>
-            <button className="shrink-0 inline-flex items-center gap-1.5 p-2 rounded-lg font-sans cursor-pointer transition-all duration-150 bg-transparent text-soft border border-slate-800 hover:bg-slate-800 hover:text-text hover:border-slate-700">
+            <button className="shrink-0 inline-flex items-center gap-1.5 p-2 rounded-lg font-sans cursor-pointer transition-all duration-150 bg-transparent text-slate-400 border border-slate-800 hover:bg-slate-800 hover:text-slate-100 hover:border-slate-700">
               <Download size={14} />
             </button>
           </div>
@@ -64,7 +64,7 @@ export default function AnalyticsPage() {
       </div>
 
       <div className="relative overflow-hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 before:content-[''] before:absolute before:inset-0 before:bg-linear-to-br before:from-white/5 before:to-transparent before:pointer-events-none">
-        <div className="font-sans font-bold text-base text-text mb-1">
+        <div className="font-sans font-bold text-base text-slate-100 mb-1">
           Course Completion Rate by Category
         </div>
         <div className='font-sans text-xs uppercase tracking-widest text-soft mb-6'>
@@ -87,12 +87,12 @@ export default function AnalyticsPage() {
               />
               <XAxis
                 dataKey='cat'
-                tick={{ fontSize: 12, fill: "var(--color-soft)", fontFamily: "inherit" }}
+                tick={{ fontSize: 11, fill: "#64748b" }}
                 axisLine={false}
                 tickLine={false}
               />
               <YAxis
-                tick={{ fontSize: 12, fill: "var(--color-soft)", fontFamily: "inherit" }}
+                tick={{ fontSize: 11, fill: "#64748b" }}
                 axisLine={false}
                 tickLine={false}
                 unit='%'

@@ -66,8 +66,7 @@ export default function BookReviewDetail({ book }: { book: BookDetail }) {
               </span>
             </div>
             <h2
-              className="text-xl font-extrabold text-text mb-2 leading-tight"
-              
+              className="text-xl font-extrabold text-slate-100 mb-2 leading-tight"
             >
               {book.title}
             </h2>
@@ -78,8 +77,8 @@ export default function BookReviewDetail({ book }: { book: BookDetail }) {
             style={{ background: "rgba(218,124,54,0.08)", border: "1px solid rgba(218,124,54,0.2)" }}
           >
             <div
-              className="text-2xl font-extrabold text-orange"
-              
+              className="text-2xl font-extrabold"
+              style={{ color: "#da7c36" }}
             >
               ${book.price}
             </div>
@@ -102,8 +101,7 @@ export default function BookReviewDetail({ book }: { book: BookDetail }) {
               style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" }}
             >
               <div
-                className="text-lg font-bold text-text"
-                
+                className="text-lg font-bold text-slate-100"
               >
                 {s.v}
               </div>

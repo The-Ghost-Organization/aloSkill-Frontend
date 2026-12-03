@@ -80,7 +80,7 @@ function MetricCard({
   return (
     <div className='min-w-0 rounded border border-slate-800 bg-slate-900 p-4'>
       <p
-        className={`truncate font-['Syne'] text-xl font-bold ${color}`}
+        className={`truncate font-sans text-xl font-bold ${color}`}
         title={String(value)}
       >
         {value}
@@ -116,7 +116,7 @@ export default async function BooksPage() {
             <BulkBookImportModal />
             <Link
               href='/dashboard/admin/books/upload-books'
-              className="inline-flex items-center gap-1.5 rounded bg-linear-to-br from-orange to-orange-dark px-4 py-2.5 font-['Outfit'] text-[13px] font-semibold text-white"
+              className="inline-flex items-center gap-1.5 rounded bg-linear-to-br from-orange to-orange-dark px-4 py-2.5 font-sans text-[13px] font-semibold text-white"
             >
               <Plus size={14} /> Add Book
             </Link>

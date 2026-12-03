@@ -1,10 +1,28 @@
 @import "tailwindcss";
 
+/*
+ * Font tokens. The --font-* variables come from next/font (src/styles/fonts.ts)
+ * and are set on <html> in app/layout.tsx. --site-font-body / --site-font-heading
+ * are written by the root layout from the admin Appearance settings
+ * (src/lib/appearance); the fallbacks here are the defaults when they are unset.
+ * `inline` makes utilities use these values directly, so they resolve on the
+ * element that uses them.
+ */
 @theme inline {
-  --font-sans: var(--font-inter), var(--font-hind), sans-serif;
+  --font-sans: var(--site-font-body, var(--font-inter), var(--font-hind), ui-sans-serif, system-ui, sans-serif);
+  --font-heading: var(--site-font-heading, var(--font-playfair), var(--font-hind), ui-serif, Georgia, serif);
+  --font-bangla: var(--font-hind), var(--site-font-body, var(--font-inter)), ui-sans-serif, sans-serif;
 }
 
+/*
+ * Brand colors below are defaults. The admin Appearance settings override
+ * --color-orange, --color-orange-light, --color-orange-dark, --color-navy and
+ * --color-navy-deep on :root, so use these tokens (bg-orange, text-navy, …)
+ * rather than hard-coded hex values for anything that should follow the theme.
+ */
 @theme {
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
   --color-navy-deep: #070f1e;
   --color-navy: #0d1f3c;
   --color-navy-border: #1a3158;
@@ -39,31 +57,19 @@
   }
 
   body {
-    @apply bg-white font-sans text-base font-normal leading-relaxed text-navy antialiased;
+    @apply font-sans antialiased;
+    line-height: 1.6;
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-sans font-semibold leading-tight;
-  }
-
-  h1 { @apply text-2xl sm:text-3xl; }
-  h2 { @apply text-xl sm:text-2xl; }
-  h3 { @apply text-lg; }
-  h4, h5, h6 { @apply text-base; }
-
-  label, button, nav {
-    @apply text-sm font-medium leading-5;
-  }
-
-  input, select, textarea, table {
-    @apply text-sm leading-5;
-  }
-
-  th { @apply font-semibold; }
-
-  :lang(bn), .bangla {
-    font-family: var(--font-hind), var(--font-inter), sans-serif;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+    line-height: 1.2;
   }
 }
 
@@ -303,4 +309,10 @@
     animation: pathRect var(--duration) cubic-bezier(0.785, 0.135, 0.15, 0.86) infinite;
   }
 
+  /* === Bangla Font === */
+  :lang(bn),
+  [lang="bn"],
+  .bangla {
+    font-family: var(--font-hind), var(--font-inter), ui-sans-serif, sans-serif !important;
+  }
 }

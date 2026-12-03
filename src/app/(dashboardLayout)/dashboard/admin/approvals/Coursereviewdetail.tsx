@@ -120,7 +120,7 @@ function LessonModal({
                   {lesson.content.split("\n").map((line, i) => {
                     if (line.startsWith("## "))
                       return (
-                        <h2 key={i} className="text-base font-bold text-text mt-5 mb-2" >
+                        <h2 key={i} className="text-[15px] font-bold text-slate-100 mt-5 mb-2">
                           {line.replace("## ", "")}
                         </h2>
                       );
@@ -362,12 +362,12 @@ export default function CourseReviewDetail({ course }: { course: CourseDetail })
                 <span className="inline-flex items-center px-2.5 py-1 rounded-lg font-sans text-xs font-semibold text-gold" style={{ background: "rgba(255,193,7,0.1)", border: "1px solid rgba(255,193,7,0.2)" }}>{course.level}</span>
                 <span className="inline-flex items-center px-2.5 py-1 rounded-lg font-sans text-xs font-semibold text-soft" style={{ background: "rgba(122,156,196,0.08)", border: "1px solid rgba(122,156,196,0.15)" }}>{course.language}</span>
               </div>
-              <h2 className="text-xl font-extrabold text-text mb-2 leading-tight" >{course.title}</h2>
-              <p className="text-sm text-soft leading-relaxed">{course.description}</p>
+              <h2 className="text-xl font-extrabold text-slate-100 mb-2 leading-tight">{course.title}</h2>
+              <p className="text-[13px] text-slate-400 leading-relaxed">{course.description}</p>
             </div>
             <div className="rounded-xl p-4 text-center min-w-25 shrink-0" style={{ background: "rgba(218,124,54,0.08)", border: "1px solid rgba(218,124,54,0.2)" }}>
-              <div className="text-2xl font-extrabold text-orange" >${course.price}</div>
-              <div className="font-sans text-xs uppercase tracking-wider text-soft mt-1">Price</div>
+              <div className="text-2xl font-extrabold" style={{ color: "#da7c36" }}>${course.price}</div>
+              <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500 mt-1">Price</div>
             </div>
           </div>
           <div className="grid grid-cols-4 gap-3 mt-5">
@@ -378,8 +378,8 @@ export default function CourseReviewDetail({ course }: { course: CourseDetail })
               { l: "Files", v: course.sections.length },
             ].map(s => (
               <div key={s.l} className="rounded-xl p-3 text-center" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" }}>
-                <div className="text-lg font-bold text-text" >{s.v}</div>
-                <div className="font-sans text-xs uppercase tracking-wider text-soft mt-0.5">{s.l}</div>
+                <div className="text-lg font-bold text-slate-100">{s.v}</div>
+                <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500 mt-0.5">{s.l}</div>
               </div>
             ))}
           </div>

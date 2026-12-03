@@ -118,8 +118,7 @@ export default function ApprovalActionPanel({ approval }: Props) {
         </div>
         <div>
           <div
-            className='text-lg font-extrabold text-text mb-1'
-            
+            className='text-lg font-extrabold text-slate-100 mb-1'
           >
             Approved Successfully
           </div>
@@ -156,8 +155,7 @@ export default function ApprovalActionPanel({ approval }: Props) {
         </div>
         <div>
           <div
-            className='text-lg font-extrabold text-text mb-1'
-            
+            className='text-lg font-extrabold text-slate-100 mb-1'
           >
             Message Sent
           </div>
@@ -191,8 +189,7 @@ export default function ApprovalActionPanel({ approval }: Props) {
           Admin Decision
         </div>
         <div
-          className='text-sm font-bold text-text'
-          
+          className='text-[14px] font-bold text-slate-100'
         >
           {approval.title}
         </div>
