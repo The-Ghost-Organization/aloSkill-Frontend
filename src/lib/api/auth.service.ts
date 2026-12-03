@@ -5,7 +5,8 @@ import { apiClient } from "./client";
 export interface RegisterPayload {
   displayName: string;
   email: string;
-  gender: "MALE" | "FEMALE";
+  /** Optional: one-tap Google sign-up does not ask for it. */
+  gender?: "MALE" | "FEMALE";
   password?: string;
   phoneNumber?: string;
   bio?: string | undefined;

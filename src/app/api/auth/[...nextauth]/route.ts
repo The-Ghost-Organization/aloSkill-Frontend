@@ -287,7 +287,6 @@
 
 import { config as envConfig } from "@/config/env";
 import { authService } from "@/lib/api/auth.service.ts";
-import { openGoogleSignupTicket, sealGoogleSignupTicket } from "@/lib/auth/googleSignupTicket";
 import { type UserRole } from "@/types/next-auth.js";
 import { jwtDecode } from "jwt-decode";
 import NextAuth, { type NextAuthOptions, type User } from "next-auth";
@@ -342,9 +341,14 @@ const getRefreshedTokens = async (refreshToken: string): Promise<RefreshResolved
   }
 };
 
-// Bangladeshi mobile number: 01XXXXXXXXX, optionally prefixed with 88 or +88.
-const BD_PHONE_REGEX = /^(?:\+?88)?01[3-9]\d{8}$/;
-const normalizeBdPhone = (value: string | undefined): string => (value ?? "").replace(/[\s-]/g, "");
+// The API needs a display name of at least 3 characters; Google names can be
+// missing or very short, so fall back to the email's local part.
+const googleDisplayName = (name: string | null | undefined, email: string | null | undefined) => {
+  const trimmed = name?.trim() ?? "";
+  if (trimmed.length >= 3) return trimmed.slice(0, 60);
+  const local = email?.split("@")[0]?.trim() ?? "";
+  return local.length >= 3 ? local.slice(0, 60) : "Aloskill learner";
+};
 
 // Server-only: never prefix this with NEXT_PUBLIC_, or it ships to the browser.
 const googleClientSecret = process.env["GOOGLE_CLIENT_SECRET"];
@@ -387,60 +391,6 @@ export const authOptions: NextAuthOptions = {
           profilePicture: user.profilePicture as string,
           accessToken: user.accessToken,
           refreshToken: user.refreshToken,
-        };
-      },
-    }),
-
-    // Finishes a first-time Google sign-up from /auth/google-complete:
-    // creates the account with the phone and gender the user entered.
-    CredentialsProvider({
-      id: "google-signup",
-      name: "Complete Google sign-up",
-      credentials: {
-        ticket: { label: "Ticket", type: "text" },
-        displayName: { label: "Name", type: "text" },
-        phoneNumber: { label: "Phone", type: "tel" },
-        gender: { label: "Gender", type: "text" },
-      },
-      async authorize(credentials): Promise<User | null> {
-        const ticket = openGoogleSignupTicket(credentials?.ticket);
-        if (!ticket) {
-          throw new Error(
-            "Your Google sign-up session expired. Please continue with Google again."
-          );
-        }
-
-        const displayName = credentials?.displayName?.trim() ?? "";
-        const phoneNumber = normalizeBdPhone(credentials?.phoneNumber);
-        const gender = credentials?.gender;
-        if (displayName.length < 3) throw new Error("Name must be at least 3 characters.");
-        if (!BD_PHONE_REGEX.test(phoneNumber)) {
-          throw new Error("Enter a valid Bangladeshi mobile number, e.g. 01XXXXXXXXX.");
-        }
-        if (gender !== "MALE" && gender !== "FEMALE") throw new Error("Please select your gender.");
-
-        const apiRes = await authService.register({
-          displayName,
-          email: ticket.email,
-          phoneNumber,
-          gender,
-          googleIdToken: ticket.idToken,
-          avatarUrl: ticket.picture,
-        });
-
-        if (!apiRes.success || !apiRes.data) {
-          throw new Error(apiRes.message || "Could not create your account.");
-        }
-
-        const created = apiRes.data;
-        return {
-          id: created.id,
-          email: created.email,
-          name: created.displayName,
-          role: created.role,
-          profilePicture: created.profilePicture as string,
-          accessToken: created.accessToken,
-          refreshToken: created.refreshToken,
         };
       },
     }),
@@ -511,15 +461,19 @@ export const authOptions: NextAuthOptions = {
           if (!userFromDB?.message?.includes("User does not exist")) {
             return `/auth/signin?error=${userFromDB.message}`;
           }
-          // First Google sign-in: collect the real phone number and gender
-          // before creating the account (see the "google-signup" provider).
-          const ticket = sealGoogleSignupTicket({
-            idToken: googleIdToken,
-            email: user.email ?? "",
-            name: profile?.name ?? user.name ?? "",
-            picture: user.image ?? null,
+          // One-tap sign-up: create the account straight away. Phone and gender
+          // are optional and asked for later only where needed (checkout, settings).
+          const registerResponse = await authService.register({
+            displayName: googleDisplayName(profile?.name ?? user.name, user.email),
+            email: user.email,
+            googleIdToken,
+            avatarUrl: user?.image ?? null,
           });
-          return `/auth/google-complete?ticket=${encodeURIComponent(ticket)}`;
+
+          if (!registerResponse.success) {
+            return `/auth/signin?error=${registerResponse.message}`;
+          }
+          result = registerResponse.data;
         } else {
           result = userFromDB.data;
         }
