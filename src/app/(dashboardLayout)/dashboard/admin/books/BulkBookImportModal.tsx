@@ -191,37 +191,43 @@ export default function BulkBookImportModal() {
       <button
         type='button'
         onClick={() => setIsOpen(true)}
-        className="inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded border border-slate-700 bg-slate-900 text-text font-sans font-semibold text-sm hover:bg-slate-800 hover:border-slate-600 transition-all cursor-pointer"
+        className="inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded border border-slate-700 bg-slate-900 text-slate-200 font-sans font-semibold text-[13px] hover:bg-slate-800 hover:border-slate-600 transition-all cursor-pointer"
       >
         <FileSpreadsheet size={14} />
         Import Excel
       </button>
 
       {isOpen && (
-        <div className='fixed inset-0 z-50 flex items-center justify-center p-4'>
-          <button
-            type='button'
-            aria-label='Close import dialog'
-            className='absolute inset-0 bg-black/75 backdrop-blur-sm cursor-default'
-            onClick={close}
-          />
-          <section className='relative z-10 flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded border border-slate-700 bg-[#070F1D] shadow-2xl'>
-            <header className='flex items-start justify-between border-b border-slate-800 px-6 py-5'>
-              <div>
-                <h2 className="font-sans text-xl font-bold text-white">
-                  Import Books From Excel
-                </h2>
-                <p className='mt-1 text-sm text-soft'>Upload up to 500 books in one file.</p>
-              </div>
-              <button
-                type='button'
-                onClick={close}
-                disabled={isImporting}
-                className='rounded p-2 text-soft hover:bg-slate-800 hover:text-white disabled:opacity-50'
-              >
-                <X size={18} />
-              </button>
-            </header>
+        <ImportDialogPortal>
+          <div className='fixed inset-0 z-50 flex h-dvh w-screen items-center justify-center overflow-hidden p-4'>
+            <button
+              type='button'
+              aria-label='Close import dialog'
+              className='absolute inset-0 bg-black/75 backdrop-blur-sm cursor-default'
+              onClick={close}
+            />
+            <section
+              role='dialog'
+              aria-modal='true'
+              aria-label='Import Books From Excel'
+              className='relative z-10 flex max-h-[calc(100dvh-2rem)] w-full max-w-3xl min-w-0 flex-col overflow-hidden rounded border border-slate-700 bg-[#070F1D] shadow-2xl'
+            >
+              <header className='flex shrink-0 items-start justify-between border-b border-slate-800 px-6 py-5'>
+                <div>
+                  <h2 className="font-sans text-xl font-bold text-white">
+                    Import Books From Excel
+                  </h2>
+                  <p className='mt-1 text-sm text-slate-400'>Upload up to 500 books in one file.</p>
+                </div>
+                <button
+                  type='button'
+                  onClick={close}
+                  disabled={isImporting}
+                  className='rounded p-2 text-slate-400 hover:bg-slate-800 hover:text-white disabled:opacity-50'
+                >
+                  <X size={18} />
+                </button>
+              </header>
 
             <div className='overflow-y-auto p-6'>
               <div className='mb-4 flex items-center justify-between rounded border border-amber-500/20 bg-amber-500/5 p-4'>

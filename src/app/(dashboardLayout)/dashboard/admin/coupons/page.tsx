@@ -15,7 +15,7 @@ export default function CouponsPage() {
         sub='Create and manage promotional campaigns'
         action={
           <button
-            className="inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded-lg font-sans text-sm font-semibold transition-all bg-linear-to-br from-orange-500 to-orange-700 text-white shadow-lg shadow-orange-500/25 hover:shadow-orange-500/45 hover:-translate-y-px active:scale-95 cursor-pointer border-none"
+            className="inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded-lg font-sans text-[13px] font-semibold transition-all bg-linear-to-br from-orange-500 to-orange-700 text-white shadow-lg shadow-orange-500/25 hover:shadow-orange-500/45 hover:-translate-y-px active:scale-95 cursor-pointer border-none"
             onClick={() => setShowForm(!showForm)}
           >
             <Plus
@@ -29,7 +29,7 @@ export default function CouponsPage() {
 
       {showForm && (
         <div className='relative overflow-hidden bg-slate-900 border border-orange-500/30 rounded-2xl p-6 mb-5 before:absolute before:inset-0 before:bg-linear-to-br before:from-white/5 before:to-transparent before:pointer-events-none'>
-          <div className="font-sans font-bold text-base text-text mb-5">
+          <div className="font-sans font-bold text-base text-slate-100 mb-5">
             Create New Coupon
           </div>
           <div className='grid grid-cols-1 md:grid-cols-3 gap-3.5'>
@@ -43,7 +43,7 @@ export default function CouponsPage() {
                   {l}
                 </div>
                 <input
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-sm text-text font-sans outline-none transition-all focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 placeholder:text-soft"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-sm text-slate-100 font-sans outline-none transition-all focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 placeholder:text-slate-600"
                   type={String(t)}
                   placeholder={String(p)}
                 />
@@ -53,7 +53,7 @@ export default function CouponsPage() {
               <div className='font-sans text-xs uppercase tracking-widest text-soft mb-1.5'>
                 Type
               </div>
-              <select className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 pr-9 text-sm text-text font-sans outline-none cursor-pointer transition-all focus:border-orange-500 appearance-none bg-[url('data:image/svg+xml,%3Csvg_xmlns=%22http://www.w3.org/2000/svg%22_width=%2212%22_height=%228%22_viewBox=%220_0_12_8%22%3E%3Cpath_d=%22M1_1l5_5_5-5%22_stroke=%22%2364748b%22_stroke-width=%221.5%22_fill=%22none%22_stroke-linecap=%22round%22/%3E%3C/svg%3E')] bg-no-repeat bg-[right_14px_center]">
+              <select className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 pr-9 text-sm text-slate-100 font-sans outline-none cursor-pointer transition-all focus:border-orange-500 appearance-none bg-[url('data:image/svg+xml,%3Csvg_xmlns=%22http://www.w3.org/2000/svg%22_width=%2212%22_height=%228%22_viewBox=%220_0_12_8%22%3E%3Cpath_d=%22M1_1l5_5_5-5%22_stroke=%22%2364748b%22_stroke-width=%221.5%22_fill=%22none%22_stroke-linecap=%22round%22/%3E%3C/svg%3E')] bg-no-repeat bg-[right_14px_center]">
                 <option>Percentage</option>
                 <option>Flat</option>
               </select>
@@ -63,7 +63,7 @@ export default function CouponsPage() {
                 Expiry Date
               </div>
               <input
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-sm text-text font-sans outline-none transition-all focus:border-orange-500"
+                className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-sm text-slate-100 font-sans outline-none transition-all focus:border-orange-500"
                 type='date'
               />
             </div>
@@ -71,7 +71,7 @@ export default function CouponsPage() {
               <div className='font-sans text-xs uppercase tracking-widest text-soft mb-1.5'>
                 Scope
               </div>
-              <select className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 pr-9 text-sm text-text font-sans outline-none cursor-pointer transition-all focus:border-orange-500 appearance-none bg-[url('data:image/svg+xml,%3Csvg_xmlns=%22http://www.w3.org/2000/svg%22_width=%2212%22_height=%228%22_viewBox=%220_0_12_8%22%3E%3Cpath_d=%22M1_1l5_5_5-5%22_stroke=%22%2364748b%22_stroke-width=%221.5%22_fill=%22none%22_stroke-linecap=%22round%22/%3E%3C/svg%3E')] bg-no-repeat bg-[right_14px_center]">
+              <select className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 pr-9 text-sm text-slate-100 font-sans outline-none cursor-pointer transition-all focus:border-orange-500 appearance-none bg-[url('data:image/svg+xml,%3Csvg_xmlns=%22http://www.w3.org/2000/svg%22_width=%2212%22_height=%228%22_viewBox=%220_0_12_8%22%3E%3Cpath_d=%22M1_1l5_5_5-5%22_stroke=%22%2364748b%22_stroke-width=%221.5%22_fill=%22none%22_stroke-linecap=%22round%22/%3E%3C/svg%3E')] bg-no-repeat bg-[right_14px_center]">
                 <option>Global</option>
                 <option>Instructor-specific</option>
                 <option>Referral</option>
@@ -79,11 +79,11 @@ export default function CouponsPage() {
             </div>
           </div>
           <div className='flex gap-3 mt-4'>
-            <button className="inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded-lg font-sans text-sm font-semibold transition-all bg-linear-to-br from-orange-500 to-orange-700 text-white shadow-lg shadow-orange-500/25 hover:shadow-orange-500/45 hover:-translate-y-px cursor-pointer border-none">
+            <button className="inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded-lg font-sans text-[13px] font-semibold transition-all bg-linear-to-br from-orange-500 to-orange-700 text-white shadow-lg shadow-orange-500/25 hover:shadow-orange-500/45 hover:-translate-y-px cursor-pointer border-none">
               Create Coupon
             </button>
             <button
-              className="inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded-lg font-sans text-sm font-semibold transition-all bg-transparent text-soft border border-slate-800 hover:bg-slate-800 hover:text-text hover:border-slate-700 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded-lg font-sans text-[13px] font-semibold transition-all bg-transparent text-slate-400 border border-slate-800 hover:bg-slate-800 hover:text-slate-100 hover:border-slate-700 cursor-pointer"
               onClick={() => setShowForm(false)}
             >
               Cancel

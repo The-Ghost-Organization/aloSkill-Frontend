@@ -78,14 +78,15 @@ export default function InstructorReviewDetail({ instructor }: { instructor: Ins
           {/* Avatar */}
           <div
             className='w-16 h-16 rounded-2xl flex items-center justify-center text-xl font-extrabold text-white shrink-0'
-            style={{ background: "linear-gradient(135deg, #074079, #da7c36)" }}
+            style={{
+              background: "linear-gradient(135deg, #074079, #da7c36)",
+            }}
           >
             {initials}
           </div>
           <div className='flex-1 min-w-0'>
             <h2
-              className='text-xl font-extrabold text-text mb-1'
-              
+              className='text-xl font-extrabold text-slate-100 mb-1'
             >
               {instructor.name}
             </h2>
@@ -137,8 +138,7 @@ export default function InstructorReviewDetail({ instructor }: { instructor: Ins
                 }}
               >
                 <div
-                  className='text-lg font-bold text-text'
-                  
+                  className='text-lg font-bold text-slate-100'
                 >
                   {s.v}
                 </div>
