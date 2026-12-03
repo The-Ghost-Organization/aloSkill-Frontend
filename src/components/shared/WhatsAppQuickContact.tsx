@@ -2,6 +2,7 @@
 
 import { X } from "lucide-react";
 import { useMemo, useState } from "react";
+import { useSiteSettings } from "@/lib/site-settings/SiteSettingsContext";
 
 const DEFAULT_MESSAGE = "Assalamu Alaikum, I need help with AloSkill.";
 
@@ -24,13 +25,19 @@ function WhatsAppIcon({ className = "" }: { className?: string }) {
 
 export default function WhatsAppQuickContact() {
   const [showHint, setShowHint] = useState(true);
-  const number = normalizeWhatsAppNumber(process.env["NEXT_PUBLIC_WHATSAPP_NUMBER"] ?? "");
+  const settings = useSiteSettings();
+  // Admin → Settings wins; the env vars stay as a fallback for older deployments.
+  const number = normalizeWhatsAppNumber(
+    settings.whatsappNumber ?? process.env["NEXT_PUBLIC_WHATSAPP_NUMBER"] ?? ""
+  );
+  const configuredMessage =
+    settings.whatsappMessage ?? process.env["NEXT_PUBLIC_WHATSAPP_MESSAGE"]?.trim();
 
   const href = useMemo(() => {
     if (!number) return "";
-    const message = process.env["NEXT_PUBLIC_WHATSAPP_MESSAGE"]?.trim() || DEFAULT_MESSAGE;
+    const message = configuredMessage || DEFAULT_MESSAGE;
     return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
-  }, [number]);
+  }, [number, configuredMessage]);
 
   // Do not render a broken contact action when the number is not configured.
   if (!href) return null;
