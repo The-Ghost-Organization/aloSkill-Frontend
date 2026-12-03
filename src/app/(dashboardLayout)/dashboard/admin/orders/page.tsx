@@ -19,6 +19,7 @@ import {
   useDebounced,
 } from "../AdminUi";
 import { Badge, SectionHeader, SlidePanel } from "../Components";
+import CourierPanel from "./CourierPanel";
 
 type OrderItem = {
   id: string;
@@ -43,6 +44,8 @@ type AdminOrder = {
   courierStatus: string | null;
   courierStatusUpdatedAt: string | null;
   courierLastError: string | null;
+  courierName?: string | null;
+  preferredCourier?: string | null;
   createdAt: string;
   shippingAddress: { fullName: string; addressLine: string; city: string; postalCode: string; phone: string } | null;
   user: { id: string; email: string; name: string };
@@ -99,6 +102,8 @@ const statusVariant = (status: string): string =>
   })[status] ?? "gray";
 
 const label = (value: string) => value.toLowerCase().replaceAll("_", " ");
+const COURIER_LABELS: Record<string, string> = { STEADFAST: "Steadfast", PATHAO: "Pathao", REDX: "RedX" };
+const courierLabel = (value: string) => COURIER_LABELS[value] ?? value;
 const itemTitle = (item: OrderItem) => item.course?.title ?? item.book?.title ?? item.product?.title ?? "Item";
 
 function OrderDetail({ orderId, onClose, onChanged }: { orderId: string; onClose: () => void; onChanged: () => void }) {
@@ -188,9 +193,13 @@ function OrderDetail({ orderId, onClose, onChanged }: { orderId: string; onClose
 
           {order.isPhysical && (
             <section className='rounded-xl border border-slate-800 bg-slate-950 p-4'>
-              <h3 className='mb-2 font-mono text-[10px] uppercase tracking-widest text-slate-500'>Courier (Steadfast)</h3>
+              <h3 className='mb-2 font-mono text-[10px] uppercase tracking-widest text-slate-500'>Courier</h3>
+              {order.preferredCourier && (
+                <p className='mb-1 text-xs text-slate-400'>Buyer chose {courierLabel(order.preferredCourier)}</p>
+              )}
               {order.courierTrackingCode ? (
                 <>
+                  {order.courierName && <p className='text-slate-300'>Sent with {courierLabel(order.courierName)}</p>}
                   <p className='text-slate-100'>
                     Tracking code <span className='font-mono'>{order.courierTrackingCode}</span>
                   </p>
@@ -212,7 +221,7 @@ function OrderDetail({ orderId, onClose, onChanged }: { orderId: string; onClose
                     onClick={() =>
                       void run(
                         () => apiClient.post(`/order/admin/orders/${order.id}/send-to-courier`, {}),
-                        "Sent to Steadfast."
+                        "Sent to the courier."
                       )
                     }
                   >
@@ -317,7 +326,8 @@ export default function OrdersPage() {
 
   return (
     <div className='animate-[pageEnter_0.3s_ease-out]'>
-      <SectionHeader title='Orders' sub='Every purchase, with Steadfast dispatch for physical books and products.' />
+      <SectionHeader title='Orders' sub='Every purchase, with courier dispatch for physical books and products.' />
+      <CourierPanel />
       <div className='mb-6 grid grid-cols-2 gap-3.5 xl:grid-cols-3'>
         <button type='button' className='text-left' onClick={() => setCourier("needs_dispatch")}>
           <StatTile label='Paid, waiting for dispatch' value={data ? data.summary.needsDispatch : "…"} tone='text-orange-400' />

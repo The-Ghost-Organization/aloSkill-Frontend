@@ -107,6 +107,9 @@ export default function CheckoutPage() {
   const bundleIdParam = searchParams.get("bundleId");
   // Instructor bundles in this checkout. The server re-prices their items.
   const [bundleIds, setBundleIds] = useState<string[]>([]);
+  // Couriers an admin has turned on and not paused; the buyer picks one for physical items.
+  const [couriers, setCouriers] = useState<{ courier: string; label: string }[] | null>(null);
+  const [selectedCourier, setSelectedCourier] = useState("");
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const submitting = useRef(false);
@@ -603,6 +606,15 @@ export default function CheckoutPage() {
     });
   };
 
+  useEffect(() => {
+    if (!hasPhysicalBook || couriers) return;
+    void apiClient.get<{ courier: string; label: string }[]>("/order/couriers").then(r => {
+      const list = r.success && r.data ? r.data : [];
+      setCouriers(list);
+      setSelectedCourier(current => current || list[0]?.courier || "");
+    });
+  }, [hasPhysicalBook, couriers]);
+
   const handleCheckout = async () => {
     if (!user) {
       router.push("/login");
@@ -633,6 +645,7 @@ export default function CheckoutPage() {
         ...JSON.parse(quotePayload),
         paymentMethod: noPaymentRequired ? "ONLINE_PAYMENT" : paymentMethod,
         expectedTotal: fresh.data.total,
+        ...(hasPhysicalBook && selectedCourier ? { courier: selectedCourier } : {}),
         ...(fresh.data.needsContactPhone ? { contactPhone: normalizedContactPhone } : {}),
       };
       const checkoutRequestId = checkoutRequestKey(user.id, checkoutPayload);
@@ -1146,6 +1159,39 @@ export default function CheckoutPage() {
                     />
                   </div>
                 </div>
+              </div>
+            )}
+
+            {hasPhysicalBook && couriers && (
+              <div className='bg-white rounded-lg shadow-md p-6 sm:p-8'>
+                <h2 className='text-lg font-bold text-navy mb-4'>Delivery courier</h2>
+                {couriers.length === 0 ? (
+                  <p className='text-sm text-gray-600'>
+                    Our couriers are busy right now. You can still order, and we will send your parcel as soon as
+                    one is available.
+                  </p>
+                ) : couriers.length === 1 ? (
+                  <p className='text-sm text-gray-600'>Your parcel will be delivered by {couriers[0]?.label}.</p>
+                ) : (
+                  <div className='grid grid-cols-1 gap-3 sm:grid-cols-3' role='radiogroup' aria-label='Delivery courier'>
+                    {couriers.map(option => (
+                      <button
+                        key={option.courier}
+                        type='button'
+                        role='radio'
+                        aria-checked={selectedCourier === option.courier}
+                        onClick={() => setSelectedCourier(option.courier)}
+                        className={`rounded-lg border p-3 text-sm font-semibold transition ${
+                          selectedCourier === option.courier
+                            ? "border-[#DA7C36] bg-orange-50 text-gray-900"
+                            : "border-gray-200 text-gray-700 hover:border-gray-300"
+                        }`}
+                      >
+                        {option.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
