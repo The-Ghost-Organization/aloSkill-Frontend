@@ -185,10 +185,15 @@ class ApiClient {
     });
   }
 
-  async delete<T>(endpoint: string, body?: unknown): Promise<ApiResponse<T>> {
+  async delete<T>(
+    endpoint: string,
+    body?: unknown,
+    customHeaders?: Record<string, string>
+  ): Promise<ApiResponse<T>> {
     return this.request<T>(endpoint, {
       method: "DELETE",
       body: JSON.stringify(body),
+      headers: customHeaders || {},
     });
   }
 }

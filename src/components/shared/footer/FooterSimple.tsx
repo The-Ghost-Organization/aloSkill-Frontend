@@ -18,6 +18,7 @@ const footerLinks = {
     { label: "About Us", href: "/about" },
     { label: "Privacy Policy", href: "/privacy" },
     { label: "Terms & condition", href: "/terms" },
+    { label: "Refund policy", href: "/refund-policy" },
     { label: "Student spotlight", href: "/spotlight" },
   ],
   learning: [
