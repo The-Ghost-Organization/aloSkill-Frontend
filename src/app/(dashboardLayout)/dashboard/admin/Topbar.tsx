@@ -16,6 +16,7 @@ const PAGE_LABELS: Record<string, string> = {
   reviews: "Reviews & Ratings",
   badges: "Badges & Ranking",
   coupons: "Coupons & Discounts",
+  bundles: "Bundle Offers",
   approvals: "Approval Workflow",
   cms: "CMS / Content",
   analytics: "Analytics & Reports",

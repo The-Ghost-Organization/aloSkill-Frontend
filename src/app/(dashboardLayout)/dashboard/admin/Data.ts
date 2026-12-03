@@ -102,6 +102,7 @@ export const NAV_ITEMS: { id: string; label: string; badge: number | null }[] = 
   { id: "reviews", label: "Reviews", badge: null },
   { id: "badges", label: "Badges & Ranking", badge: null },
   { id: "coupons", label: "Coupons", badge: null },
+  { id: "bundles", label: "Bundles", badge: null },
   { id: "approvals", label: "Approvals", badge: null },
   { id: "cms", label: "CMS / Content", badge: null },
   { id: "analytics", label: "Analytics", badge: null },

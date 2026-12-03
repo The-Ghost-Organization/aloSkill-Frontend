@@ -4,6 +4,7 @@ import NotificationCenter from "@/components/realtime/NotificationCenter";
 
 import {
   Tag,
+  Layers,
   BarChart3,
   BookIcon,
   BookOpen,
@@ -41,6 +42,7 @@ const navItems = [
   { icon: DollarSign, label: "Earnings", path: "/dashboard/instructor/earning" },
   { icon: DollarSign, label: "Payouts", path: "/dashboard/instructor/payouts" },
   { icon: Tag, label: "Coupons", path: "/dashboard/instructor/coupons" },
+  { icon: Layers, label: "Bundles", path: "/dashboard/instructor/bundles" },
   { icon: MessageSquare, label: "Messages", path: "/dashboard/instructor/message" },
   { icon: Settings, label: "Settings", path: "/dashboard/instructor/settings" },
 ] as const;
