@@ -1,4 +1,4 @@
-import { hindSiliguri, inter, playfair } from "@/styles/fonts.ts";
+import { hindSiliguri, inter } from "@/styles/fonts.ts";
 import type { Metadata } from "next";
 import "./globals.css";
 import { SessionProvider } from "./contexts/SessionContext.tsx";
@@ -62,17 +62,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang='en'>
-      <body
-        className={`antialiased ${inter.variable} ${playfair.variable} ${hindSiliguri.variable}`}
-        style={
-          {
-            "--font-body": "var(--font-inter)",
-            "--font-heading": "var(--font-playfair)",
-            "--font-bangla": "var(--font-hind)",
-          } as React.CSSProperties
-        }
-      >
+    <html lang='en' className={`${inter.variable} ${hindSiliguri.variable}`}>
+      <body>
         <SessionProvider>
           <main>{children}</main>
         </SessionProvider>

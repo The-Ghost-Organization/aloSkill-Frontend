@@ -1,7 +1,7 @@
 const GoogleButton = () => {
   return (
-    <button className='relative group text-slate-950 transition-all flex items-center justify-center whitespace-nowrap rounded-lg hover:rotate-[3deg] will-change-transform duration-300 h-14 text-lg pl-[5rem] pr-6 bg-[var(--color-orange)] shadow-[var(--color-orange)/30] hover:shadow-[var(--color-orange)/40]'>
-      <div className='absolute left-0 top-0 mt-1 ml-1 bg-white text-slate-950 p-[0.35rem] bottom-1 group-hover:w-[calc(100%-0.5rem)] transition-all rounded-md duration-300 h-12 w-12'>
+    <button className='relative group text-navy transition-all flex items-center justify-center whitespace-nowrap rounded-lg hover:rotate-[3deg] will-change-transform duration-300 h-14 text-lg pl-[5rem] pr-6 bg-[var(--color-orange)] shadow-[var(--color-orange)/30] hover:shadow-[var(--color-orange)/40]'>
+      <div className='absolute left-0 top-0 mt-1 ml-1 bg-white text-navy p-[0.35rem] bottom-1 group-hover:w-[calc(100%-0.5rem)] transition-all rounded-md duration-300 h-12 w-12'>
         <svg
           className='h-full w-full'
           xmlns='http://www.w3.org/2000/svg'

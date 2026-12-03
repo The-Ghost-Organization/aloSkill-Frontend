@@ -9,11 +9,11 @@ export default function ComingSoon({ pageName }: ComingSoonProps) {
         <h2 className='text-orange-dark font-bold tracking-widest uppercase text-sm'>
           Aloskill Project
         </h2>
-        <h1 className='text-4xl font-extrabold text-gray-900 tracking-tight'>
+        <h1 className='text-4xl font-extrabold text-navy tracking-tight'>
           {pageName} <span className='text-orange-dark'>.</span>
         </h1>
 
-        <p className='text-lg text-gray-600 max-w-md mx-auto'>
+        <p className='text-lg text-muted max-w-md mx-auto'>
           We are currently polishing the {pageName} experience. Check back soon for something
           amazing.
         </p>

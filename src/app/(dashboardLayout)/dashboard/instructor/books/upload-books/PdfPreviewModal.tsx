@@ -48,7 +48,7 @@ export default function PdfPreviewModal({
       />
 
       {/* Modal Container */}
-      <div className='relative z-10 w-full max-w-5xl h-[90vh] bg-[#1a1d24] border border-white/10 rounded-xl shadow-2xl flex flex-col overflow-hidden'>
+      <div className='relative z-10 w-full max-w-5xl h-[90vh] bg-[#1a1d24] text-text border border-white/10 rounded-xl shadow-2xl flex flex-col overflow-hidden'>
         {/* Header Toolbar */}
         <div className='flex items-center justify-between px-4 sm:px-6 py-3 border-b border-white/10 bg-[#0e1117] shrink-0'>
           <div className='flex items-center gap-3 truncate'>
@@ -57,7 +57,7 @@ export default function PdfPreviewModal({
               <button
                 type='button'
                 onClick={onToggleSidebar}
-                className={`p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors ${
+                className={`p-2 rounded-lg text-soft hover:text-white hover:bg-white/10 transition-colors ${
                   isSidebarOpen ? "bg-white/10 text-white" : ""
                 }`}
                 title={isSidebarOpen ? "Close sidebar" : "Open sidebar"}
@@ -74,7 +74,7 @@ export default function PdfPreviewModal({
             </div>
             <div className='truncate'>
               <p className='text-sm font-semibold text-white truncate'>{fileName}</p>
-              <p className='text-xs text-gray-400'>PDF Document</p>
+              <p className='text-xs text-soft'>PDF Document</p>
             </div>
           </div>
 
@@ -83,7 +83,7 @@ export default function PdfPreviewModal({
             {/* Close Button */}
             <button
               onClick={onClose}
-              className='p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors ml-2'
+              className='p-2 rounded-lg text-soft hover:text-white hover:bg-white/10 transition-colors ml-2'
               title='Close modal'
             >
               <X size={20} />
@@ -100,7 +100,7 @@ export default function PdfPreviewModal({
               title={fileName}
             />
           ) : (
-            <div className='absolute inset-0 flex items-center justify-center text-gray-400 text-sm'>
+            <div className='absolute inset-0 flex items-center justify-center text-soft text-sm'>
               Loading preview...
             </div>
           )}

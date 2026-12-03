@@ -21,7 +21,7 @@ export function BookStats({ books }: { books: BookItem[] }) {
       value: ebooks,
       icon: Download,
       iconBg: "bg-orange-50",
-      iconColor: "text-orange-600",
+      iconColor: "text-orange-dark",
     },
     {
       label: "Physical in Transit",
@@ -43,8 +43,8 @@ export function BookStats({ books }: { books: BookItem[] }) {
             <card.icon className={`h-5 w-5 ${card.iconColor}`} />
           </div>
           <div>
-            <p className='text-sm text-gray-500'>{card.label}</p>
-            <p className='text-lg font-semibold text-gray-900'>{card.value}</p>
+            <p className='text-sm text-muted'>{card.label}</p>
+            <p className='text-lg font-semibold text-navy'>{card.value}</p>
           </div>
         </div>
       ))}

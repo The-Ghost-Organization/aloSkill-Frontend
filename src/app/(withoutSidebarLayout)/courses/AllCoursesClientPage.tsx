@@ -1,14 +1,14 @@
 "use client";
 
-import { ChevronDown, SlidersHorizontal, X } from "lucide-react";
+import CourseGrid from "@/components/grids/CourseGrid";
+import { PageHeading } from "@/components/shared/PageHeading.tsx";
+import { ChevronRight, Filter, Grid, LayoutList, Search, SlidersHorizontal, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { apiClient } from "../../../lib/api/client";
 import { courseAddToCartHandler } from "../../../lib/course/courseHelper.ts";
 import { courseDraftStorage } from "../../../lib/storage/courseDraftStorage.ts";
 import { useSessionContext } from "../../contexts/SessionContext.tsx";
-import FilterSidebar, { type CourseFilterState } from "./(FilterSection)/FilterSidebar.tsx";
+import FilterSidebar from "./(FilterSection)/FilterSidebar.tsx";
 import type { CourseType } from "./allCourses.types.ts";
-import CourseListingCard from "./CourseListingCard.tsx";
 
 const SORT_OPTIONS = [
   { value: "popular", label: "Most Popular" },
@@ -22,189 +22,91 @@ interface ClientPageProps {
   initialCourses: CourseType[];
 }
 
-const getCoursePrice = (course: CourseType) =>
-  course.discountPrice !== null ? Number(course.discountPrice) : Number(course.originalPrice ?? 0);
-
-function Chip({
-  label,
-  amber = false,
-  onRemove,
-}: {
-  label: string;
-  amber?: boolean;
-  onRemove: () => void;
-}) {
-  return (
-    <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs ${
-        amber
-          ? "border-amber-200 bg-amber-50 text-amber-600"
-          : "border-gray-200 bg-gray-100 text-gray-700"
-      }`}
-    >
-      {label}
-      <button
-        type='button'
-        onClick={onRemove}
-        className='transition-colors hover:text-gray-900'
-        aria-label={`Remove ${label} filter`}
-      >
-        <X className='h-2.5 w-2.5' />
-      </button>
-    </span>
-  );
-}
-
-function EmptyState({ onReset }: { onReset: () => void }) {
-  return (
-    <div className='flex flex-col items-center justify-center py-24 text-center'>
-      <div className='mb-5 flex h-20 w-20 items-center justify-center rounded-2xl border border-gray-100 bg-gray-50'>
-        <svg
-          className='h-9 w-9 text-gray-300'
-          fill='none'
-          viewBox='0 0 24 24'
-          stroke='currentColor'
-          strokeWidth={1.5}
-        >
-          <path
-            strokeLinecap='round'
-            strokeLinejoin='round'
-            d='M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5A2.5 2.5 0 006.5 22H20V5a2 2 0 00-2-2H6.5A2.5 2.5 0 004 5.5v14z'
-          />
-        </svg>
-      </div>
-      <h3 className='mb-2 text-xl font-bold text-gray-900'>No courses found</h3>
-      <p className='mb-5 max-w-xs text-sm text-gray-500'>
-        Your filters returned no results. Try broadening your search or removing some filters.
-      </p>
-      <button
-        type='button'
-        onClick={onReset}
-        className='rounded-full border border-amber-200 px-5 py-2 text-sm font-semibold text-amber-500 transition-colors duration-200 hover:bg-amber-50'
-      >
-        Reset all filters
-      </button>
-    </div>
-  );
-}
-
 export default function AllCoursesClientPage({ initialCourses }: ClientPageProps) {
-  const maxCoursePrice = useMemo(() => {
-    const highest = Math.max(0, ...initialCourses.map(getCoursePrice));
-    if (highest <= 0) return 10000;
-    return Math.ceil(highest / 500) * 500;
-  }, [initialCourses]);
-
   const [searchQuery, setSearchQuery] = useState("");
-  const [filteredQuery, setFilteredQuery] = useState<CourseFilterState>({
+  const [filteredQuery, setFilteredQuery] = useState({
     category: "",
     level: "",
     language: "",
     rating: "",
-    priceRange: [0, maxCoursePrice],
+    priceRange: [0, 10000],
   });
   const [sortBy, setSortBy] = useState("popular");
-  const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [cartItems, setCartItems] = useState<{ courseId: string; quantity: number }[]>([]);
-  const [updateCart, setUpdateCart] = useState(false);
+  const [updateCart, setUpdateCart] = useState<boolean>(false);
   const [wishlistItems, setWishlistItems] = useState<Set<string | number>>(new Set());
+  const [expandedSections, setExpandedSections] = useState<Set<string>>(
+    new Set(["category", "rating", "level"])
+  );
 
   const { setCartUpdate, user } = useSessionContext();
 
+  // Load cart data
   useEffect(() => {
     const storedCartItems =
       courseDraftStorage.get<{ courseId: string; quantity: number }[]>() || [];
     setCartItems(storedCartItems);
   }, [updateCart]);
 
-  useEffect(() => {
-    if (!user?.id) {
-      setWishlistItems(new Set());
-      return;
-    }
-
-    void apiClient
-      .get<Array<{ course: { id: string } | null }>>("/user/student/me/wishlist")
-      .then(response => {
-        if (!response.success) return;
-        setWishlistItems(
-          new Set((response.data ?? []).flatMap(item => (item.course ? [item.course.id] : [])))
-        );
-      })
-      .catch(() => undefined);
-  }, [user?.id]);
-
-  useEffect(() => {
-    setFilteredQuery(prev => ({
-      ...prev,
-      priceRange: [
-        Math.min(prev.priceRange[0], maxCoursePrice),
-        prev.priceRange[1] === 10000 || prev.priceRange[1] > maxCoursePrice
-          ? maxCoursePrice
-          : prev.priceRange[1],
-      ],
-    }));
-  }, [maxCoursePrice]);
-
+  // Client-side Filtering and Sorting logic
   const filteredAndSortedCourses = useMemo(() => {
     let result = [...initialCourses];
-    const normalizedSearch = searchQuery.trim().toLowerCase();
 
-    if (normalizedSearch) {
-      result = result.filter(course => {
-        const searchableText = [
-          course.title,
-          course.category?.name,
-          course.createdBy?.displayName,
-          course.level,
-          course.language,
-        ]
-          .filter(Boolean)
-          .join(" ")
-          .toLowerCase();
-        return searchableText.includes(normalizedSearch);
-      });
+    // 1. Text Search Filter
+    if (searchQuery.trim() !== "") {
+      const query = searchQuery.toLowerCase();
+      result = result.filter(course =>
+        // course.title?.toLowerCase().includes(query) ||
+        // course.description?.toLowerCase().includes(query)
+        course.title?.toLowerCase().includes(query)
+      );
     }
 
-    if (filteredQuery.category) {
+    // 2. Sidebar Filters
+    if (filteredQuery.category && filteredQuery.category !== "all") {
       result = result.filter(course => course.category?.name === filteredQuery.category);
     }
-    if (filteredQuery.level) {
+    if (filteredQuery.level && filteredQuery.level !== "all") {
       result = result.filter(course => course.level === filteredQuery.level);
     }
-    if (filteredQuery.language) {
+    if (filteredQuery.language && filteredQuery.language !== "all") {
       result = result.filter(course => course.language === filteredQuery.language);
     }
-    if (filteredQuery.rating) {
-      const minimumRating = Number(filteredQuery.rating);
-      result = result.filter(course => Number(course.ratingAverage ?? 0) >= minimumRating);
+    if (filteredQuery.rating && filteredQuery.rating !== "all") {
+      result = result.filter(course => course?.ratingAverage >= parseFloat(filteredQuery.rating));
     }
 
-    const minPrice = Number(filteredQuery.priceRange[0] ?? 0);
-    const maxPrice = Number(filteredQuery.priceRange[1] ?? maxCoursePrice);
+    // Price Range Filter
     result = result.filter(course => {
-      const price = getCoursePrice(course);
-      return price >= minPrice && price <= maxPrice;
-    });
-
-    result.sort((a, b) => {
-      switch (sortBy) {
-        case "rating":
-          return Number(b.ratingAverage ?? 0) - Number(a.ratingAverage ?? 0);
-        case "newest":
-          return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
-        case "price-low":
-          return getCoursePrice(a) - getCoursePrice(b);
-        case "price-high":
-          return getCoursePrice(b) - getCoursePrice(a);
-        case "popular":
-        default:
-          return Number(b._count?.enrollments ?? 0) - Number(a._count?.enrollments ?? 0);
-      }
+      const activePrice = course.discountPrice || course.originalPrice;
+      const minPrice = filteredQuery?.priceRange?.[0] ?? 0;
+      const maxPrice = filteredQuery?.priceRange?.[1] ?? 10000;
+      return activePrice >= minPrice && activePrice <= maxPrice;
     });
 
     return result;
-  }, [filteredQuery, initialCourses, maxCoursePrice, searchQuery, sortBy]);
+  }, [initialCourses, searchQuery, filteredQuery]);
+
+  const toggleSection = (section: string) => {
+    setExpandedSections(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(section)) {
+        newSet.delete(section);
+      } else {
+        newSet.add(section);
+      }
+      return newSet;
+    });
+  };
+
+  const handleFilterChange = (
+    fieldName: "category" | "level" | "language" | "rating" | "priceRange",
+    value: any
+  ) => {
+    setFilteredQuery(prev => ({ ...prev, [fieldName]: value }));
+  };
 
   const handleAddToCart = useCallback(
     (courseId: string) => {
@@ -215,204 +117,211 @@ export default function AllCoursesClientPage({ initialCourses }: ClientPageProps
     [setCartUpdate]
   );
 
-  const handleAddToWishlist = useCallback(
-    async (courseId: string) => {
-      if (!user?.id) return;
+  const handleAddToWishlist = useCallback(async (courseId: string | number) => {
+    setWishlistItems(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(courseId)) {
+        newSet.delete(courseId);
+      } else {
+        newSet.add(courseId);
+      }
+      return newSet;
+    });
+    await new Promise(resolve => setTimeout(resolve, 300));
+  }, []);
 
-      const response = await apiClient.post<{ wishlisted: boolean }>(
-        "/user/student/me/wishlist",
-        { courseId }
-      );
-      if (!response.success || !response.data) return;
-
-      setWishlistItems(prev => {
-        const next = new Set(prev);
-        if (response.data?.wishlisted) next.add(courseId);
-        else next.delete(courseId);
-        return next;
-      });
-    },
-    [user?.id]
-  );
-
-  const clearAllFilters = useCallback(() => {
+  const clearAllFilters = () => {
     setSearchQuery("");
+    setSortBy("popular");
     setFilteredQuery({
       category: "",
       level: "",
       language: "",
       rating: "",
-      priceRange: [0, maxCoursePrice],
+      priceRange: [0, 10000],
     });
-  }, [maxCoursePrice]);
+  };
 
   const hasActiveFilters =
-    Boolean(searchQuery.trim()) ||
-    Boolean(filteredQuery.category) ||
-    Boolean(filteredQuery.level) ||
-    Boolean(filteredQuery.language) ||
-    Boolean(filteredQuery.rating) ||
-    filteredQuery.priceRange[0] > 0 ||
-    filteredQuery.priceRange[1] < maxCoursePrice;
+    searchQuery !== "" ||
+    (filteredQuery.category !== "" && filteredQuery.category !== "all") ||
+    (filteredQuery.level !== "" && filteredQuery.level !== "all") ||
+    (filteredQuery.language !== "" && filteredQuery.language !== "all") ||
+    (filteredQuery.rating !== "" && filteredQuery.rating !== "all") ||
+    filteredQuery.priceRange[0] !== 0 ||
+    filteredQuery.priceRange[1] !== 10000;
+
+  const isEnrolled = user.id
+    ? filteredAndSortedCourses.some(course =>
+        course.enrollments.some(enrollment => enrollment.userId === user.id)
+      )
+    : false;
 
   return (
-    <>
-      <div className='border-b border-gray-100 bg-white'>
-        <div className='mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8'>
-          <p className='text-xs text-gray-500'>
-            <span className='font-semibold text-gray-900'>{filteredAndSortedCourses.length}</span>{" "}
-            {filteredAndSortedCourses.length === 1 ? "course" : "courses"} found
-          </p>
+    <div className='min-h-screen bg-linear-to-br from-slate-50 via-white to-purple-50/30 py-10'>
+      <div className='mx-auto max-w-480 '>
+        <PageHeading />
 
-          <div className='flex shrink-0 items-center gap-2'>
-            <div className='relative hidden sm:block'>
-              <select
-                value={sortBy}
-                onChange={event => setSortBy(event.target.value)}
-                className='appearance-none rounded-xl border border-gray-200 bg-white py-2 pl-3 pr-8 text-xs font-medium text-gray-700 outline-none transition-colors hover:border-amber-300 focus:border-amber-300 focus:ring-2 focus:ring-amber-100'
-              >
-                {SORT_OPTIONS.map(option => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className='pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-400' />
-            </div>
+        {/* Mobile Filter Button */}
+        <button
+          onClick={() => setShowMobileFilters(true)}
+          className='lg:hidden fixed bottom-6 right-6 z-50 w-14 h-14 bg-linear-to-r from-orange-500 to-orange-600 text-white rounded-2xl shadow-lg shadow-orange-500/30 flex items-center justify-center hover:shadow-xl hover:shadow-orange-500/40 hover:scale-105 transition-all duration-200'
+        >
+          <SlidersHorizontal className='w-5 h-5' />
+        </button>
 
-            <button
-              type='button'
-              onClick={() => setMobileFilterOpen(value => !value)}
-              className='flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-medium text-gray-700 transition-colors duration-200 hover:border-amber-300 lg:hidden'
-            >
-              <SlidersHorizontal className='h-3.5 w-3.5 text-amber-500' />
-              Filters
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {hasActiveFilters && (
-        <div className='border-b border-gray-100'>
-          <div className='mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-3 sm:px-6 lg:px-8'>
-            <span className='text-[10px] font-bold uppercase tracking-widest text-gray-400'>
-              Active:
-            </span>
-
-            {searchQuery.trim() && <Chip label={`"${searchQuery.trim()}"`} onRemove={() => setSearchQuery("")} />}
-            {filteredQuery.category && (
-              <Chip
-                label={filteredQuery.category}
-                amber
-                onRemove={() => setFilteredQuery(prev => ({ ...prev, category: "" }))}
-              />
-            )}
-            {filteredQuery.level && (
-              <Chip
-                label={filteredQuery.level.charAt(0) + filteredQuery.level.slice(1).toLowerCase()}
-                amber
-                onRemove={() => setFilteredQuery(prev => ({ ...prev, level: "" }))}
-              />
-            )}
-            {filteredQuery.language && (
-              <Chip
-                label={filteredQuery.language.charAt(0) + filteredQuery.language.slice(1).toLowerCase()}
-                onRemove={() => setFilteredQuery(prev => ({ ...prev, language: "" }))}
-              />
-            )}
-            {filteredQuery.rating && (
-              <Chip
-                label={`★ ${filteredQuery.rating}+`}
-                amber
-                onRemove={() => setFilteredQuery(prev => ({ ...prev, rating: "" }))}
-              />
-            )}
-            {(filteredQuery.priceRange[0] > 0 || filteredQuery.priceRange[1] < maxCoursePrice) && (
-              <Chip
-                label={`৳${filteredQuery.priceRange[0].toLocaleString("en-BD")} – ৳${filteredQuery.priceRange[1].toLocaleString("en-BD")}`}
-                amber
-                onRemove={() =>
-                  setFilteredQuery(prev => ({ ...prev, priceRange: [0, maxCoursePrice] }))
-                }
-              />
-            )}
-
-            <button
-              type='button'
-              onClick={clearAllFilters}
-              className='ml-1 text-xs text-gray-400 underline underline-offset-2 transition-colors hover:text-amber-500'
-            >
-              Clear all
-            </button>
-          </div>
-        </div>
-      )}
-
-      <div className='mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8'>
-        <div className='flex flex-col items-start gap-8 lg:flex-row'>
-          <div
-            className={`w-full shrink-0 lg:sticky lg:top-36 lg:block lg:w-70 lg:self-start lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto ${
-              mobileFilterOpen ? "block" : "hidden"
-            }`}
-          >
-            <FilterSidebar
-              courses={initialCourses}
-              maxCoursePrice={maxCoursePrice}
-              searchQuery={searchQuery}
-              setSearchQuery={setSearchQuery}
-              filteredQuery={filteredQuery}
-              setFilteredQuery={setFilteredQuery}
-              resultCount={filteredAndSortedCourses.length}
-              totalCount={initialCourses.length}
-              clearAllFilters={clearAllFilters}
-            />
-
-            <div className='mt-3 sm:hidden'>
-              <div className='relative'>
-                <select
-                  value={sortBy}
-                  onChange={event => setSortBy(event.target.value)}
-                  className='w-full appearance-none rounded-xl border border-gray-200 bg-white py-2.5 pl-3 pr-9 text-xs font-medium text-gray-700 outline-none focus:border-amber-300 focus:ring-2 focus:ring-amber-100'
+        {/* Mobile Filter Overlay */}
+        {showMobileFilters && (
+          <div className='lg:hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm'>
+            <div className='absolute left-0 top-0 bottom-0 w-80 max-w-[85vw] bg-white shadow-2xl overflow-y-auto'>
+              <div className='sticky top-0 bg-white/95 backdrop-blur-md border-b border-gray-100 p-4 flex items-center justify-between z-10'>
+                <h2 className='text-lg font-bold text-navy flex items-center gap-2'>
+                  <Filter className='w-5 h-5 text-orange-dark' />
+                  Filters
+                </h2>
+                <button
+                  onClick={() => setShowMobileFilters(false)}
+                  className='p-2 hover:bg-gray-100 rounded-xl transition-colors'
                 >
-                  {SORT_OPTIONS.map(option => (
-                    <option key={option.value} value={option.value}>
-                      Sort: {option.label}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className='pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-400' />
+                  <X className='w-5 h-5' />
+                </button>
               </div>
+              <FilterSidebar
+                filteredQuery={filteredQuery}
+                setFilteredQuery={setFilteredQuery}
+                expandedSections={expandedSections}
+                toggleSection={toggleSection}
+                hasActiveFilters={hasActiveFilters}
+                clearAllFilters={clearAllFilters}
+                handleFilterChange={handleFilterChange}
+              />
             </div>
           </div>
+        )}
 
-          <div className='min-w-0 flex-1'>
-            {filteredAndSortedCourses.length === 0 ? (
-              <EmptyState onReset={clearAllFilters} />
-            ) : (
-              <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-5 xl:grid-cols-3'>
-                {filteredAndSortedCourses.map((course, index) => {
-                  const isEnrolled = Boolean(
-                    user?.id && course.enrollments?.some(enrollment => enrollment.userId === user.id)
-                  );
-
-                  return (
-                    <CourseListingCard
-                      key={course.id}
-                      course={course}
-                      index={index}
-                      isInCart={cartItems.some(item => item.courseId === course.id)}
-                      isInWishlist={wishlistItems.has(course.id)}
-                      isEnrolled={isEnrolled}
-                      onAddToCart={handleAddToCart}
-                      onAddToWishlist={user?.id ? handleAddToWishlist : undefined}
-                    />
-                  );
-                })}
+        <div className='flex '>
+          {/* Left Sidebar - Desktop */}
+          <aside className='hidden lg:block w-72 xl:w-80 shrink-0 bg-white/80 backdrop-blur-sm border-r border-gray-100 h-screen sticky top-0 overflow-y-auto shadow-sm pl-4  '>
+            <div className='p-6'>
+              <div className='flex items-center justify-between mb-6 pb-4 border-b border-gray-100'>
+                <h2 className='text-xl font-bold text-navy flex items-center gap-2'>
+                  <div className='p-2 bg-orange-50 rounded-lg'>
+                    <Filter className='w-5 h-5 text-orange-dark' />
+                  </div>
+                  Filters
+                </h2>
+                {hasActiveFilters && (
+                  <button
+                    onClick={clearAllFilters}
+                    className='text-sm text-orange-dark hover:text-orange-dark font-semibold hover:underline transition-all'
+                  >
+                    Clear All
+                  </button>
+                )}
               </div>
-            )}
-          </div>
+
+              <FilterSidebar
+                filteredQuery={filteredQuery}
+                setFilteredQuery={setFilteredQuery}
+                expandedSections={expandedSections}
+                toggleSection={toggleSection}
+                hasActiveFilters={hasActiveFilters}
+                clearAllFilters={clearAllFilters}
+                handleFilterChange={handleFilterChange}
+              />
+            </div>
+          </aside>
+
+          {/* Main Content */}
+          <main className='flex-1 min-w-0'>
+            {/* Top Bar */}
+            <div className='sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm'>
+              <div className='flex justify-between px-4 sm:px-6 lg:px-8 py-5 lg:flex-row flex-col gap-4'>
+                {/* Search Bar */}
+                <div>
+                  <div className='relative max-w-2xl'>
+                    <div className='absolute left-4 top-1/2 transform -translate-y-1/2 text-muted'>
+                      <Search className='w-5 h-5' />
+                    </div>
+                    <input
+                      type='text'
+                      placeholder='Search for courses...'
+                      value={searchQuery}
+                      onChange={e => setSearchQuery(e.target.value)}
+                      className='w-full pl-12 pr-4 py-2 rounded-lg border-2 border-gray-200 focus:border-orange-500 focus:outline-none focus:ring-4 focus:ring-orange-500/10 text-navy placeholder-gray-400 transition-all shadow-sm hover:shadow-md'
+                    />
+                  </div>
+                </div>
+
+                {/* Filter Controls */}
+                <div className='flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4'>
+                  <div className='flex items-center gap-3'>
+                    {/* Sort */}
+                    <div className='relative'>
+                      <select
+                        value={sortBy}
+                        onChange={e => setSortBy(e.target.value)}
+                        className='appearance-none px-5 py-2 pr-10 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 text-sm bg-white font-medium text-navy cursor-pointer transition-all shadow-sm hover:shadow-md'
+                      >
+                        {SORT_OPTIONS.map(option => (
+                          <option
+                            key={option.value}
+                            value={option.value}
+                          >
+                            {option.label}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronRight className='absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted rotate-90 pointer-events-none' />
+                    </div>
+
+                    {/* View Mode */}
+                    <div className='flex items-center gap-1 bg-gray-100 rounded-lg p-1 shadow-sm'>
+                      <button
+                        onClick={() => setViewMode("grid")}
+                        className={`p-2 rounded-lg transition-all duration-200 ${
+                          viewMode === "grid"
+                            ? "bg-white text-orange-dark shadow-sm"
+                            : "text-muted hover:text-navy"
+                        }`}
+                        aria-label='Grid view'
+                      >
+                        <Grid className='w-4 h-4' />
+                      </button>
+                      <button
+                        onClick={() => setViewMode("list")}
+                        className={`p-2 rounded-lg transition-all duration-200 ${
+                          viewMode === "list"
+                            ? "bg-white text-orange-dark shadow-sm"
+                            : "text-muted hover:text-navy"
+                        }`}
+                        aria-label='List view'
+                      >
+                        <LayoutList className='w-4 h-4' />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Courses Grid */}
+            <div className='p-4'>
+              <CourseGrid
+                courses={filteredAndSortedCourses}
+                isLoading={false} // Data is already present from server
+                onAddToCart={handleAddToCart}
+                onAddToWishlist={handleAddToWishlist}
+                cartItems={cartItems}
+                wishlistItems={wishlistItems}
+                emptyStateMessage='No courses found. Try adjusting your filters.'
+                isEnrolled={isEnrolled}
+                user={user}
+              />
+            </div>
+          </main>
         </div>
       </div>
-    </>
+    </div>
   );
 }

@@ -2,34 +2,31 @@
 
 import { useState } from "react";
 import { Check } from "lucide-react";
-import { useRouter } from "next/navigation";
 
 export default function QuickApproveButton({
   approvalId,
   title,
-  bookId,
 }: {
   approvalId: string;
   title: string;
-  bookId?: string;
 }) {
   const [state, setState] = useState<"idle" | "loading" | "done">("idle");
-  const router = useRouter();
 
   const handleClick = async () => {
-    router.push(`/dashboard/admin/approvals/review/book/${bookId ?? approvalId}`);
+    if (state !== "idle") return;
+    setState("loading");
+    // Replace with real API call:
+    // await approveItem({ approvalId })
+    await new Promise(r => setTimeout(r, 800));
+    setState("done");
   };
 
   return (
     <button
       onClick={handleClick}
       disabled={state === "loading" || state === "done"}
-      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-mono text-[12px] font-semibold transition-all disabled:cursor-default"
-      style={{
-        background: state === "done" ? "rgba(0,229,160,0.15)" : "rgba(0,229,160,0.1)",
-        border: `1px solid ${state === "done" ? "rgba(0,229,160,0.4)" : "rgba(0,229,160,0.2)"}`,
-        color: "#00e5a0",
-      }}
+      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-sans text-sm font-semibold transition-all disabled:cursor-default text-green"
+      style={{ background: state === "done" ? "rgba(0,229,160,0.15)" : "rgba(0,229,160,0.1)", border: `1px solid ${state === "done" ? "rgba(0,229,160,0.4)" : "rgba(0,229,160,0.2)"}` }}
       title={`Quick-approve: ${title}`}
     >
       {state === "loading" ? (

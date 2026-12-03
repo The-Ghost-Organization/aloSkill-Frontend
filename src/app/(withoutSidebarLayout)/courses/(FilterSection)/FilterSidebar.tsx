@@ -1,340 +1,316 @@
-"use client";
-
-import { ChevronDown, Search, SlidersHorizontal, Star, X } from "lucide-react";
-import { useMemo } from "react";
-import type { CourseType } from "../allCourses.types.ts";
-
-export interface CourseFilterState {
-  category: string;
-  level: string;
-  language: string;
-  rating: string;
-  priceRange: [number, number];
-}
+import { useDebounce } from "@/hooks/useDebounce.ts";
+import { Star } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { useSessionContext } from "../../../contexts/SessionContext.tsx";
+import FilterSection from "./FilterSection.tsx";
 
 interface FilterSidebarProps {
-  courses: CourseType[];
-  maxCoursePrice: number;
-  searchQuery: string;
-  setSearchQuery: (value: string) => void;
-  filteredQuery: CourseFilterState;
-  setFilteredQuery: React.Dispatch<React.SetStateAction<CourseFilterState>>;
-  resultCount: number;
-  totalCount: number;
-  clearAllFilters: () => void;
+  expandedSections: Set<string>;
+  toggleSection: (section: string) => void;
+  filteredQuery: {
+    category: string;
+    level: string;
+    language: string;
+    rating: string;
+    priceRange: number[];
+  };
+  setFilteredQuery: React.Dispatch<
+    React.SetStateAction<{
+      category: string;
+      level: string;
+      language: string;
+      rating: string;
+      priceRange: number[];
+    }>
+  >;
+  hasActiveFilters?: boolean;
+  clearAllFilters?: () => void;
+  handleFilterChange: (
+    fieldName: "category" | "level" | "language" | "rating" | "priceRange",
+    value: string
+  ) => void;
 }
 
-const humanize = (value: string) =>
-  value
-    .toLowerCase()
-    .replace(/[_-]+/g, " ")
-    .replace(/\b\w/g, char => char.toUpperCase());
+// Filter options
+const CATEGORIES = [
+  { value: "", label: "All Categories", count: 125 },
+  { value: "development", label: "Development", count: 45 },
+  { value: "business", label: "Business", count: 32 },
+  { value: "finance-accounting", label: "Finance & Accounting", count: 28 },
+  { value: "technology", label: "Technology", count: 38 },
+  { value: "javascript", label: "Javascript", count: 25 },
+  { value: "marketing", label: "Marketing", count: 22 },
+  { value: "health-fitness", label: "Health & Fitness", count: 18 },
+];
 
-function SectionLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <p className='mb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-gray-400'>
-      {children}
-    </p>
-  );
-}
+const LEVELS = [
+  { value: "", label: "All Levels", count: 125 },
+  { value: "BEGINNER", label: "Beginner", count: 55 },
+  { value: "INTERMEDIATE", label: "Intermediate", count: 42 },
+  { value: "ADVANCED", label: "Advanced", count: 28 },
+];
 
-function Divider() {
-  return <div className='my-5 h-px bg-gray-100' />;
-}
+const LANGUAGES = [
+  { value: "", label: "All Languages", count: 125 },
+  { value: "ENGLISH", label: "English", count: 98 },
+  { value: "BANGLA", label: "Bangla", count: 15 },
+];
 
-export default function FilterSidebar({
-  courses,
-  maxCoursePrice,
-  searchQuery,
-  setSearchQuery,
+const RATINGS = [
+  { value: "", label: "All Ratings" },
+  { value: "4.5", label: "4.5 & up" },
+  { value: "4.0", label: "4.0 & up" },
+  { value: "3.5", label: "3.5 & up" },
+  { value: "3.0", label: "3.0 & up" },
+];
+function FilterSidebar({
+  expandedSections,
+  toggleSection,
   filteredQuery,
   setFilteredQuery,
-  resultCount,
-  totalCount,
-  clearAllFilters,
 }: FilterSidebarProps) {
-  const update = (partial: Partial<CourseFilterState>) =>
-    setFilteredQuery(prev => ({ ...prev, ...partial }));
+  const handleFilterChange = useCallback(
+    (field: keyof typeof filteredQuery, value: string | number | number[]) => {
+      setFilteredQuery(prev => ({
+        ...prev,
+        [field]: value,
+      }));
+    },
+    [setFilteredQuery]
+  );
 
-  const categories = useMemo(() => {
-    const counts = new Map<string, number>();
-    courses.forEach(course => {
-      const value = course.category?.name;
-      if (value) counts.set(value, (counts.get(value) ?? 0) + 1);
-    });
-    return [...counts.entries()].sort(([a], [b]) => a.localeCompare(b));
-  }, [courses]);
+  const [minPrice, setMinPrice] = useState<number>(filteredQuery.priceRange[0] ?? 0);
+  const [maxPrice, setMaxPrice] = useState<number>(filteredQuery.priceRange[1] ?? 100000);
+  const debouncedMin = useDebounce(minPrice, 400);
+  const debouncedMax = useDebounce(maxPrice, 400);
+  const { categories } = useSessionContext();
 
-  const levels = useMemo(() => {
-    const counts = new Map<string, number>();
-    courses.forEach(course => {
-      if (course.level) counts.set(course.level, (counts.get(course.level) ?? 0) + 1);
-    });
-    return [...counts.entries()].sort(([a], [b]) => a.localeCompare(b));
-  }, [courses]);
-
-  const languages = useMemo(() => {
-    const counts = new Map<string, number>();
-    courses.forEach(course => {
-      if (course.language) counts.set(course.language, (counts.get(course.language) ?? 0) + 1);
-    });
-    return [...counts.entries()].sort(([a], [b]) => a.localeCompare(b));
-  }, [courses]);
-
-  const activeCount = [
-    searchQuery.trim() ? 1 : 0,
-    filteredQuery.category ? 1 : 0,
-    filteredQuery.level ? 1 : 0,
-    filteredQuery.language ? 1 : 0,
-    filteredQuery.rating ? 1 : 0,
-    (filteredQuery.priceRange[0] ?? 0) > 0 ||
-    (filteredQuery.priceRange[1] ?? maxCoursePrice) < maxCoursePrice
-      ? 1
-      : 0,
-  ].reduce((sum, count) => sum + count, 0);
-
-  const filterSelectClass =
-    "w-full appearance-none rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5 pr-9 text-xs text-gray-900 outline-none transition-all duration-200 focus:border-amber-300 focus:ring-2 focus:ring-amber-100";
+  useEffect(() => {
+    handleFilterChange("priceRange", [debouncedMin, debouncedMax]);
+  }, [handleFilterChange, debouncedMin, debouncedMax]);
 
   return (
-    <div className='w-full'>
-      <div className='mb-4 flex items-center justify-between'>
-        <div className='flex items-center gap-2'>
-          <div className='flex h-7 w-7 items-center justify-center rounded-lg bg-amber-50'>
-            <SlidersHorizontal className='h-3.5 w-3.5 text-amber-500' />
-          </div>
-          <span className='text-sm font-bold text-gray-900'>Filters</span>
-          {activeCount > 0 && (
-            <span className='flex h-5 w-5 items-center justify-center rounded-full bg-orange text-[10px] font-black text-white'>
-              {activeCount}
+    <div className='space-y-3 pt-6'>
+      {/* Category */}
+      <FilterSection
+        title='CATEGORY'
+        isExpanded={expandedSections.has("category")}
+        onToggle={() => toggleSection("category")}
+      >
+        <div className='space-y-1'>
+          <label className='flex items-center justify-between px-3 py-1 hover:bg-linear-to-r hover:from-orange-50 hover:to-purple-50 rounded-lg cursor-pointer group transition-all'>
+            <div className='flex items-center gap-3'>
+              <input
+                type='radio'
+                name='category'
+                value=''
+                checked={filteredQuery.category === ""}
+                onChange={e => handleFilterChange("category", e.target.value)}
+                className='w-4 h-4 accent-orange-600 border-gray-300 focus:ring-orange-500 focus:ring-2'
+              />
+              <span className='text-sm font-medium text-navy group-hover:text-navy transition-colors'>
+                All Categories
+              </span>
+            </div>
+            <span className='text-xs font-semibold text-muted bg-gray-100 px-2 py-1 rounded-md'>
+              {0}
             </span>
-          )}
+          </label>
+          {categories &&
+            categories
+              .filter(category => category.parentId !== null)
+              .map(cat => (
+                <label
+                  key={cat.id}
+                  className='flex items-center justify-between px-3 py-1 hover:bg-linear-to-r hover:from-orange-50 hover:to-purple-50 rounded-lg cursor-pointer group transition-all'
+                >
+                  <div className='flex items-center gap-3'>
+                    <input
+                      type='radio'
+                      name='category'
+                      value={cat.name}
+                      checked={filteredQuery.category === cat.name}
+                      onChange={e => handleFilterChange("category", e.target.value)}
+                      className='w-4 h-4 accent-orange-600 border-gray-300 focus:ring-orange-500 focus:ring-2'
+                    />
+                    <span className='text-sm font-medium text-navy group-hover:text-navy transition-colors'>
+                      {cat.name}
+                    </span>
+                  </div>
+                  <span className='text-xs font-semibold text-muted bg-gray-100 px-2 py-1 rounded-md'>
+                    {0}
+                  </span>
+                </label>
+              ))}
         </div>
+      </FilterSection>
 
-        {activeCount > 0 && (
-          <button
-            type='button'
-            onClick={clearAllFilters}
-            className='flex items-center gap-1 text-xs text-gray-400 transition-colors hover:text-amber-500'
-          >
-            <X className='h-3 w-3' /> Clear all
-          </button>
-        )}
-      </div>
-
-      <div className='rounded-2xl border border-gray-100 bg-white p-5 shadow-sm'>
-        <SectionLabel>Search</SectionLabel>
-        <div className='relative'>
-          <Search className='absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-400' />
-          <input
-            type='text'
-            value={searchQuery}
-            onChange={event => setSearchQuery(event.target.value)}
-            placeholder='Course or instructor...'
-            className='w-full rounded-xl border border-gray-200 bg-gray-50 py-2.5 pl-9 pr-8 text-xs text-gray-900 outline-none transition-all duration-200 placeholder:text-gray-400 focus:border-amber-300 focus:ring-2 focus:ring-amber-100'
-          />
-          {searchQuery && (
-            <button
-              type='button'
-              onClick={() => setSearchQuery("")}
-              className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 transition-colors hover:text-gray-600'
-              aria-label='Clear search'
+      {/* Rating */}
+      <FilterSection
+        title='RATING'
+        isExpanded={expandedSections.has("rating")}
+        onToggle={() => toggleSection("rating")}
+      >
+        <div className='space-y-1.5'>
+          {RATINGS.map(rating => (
+            <label
+              key={rating.value}
+              className='flex items-center gap-3 px-3 py-1  hover:bg-linear-to-r hover:from-orange-50 hover:to-purple-50 rounded-xl cursor-pointer group transition-all'
             >
-              <X className='h-3 w-3' />
-            </button>
-          )}
-        </div>
-
-        <Divider />
-
-        <SectionLabel>Category</SectionLabel>
-        <div className='flex flex-wrap gap-1.5'>
-          <button
-            type='button'
-            onClick={() => update({ category: "" })}
-            className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-all duration-150 ${
-              filteredQuery.category === ""
-                ? "border-orange bg-orange text-white shadow-sm"
-                : "border-gray-200 bg-white text-gray-600 hover:border-amber-300 hover:bg-amber-50 hover:text-orange"
-            }`}
-          >
-            All ({courses.length})
-          </button>
-          {categories.map(([category, count]) => (
-            <button
-              key={category}
-              type='button'
-              onClick={() => update({ category })}
-              className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-all duration-150 ${
-                filteredQuery.category === category
-                  ? "border-orange bg-orange text-white shadow-sm"
-                  : "border-gray-200 bg-white text-gray-600 hover:border-amber-300 hover:bg-amber-50 hover:text-orange"
-              }`}
-            >
-              {category} ({count})
-            </button>
+              <input
+                type='radio'
+                name='rating'
+                value={rating.value}
+                checked={filteredQuery.rating === rating.value}
+                onChange={e => handleFilterChange("rating", e.target.value)}
+                className='w-4 h-4 accent-orange-600 focus:ring-orange-500 border-gray-300 focus:ring-2'
+              />
+              <div className='flex items-center gap-2'>
+                {rating.value !== "all" && (
+                  <div className='flex items-center gap-0.5'>
+                    {[...Array(5)].map((_, i) => (
+                      <Star
+                        key={i}
+                        className={`w-4 h-4 ${
+                          i < Math.floor(parseFloat(rating.value))
+                            ? "text-yellow-400 fill-yellow-400"
+                            : "text-muted"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                )}
+                <span className='text-sm font-medium text-navy group-hover:text-navy transition-colors'>
+                  {rating.label}
+                </span>
+              </div>
+            </label>
           ))}
         </div>
+      </FilterSection>
 
-        <Divider />
-
-        <div className='grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1'>
-          <div>
-            <SectionLabel>Level</SectionLabel>
-            <div className='relative'>
-              <select
-                value={filteredQuery.level}
-                onChange={event => update({ level: event.target.value })}
-                className={filterSelectClass}
-              >
-                <option value=''>All Levels</option>
-                {levels.map(([level, count]) => (
-                  <option
-                    key={level}
-                    value={level}
-                  >
-                    {humanize(level)} ({count})
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className='pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-400' />
-            </div>
-          </div>
-
-          <div>
-            <SectionLabel>Language</SectionLabel>
-            <div className='relative'>
-              <select
-                value={filteredQuery.language}
-                onChange={event => update({ language: event.target.value })}
-                className={filterSelectClass}
-              >
-                <option value=''>All Languages</option>
-                {languages.map(([language, count]) => (
-                  <option
-                    key={language}
-                    value={language}
-                  >
-                    {humanize(language)} ({count})
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className='pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-400' />
-            </div>
-          </div>
-        </div>
-
-        <Divider />
-
-        <SectionLabel>Price Range</SectionLabel>
-        <div className='mb-3 flex items-end gap-2'>
-          <div className='flex-1'>
-            <label className='mb-1 block text-[10px] text-gray-400'>Min</label>
-            <div className='relative'>
-              <span className='absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] text-gray-400'>
-                ৳
-              </span>
-              <input
-                type='number'
-                min={0}
-                max={filteredQuery.priceRange[1]}
-                value={filteredQuery.priceRange[0]}
-                onChange={event => {
-                  const value = Math.max(
-                    0,
-                    Math.min(Number(event.target.value) || 0, filteredQuery.priceRange[1])
-                  );
-                  update({ priceRange: [value, filteredQuery.priceRange[1]] });
-                }}
-                className='w-full rounded-xl border border-gray-200 bg-gray-50 py-2 pl-6 pr-2 text-xs text-gray-900 outline-none transition-all duration-200 focus:border-amber-300 focus:ring-2 focus:ring-amber-100'
-              />
-            </div>
-          </div>
-          <span className='mb-2 text-sm text-gray-300'>—</span>
-          <div className='flex-1'>
-            <label className='mb-1 block text-[10px] text-gray-400'>Max</label>
-            <div className='relative'>
-              <span className='absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] text-gray-400'>
-                ৳
-              </span>
-              <input
-                type='number'
-                min={filteredQuery.priceRange[0]}
-                max={maxCoursePrice}
-                value={filteredQuery.priceRange[1]}
-                onChange={event => {
-                  const value = Math.min(
-                    maxCoursePrice,
-                    Math.max(Number(event.target.value) || 0, filteredQuery.priceRange[0])
-                  );
-                  update({ priceRange: [filteredQuery.priceRange[0], value] });
-                }}
-                className='w-full rounded-xl border border-gray-200 bg-gray-50 py-2 pl-6 pr-2 text-xs text-gray-900 outline-none transition-all duration-200 focus:border-amber-300 focus:ring-2 focus:ring-amber-100'
-              />
-            </div>
-          </div>
-        </div>
-        <input
-          type='range'
-          min={0}
-          max={maxCoursePrice}
-          step={maxCoursePrice > 1000 ? 100 : 10}
-          value={filteredQuery.priceRange[1]}
-          onChange={event => {
-            const value = Number(event.target.value);
-            if (value >= filteredQuery.priceRange[0]) {
-              update({ priceRange: [filteredQuery.priceRange[0], value] });
-            }
-          }}
-          className='h-1.5 w-full cursor-pointer appearance-none rounded-full accent-orange'
-        />
-        <div className='mt-1 flex justify-between text-[10px] text-gray-400'>
-          <span>৳0</span>
-          <span>৳{maxCoursePrice.toLocaleString("en-BD")}</span>
-        </div>
-
-        <Divider />
-
-        <SectionLabel>Minimum Rating</SectionLabel>
-        <div className='grid grid-cols-4 gap-1.5'>
-          {["", "3", "4", "4.5"].map(value => {
-            const active = filteredQuery.rating === value;
-            return (
-              <button
-                key={value || "all"}
-                type='button'
-                onClick={() => update({ rating: value })}
-                className={`flex items-center justify-center gap-0.5 rounded-xl border py-2 text-[11px] font-medium transition-all duration-150 ${
-                  active
-                    ? "border-orange bg-orange text-white shadow-sm"
-                    : "border-gray-200 bg-white text-gray-600 hover:border-amber-300 hover:bg-amber-50 hover:text-orange"
-                }`}
-              >
-                {value ? <Star className='h-2.5 w-2.5 fill-current' /> : null}
-                {value || "All"}
-                {value ? "+" : ""}
-              </button>
-            );
-          })}
-        </div>
-
-        <Divider />
-
-        <div className='flex items-center justify-between'>
-          <p className='text-xs text-gray-500'>
-            Showing <span className='font-bold text-amber-500'>{resultCount}</span> of {totalCount}
-          </p>
-          {resultCount === 0 && (
-            <button
-              type='button'
-              onClick={clearAllFilters}
-              className='text-xs text-amber-500 hover:underline hover:underline-offset-2'
+      {/* Level */}
+      <FilterSection
+        title='LEVEL'
+        isExpanded={expandedSections.has("level")}
+        onToggle={() => toggleSection("level")}
+      >
+        <div className='space-y-1.5'>
+          {LEVELS.map(level => (
+            <label
+              key={level.value}
+              className='flex items-center justify-between px-3 py-1  hover:bg-linear-to-r hover:from-orange-50 hover:to-purple-50 rounded-xl cursor-pointer group transition-all'
             >
-              Reset
-            </button>
-          )}
+              <div className='flex items-center gap-3'>
+                <input
+                  type='radio'
+                  name='level'
+                  value={level.value}
+                  checked={filteredQuery.level === level.value}
+                  onChange={e => handleFilterChange("level", e.target.value)}
+                  className='w-4 h-4 accent-orange-600 border-gray-300 focus:ring-orange-500 focus:ring-2'
+                />
+                <span className='text-sm font-medium text-navy group-hover:text-navy transition-colors'>
+                  {level.label}
+                </span>
+              </div>
+              <span className='text-xs font-semibold text-muted bg-gray-100 px-2 py-1 rounded-md'>
+                {level.count}
+              </span>
+            </label>
+          ))}
         </div>
-      </div>
+      </FilterSection>
+
+      {/* Language */}
+      <FilterSection
+        title='LANGUAGE'
+        isExpanded={expandedSections.has("language")}
+        onToggle={() => toggleSection("language")}
+      >
+        <div className='space-y-1.5'>
+          {LANGUAGES.map(lang => (
+            <label
+              key={lang.value}
+              className='flex items-center justify-between px-3 py-1  hover:bg-linear-to-r hover:from-orange-50 hover:to-purple-50 rounded-xl cursor-pointer group transition-all'
+            >
+              <div className='flex items-center gap-3'>
+                <input
+                  type='radio'
+                  name='language'
+                  value={lang.value}
+                  checked={filteredQuery.language === lang.value}
+                  onChange={e => handleFilterChange("language", e.target.value)}
+                  className='w-4 h-4 accent-orange-600 focus:ring-orange-500 border-gray-300 focus:ring-2'
+                />
+                <span className='text-sm font-medium text-navy group-hover:text-navy transition-colors'>
+                  {lang.label}
+                </span>
+              </div>
+              <span className='text-xs font-semibold text-muted bg-gray-100 px-2 py-1 rounded-md'>
+                {lang.count}
+              </span>
+            </label>
+          ))}
+        </div>
+      </FilterSection>
+
+      {/* Price Range */}
+      <FilterSection
+        title='PRICE'
+        isExpanded={expandedSections.has("price")}
+        onToggle={() => toggleSection("price")}
+      >
+        <div className='space-y-5'>
+          {/* <div className='flex items-center justify-between px-1'>
+            <div className='flex flex-col'>
+              <span className='text-xs text-muted font-medium'>Min</span>
+              <span className='text-lg font-bold text-navy'>${minPrice}</span>
+            </div>
+            <div className='h-px w-8 bg-gray-300'></div>
+            <div className='flex flex-col items-end'>
+              <span className='text-xs text-muted font-medium'>Max</span>
+              <span className='text-lg font-bold text-navy'>${maxPrice}</span>
+            </div>
+          </div> */}
+
+          <div className='flex gap-3'>
+            <div className='flex-1'>
+              <label className="text-sm font-medium text-muted mb-1.5 block">Min Price</label>
+              <div className='relative'>
+                <span className='absolute left-3 top-1/2 -translate-y-1/2 text-muted text-sm font-medium'>
+                  $
+                </span>
+                <input
+                  type='number'
+                  value={minPrice}
+                  min={0}
+                  onChange={e => setMinPrice(Number(e.target.value))}
+                  className='w-full pl-7 pr-3 py-2.5 border-2 border-gray-200 rounded focus:outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 text-sm font-medium transition-all'
+                  placeholder='0'
+                />
+              </div>
+            </div>
+            <div className='flex-1'>
+              <label className="text-sm font-medium text-muted mb-1.5 block">Max Price</label>
+              <div className='relative'>
+                <span className='absolute left-3 top-1/2 -translate-y-1/2 text-muted text-sm font-medium'>
+                  $
+                </span>
+                <input
+                  type='number'
+                  value={maxPrice}
+                  min={0}
+                  onChange={e => setMaxPrice(Number(e.target.value))}
+                  className='w-full pl-7 pr-3 py-2.5 border-2 border-gray-200 rounded focus:outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 text-sm font-medium transition-all'
+                  placeholder='100'
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </FilterSection>
     </div>
   );
 }
+export default FilterSidebar;

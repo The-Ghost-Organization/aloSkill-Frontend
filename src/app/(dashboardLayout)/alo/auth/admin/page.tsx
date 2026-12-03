@@ -53,8 +53,8 @@ const AloAdminPage = () => {
     <main className='min-h-screen flex items-center justify-center bg-zinc-50 p-6'>
       <div className='w-full max-w-md bg-white rounded-2xl border border-zinc-200 shadow-sm p-8'>
         <div className='mb-10 text-center'>
-          <h1 className='text-2xl font-bold tracking-tight text-zinc-900'>Alo Admin Portal</h1>
-          <p className='text-sm text-zinc-500 mt-2'>
+          <h1 className='text-2xl font-bold tracking-tight text-navy'>Alo Admin Portal</h1>
+          <p className='text-sm text-muted mt-2'>
             Enter your credentials to access the dashboard
           </p>
         </div>
@@ -70,19 +70,19 @@ const AloAdminPage = () => {
           className='space-y-5'
         >
           <div>
-            <label className='block text-sm font-medium text-zinc-700 mb-1.5'>Email Address</label>
+            <label className='block text-sm font-medium text-navy mb-1.5'>Email Address</label>
             <input
               type='email'
               required
               value={email}
               onChange={e => setEmail(e.target.value)}
               placeholder='admin@alo.com'
-              className='w-full px-4 py-2.5 bg-white border border-zinc-300 rounded-lg focus:ring-2 focus:ring-zinc-900 focus:border-zinc-900 outline-none transition-all placeholder:text-zinc-400'
+              className='w-full px-4 py-2.5 bg-white border border-zinc-300 rounded-lg focus:ring-2 focus:ring-zinc-900 focus:border-zinc-900 outline-none transition-all placeholder:text-muted'
             />
           </div>
 
           <div>
-            <label className='block text-sm font-medium text-zinc-700 mb-1.5'>Password</label>
+            <label className='block text-sm font-medium text-navy mb-1.5'>Password</label>
             <div className='relative'>
               <input
                 type={showPassword ? "text" : "password"}
@@ -90,12 +90,12 @@ const AloAdminPage = () => {
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 placeholder='••••••••'
-                className='w-full px-4 py-2.5 bg-white border border-zinc-300 rounded-lg focus:ring-2 focus:ring-zinc-900 focus:border-zinc-900 outline-none transition-all placeholder:text-zinc-400'
+                className='w-full px-4 py-2.5 bg-white border border-zinc-300 rounded-lg focus:ring-2 focus:ring-zinc-900 focus:border-zinc-900 outline-none transition-all placeholder:text-muted'
               />
               <button
                 type='button'
                 onClick={() => setShowPassword(!showPassword)}
-                className='absolute right-3 top-2.5 text-xs text-zinc-500 hover:text-zinc-800'
+                className="absolute right-3 top-2.5 text-sm text-muted hover:text-navy"
               >
                 {!showPassword ? <EyeClosed/> : <Eye/>}
               </button>

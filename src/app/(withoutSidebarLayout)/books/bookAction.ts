@@ -18,13 +18,9 @@ export const getAllBooks = async () => {
 
 export const getBookDetails = async (bookId: string) => {
   const session = await getServerSession(authOptions);
-  const fetchData = await apiClient.get<BookDetailsResponse>(
-    `/book/public/book-details/${bookId}`,
-    {
-      Authorization: `Bearer ${session?.accessToken}`,
-    }
-  );
-  console.log("fetchData bokk data::", fetchData);
+  const fetchData = await apiClient.get<BookDetailsResponse>(`/book/book-details/${bookId}`, {
+    Authorization: `Bearer ${session?.accessToken}`,
+  });
   if (!fetchData.success) {
     return null;
   }

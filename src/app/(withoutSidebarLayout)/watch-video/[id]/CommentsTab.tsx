@@ -35,7 +35,7 @@ export default function CommentsTab({content}: {content: PrivateLesson | null}) 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-gray-900">154 Comments</h3>
+        <h3 className="text-lg font-semibold text-navy">154 Comments</h3>
         <select className="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
           <option>Most Recent</option>
           <option>Most Liked</option>
@@ -51,17 +51,17 @@ export default function CommentsTab({content}: {content: PrivateLesson | null}) 
               <div className="flex-1">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4 className="font-semibold text-gray-900">{comment.author}</h4>
-                    <p className="text-xs text-gray-500">{comment.date}</p>
+                    <h4 className="font-semibold text-navy">{comment.author}</h4>
+                    <p className="text-xs text-muted">{comment.date}</p>
                   </div>
                 </div>
-                <p className="text-gray-700 mt-2">{comment.content}</p>
+                <p className="text-navy mt-2">{comment.content}</p>
                 <div className="flex items-center space-x-4 mt-3">
-                  <button className="flex items-center space-x-1 text-sm text-gray-600 hover:text-orange-500 transition-colors">
+                  <button className="flex items-center space-x-1 text-sm text-muted hover:text-orange-dark transition-colors">
                     <ThumbsUp className="w-4 h-4" />
                     <span>{comment.likes}</span>
                   </button>
-                  <button className="flex items-center space-x-1 text-sm text-gray-600 hover:text-orange-500 transition-colors">
+                  <button className="flex items-center space-x-1 text-sm text-muted hover:text-orange-dark transition-colors">
                     <Reply className="w-4 h-4" />
                     <span>{comment.replies} replies</span>
                   </button>

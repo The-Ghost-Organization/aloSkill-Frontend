@@ -46,13 +46,13 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
       <div className='fixed inset-y-0 right-0 w-80 max-w-full bg-white shadow-2xl z-50 lg:hidden animate-slide-in-right overflow-y-auto'>
         {/* Header */}
         <div className='flex items-center justify-between p-6 border-b border-gray-200'>
-          <h2 className='text-xl font-bold text-gray-900'>Menu</h2>
+          <h2 className='text-xl font-bold text-navy'>Menu</h2>
           <button
             onClick={onClose}
             className='p-2 hover:bg-gray-100 rounded-lg transition-colors'
             aria-label='Close menu'
           >
-            <X className='w-6 h-6 text-gray-700' />
+            <X className='w-6 h-6 text-navy' />
           </button>
         </div>
 
@@ -60,7 +60,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         <div className='p-6 space-y-6'>
           {menuSections.map(section => (
             <div key={section.title}>
-              <h3 className='text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3'>
+              <h3 className='text-xs font-semibold text-muted uppercase tracking-wider mb-3'>
                 {section.title}
               </h3>
               <div className='space-y-1'>
@@ -74,8 +74,8 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                         flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-300
                         ${
                           isActive
-                            ? "bg-orange-50 text-orange-600 font-semibold"
-                            : "text-gray-700 hover:bg-gray-50"
+                            ? "bg-orange-50 text-orange-dark font-semibold"
+                            : "text-navy hover:bg-gray-50"
                         }
                       `}
                       onClick={onClose}

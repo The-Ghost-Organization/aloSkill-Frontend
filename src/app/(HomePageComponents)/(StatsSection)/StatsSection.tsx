@@ -15,7 +15,7 @@ interface Stat {
 
 const stats: Stat[] = [
   { icon: Users, label: "Active Students", value: 50000, suffix: "+", color: "text-blue-500" },
-  { icon: BookOpen, label: "Courses", value: 1200, suffix: "+", color: "text-orange-500" },
+  { icon: BookOpen, label: "Courses", value: 1200, suffix: "+", color: "text-orange-dark" },
   { icon: Award, label: "Certificates", value: 25000, suffix: "+", color: "text-purple-500" },
   {
     icon: Star,
@@ -111,11 +111,11 @@ function StatCard({ stat, index }: StatCardProps) {
           <Icon className={`w-8 h-8 ${stat.color} transition-transform duration-300`} />
         </div>
       </div>
-      <p className='text-xl font-bold  group-hover:text-orange-500 transition-colors duration-300 tabular-nums'>
+      <p className='text-xl font-bold  group-hover:text-orange-dark transition-colors duration-300 tabular-nums'>
         {count}
         <span className='text-xl'>{stat.suffix}</span>
       </p>
-      <p className='text-sm text-gray-600 font-medium group-hover:text-gray-900 transition-colors'>
+      <p className='text-sm text-muted font-medium group-hover:text-navy transition-colors'>
         {stat.label}
       </p>
     </div>

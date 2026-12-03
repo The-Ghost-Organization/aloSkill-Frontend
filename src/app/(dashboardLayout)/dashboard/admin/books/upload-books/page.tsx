@@ -86,7 +86,6 @@ const bookSchema = z
       .string()
       .min(1, "Author name is required")
       .regex(/^[^<>]*$/, "Author name must not contain any opening or closing HTML tags"),
-    authorProfileId: z.uuid("Select an author profile"),
     translator: z
       .string()
       .regex(/^[^<>]*$/, "Translator name must not contain any opening or closing HTML tags")
@@ -270,11 +269,6 @@ export default function AddBookPage() {
   const [imageUploadLoading, setImageUploadLoading] = useState<boolean>(false);
   const [uploadError, setUploadError] = useState<string>("");
   const [categories, setCategories] = useState<{ id: string; name: string }[]>([]);
-  const [authors, setAuthors] = useState<{ id: string; name: string; slug: string }[]>([]);
-  const [authorSearch, setAuthorSearch] = useState("");
-  const [authorResultsOpen, setAuthorResultsOpen] = useState(false);
-  const [authorsLoading, setAuthorsLoading] = useState(false);
-  const [authorSearchError, setAuthorSearchError] = useState("");
   const [uploadedPdfPreview, setUploadedPdfPreview] = useState<string | null>(null);
   const [uploadedEbookPreview, setUploadedEbookPdf] = useState<string | null>(null);
 
@@ -282,7 +276,6 @@ export default function AddBookPage() {
   const router = useRouter();
   const querydata = useSearchParams();
   const editBookId = querydata.get("editBookid");
-  const [editLoading, setEditLoading] = useState(Boolean(editBookId));
 
   const {
     register,
@@ -301,62 +294,27 @@ export default function AddBookPage() {
   });
 
   useEffect(() => {
-    const getReferenceData = async () => {
-      const categoryResponse =
-        await apiClient.get<{ id: string; name: string }[]>("/book/categories");
-      if (categoryResponse.success && categoryResponse.data) {
-        setCategories(categoryResponse.data);
+    const getCategories = async () => {
+      const response = await apiClient.get<{ id: string; name: string }[]>("/book/categories");
+      if (response.success && response.data) {
+        setCategories(response.data);
       }
     };
-    void getReferenceData();
+    getCategories();
   }, []);
 
   useEffect(() => {
-    if (!authorResultsOpen) return;
-    let active = true;
-    const timeout = window.setTimeout(async () => {
-      setAuthorsLoading(true);
-      setAuthorSearchError("");
-      try {
-        const response = await apiClient.get<{ id: string; name: string; slug: string }[]>(
-          `/book/authors?search=${encodeURIComponent(authorSearch.trim())}`
-        );
-        if (!active) return;
-        if (!response.success || !response.data) throw new Error("Unable to search authors");
-        setAuthors(response.data);
-      } catch {
-        if (active) {
-          setAuthors([]);
-          setAuthorSearchError("Unable to search authors. Please try again.");
-        }
-      } finally {
-        if (active) setAuthorsLoading(false);
-      }
-    }, 300);
-    return () => {
-      active = false;
-      window.clearTimeout(timeout);
-    };
-  }, [authorSearch, authorResultsOpen]);
-
-  useEffect(() => {
     if (!editBookId) return;
-    let active = true;
-    setEditLoading(true);
-    setLoadEditDataError("");
-    const fetchBookData = async () => {
-      try {
+    try {
+      const fetchBookData = async () => {
         const response = await apiClient.get<BookEditData>(
           `/book/admin/books/edit?bookId=${editBookId}`
         );
 
-        if (!active) return;
         if (response.success && response.data) {
           const book = response.data;
           setValue("title", book.title);
           setValue("author", book.author);
-          setAuthorSearch(book.author);
-          if (book.authorProfileId) setValue("authorProfileId", book.authorProfileId);
           setValue("translator", book.translator || "");
           setValue("editor", book.editor || "");
           setValue("publisher", book.publisher);
@@ -407,16 +365,11 @@ export default function AddBookPage() {
         } else {
           setLoadEditDataError("Failed to load book data. Please try again.");
         }
-      } catch {
-        if (active) setLoadEditDataError("Failed to load book data. Please try again.");
-      } finally {
-        if (active) setEditLoading(false);
-      }
-    };
-    void fetchBookData();
-    return () => {
-      active = false;
-    };
+      };
+      fetchBookData();
+    } catch (error) {
+      setLoadEditDataError("Failed to load book data. Please try again.");
+    }
   }, [editBookId, setValue]);
 
   const selectedFormats = watch("formats");
@@ -690,43 +643,6 @@ export default function AddBookPage() {
     }
   };
 
-  if (editBookId && editLoading) {
-    return (
-      <div
-        className='flex min-h-[60vh] flex-col items-center justify-center gap-4 text-slate-300'
-        role='status'
-        aria-live='polite'
-      >
-        <Loader
-          size={32}
-          className='animate-spin text-orange-500'
-        />
-        <p className='text-sm font-medium'>Loading book details…</p>
-      </div>
-    );
-  }
-
-  if (editBookId && loadEditDataError) {
-    return (
-      <div
-        className='flex min-h-[60vh] flex-col items-center justify-center gap-4 text-slate-300'
-        role='alert'
-      >
-        <AlertCircle
-          size={32}
-          className='text-red-400'
-        />
-        <p>{loadEditDataError}</p>
-        <Link
-          href='/dashboard/admin/books'
-          className='rounded bg-orange-500 px-4 py-2 text-sm font-semibold text-white'
-        >
-          Back to books
-        </Link>
-      </div>
-    );
-  }
-
   return (
     <div className='text-white font-sans'>
       {/* Sticky Top Bar */}
@@ -735,13 +651,13 @@ export default function AddBookPage() {
           <div className='flex items-center gap-3'>
             <Link
               href='/dashboard/admin/books'
-              className='p-2 rounded text-gray-400 hover:text-white hover:bg-white/5 transition-all'
+              className='p-2 rounded text-soft hover:text-white hover:bg-white/5 transition-all'
             >
               <ArrowLeft size={20} />
             </Link>
             <div className='flex items-center gap-2 text-sm'>
-              <span className='text-gray-500'>Books</span>
-              <span className='text-gray-600'>/</span>
+              <span className='text-soft'>Books</span>
+              <span className='text-soft'>/</span>
               <span className='text-white font-medium'>Add New</span>
             </div>
           </div>
@@ -759,7 +675,7 @@ export default function AddBookPage() {
                 <button
                   type='button'
                   disabled={isSubmitting}
-                  className='px-4 py-2 text-sm font-medium text-gray-400 border border-white/10 rounded hover:bg-white/5 hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer'
+                  className='px-4 py-2 text-sm font-medium text-soft border border-white/10 rounded hover:bg-white/5 hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer'
                 >
                   Save Draft
                 </button>
@@ -805,7 +721,7 @@ export default function AddBookPage() {
             New Entry
           </div>
           <h1 className='text-3xl font-bold tracking-tight'>Add New Book</h1>
-          <p className='text-gray-500 text-sm mt-1'>
+          <p className='text-soft text-sm mt-1'>
             Fill in the details to list a new product in the store.
           </p>
         </div>
@@ -843,82 +759,20 @@ export default function AddBookPage() {
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
                   <Field
                     label='Main Author *'
-                    error={errors.authorProfileId?.message || errors.author?.message}
+                    error={errors.author?.message}
                   >
                     <div className='relative'>
                       <input
-                        type='text'
-                        role='combobox'
-                        aria-expanded={authorResultsOpen}
-                        aria-controls='author-search-results'
-                        aria-autocomplete='list'
-                        autoComplete='off'
-                        value={authorSearch}
-                        onFocus={() => setAuthorResultsOpen(true)}
-                        onBlur={() => window.setTimeout(() => setAuthorResultsOpen(false), 150)}
-                        onChange={event => {
-                          setAuthorSearch(event.target.value);
-                          setValue("authorProfileId", "", { shouldValidate: false });
-                          setValue("author", "", { shouldValidate: false });
-                          setAuthorResultsOpen(true);
-                        }}
-                        onKeyDown={event => {
-                          if (event.key === "Escape") setAuthorResultsOpen(false);
-                          if (event.key === "Enter" && authorResultsOpen) event.preventDefault();
-                        }}
-                        className={`${getInputClass(!!errors.authorProfileId || !!errors.author)} pl-10`}
-                        placeholder='Search author by name'
-                      />
-                      <input
-                        {...register("authorProfileId")}
-                        type='hidden'
-                      />
-                      <input
                         {...register("author")}
-                        type='hidden'
+                        type='text'
+                        className={`${getInputClass(!!errors.author)} pl-10`}
+                        placeholder='Author Name'
                       />
                       <User
                         size={16}
-                        className='absolute left-3.5 top-3.5 text-gray-500'
+                        className='absolute left-3.5 top-3.5 text-soft'
                       />
-                      {authorResultsOpen && (
-                        <div
-                          id='author-search-results'
-                          role='listbox'
-                          className='absolute z-50 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-gray-200 bg-white shadow-lg'
-                        >
-                          {authorsLoading ? (
-                            <p className='p-3 text-sm text-gray-500'>Searching authors…</p>
-                          ) : authorSearchError ? (
-                            <p className='p-3 text-sm text-red-600'>{authorSearchError}</p>
-                          ) : authors.length ? (
-                            authors.map(author => (
-                              <button
-                                key={author.id}
-                                type='button'
-                                role='option'
-                                aria-selected={watch("authorProfileId") === author.id}
-                                className='block w-full px-3 py-2 text-left text-sm text-gray-800 hover:bg-gray-100 focus:bg-gray-100'
-                                onMouseDown={event => event.preventDefault()}
-                                onClick={() => {
-                                  setValue("authorProfileId", author.id, { shouldValidate: true });
-                                  setValue("author", author.name, { shouldValidate: true });
-                                  setAuthorSearch(author.name);
-                                  setAuthorResultsOpen(false);
-                                }}
-                              >
-                                {author.name}
-                              </button>
-                            ))
-                          ) : (
-                            <p className='p-3 text-sm text-gray-500'>No authors found.</p>
-                          )}
-                        </div>
-                      )}
                     </div>
-                    <p className='mt-1.5 text-xs text-gray-500'>
-                      Create missing authors from the Authors page.
-                    </p>
                   </Field>
                   <Field
                     label='Publisher *'
@@ -933,7 +787,7 @@ export default function AddBookPage() {
                       />
                       <Building
                         size={16}
-                        className='absolute left-3.5 top-3.5 text-gray-500'
+                        className='absolute left-3.5 top-3.5 text-soft'
                       />
                     </div>
                   </Field>
@@ -953,7 +807,7 @@ export default function AddBookPage() {
                       />
                       <Languages
                         size={16}
-                        className='absolute left-3.5 top-3.5 text-gray-500'
+                        className='absolute left-3.5 top-3.5 text-soft'
                       />
                     </div>
                   </Field>
@@ -970,7 +824,7 @@ export default function AddBookPage() {
                       />
                       <PenTool
                         size={16}
-                        className='absolute left-3.5 top-3.5 text-gray-500'
+                        className='absolute left-3.5 top-3.5 text-soft'
                       />
                     </div>
                   </Field>
@@ -988,7 +842,7 @@ export default function AddBookPage() {
                       />
                       <Calendar
                         size={16}
-                        className='absolute left-3.5 top-3.5 text-gray-500'
+                        className='absolute left-3.5 top-3.5 text-soft'
                       />
                     </div>
                   </Field>
@@ -1005,7 +859,7 @@ export default function AddBookPage() {
                       />
                       <Star
                         size={16}
-                        className='absolute left-3.5 top-3.5 text-gray-500'
+                        className='absolute left-3.5 top-3.5 text-soft'
                       />
                     </div>
                   </Field>
@@ -1105,19 +959,17 @@ export default function AddBookPage() {
                   </>
                 )}
               </div>
-              {isHardCoverSelected && (
-                <Field
-                  label='Stock Quantity'
-                  error={errors.stock?.message}
-                >
-                  <input
-                    {...register("stock")}
-                    type='number'
-                    min={0}
-                    className={getInputClass(!!errors.stock)}
-                  />
-                </Field>
-              )}
+              <Field
+                label='Stock Quantity'
+                error={errors.stock?.message}
+              >
+                <input
+                  {...register("stock")}
+                  type='number'
+                  min={0}
+                  className={getInputClass(!!errors.stock)}
+                />
+              </Field>
             </Card>
 
             {/* Specifications */}
@@ -1180,19 +1032,17 @@ export default function AddBookPage() {
                   </select>
                 </Field>
               </div>
-              {isHardCoverSelected && (
-                <Field
-                  label='Book Weight (KG)'
-                  error={errors.weight?.message}
-                >
-                  <input
-                    {...register("weight")}
-                    type='number'
-                    className={getInputClass(!!errors.weight)}
-                    placeholder='Book Weight (KG)'
-                  />
-                </Field>
-              )}
+              <Field
+                label='Book Weight (KG)'
+                error={errors.weight?.message}
+              >
+                <input
+                  {...register("weight")}
+                  type='number'
+                  className={getInputClass(!!errors.weight)}
+                  placeholder='Book Weight (KG)'
+                />
+              </Field>
             </Card>
 
             {/* SEO Meta */}
@@ -1278,7 +1128,7 @@ export default function AddBookPage() {
                         >
                           <X size={16} />
                         </button>
-                        <div className='absolute bottom-2 left-2 px-2 py-1 bg-black/60 backdrop-blur rounded text-[10px] text-white'>
+                        <div className='absolute bottom-2 left-2 px-2 py-1 bg-black/60 backdrop-blur rounded text-xs text-white'>
                           130 × 186px
                         </div>
                       </div>
@@ -1296,13 +1146,13 @@ export default function AddBookPage() {
                           <div className='w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center mb-3'>
                             <Upload
                               size={18}
-                              className='text-gray-500'
+                              className='text-soft'
                             />
                           </div>
-                          <p className='text-sm font-medium text-gray-400 text-center'>
+                          <p className='text-sm font-medium text-soft text-center'>
                             Upload Cover
                           </p>
-                          <span className='text-xs text-gray-600 mt-1'>Required: 130 × 186px</span>
+                          <span className='text-xs text-soft mt-1'>Required: 130 × 186px</span>
                         </div>
                       </div>
                     )}
@@ -1350,9 +1200,9 @@ export default function AddBookPage() {
                         <div className='border-2 border-dashed border-white/10 rounded p-6 flex flex-col items-center justify-center hover:border-cyan-500/30 hover:bg-cyan-500/5 transition-all'>
                           <Upload
                             size={18}
-                            className='text-gray-500 mb-2'
+                            className='text-soft mb-2'
                           />
-                          <span className='text-xs text-gray-400'>Upload PDF for Preview</span>
+                          <span className='text-xs text-soft'>Upload PDF for Preview</span>
                         </div>
                       </div>
                     )}
@@ -1441,7 +1291,7 @@ export default function AddBookPage() {
                   icon={
                     <FileText
                       size={15}
-                      className='text-orange-400'
+                      className='text-orange-light'
                     />
                   }
                   iconBg='bg-orange-500/10'
@@ -1474,9 +1324,9 @@ export default function AddBookPage() {
                             <div className='border-2 border-dashed border-white/10 rounded p-6 flex flex-col items-center justify-center hover:border-orange-500/30 hover:bg-orange-500/5 transition-all'>
                               <Upload
                                 size={18}
-                                className='text-gray-500 mb-2'
+                                className='text-soft mb-2'
                               />
-                              <span className='text-xs text-gray-400'>Upload Full Book PDF</span>
+                              <span className='text-xs text-soft'>Upload Full Book PDF</span>
                             </div>
                           </div>
                         )}
@@ -1525,8 +1375,8 @@ function FilePreviewItem({
         />
       </div>
       <div className='flex-1 min-w-0'>
-        <p className='text-sm font-medium truncate text-gray-200'>{file.name || fileName}</p>
-        <p className='text-[10px] text-gray-500'>{(file.size / 1024 / 1024).toFixed(2)} MB</p>
+        <p className='text-sm font-medium truncate text-text'>{file.name || fileName}</p>
+        <p className='text-xs text-soft'>{(file.size / 1024 / 1024).toFixed(2)} MB</p>
       </div>
       <div className='flex items-center gap-1'>
         {onPreview && (
@@ -1565,11 +1415,11 @@ function Field({
   return (
     <div className='space-y-2'>
       <div className='flex justify-between items-center'>
-        <label className='block text-[11px] font-semibold uppercase tracking-widest text-gray-500'>
+        <label className="block text-sm font-semibold uppercase tracking-widest text-soft">
           {label}
         </label>
         {error && (
-          <span className='flex items-center gap-1 text-[10px] text-red-400 font-medium'>
+          <span className='flex items-center gap-1 text-xs text-red-400 font-medium'>
             <AlertCircle size={10} /> {error}
           </span>
         )}
@@ -1602,7 +1452,7 @@ function Card({
 }
 
 const getInputClass = (hasError: boolean) =>
-  `w-full bg-transparent border rounded px-4 py-3 text-sm placeholder:text-gray-600 focus:outline-none focus:border-none [&>option]:bg-[#070F1D] [&::-webkit-inner-spin-button]:appearance-none transition-all ${
+  `w-full bg-transparent border rounded px-4 py-3 text-sm placeholder:text-soft focus:outline-none focus:border-none [&>option]:bg-[#070F1D] [&::-webkit-inner-spin-button]:appearance-none transition-all ${
     hasError
       ? "border-red-500/50 focus:border-red-500 focus:ring-1 focus:ring-red-500/20"
       : "border-white/[0.07] focus:ring-1 focus:ring-orange"

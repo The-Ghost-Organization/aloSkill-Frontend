@@ -113,14 +113,14 @@ export default function SignInPage() {
               {/* <div className='inline-flex items-center justify-center w-15 h-15 bg-gradient-to-br from-orange-dark  to-orange rounded-xl shadow-2xl'>
                 <ShieldCheck className='w-10 h-10 text-white' />
               </div> */}
-              <h1 className='text-5xl font-bold text-(--color-text-dark) leading-tight'>
+              <h1 className='text-5xl font-bold text-navy leading-tight'>
                 Welcome
                 <br />
                 <span className='bg-linear-to-r from-orange-dark  to-orange bg-clip-text text-transparent'>
                   Back!
                 </span>
               </h1>
-              <p className='text-md text-gray-600 leading-relaxed max-w-md'>
+              <p className='text-base text-muted leading-relaxed max-w-md'>
                 Sign in to access your account and continue your learning journey with us.
               </p>
             </div>
@@ -139,7 +139,7 @@ export default function SignInPage() {
                   <div className='w-8 h-8 bg-white rounded-xl shadow-md flex items-center justify-center text-xl'>
                     {feature.icon}
                   </div>
-                  <span className='text-gray-700 font-medium'>{feature.text}</span>
+                  <span className='text-navy font-medium'>{feature.text}</span>
                 </div>
               ))}
             </div>
@@ -162,13 +162,13 @@ export default function SignInPage() {
                     </h2>
                     <Link
                       href='/auth/signup'
-                      className='text-sm text-gray-600 hover:text-blue-600 font-medium transition-colors flex items-center gap-1 group'
+                      className='text-sm text-muted hover:text-orange-dark font-medium transition-colors flex items-center gap-1 group'
                     >
                       Create account
                       <ArrowRight className='w-4 h-4 group-hover:translate-x-1 transition-transform' />
                     </Link>
                   </div>
-                  <p className='text-gray-600'>Welcome back! Please enter your details</p>
+                  <p className='text-muted'>Welcome back! Please enter your details</p>
                 </div>
 
                 {/* Error Alert */}
@@ -216,7 +216,7 @@ export default function SignInPage() {
                       />
                     </svg>
                   </div>
-                  <span className='font-semibold text-gray-700'>Continue with Google</span>
+                  <span className='font-semibold text-navy'>Continue with Google</span>
                   <div className='absolute -top-1 -right-1 w-4 h-4 bg-orange-dark rounded-full animate-pulse' />
                 </button>
 
@@ -226,7 +226,7 @@ export default function SignInPage() {
                     <div className='w-full border-t border-gray-200'></div>
                   </div>
                   <div className='relative flex justify-center text-sm'>
-                    <span className='px-4 bg-white/90 text-gray-500 font-medium'>
+                    <span className='px-4 bg-white/90 text-muted font-medium'>
                       Or continue with email
                     </span>
                   </div>
@@ -238,12 +238,12 @@ export default function SignInPage() {
                   <div>
                     <label
                       htmlFor='email'
-                      className='block text-sm font-semibold text-gray-700 mb-2'
+                      className='block text-sm font-semibold text-navy mb-2'
                     >
                       Email Address
                     </label>
                     <div className='relative group'>
-                      <Mail className='absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-blue-500 transition-colors pointer-events-none' />
+                      <Mail className='absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-muted group-focus-within:text-blue-500 transition-colors pointer-events-none' />
                       <input
                         id='email'
                         type='email'
@@ -260,12 +260,12 @@ export default function SignInPage() {
                   <div>
                     <label
                       htmlFor='password'
-                      className='block text-sm font-semibold text-gray-700 mb-2'
+                      className='block text-sm font-semibold text-navy mb-2'
                     >
                       Password
                     </label>
                     <div className='relative group'>
-                      <Lock className='absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-blue-500 transition-colors pointer-events-none' />
+                      <Lock className='absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-muted group-focus-within:text-blue-500 transition-colors pointer-events-none' />
                       <input
                         id='password'
                         type={showPassword ? "text" : "password"}
@@ -278,7 +278,7 @@ export default function SignInPage() {
                       <button
                         type='button'
                         onClick={() => setShowPassword(!showPassword)}
-                        className='absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-blue-600 transition-colors p-1'
+                        className='absolute right-3.5 top-1/2 -translate-y-1/2 text-muted hover:text-blue-600 transition-colors p-1'
                       >
                         {showPassword ? (
                           <EyeOff className='w-5 h-5' />
@@ -293,7 +293,7 @@ export default function SignInPage() {
                   <div className='flex justify-end'>
                     <Link
                       href='/auth/forgot-password'
-                      className='text-sm text-(--color-text-dark) font-bold hover:text-black  hover:underline transition-colors'
+                      className='text-sm text-navy font-bold hover:text-navy  hover:underline transition-colors'
                     >
                       Forgot password?
                     </Link>
@@ -335,11 +335,11 @@ export default function SignInPage() {
                   </button>
 
                   {/* Sign Up Link */}
-                  <p className='text-center text-sm text-gray-600 pt-4'>
+                  <p className='text-center text-sm text-muted pt-4'>
                     Don&apos;t have an account?{" "}
                     <Link
                       href='/auth/signup'
-                      className='text-(--color-text-dark) font-bold hover:text-black hover:underline transition-colors'
+                      className='text-navy font-bold hover:text-navy hover:underline transition-colors'
                     >
                       Sign up for free
                     </Link>
@@ -353,18 +353,18 @@ export default function SignInPage() {
 
       {/* Footer */}
       <div className='absolute bottom-6 left-0 right-0 z-10'>
-        <p className='text-center text-xs text-gray-500'>
+        <p className='text-center text-xs text-muted'>
           By signing in, you agree to our{" "}
           <Link
             href='/terms'
-            className='text-gray-700 underline hover:text-blue-600 transition-colors'
+            className='text-navy underline hover:text-orange-dark transition-colors'
           >
             Terms of Service
           </Link>{" "}
           and{" "}
           <Link
             href='/privacy'
-            className='text-gray-700 underline hover:text-blue-600 transition-colors'
+            className='text-navy underline hover:text-orange-dark transition-colors'
           >
             Privacy Policy
           </Link>

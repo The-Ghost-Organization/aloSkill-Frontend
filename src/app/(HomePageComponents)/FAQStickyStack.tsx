@@ -73,7 +73,7 @@ export default function FAQStickyStack() {
             >
               {/* Left Column */}
               <div className='flex flex-row items-center justify-between gap-4 md:w-1/8 md:flex-col md:items-start md:justify-start'>
-                <span className='font-mono text-2xl font-black text-slate-900/5 /5 md:text-8xl'>
+                <span className='font-sans text-2xl font-black text-navy/5 /5 md:text-8xl'>
                   {card.id}
                 </span>
                 <span
@@ -85,10 +85,10 @@ export default function FAQStickyStack() {
 
               {/* Right Column */}
               <div className='md:w-3/4 '>
-                <h3 className='text-lg font-bold leading-tight text-slate-900  md:text-lg'>
+                <h3 className='text-lg font-bold leading-tight text-navy  md:text-lg'>
                   {card.question}
                 </h3>
-                <p className='mt-6 text-md leading-relaxed text-slate-600 '>{card.answer}</p>
+                <p className='mt-6 text-base leading-relaxed text-muted '>{card.answer}</p>
               </div>
             </div>
           ))}
@@ -102,13 +102,13 @@ export default function FAQStickyStack() {
             }}
           >
             <h3 className='text-3xl font-bold'>Have a different question?</h3>
-            <p className='max-w-md text-slate-400 '>
+            <p className='max-w-md text-muted '>
               We&apos;re transparent about our process. Let&apos;s hop on a call and clear things
               up.
             </p>
             <a
               href='#contact'
-              className='group mt-4 inline-flex items-center gap-2 rounded-xl bg-white px-8 py-4 text-sm font-bold text-slate-900 transition hover:bg-slate-200  '
+              className='group mt-4 inline-flex items-center gap-2 rounded-xl bg-white px-8 py-4 text-sm font-bold text-navy transition hover:bg-slate-200  '
             >
               Contact Us
               <ArrowUpRight className='h-4 w-4 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1' />

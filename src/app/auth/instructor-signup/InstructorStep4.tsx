@@ -191,7 +191,7 @@ const InstructorStep4 = ({
         <div className='grid grid-cols-1 md:grid-cols-2 gap-3'>
           {/* Tell us about yourself */}
           <div className='md:col-span-2'>
-            <label className='block text-sm font-medium text-gray-700 mb-1'>
+            <label className='block text-sm font-medium text-navy mb-1'>
               <span className=''>Tell us about yourself *</span>
             </label>
             <textarea
@@ -214,7 +214,7 @@ const InstructorStep4 = ({
 
           {/* Course Demo Video */}
           <div className='md:col-span-2'>
-            <label className='block text-sm font-medium text-gray-700 mb-1'>
+            <label className='block text-sm font-medium text-navy mb-1'>
               <span className=''>Course Demo Video Link </span>
             </label>
             <input
@@ -233,7 +233,7 @@ const InstructorStep4 = ({
 
           {/* Skills */}
           <div className='md:col-span-2'>
-            <label className='block text-sm font-medium text-gray-700 mb-1'>
+            <label className='block text-sm font-medium text-navy mb-1'>
               <span className=''>Skills *</span>
             </label>
             <div className='flex gap-2 mb-2'>
@@ -263,7 +263,7 @@ const InstructorStep4 = ({
                   <button
                     type='button'
                     onClick={() => removeSkill(index)}
-                    className='hover:text-gray-400 transition duration-200 cursor-pointer'
+                    className='hover:text-muted transition duration-200 cursor-pointer'
                   >
                     <Trash2 className='w-3 h-3' />
                   </button>
@@ -275,7 +275,7 @@ const InstructorStep4 = ({
 
           {/* Social Accounts */}
           <div className='md:col-span-2'>
-            <label className='block text-sm font-medium text-gray-700 mb-1'>
+            <label className='block text-sm font-medium text-navy mb-1'>
               <span className=''>Social Accounts *</span>
             </label>
             <div className='flex gap-2 mb-2'>
@@ -320,7 +320,7 @@ const InstructorStep4 = ({
                   <button
                     type='button'
                     onClick={() => removeSocialAccount(index)}
-                    className='hover:text-gray-400 transition duration-200 cursor-pointer'
+                    className='hover:text-muted transition duration-200 cursor-pointer'
                   >
                     <Trash2 className='w-4 h-4' />
                   </button>
@@ -332,7 +332,7 @@ const InstructorStep4 = ({
 
           {/* Website */}
           <div className='md:col-span-2'>
-            <label className='block text-sm font-medium text-gray-700 mb-1'>
+            <label className='block text-sm font-medium text-navy mb-1'>
               <span className=''>Website</span>
             </label>
             <input
@@ -351,7 +351,7 @@ const InstructorStep4 = ({
 
           {/* Terms and Condition */}
           <div>
-            <label className='block text-sm font-medium text-gray-700 mb-1'>
+            <label className='block text-sm font-medium text-navy mb-1'>
               <span className=''>Terms and Conditions</span>
             </label>
             <div className='flex items-center justify-start gap-2 text-sm mt-2'>

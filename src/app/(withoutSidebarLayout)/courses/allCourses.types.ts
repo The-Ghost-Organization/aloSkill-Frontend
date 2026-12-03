@@ -40,12 +40,7 @@ export type CourseType = {
   createdAt: string;
   createdBy: {
     displayName: string;
-    avatarUrl?: string | null;
-    userId?: string;
-    user?: {
-      id?: string;
-      avatarUrl: string | null;
-    };
+    avatarUrl: string;
   };
   category: {
     name: string;
@@ -55,7 +50,6 @@ export type CourseType = {
     role: string | null;
     displayName: string;
     avatarUrl: string | null;
-    userId?: string;
   }[];
 
   modules: {
@@ -86,7 +80,7 @@ export type CourseType = {
   }[];
 };
 
-export type CourseStatus = "DRAFT" | "PUBLISHED" | "PENDING";
+export type CourseStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED";
 
 export type CourseCardProps = {
   course: CourseType;
@@ -101,7 +95,6 @@ export type CourseCardProps = {
   isEnrolled?: boolean;
   isOwner?: boolean;
   user?: any;
-  viewMode?: "grid" | "list";
   dashboardActions?: {
     onView?: (courseId: string | number) => void;
     onEdit?: (courseId: string) => void;
@@ -137,7 +130,6 @@ export type CourseDetails = {
     role: string | null;
     displayName: string;
     avatarUrl: string | null;
-    userId?: string;
   }[];
   reviews: {
     rating: number;
@@ -189,14 +181,11 @@ export type CourseDetailsPublic = {
     avatarUrl: string | null;
   }[];
   reviews: {
-    id: string;
     rating: number;
-    title: string | null;
     body: string | null;
     createdAt: string;
-    userDisplayName: string;
+    userDisplayName: string | undefined;
     avatarUrl: string | null;
-    verifiedEnrollment?: boolean;
   }[];
   content: {
     totalModules: number;
@@ -306,8 +295,6 @@ export type PrivateLesson = {
   notes: string | null;
   duration: number | null;
   type: string;
-  quiz?: { id: string; title: string } | null;
-  assignment?: import("@/components/assessments/types").AssignmentConfig | null;
   contentUrl: string | null;
   files: {
     name: string;
@@ -356,52 +343,38 @@ export interface FilterSectionProps {
 export type DashboardDataType = {
   profile: {
     name: string;
-    avatarUrl: string | null;
-    overallRating: number;
-    ratingCount: number;
+    overallRating: number | null;
   };
   counters: {
     totalCourses: number;
     totalEnrolled: number;
     totalStudents: number;
-    totalRevenue: number;
-    totalViews: number;
-    totalBooksSold: number;
+    totalOtherInstructors: number;
   };
   recentActivity: {
     id: string;
-    type: "ENROLLMENT" | "REVIEW" | "PURCHASE";
-    title: string;
-    detail: string;
-    timestamp: string | Date;
-    avatarUrl: string | null;
+    userId: string;
+    action: string;
+    entityType: string;
+    entityId: string;
+    changesBefore: JSON | null;
+    changesAfter: JSON | null;
+    ipAddress: string | null;
+    userAgent: string | null;
+    timestamp: Date;
   }[];
   reviews: {
-    id: string;
     rating: number;
-    title: string | null;
     body: string | null;
-    createdAt: string | Date;
-    courseId?: string;
-    courseTitle?: string;
-    userDisplayName: string;
+    createdAt: Date;
+    userDisplayName: string | undefined;
     avatarUrl: string | null;
   }[];
-  ratingDistribution: {
-    star: number;
-    count: number;
-    percentage: number;
-  }[];
   courseOverview: {
-    id: string;
     status: CourseStatus;
-    ratingAverage: number;
-    ratingCount: number;
+    ratingAverage: number | null;
     enrollmentCount: number;
-    views: number;
-    revenue: number;
     title: string;
-    thumbnailUrl: string | null;
   }[];
 };
 

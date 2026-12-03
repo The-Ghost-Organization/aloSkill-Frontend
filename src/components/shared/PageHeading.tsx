@@ -40,7 +40,7 @@ export const PageHeading = ({
               />
             </div>
           )}
-          <span className='text-sm text-gray-600 font-medium'>{badge}</span>
+          <span className='text-sm text-muted font-medium'>{badge}</span>
         </div>
         <h2 className='text-2xl md:text-3xl  font-bold mb-2  leading-tight px-2 animate-fade-in-up-delayed'>
           {title}
@@ -58,7 +58,7 @@ export const PageHeading = ({
             </span>
           )}
         </h2>
-        <p className='text-md  text-gray-600 max-w-2xl mx-auto leading-relaxed px-4 animate-fade-in-up-more-delayed'>
+        <p className='text-base  text-muted max-w-2xl mx-auto leading-relaxed px-4 animate-fade-in-up-more-delayed'>
           {subtitle}
         </p>
       </div>

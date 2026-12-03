@@ -40,7 +40,7 @@ const SectionHeader = memo(function SectionHeader({
       <div className='flex-1'>
         {badge && (
           <div className='inline-block mb-4'>
-            <span className='px-4 py-2 bg-orange-100 text-orange-600 rounded-full text-sm  uppercase tracking-wide'>
+            <span className='px-4 py-2 bg-orange-100 text-orange-dark rounded-full text-sm  uppercase tracking-wide'>
               {badge}
             </span>
           </div>
@@ -51,7 +51,7 @@ const SectionHeader = memo(function SectionHeader({
             {color_title}
           </span>
         </h2>
-        {subtitle && <p className='mt-6 text-gray-600 text-md'>{subtitle}</p>}
+        {subtitle && <p className='mt-6 text-muted text-base'>{subtitle}</p>}
       </div>
 
       {showButton && (

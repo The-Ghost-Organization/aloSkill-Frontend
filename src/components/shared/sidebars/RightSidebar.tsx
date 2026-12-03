@@ -10,7 +10,7 @@ const cards = [
     icon: BookOpen,
     title: "Discover New Books Every Day",
     gradient: "from-orange-100 to-orange-50",
-    iconColor: "text-orange-500",
+    iconColor: "text-orange-dark",
   },
   {
     id: 2,
@@ -70,7 +70,7 @@ export default function RightSidebar() {
             <div className={`${currentCard.iconColor} mb-3`}>
               <CurrentIcon className='w-10 h-10' />
             </div>
-            <p className='text-sm font-medium text-gray-800 leading-relaxed'>{currentCard.title}</p>
+            <p className='text-sm font-medium text-navy leading-relaxed'>{currentCard.title}</p>
 
             {/* Card Dot Indicators */}
             <div className='flex gap-2 mt-4'>
@@ -95,14 +95,14 @@ export default function RightSidebar() {
             className='absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full p-2 shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-300'
             aria-label='Previous card'
           >
-            <ChevronLeft className='w-4 h-4 text-gray-700' />
+            <ChevronLeft className='w-4 h-4 text-navy' />
           </button>
           <button
             onClick={() => setCurrentCardIndex(prev => (prev + 1) % cards.length)}
             className='absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full p-2 shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-300'
             aria-label='Next card'
           >
-            <ChevronRight className='w-4 h-4 text-gray-700' />
+            <ChevronRight className='w-4 h-4 text-navy' />
           </button>
         </div>
 
@@ -118,7 +118,7 @@ export default function RightSidebar() {
                 <div className={`${card.iconColor} mb-3`}>
                   <Icon className='w-10 h-10' />
                 </div>
-                <p className='text-sm font-medium text-gray-800 leading-relaxed'>{card.title}</p>
+                <p className='text-sm font-medium text-navy leading-relaxed'>{card.title}</p>
               </div>
             );
           })}

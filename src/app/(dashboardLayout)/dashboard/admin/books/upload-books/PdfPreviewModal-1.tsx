@@ -29,7 +29,7 @@ interface PdfPreviewModalProps {
 //         className='absolute inset-0 bg-black/80 backdrop-blur-sm'
 //         onClick={onClose}
 //       />
-//       <div className='relative z-10 w-full max-w-4xl h-[85vh] bg-[#1a1d24] border border-white/10 rounded shadow-xl flex flex-col overflow-hidden'>
+//       <div className='relative z-10 w-full max-w-4xl h-[85vh] bg-[#1a1d24] text-text border border-white/10 rounded shadow-xl flex flex-col overflow-hidden'>
 //         <div className='flex items-center justify-between px-6 py-4 border-b border-white/5 bg-[#0e1117] shrink-0'>
 //           <div className='flex items-center gap-3'>
 //             <div className='p-2 bg-indigo-500/10 rounded-lg'>
@@ -40,12 +40,12 @@ interface PdfPreviewModalProps {
 //             </div>
 //             <div>
 //               <p className='text-sm font-semibold leading-tight text-white'>{fileName}</p>
-//               <p className='text-xs text-gray-500'>Pages: {numPages || "Loading..."}</p>
+//               <p className='text-xs text-soft'>Pages: {numPages || "Loading..."}</p>
 //             </div>
 //           </div>
 //           <button
 //             onClick={onClose}
-//             className='p-2 rounded text-gray-400 hover:text-white hover:bg-white/10'
+//             className='p-2 rounded text-soft hover:text-white hover:bg-white/10'
 //           >
 //             <X size={20} />
 //           </button>
@@ -134,10 +134,10 @@ export default function PdfPreviewModal({ url, fileName, onClose }: PdfPreviewMo
             </div>
             <div>
               <p className='text-sm font-semibold leading-tight text-white'>{fileName}</p>
-              <p className='text-xs text-gray-500'>Pages: {numPages || "Loading..."}</p>
+              <p className='text-xs text-soft'>Pages: {numPages || "Loading..."}</p>
             </div>
           </div>
-          <button onClick={onClose} className='p-2 rounded text-gray-400 hover:text-white hover:bg-white/10'>
+          <button onClick={onClose} className='p-2 rounded text-soft hover:text-white hover:bg-white/10'>
             <X size={20} />
           </button>
         </div>

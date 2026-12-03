@@ -29,8 +29,8 @@ export default function ReviewsPage() {
             key={s.l}
             className={`bg-slate-900 border border-slate-800 rounded-2xl p-5.5 cursor-default transition-all duration-250 relative overflow-hidden group hover:border-slate-700 hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-black/40 after:absolute after:bottom-0 after:left-0 after:right-0 after:height-[2px] after:opacity-40 hover:after:opacity-100 after:transition-opacity ${s.border}`}
           >
-            <div className={`font-['Syne'] text-[22px] font-bold mb-1 ${s.text}`}>{s.v}</div>
-            <div className='font-mono text-[11px] uppercase tracking-widest text-slate-500'>
+            <div className={`font-sans text-2xl font-bold mb-1 ${s.text}`}>{s.v}</div>
+            <div className='font-sans text-xs uppercase tracking-widest text-soft'>
               {s.l}
             </div>
           </div>
@@ -54,8 +54,8 @@ export default function ReviewsPage() {
                   size={32}
                 />
                 <div>
-                  <div className='font-semibold text-sm text-slate-100'>{r.student}</div>
-                  <div className='text-xs text-slate-500'>
+                  <div className='font-semibold text-sm text-text'>{r.student}</div>
+                  <div className='text-xs text-soft'>
                     {r.course} · {r.date}
                   </div>
                 </div>
@@ -78,21 +78,21 @@ export default function ReviewsPage() {
 
             {/* Review Comment */}
             <p
-              className={`text-[13.5px] text-slate-400 mb-3.5 leading-relaxed ${r.reported ? "italic" : ""}`}
+              className={`text-sm text-soft mb-3.5 leading-relaxed ${r.reported ? "italic" : ""}`}
             >
               {r.comment}
             </p>
 
             {/* Actions */}
             <div className='flex gap-2'>
-              <button className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg font-['Outfit'] font-semibold text-xs transition-all cursor-pointer bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20">
+              <button className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg font-sans font-semibold text-sm transition-all cursor-pointer bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20">
                 <Check
                   size={12}
                   className='text-emerald-400'
                 />{" "}
                 Approve
               </button>
-              <button className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg font-['Outfit'] font-semibold text-xs transition-all cursor-pointer bg-red-500/10 text-red-500 border border-red-500/20 hover:bg-red-500/20">
+              <button className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg font-sans font-semibold text-sm transition-all cursor-pointer bg-red-500/10 text-red-500 border border-red-500/20 hover:bg-red-500/20">
                 <Trash2
                   size={12}
                   className='text-red-500'
@@ -100,7 +100,7 @@ export default function ReviewsPage() {
                 Delete
               </button>
               {!r.reported && (
-                <button className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg font-['Outfit'] font-semibold text-xs transition-all cursor-pointer bg-transparent text-slate-400 border border-slate-800 hover:bg-slate-900 hover:text-slate-100 hover:border-slate-700">
+                <button className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg font-sans font-semibold text-sm transition-all cursor-pointer bg-transparent text-soft border border-slate-800 hover:bg-slate-900 hover:text-text hover:border-slate-700">
                   <Flag size={12} /> Flag
                 </button>
               )}

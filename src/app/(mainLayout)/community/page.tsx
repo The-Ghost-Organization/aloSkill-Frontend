@@ -1,7 +1,11 @@
-import GCommunitySection from "@/app/(HomePageComponents)/(CommunitySection)/GCommunitySection.tsx";
+import ComingSoon from "@/components/shared/ComingSoon.tsx";
 
 const CommunityPage = () => {
-  return <GCommunitySection />;
+  return (
+    <div>
+      <ComingSoon pageName='Community page' />
+    </div>
+  );
 };
 
 export default CommunityPage;

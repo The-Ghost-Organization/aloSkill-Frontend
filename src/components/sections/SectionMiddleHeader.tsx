@@ -19,7 +19,7 @@ export const SectionMiddleHeader: React.FC<SectionMiddleHeaderProps> = ({
     <div className={`text-center mb-2 space-y-4 ${className || ""}`}>
       {badge && (
         <div className='inline-block mb-4'>
-          <span className='px-4 py-2 bg-orange-100 text-orange-600 rounded-full text-sm  uppercase tracking-wide'>
+          <span className='px-4 py-2 bg-orange-100 text-orange-dark rounded-full text-sm  uppercase tracking-wide'>
             {badge}
           </span>
         </div>
@@ -30,7 +30,7 @@ export const SectionMiddleHeader: React.FC<SectionMiddleHeaderProps> = ({
           {color_title}
         </span>
       </h2>
-      <p className='text-md text-gray-500 max-w-4xl mx-auto'>{subtitle}</p>
+      <p className='text-base text-muted max-w-4xl mx-auto'>{subtitle}</p>
     </div>
   );
 };

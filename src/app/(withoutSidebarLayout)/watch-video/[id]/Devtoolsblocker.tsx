@@ -163,26 +163,13 @@ export default function DevToolsBlocker({ disabled = false, onDetected }: DevToo
 
         {/* Heading */}
         <h2
-          style={{
-            margin: "0 0 12px",
-            fontSize: "20px",
-            fontWeight: 600,
-            color: "#f9fafb",
-            letterSpacing: "-0.01em",
-          }}
-        >
+          style={{ margin: "0 0 12px", letterSpacing: "-0.01em" }} className="text-xl font-semibold text-text">
           Content Protected
         </h2>
 
         {/* Body */}
         <p
-          style={{
-            margin: "0 0 28px",
-            fontSize: "14px",
-            lineHeight: 1.65,
-            color: "#9ca3af",
-          }}
-        >
+          style={{ margin: "0 0 28px" }} className="text-sm leading-relaxed text-muted">
           Developer tools have been detected. Please close them to continue watching the lesson.
         </p>
 
@@ -209,7 +196,7 @@ export default function DevToolsBlocker({ disabled = false, onDetected }: DevToo
               animation: "devtools-pulse 1.4s ease-in-out infinite",
             }}
           />
-          <span style={{ fontSize: "13px", color: "#fca5a5", fontWeight: 500 }}>
+          <span className="text-sm text-red-300 font-medium">
             Monitoring active
           </span>
         </div>

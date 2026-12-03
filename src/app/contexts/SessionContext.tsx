@@ -3,7 +3,6 @@
 import { SessionProvider as NextAuthSessionProvider, useSession } from "next-auth/react";
 import { createContext, useContext, useEffect, useState } from "react";
 import { apiClient } from "../../lib/api/client";
-import { RealtimeProvider } from "@/components/realtime/RealtimeProvider";
 
 interface SessionType {
   user: any;
@@ -32,9 +31,7 @@ const SessionContext = createContext<SessionContextType | undefined>(undefined);
 export function SessionProvider({ children }: { children: React.ReactNode }) {
   return (
     <NextAuthSessionProvider>
-      <RealtimeProvider>
-        <SessionContextProvider>{children}</SessionContextProvider>
-      </RealtimeProvider>
+      <SessionContextProvider>{children}</SessionContextProvider>
     </NextAuthSessionProvider>
   );
 }

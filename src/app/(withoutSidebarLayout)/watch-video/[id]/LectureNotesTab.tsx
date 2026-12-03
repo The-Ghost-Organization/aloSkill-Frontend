@@ -28,12 +28,12 @@ export default function LectureNotesTab({ content }: { content: PrivateLesson | 
         >
           <div className='flex items-start space-x-4'>
             <div className='p-3 bg-orange-50 rounded-lg'>
-              <FileText className='w-6 h-6 text-orange-500' />
+              <FileText className='w-6 h-6 text-orange-dark' />
             </div>
             <div>
-              <h4 className='font-semibold text-gray-900'>{note.title}</h4>
-              <p className='text-sm text-gray-600 mt-1'>{note.description}</p>
-              <div className='flex items-center space-x-4 mt-2 text-xs text-gray-500'>
+              <h4 className='font-semibold text-navy'>{note.title}</h4>
+              <p className='text-sm text-muted mt-1'>{note.description}</p>
+              <div className='flex items-center space-x-4 mt-2 text-xs text-muted'>
                 <span>{note.date}</span>
                 <span>•</span>
                 <span>{note.pages} pages</span>
@@ -41,11 +41,11 @@ export default function LectureNotesTab({ content }: { content: PrivateLesson | 
             </div>
           </div>
           <button className='p-2 hover:bg-gray-100 rounded-lg transition-colors'>
-            <Download className='w-5 h-5 text-gray-600' />
+            <Download className='w-5 h-5 text-muted' />
           </button>
         </div>
       ))} */}
-      <h4 className='font-semibold text-lg text-gray-800 mb-2'>Lecture Notes : </h4>
+      <h4 className='font-semibold text-lg text-navy mb-2'>Lecture Notes : </h4>
       {content?.notes ? content.notes : "No lecture notes available for this lecture."}
     </div>
   );

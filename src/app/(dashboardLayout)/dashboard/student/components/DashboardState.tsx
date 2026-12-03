@@ -22,11 +22,11 @@ export default function DashboardState({ kind, title, description, icon, action 
 
   return (
     <div role={kind === "error" ? "alert" : "status"} aria-live='polite' className='flex min-h-64 flex-col items-center justify-center rounded-xl border border-dashed border-gray-200 bg-white px-6 py-14 text-center'>
-      <div className={`flex h-12 w-12 items-center justify-center rounded-full ${kind === "error" ? "bg-red-50 text-red-500" : "bg-orange-50 text-orange-500"}`}>
+      <div className={`flex h-12 w-12 items-center justify-center rounded-full ${kind === "error" ? "bg-red-50 text-red-500" : "bg-orange-50 text-orange-dark"}`}>
         <Icon className={`h-6 w-6 ${kind === "loading" ? "animate-spin" : ""}`} />
       </div>
-      <h2 className='mt-4 font-semibold text-gray-900'>{title ?? fallback.title}</h2>
-      <p className='mt-1 max-w-md text-sm text-gray-500'>{description ?? fallback.description}</p>
+      <h2 className='mt-4 font-semibold text-navy'>{title ?? fallback.title}</h2>
+      <p className='mt-1 max-w-md text-sm text-muted'>{description ?? fallback.description}</p>
       {action && <div className='mt-5'>{action}</div>}
     </div>
   );

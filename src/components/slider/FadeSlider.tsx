@@ -72,7 +72,7 @@ export default function FadeSlider({
             className='absolute left-2 top-1/2 -translate-y-1/2 
                        bg-white/80 hover:bg-white p-2 rounded-full shadow'
           >
-            <ChevronLeft className='w-4 h-4 text-gray-700' />
+            <ChevronLeft className='w-4 h-4 text-navy' />
           </button>
 
           <button
@@ -81,7 +81,7 @@ export default function FadeSlider({
             className='absolute right-2 top-1/2 -translate-y-1/2 
                        bg-white/80 hover:bg-white p-2 rounded-full shadow'
           >
-            <ChevronRight className='w-4 h-4 text-gray-700' />
+            <ChevronRight className='w-4 h-4 text-navy' />
           </button>
         </>
       )}

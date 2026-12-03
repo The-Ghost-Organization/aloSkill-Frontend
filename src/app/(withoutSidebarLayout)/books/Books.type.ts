@@ -18,7 +18,6 @@ export type BookResponse = {
   id: string;
   title: string;
   author: string;
-  authorProfile?: { id: string; name: string; slug: string } | null;
 
   physicalRegularPrice: number | null;
   physicalSalePrice: number | null;
@@ -42,14 +41,6 @@ export type BookDetailsResponse = {
   id: string;
   title: string;
   author: string;
-  authorProfile: {
-    id: string;
-    name: string;
-    slug: string;
-    photoUrl: string | null;
-    bio: string | null;
-    instructorProfileId: string | null;
-  } | null;
   translator: string | null;
   editor: string | null;
   publisher: string;
@@ -74,8 +65,6 @@ export type BookDetailsResponse = {
   digitalRegularPrice: number | null;
   digitalSalePrice: number | null;
   coverImage: string;
-  ratings: number;
-  reviewCount: number;
   owner: {
     status: string;
     avatarUrl: string | null;
@@ -85,54 +74,4 @@ export type BookDetailsResponse = {
       expertise: string | null;
     } | null;
   };
-};
-
-
-export type BookReview = {
-  id: string;
-  rating: number;
-  title: string | null;
-  body: string | null;
-  createdAt: string;
-  reviewer: {
-    displayName: string;
-    avatarUrl: string | null;
-  };
-  verifiedPurchase: boolean;
-};
-
-export type BookReviewsResponse = {
-  items: BookReview[];
-  summary: {
-    average: number;
-    count: number;
-  };
-  pagination: {
-    page: number;
-    limit: number;
-    total: number;
-    hasMore: boolean;
-  };
-};
-
-export type BookReviewStatusResponse = {
-  canReview: boolean;
-  hasPurchased: boolean;
-  existingReview: {
-    id: string;
-    rating: number;
-    title: string | null;
-    body: string | null;
-    createdAt: string;
-    flagged: boolean;
-  } | null;
-};
-
-export type SubmitBookReviewResponse = {
-  review: BookReview;
-  summary: {
-    average: number;
-    count: number;
-  };
-  updated: boolean;
 };

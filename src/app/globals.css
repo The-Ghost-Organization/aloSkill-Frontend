@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme inline {
+  --font-sans: var(--font-inter), var(--font-hind), sans-serif;
+}
 
+@theme {
   --color-navy-deep: #070f1e;
   --color-navy: #0d1f3c;
   --color-navy-border: #1a3158;
@@ -33,59 +34,41 @@
 
 @layer base {
   html {
-    font-family: var(--font-body);
-    color: var(--color-text-dark);
-    background-color: var(--color-bg-light);
+    @apply font-sans;
     scroll-behavior: smooth;
   }
 
   body {
-    @apply font-sans antialiased;
-    font-size: var(--font-size-base);
-    line-height: 1.6;
-    color: var(--color-text-dark);
-    background-color: var(--color-bg-light);
+    @apply bg-white font-sans text-base font-normal leading-relaxed text-navy antialiased;
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-family: var(--font-heading);
-    color: var(--color-text-dark);
-    line-height: 1.2;
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans font-semibold leading-tight;
+  }
+
+  h1 { @apply text-2xl sm:text-3xl; }
+  h2 { @apply text-xl sm:text-2xl; }
+  h3 { @apply text-lg; }
+  h4, h5, h6 { @apply text-base; }
+
+  label, button, nav {
+    @apply text-sm font-medium leading-5;
+  }
+
+  input, select, textarea, table {
+    @apply text-sm leading-5;
+  }
+
+  th { @apply font-semibold; }
+
+  :lang(bn), .bangla {
+    font-family: var(--font-hind), var(--font-inter), sans-serif;
   }
 }
 
 @layer utilities {
 
-  /* === Fluid Font Size Overrides === */
-  /* .text-xs {
-    font-size: var(--font-size-xs);
-  }
-
-  .text-sm {
-    font-size: var(--font-size-sm);
-  }
-
-  .text-md {
-    font-size: var(--font-size-md);
-  }
-
-  .text-lg {
-    font-size: var(--font-size-lg);
-  }
-
-  .text-xl {
-    font-size: var(--font-size-xl);
-  }
-
-  .text-2xl {
-    font-size: var(--font-size-2xl);
-  } */
 
   @keyframes pageEnter {
     from {
@@ -320,10 +303,4 @@
     animation: pathRect var(--duration) cubic-bezier(0.785, 0.135, 0.15, 0.86) infinite;
   }
 
-  /* === Bangla Font === */
-  :lang(bn),
-  [lang="bn"],
-  .bangla {
-    font-family: var(--font-bangla) !important;
-  }
 }
