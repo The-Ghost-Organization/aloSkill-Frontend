@@ -152,7 +152,7 @@ export default function ErrorPage({
             {showHome && (
               <button
                 onClick={handleGoHome}
-                className={`px-8 py-3 bg-white text-gray-700 rounded-lg font-semibold border-2 border-gray-300 hover:${colorScheme.border} hover:${colorScheme.text} transition-all duration-300 hover:scale-105 active:scale-95 shadow-md hover:shadow-lg`}
+                className={`px-8 py-3 bg-white text-navy rounded-lg font-semibold border-2 border-gray-300 hover:${colorScheme.border} hover:${colorScheme.text} transition-all duration-300 hover:scale-105 active:scale-95 shadow-md hover:shadow-lg`}
               >
                 <span className='flex items-center justify-center gap-2'>
                   <svg
@@ -176,7 +176,7 @@ export default function ErrorPage({
             {showSupport && (
               <button
                 onClick={handleSupport}
-                className={`px-8 py-3 bg-white text-gray-700 rounded-lg font-semibold border-2 border-gray-300 hover:${colorScheme.border} hover:${colorScheme.text} transition-all duration-300 hover:scale-105 active:scale-95 shadow-md hover:shadow-lg`}
+                className={`px-8 py-3 bg-white text-navy rounded-lg font-semibold border-2 border-gray-300 hover:${colorScheme.border} hover:${colorScheme.text} transition-all duration-300 hover:scale-105 active:scale-95 shadow-md hover:shadow-lg`}
               >
                 <span className='flex items-center justify-center gap-2'>
                   <svg
@@ -205,7 +205,7 @@ export default function ErrorPage({
                 mounted ? "opacity-100" : "opacity-0"
               }`}
             >
-              <p className='text-sm text-gray-500'>
+              <p className='text-sm text-muted'>
                 Need assistance? Contact our{" "}
                 <a
                   href='/support'

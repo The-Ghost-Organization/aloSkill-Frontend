@@ -48,7 +48,7 @@ export default function FinancialPage() {
           icon={
             <Zap
               size={19}
-              className='text-orange-500'
+              className='text-orange'
             />
           }
           accentColor='var(--color-orange-500)'
@@ -72,10 +72,10 @@ export default function FinancialPage() {
           <button
             key={t}
             onClick={() => setTab(t)}
-            className={`px-4.5 py-2 rounded-lg text-sm font-semibold transition-all whitespace-nowrap font-['Outfit'] cursor-pointer ${
+            className={`px-4.5 py-2 rounded-lg text-sm font-semibold transition-all whitespace-nowrap font-sans cursor-pointer ${
               tab === t
-                ? "bg-slate-900 text-orange-400 border border-orange-500/20 shadow-md"
-                : "text-slate-500 hover:text-slate-300"
+                ? "bg-slate-900 text-orange-light border border-orange-500/20 shadow-md"
+                : "text-soft hover:text-text"
             }`}
           >
             {t.charAt(0).toUpperCase() + t.slice(1)}
@@ -86,7 +86,7 @@ export default function FinancialPage() {
       {/* Content Sections */}
       {tab === "overview" && (
         <div className='bg-slate-900 border border-slate-800 rounded-2xl p-6 relative overflow-hidden before:absolute before:inset-0 before:bg-linear-to-br before:from-white/5 before:to-transparent before:pointer-events-none'>
-          <div className="font-['Syne'] font-bold text-base text-slate-100 mb-6">
+          <div className="font-sans font-bold text-base text-text mb-6">
             Revenue vs Payouts vs Platform
           </div>
           <div className='h-70 w-full'>
@@ -106,12 +106,12 @@ export default function FinancialPage() {
                 />
                 <XAxis
                   dataKey='m'
-                  tick={{ fontSize: 11, fill: "#475569", fontFamily: "var(--font-mono)" }}
+                  tick={{ fontSize: 12, fill: "var(--color-soft)", fontFamily: "inherit" }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis
-                  tick={{ fontSize: 11, fill: "#475569", fontFamily: "var(--font-mono)" }}
+                  tick={{ fontSize: 12, fill: "var(--color-soft)", fontFamily: "inherit" }}
                   axisLine={false}
                   tickLine={false}
                 />
@@ -146,7 +146,7 @@ export default function FinancialPage() {
       {(tab === "payouts" || tab === "refunds" || tab === "transactions") && (
         <div className='bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden relative'>
           <div className='flex justify-between items-center px-5 py-4 border-b border-slate-800'>
-            <div className="font-['Syne'] font-bold text-base text-slate-100 capitalize">
+            <div className="font-sans font-bold text-base text-text capitalize">
               {tab} {tab !== "transactions" ? "Requests" : "Log"}
             </div>
             {tab === "payouts" && (
@@ -167,7 +167,7 @@ export default function FinancialPage() {
                     ["ID", "Instructor", "Amount", "Method", "Date", "Status", "Actions"].map(h => (
                       <th
                         key={h}
-                        className='text-left px-5 py-3 text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500'
+                        className='text-left px-5 py-3 text-xs font-sans font-bold uppercase tracking-wider text-soft'
                       >
                         {h}
                       </th>
@@ -176,7 +176,7 @@ export default function FinancialPage() {
                     ["ID", "Student", "Course", "Amount", "Reason", "Date", "Actions"].map(h => (
                       <th
                         key={h}
-                        className='text-left px-5 py-3 text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500'
+                        className='text-left px-5 py-3 text-xs font-sans font-bold uppercase tracking-wider text-soft'
                       >
                         {h}
                       </th>
@@ -185,7 +185,7 @@ export default function FinancialPage() {
                     ["TXN ID", "Type", "Description", "Amount", "Date", "Status"].map(h => (
                       <th
                         key={h}
-                        className='text-left px-5 py-3 text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500'
+                        className='text-left px-5 py-3 text-xs font-sans font-bold uppercase tracking-wider text-soft'
                       >
                         {h}
                       </th>
@@ -199,15 +199,15 @@ export default function FinancialPage() {
                       key={p.id}
                       className='hover:bg-slate-800/30 transition-colors'
                     >
-                      <td className='px-5 py-4 font-mono text-xs text-slate-500'>{p.id}</td>
-                      <td className='px-5 py-4 text-sm font-semibold text-slate-200'>
+                      <td className="px-5 py-4 font-sans text-sm text-soft">{p.id}</td>
+                      <td className='px-5 py-4 text-sm font-semibold text-text'>
                         {p.instructor}
                       </td>
-                      <td className='px-5 py-4 font-mono text-sm font-bold text-emerald-400'>
+                      <td className='px-5 py-4 font-sans text-sm font-bold text-emerald-400'>
                         ${p.amount.toLocaleString()}
                       </td>
-                      <td className='px-5 py-4 text-xs text-slate-400'>{p.method}</td>
-                      <td className='px-5 py-4 font-mono text-xs text-slate-500'>{p.date}</td>
+                      <td className="px-5 py-4 text-sm text-soft">{p.method}</td>
+                      <td className="px-5 py-4 font-sans text-sm text-soft">{p.date}</td>
                       <td className='px-5 py-4'>
                         <Badge variant={p.status === "Pending" ? "orange" : "green"}>
                           {p.status}
@@ -216,10 +216,10 @@ export default function FinancialPage() {
                       <td className='px-5 py-4'>
                         {p.status === "Pending" && (
                           <div className='flex gap-2'>
-                            <button className='px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-bold hover:bg-emerald-500/20 transition-all cursor-pointer'>
+                            <button className="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-sm font-bold hover:bg-emerald-500/20 transition-all cursor-pointer">
                               Approve
                             </button>
-                            <button className='px-3 py-1.5 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 text-xs font-bold hover:bg-red-500/20 transition-all cursor-pointer'>
+                            <button className="px-3 py-1.5 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 text-sm font-bold hover:bg-red-500/20 transition-all cursor-pointer">
                               Reject
                             </button>
                           </div>
@@ -234,7 +234,7 @@ export default function FinancialPage() {
                       key={r.id}
                       className={`hover:bg-slate-800/30 transition-colors ${r.flagged ? "bg-red-500/5" : ""}`}
                     >
-                      <td className='px-5 py-4 font-mono text-xs text-slate-500'>
+                      <td className="px-5 py-4 font-sans text-sm text-soft">
                         {r.flagged && (
                           <Flag
                             size={12}
@@ -243,21 +243,21 @@ export default function FinancialPage() {
                         )}
                         {r.id}
                       </td>
-                      <td className='px-5 py-4 text-sm font-semibold text-slate-200'>
+                      <td className='px-5 py-4 text-sm font-semibold text-text'>
                         {r.student}
                       </td>
-                      <td className='px-5 py-4 text-xs text-slate-400'>{r.course}</td>
-                      <td className='px-5 py-4 font-mono text-sm font-bold text-red-400'>
+                      <td className="px-5 py-4 text-sm text-soft">{r.course}</td>
+                      <td className='px-5 py-4 font-sans text-sm font-bold text-red-400'>
                         ${r.amount}
                       </td>
-                      <td className='px-5 py-4 text-xs text-slate-400'>{r.reason}</td>
-                      <td className='px-5 py-4 font-mono text-xs text-slate-500'>{r.date}</td>
+                      <td className="px-5 py-4 text-sm text-soft">{r.reason}</td>
+                      <td className="px-5 py-4 font-sans text-sm text-soft">{r.date}</td>
                       <td className='px-5 py-4'>
                         <div className='flex gap-2'>
-                          <button className='px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-bold hover:bg-emerald-500/20 cursor-pointer'>
+                          <button className="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-sm font-bold hover:bg-emerald-500/20 cursor-pointer">
                             Approve
                           </button>
-                          <button className='px-3 py-1.5 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 text-xs font-bold hover:bg-red-500/20 cursor-pointer'>
+                          <button className="px-3 py-1.5 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 text-sm font-bold hover:bg-red-500/20 cursor-pointer">
                             Reject
                           </button>
                         </div>
@@ -271,17 +271,17 @@ export default function FinancialPage() {
                       key={t.id}
                       className='hover:bg-slate-800/30 transition-colors'
                     >
-                      <td className='px-5 py-4 font-mono text-xs text-slate-500'>{t.id}</td>
+                      <td className="px-5 py-4 font-sans text-sm text-soft">{t.id}</td>
                       <td className='px-5 py-4'>
                         <Badge variant={typeV[t.type]}>{t.type}</Badge>
                       </td>
-                      <td className='px-5 py-4 text-xs text-slate-400'>{t.desc}</td>
+                      <td className="px-5 py-4 text-sm text-soft">{t.desc}</td>
                       <td
-                        className={`px-5 py-4 font-mono text-sm font-bold ${t.amount > 0 ? "text-emerald-400" : "text-red-400"}`}
+                        className={`px-5 py-4 font-sans text-sm font-bold ${t.amount > 0 ? "text-emerald-400" : "text-red-400"}`}
                       >
                         {t.amount > 0 ? "+" : ""}${Math.abs(t.amount).toLocaleString()}
                       </td>
-                      <td className='px-5 py-4 font-mono text-xs text-slate-500'>{t.date}</td>
+                      <td className="px-5 py-4 font-sans text-sm text-soft">{t.date}</td>
                       <td className='px-5 py-4'>
                         <Badge variant={t.status === "Success" ? "green" : "red"}>{t.status}</Badge>
                       </td>

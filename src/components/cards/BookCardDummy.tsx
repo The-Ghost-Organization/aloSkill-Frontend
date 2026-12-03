@@ -58,7 +58,7 @@ export function BookCardDummy({ book, isInWishlist, onToggleWishlist, onAddToCar
           >
             <Heart
               className={`w-5 h-5 transition-all duration-300 ${
-                isInWishlist ? "text-red-500 fill-red-500" : "text-gray-400 hover:text-red-400"
+                isInWishlist ? "text-red-500 fill-red-500" : "text-muted hover:text-red-400"
               }`}
             />
           </button>
@@ -68,16 +68,16 @@ export function BookCardDummy({ book, isInWishlist, onToggleWishlist, onAddToCar
         <div className='space-y-3'>
           <div className='h-[96px] sm:h-[104px] md:h-[110px] flex flex-col justify-between'>
             <div className='flex justify-between items-start gap-2'>
-              <h3 className='text-lg font-bold text-gray-900 line-clamp-2 flex-1 group-hover:text-orange-600 transition-colors duration-300'>
+              <h3 className='text-lg font-bold text-navy line-clamp-2 flex-1 group-hover:text-orange-dark transition-colors duration-300'>
                 {book.title}
               </h3>
 
-              <span className='text-md font-bold text-orange-600 whitespace-nowrap'>
+              <span className='text-base font-bold text-orange-dark whitespace-nowrap'>
                 ৳{book.price.toFixed(2)}
               </span>
             </div>
 
-            <p className='text-gray-600 text-sm truncate'>{book.author}</p>
+            <p className='text-muted text-sm truncate'>{book.author}</p>
 
             {/* Rating */}
             <div className='flex items-center gap-2'>
@@ -88,21 +88,21 @@ export function BookCardDummy({ book, isInWishlist, onToggleWishlist, onAddToCar
                     <Star
                       key={i}
                       className={`w-4 h-4 ${
-                        isActive ? "text-yellow-400 fill-yellow-400" : "text-gray-300"
+                        isActive ? "text-yellow-400 fill-yellow-400" : "text-muted"
                       }`}
                     />
                   );
                 })}
               </div>
 
-              <span className='text-sm text-gray-600'>({book.reviews})</span>
+              <span className='text-sm text-muted'>({book.reviews})</span>
             </div>
           </div>
 
           {/* Add to Cart Button */}
           <button
             onClick={handleAddToCartClick}
-            className='w-full py-2 border-2 border-gray-300 text-gray-700 rounded-lg hover:border-orange-500 hover:text-orange-500 hover:bg-orange-50 transition-all duration-300 font-semibold'
+            className='w-full py-2 border-2 border-gray-300 text-navy rounded-lg hover:border-orange-500 hover:text-orange-dark hover:bg-orange-50 transition-all duration-300 font-semibold'
           >
             Add to cart
           </button>

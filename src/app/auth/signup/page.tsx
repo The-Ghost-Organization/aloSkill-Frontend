@@ -174,8 +174,8 @@
 //               <CheckCircle2 className='w-6 h-6 text-green-600' />
 //             </div>
 //             <div>
-//               <p className='font-semibold text-(--color-text-dark)'>Account Created!</p>
-//               <p className='text-sm text-gray-600'>Redirecting to dashboard...</p>
+//               <p className='font-semibold text-navy'>Account Created!</p>
+//               <p className='text-sm text-muted'>Redirecting to dashboard...</p>
 //             </div>
 //           </div>
 //         </div>
@@ -190,8 +190,8 @@
 //             <div className='w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg'>
 //               <User className='w-8 h-8 text-white' />
 //             </div>
-//             <h3 className='text-3xl font-bold text-(--color-text-dark) mb-2'>Create Account</h3>
-//             <p className='text-gray-600'>Join us today and start your journey</p>
+//             <h3 className='text-3xl font-bold text-navy mb-2'>Create Account</h3>
+//             <p className='text-muted'>Join us today and start your journey</p>
 //           </div>
 
 //           {/* API Error Alert */}
@@ -217,7 +217,7 @@
 //           >
 //             {/* Role Selection */}
 //             {/* <div>
-//               <label className='block text-sm font-semibold text-gray-700 mb-3'>I want to</label>
+//               <label className='block text-sm font-semibold text-navy mb-3'>I want to</label>
 //               <div className='grid grid-cols-2 gap-3'>
 //                 <label className='cursor-pointer'>
 //                   <input
@@ -251,12 +251,12 @@
 //               <div>
 //                 <label
 //                   htmlFor='firstName'
-//                   className='block text-sm font-semibold text-gray-700 mb-2'
+//                   className='block text-sm font-semibold text-navy mb-2'
 //                 >
 //                   First Name
 //                 </label>
 //                 <div className='relative'>
-//                   <User className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none' />
+//                   <User className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted pointer-events-none' />
 //                   <input
 //                     id='firstName'
 //                     type='text'
@@ -279,12 +279,12 @@
 //               <div>
 //                 <label
 //                   htmlFor='lastName'
-//                   className='block text-sm font-semibold text-gray-700 mb-2'
+//                   className='block text-sm font-semibold text-navy mb-2'
 //                 >
 //                   Last Name
 //                 </label>
 //                 <div className='relative'>
-//                   <User className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none' />
+//                   <User className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted pointer-events-none' />
 //                   <input
 //                     id='lastName'
 //                     type='text'
@@ -310,12 +310,12 @@
 //               <div>
 //                 <label
 //                   htmlFor='email'
-//                   className='block text-sm font-semibold text-gray-700 mb-2'
+//                   className='block text-sm font-semibold text-navy mb-2'
 //                 >
 //                   Email Address
 //                 </label>
 //                 <div className='relative'>
-//                   <Mail className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none' />
+//                   <Mail className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted pointer-events-none' />
 //                   <input
 //                     id='email'
 //                     type='email'
@@ -335,7 +335,7 @@
 //               <div>
 //                 <label
 //                   htmlFor='phoneNumber'
-//                   className='block text-sm font-semibold text-gray-700 mb-2'
+//                   className='block text-sm font-semibold text-navy mb-2'
 //                 >
 //                   Phone Number (Optional)
 //                 </label>
@@ -363,12 +363,12 @@
 //               <div>
 //                 <label
 //                   htmlFor='gender'
-//                   className='block text-sm font-semibold text-gray-700 mb-2'
+//                   className='block text-sm font-semibold text-navy mb-2'
 //                 >
 //                   Gender
 //                 </label>
 //                 <div className='relative'>
-//                   <User className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none' />
+//                   <User className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted pointer-events-none' />
 //                   <select
 //                     id='gender'
 //                     {...register("gender")}
@@ -393,12 +393,12 @@
 //               <div>
 //                 <label
 //                   htmlFor='password'
-//                   className='block text-sm font-semibold text-gray-700 mb-2'
+//                   className='block text-sm font-semibold text-navy mb-2'
 //                 >
 //                   Password
 //                 </label>
 //                 <div className='relative'>
-//                   <Lock className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none' />
+//                   <Lock className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted pointer-events-none' />
 //                   <input
 //                     id='password'
 //                     type={showPassword ? "text" : "password"}
@@ -413,7 +413,7 @@
 //                   <button
 //                     type='button'
 //                     onClick={() => setShowPassword(!showPassword)}
-//                     className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors'
+//                     className='absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-muted transition-colors'
 //                   >
 //                     {showPassword ? <EyeOff className='w-5 h-5' /> : <Eye className='w-5 h-5' />}
 //                   </button>
@@ -428,12 +428,12 @@
 //               <div>
 //                 <label
 //                   htmlFor='confirmPassword'
-//                   className='block text-sm font-semibold text-gray-700 mb-2'
+//                   className='block text-sm font-semibold text-navy mb-2'
 //                 >
 //                   Confirm Password
 //                 </label>
 //                 <div className='relative'>
-//                   <Lock className='absolute left-3 top-1/2 -translate--y-1/2 w-5 h-5 text-gray-400 pointer-events-none' />
+//                   <Lock className='absolute left-3 top-1/2 -translate--y-1/2 w-5 h-5 text-muted pointer-events-none' />
 //                   <input
 //                     id='confirmPassword'
 //                     type={showConfirmPassword ? "text" : "password"}
@@ -448,7 +448,7 @@
 //                   <button
 //                     type='button'
 //                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-//                     className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors'
+//                     className='absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-muted transition-colors'
 //                   >
 //                     {showConfirmPassword ? (
 //                       <EyeOff className='w-5 h-5' />
@@ -469,7 +469,7 @@
 //             <div>
 //               <label
 //                 htmlFor='bio'
-//                 className='block text-sm font-semibold text-gray-700 mb-2'
+//                 className='block text-sm font-semibold text-navy mb-2'
 //               >
 //                 Short Bio (Optional)
 //               </label>
@@ -499,7 +499,7 @@
 //               />
 //               <label
 //                 htmlFor='acceptTerms'
-//                 className='text-sm text-gray-700'
+//                 className='text-sm text-navy'
 //               >
 //                 I agree to the{" "}
 //                 <a
@@ -541,7 +541,7 @@
 //             </button>
 
 //             {/* Footer */}
-//             <p className='text-center text-sm text-gray-600 mt-5'>
+//             <p className='text-center text-sm text-muted mt-5'>
 //               Already have an account?{" "}
 //               <a
 //                 href='/auth/signin'
@@ -769,8 +769,8 @@ export default function SignupPage() {
               <CheckCircle2 className='w-7 h-7 text-white' />
             </div>
             <div className='flex-1'>
-              <p className='font-bold text-(--color-text-dark) text-lg'>Success!</p>
-              <p className='text-sm text-gray-600'>Account created successfully</p>
+              <p className='font-bold text-navy text-lg'>Success!</p>
+              <p className='text-sm text-muted'>Account created successfully</p>
             </div>
           </div>
         </div>
@@ -785,14 +785,14 @@ export default function SignupPage() {
               {/* <div className='inline-flex items-center justify-center w-15 h-15 bg-gradient-to-br from-orange-dark  to-orange rounded-xl shadow-2xl'>
                 <ShieldCheck className='w-10 h-10 text-white' />
               </div> */}
-              <h1 className='text-5xl font-bold text-(--color-text-dark) leading-tight'>
+              <h1 className='text-5xl font-bold text-navy leading-tight'>
                 Welcome to
                 <br />
                 <span className='bg-linear-to-r from-orange-dark  to-orange bg-clip-text text-transparent'>
                   Aloskill
                 </span>
               </h1>
-              <p className='text-md text-gray-600 leading-relaxed max-w-md'>
+              <p className='text-base text-muted leading-relaxed max-w-md'>
                 Join thousands of users who trust us with their learning journey. Create your
                 account in minutes.
               </p>
@@ -812,7 +812,7 @@ export default function SignupPage() {
                   <div className='w-10 h-10 bg-white rounded-xl shadow-md flex items-center justify-center text-xl'>
                     {feature.icon}
                   </div>
-                  <span className='text-gray-700 font-medium'>{feature.text}</span>
+                  <span className='text-navy font-medium'>{feature.text}</span>
                 </div>
               ))}
             </div>
@@ -832,10 +832,10 @@ export default function SignupPage() {
                   <div className='w-16 h-16 bg-linear-to-br from-orange-dark via-orange to-orange   rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-xl'>
                     <User className='w-8 h-8 text-white' />
                   </div>
-                  <h2 className='text-3xl font-bold text-(--color-text-dark) mb-2'>
+                  <h2 className='text-3xl font-bold text-navy mb-2'>
                     Create Account
                   </h2>
-                  <p className='text-gray-600'>Fill in your details to get started</p>
+                  <p className='text-muted'>Fill in your details to get started</p>
                 </div>
 
                 {/* API Error Alert */}
@@ -861,12 +861,12 @@ export default function SignupPage() {
                     <div>
                       <label
                         htmlFor='firstName'
-                        className='block text-sm font-semibold text-gray-700 mb-2'
+                        className='block text-sm font-semibold text-navy mb-2'
                       >
                         First Name
                       </label>
                       <div className='relative group'>
-                        <User className='absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-blue-500 transition-colors pointer-events-none' />
+                        <User className='absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-muted group-focus-within:text-blue-500 transition-colors pointer-events-none' />
                         <input
                           id='firstName'
                           type='text'
@@ -889,12 +889,12 @@ export default function SignupPage() {
                     <div>
                       <label
                         htmlFor='lastName'
-                        className='block text-sm font-semibold text-gray-700 mb-2'
+                        className='block text-sm font-semibold text-navy mb-2'
                       >
                         Last Name
                       </label>
                       <div className='relative group'>
-                        <User className='absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-blue-500 transition-colors pointer-events-none' />
+                        <User className='absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-muted group-focus-within:text-blue-500 transition-colors pointer-events-none' />
                         <input
                           id='lastName'
                           type='text'
@@ -920,12 +920,12 @@ export default function SignupPage() {
                     <div>
                       <label
                         htmlFor='email'
-                        className='block text-sm font-semibold text-gray-700 mb-2'
+                        className='block text-sm font-semibold text-navy mb-2'
                       >
                         Email Address
                       </label>
                       <div className='relative group'>
-                        <Mail className='absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-blue-500 transition-colors pointer-events-none' />
+                        <Mail className='absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-muted group-focus-within:text-blue-500 transition-colors pointer-events-none' />
                         <input
                           id='email'
                           type='email'
@@ -948,9 +948,9 @@ export default function SignupPage() {
                     <div>
                       <label
                         htmlFor='phoneNumber'
-                        className='block text-sm font-semibold text-gray-700 mb-2'
+                        className='block text-sm font-semibold text-navy mb-2'
                       >
-                        Phone <span className='text-gray-400 text-xs'>(Optional)</span>
+                        Phone <span className='text-muted text-xs'>(Optional)</span>
                       </label>
                       <input
                         id='phoneNumber'
@@ -976,12 +976,12 @@ export default function SignupPage() {
                     <div>
                       <label
                         htmlFor='password'
-                        className='block text-sm font-semibold text-gray-700 mb-2'
+                        className='block text-sm font-semibold text-navy mb-2'
                       >
                         Password
                       </label>
                       <div className='relative group'>
-                        <Lock className='absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-blue-500 transition-colors pointer-events-none' />
+                        <Lock className='absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-muted group-focus-within:text-blue-500 transition-colors pointer-events-none' />
                         <input
                           id='password'
                           type={showPassword ? "text" : "password"}
@@ -996,7 +996,7 @@ export default function SignupPage() {
                         <button
                           type='button'
                           onClick={() => setShowPassword(!showPassword)}
-                          className='absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-blue-600 transition-colors p-1'
+                          className='absolute right-3.5 top-1/2 -translate-y-1/2 text-muted hover:text-blue-600 transition-colors p-1'
                         >
                           {showPassword ? (
                             <EyeOff className='w-5 h-5' />
@@ -1015,12 +1015,12 @@ export default function SignupPage() {
                     <div>
                       <label
                         htmlFor='confirmPassword'
-                        className='block text-sm font-semibold text-gray-700 mb-2'
+                        className='block text-sm font-semibold text-navy mb-2'
                       >
                         Confirm Password
                       </label>
                       <div className='relative group'>
-                        <Lock className='absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-blue-500 transition-colors pointer-events-none' />
+                        <Lock className='absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-muted group-focus-within:text-blue-500 transition-colors pointer-events-none' />
                         <input
                           id='confirmPassword'
                           type={showConfirmPassword ? "text" : "password"}
@@ -1035,7 +1035,7 @@ export default function SignupPage() {
                         <button
                           type='button'
                           onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                          className='absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-blue-600 transition-colors p-1'
+                          className='absolute right-3.5 top-1/2 -translate-y-1/2 text-muted hover:text-blue-600 transition-colors p-1'
                         >
                           {showConfirmPassword ? (
                             <EyeOff className='w-5 h-5' />
@@ -1056,12 +1056,12 @@ export default function SignupPage() {
                   <div>
                     <label
                       htmlFor='gender'
-                      className='block text-sm font-semibold text-gray-700 mb-2'
+                      className='block text-sm font-semibold text-navy mb-2'
                     >
                       Gender
                     </label>
                     <div className='relative group'>
-                      <User className='absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-blue-500 transition-colors pointer-events-none z-10' />
+                      <User className='absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-muted group-focus-within:text-blue-500 transition-colors pointer-events-none z-10' />
                       <select
                         id='gender'
                         {...register("gender")}
@@ -1076,7 +1076,7 @@ export default function SignupPage() {
                       </select>
                       <div className='absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none'>
                         <svg
-                          className='w-5 h-5 text-gray-400'
+                          className='w-5 h-5 text-muted'
                           fill='none'
                           stroke='currentColor'
                           viewBox='0 0 24 24'
@@ -1101,9 +1101,9 @@ export default function SignupPage() {
                   <div>
                     <label
                       htmlFor='bio'
-                      className='block text-sm font-semibold text-gray-700 mb-2'
+                      className='block text-sm font-semibold text-navy mb-2'
                     >
-                      Bio <span className='text-gray-400 text-xs'>(Optional)</span>
+                      Bio <span className='text-muted text-xs'>(Optional)</span>
                     </label>
                     <textarea
                       id='bio'
@@ -1133,19 +1133,19 @@ export default function SignupPage() {
                     />
                     <label
                       htmlFor='acceptTerms'
-                      className='text-sm text-gray-700 leading-relaxed cursor-pointer'
+                      className='text-sm text-navy leading-relaxed cursor-pointer'
                     >
                       I agree to the{" "}
                       <a
                         href='/terms'
-                        className='text-blue-600 font-semibold hover:text-blue-700 hover:underline'
+                        className='text-orange-dark font-semibold hover:text-orange-dark hover:underline'
                       >
                         Terms of Service
                       </a>{" "}
                       and{" "}
                       <a
                         href='/privacy'
-                        className='text-blue-600 font-semibold hover:text-blue-700 hover:underline'
+                        className='text-orange-dark font-semibold hover:text-orange-dark hover:underline'
                       >
                         Privacy Policy
                       </a>
@@ -1175,11 +1175,11 @@ export default function SignupPage() {
                   </button>
 
                   {/* Footer */}
-                  <p className='text-center text-sm text-gray-600 pt-4'>
+                  <p className='text-center text-sm text-muted pt-4'>
                     Already have an account?{" "}
                     <a
                       href='/auth/signin'
-                      className='text-blue-600 font-bold hover:text-blue-700 hover:underline transition-colors'
+                      className='text-orange-dark font-bold hover:text-orange-dark hover:underline transition-colors'
                     >
                       Sign in
                     </a>

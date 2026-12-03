@@ -76,7 +76,7 @@ const categoriesData = [
     title: "Leadership & Management",
     subtitle: "High Education Level",
     bgColor: "bg-green-50",
-    iconColor: "text-orange-500",
+    iconColor: "text-orange-dark",
     courses: 75,
   },
   {
@@ -139,20 +139,20 @@ export function CategoriesSectionAnimated() {
                 <div className='space-y-1 mb-3'>
                   <h4
                     className={`
-                    text-lg text-gray-900 font-bold transition-colors hover:text-orange-600
+                    text-lg text-navy font-bold transition-colors hover:text-orange-dark
 
                   `}
-                    // ${isHovered ? "text-orange-600" : "text-gray-900"}
+                    // ${isHovered ? "text-orange-dark" : "text-navy"}
                   >
                     {category.title}
                   </h4>
-                  <p className='text-sm text-gray-500 font-medium'>{category.subtitle}</p>
+                  <p className='text-sm text-muted font-medium'>{category.subtitle}</p>
                 </div>
 
                 {/* Course Count (Shows on Hover) */}
                 <div
                   className={`
-                    hidden md:flex items-center gap-2 text-sm font-semibold text-gray-700 opacity-0 translate-y-2
+                    hidden md:flex items-center gap-2 text-sm font-semibold text-navy opacity-0 translate-y-2
                     transition-all duration-300 hover:opacity-100 hover:translate-y-0
 
                   `}
@@ -171,7 +171,7 @@ export function CategoriesSectionAnimated() {
                   // ${isHovered ? "opacity-100 scale-100" : "opacity-0 scale-50"}
                 >
                   <div className='w-8 h-8 bg-white/50 rounded-full flex items-center justify-center'>
-                    <ArrowRight className='w-4 h-4 text-gray-600' />
+                    <ArrowRight className='w-4 h-4 text-muted' />
                   </div>
                 </div>
               </div>

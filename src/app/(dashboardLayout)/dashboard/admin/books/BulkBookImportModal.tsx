@@ -191,7 +191,7 @@ export default function BulkBookImportModal() {
       <button
         type='button'
         onClick={() => setIsOpen(true)}
-        className="inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded border border-slate-700 bg-slate-900 text-slate-200 font-['Outfit'] font-semibold text-[13px] hover:bg-slate-800 hover:border-slate-600 transition-all cursor-pointer"
+        className="inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded border border-slate-700 bg-slate-900 text-text font-sans font-semibold text-sm hover:bg-slate-800 hover:border-slate-600 transition-all cursor-pointer"
       >
         <FileSpreadsheet size={14} />
         Import Excel
@@ -208,16 +208,16 @@ export default function BulkBookImportModal() {
           <section className='relative z-10 flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded border border-slate-700 bg-[#070F1D] shadow-2xl'>
             <header className='flex items-start justify-between border-b border-slate-800 px-6 py-5'>
               <div>
-                <h2 className="font-['Syne'] text-xl font-bold text-white">
+                <h2 className="font-sans text-xl font-bold text-white">
                   Import Books From Excel
                 </h2>
-                <p className='mt-1 text-sm text-slate-400'>Upload up to 500 books in one file.</p>
+                <p className='mt-1 text-sm text-soft'>Upload up to 500 books in one file.</p>
               </div>
               <button
                 type='button'
                 onClick={close}
                 disabled={isImporting}
-                className='rounded p-2 text-slate-400 hover:bg-slate-800 hover:text-white disabled:opacity-50'
+                className='rounded p-2 text-soft hover:bg-slate-800 hover:text-white disabled:opacity-50'
               >
                 <X size={18} />
               </button>
@@ -227,7 +227,7 @@ export default function BulkBookImportModal() {
               <div className='mb-4 flex items-center justify-between rounded border border-amber-500/20 bg-amber-500/5 p-4'>
                 <div>
                   <p className='text-sm font-semibold text-amber-300'>Use the Aloskill template</p>
-                  <p className='mt-0.5 text-xs text-slate-400'>
+                  <p className='mt-0.5 text-xs text-soft'>
                     Keep its header names and place books on the first worksheet.
                   </p>
                 </div>
@@ -250,12 +250,12 @@ export default function BulkBookImportModal() {
                 />
                 <Upload
                   size={24}
-                  className='mb-3 text-slate-500'
+                  className='mb-3 text-soft'
                 />
-                <span className='text-sm font-semibold text-slate-200'>
+                <span className='text-sm font-semibold text-text'>
                   {file ? file.name : "Choose an Excel file"}
                 </span>
-                <span className='mt-1 text-xs text-slate-500'>
+                <span className='mt-1 text-xs text-soft'>
                   {file ? `${(file.size / 1024).toFixed(1)} KB` : ".xlsx or .xls · maximum 5 MB"}
                 </span>
               </label>
@@ -270,12 +270,12 @@ export default function BulkBookImportModal() {
                 />
                 <Upload
                   size={20}
-                  className='mb-2 text-slate-500'
+                  className='mb-2 text-soft'
                 />
-                <span className='text-sm font-semibold text-slate-200'>
+                <span className='text-sm font-semibold text-text'>
                   Choose cover images and PDF files
                 </span>
-                <span className='mt-1 text-xs text-slate-500'>
+                <span className='mt-1 text-xs text-soft'>
                   {mediaFiles.length
                     ? `${mediaFiles.length} media file(s) selected`
                     : "Use coverImageFile, previewPdfFile, and ebookPdfFile in Excel"}
@@ -321,12 +321,12 @@ export default function BulkBookImportModal() {
                   )}
                   {failures.length > 0 && (
                     <div className='mt-4 overflow-hidden rounded border border-slate-800'>
-                      <div className='border-b border-slate-800 bg-slate-900 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400'>
+                      <div className='border-b border-slate-800 bg-slate-900 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-soft'>
                         Rows requiring attention
                       </div>
                       <div className='max-h-56 overflow-auto'>
                         <table className='w-full text-left text-xs'>
-                          <thead className='sticky top-0 bg-[#0B1424] text-slate-500'>
+                          <thead className='sticky top-0 bg-[#0B1424] text-soft'>
                             <tr>
                               <th className='px-4 py-2'>Row</th>
                               <th className='px-4 py-2'>Field</th>
@@ -337,8 +337,8 @@ export default function BulkBookImportModal() {
                             {failures.flatMap(row =>
                               (row.errors ?? []).map((item, index) => (
                                 <tr key={`${row.row}-${item.field}-${index}`}>
-                                  <td className='px-4 py-2 font-mono text-slate-200'>{row.row}</td>
-                                  <td className='px-4 py-2 text-slate-400'>{item.field}</td>
+                                  <td className='px-4 py-2 font-sans text-text'>{row.row}</td>
+                                  <td className='px-4 py-2 text-soft'>{item.field}</td>
                                   <td className='px-4 py-2 text-red-400'>{item.message}</td>
                                 </tr>
                               ))
@@ -357,7 +357,7 @@ export default function BulkBookImportModal() {
                 type='button'
                 onClick={close}
                 disabled={isImporting}
-                className='rounded border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-300 hover:bg-slate-800 disabled:opacity-50'
+                className='rounded border border-slate-700 px-4 py-2 text-sm font-semibold text-text hover:bg-slate-800 disabled:opacity-50'
               >
                 Close
               </button>
@@ -401,8 +401,8 @@ function ResultCard({
 }) {
   return (
     <div className='rounded border border-slate-800 bg-slate-900 p-3 text-center'>
-      <strong className={`block font-mono text-xl ${className}`}>{value}</strong>
-      <span className='text-[10px] uppercase tracking-widest text-slate-500'>{label}</span>
+      <strong className={`block font-sans text-xl ${className}`}>{value}</strong>
+      <span className='text-xs uppercase tracking-widest text-soft'>{label}</span>
     </div>
   );
 }

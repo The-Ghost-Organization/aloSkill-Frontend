@@ -21,9 +21,9 @@ export function BookRow({ book }: { book: BookItem }) {
           id={book.id}
         />
         <div className='min-w-0'>
-          <h3 className='truncate font-semibold text-gray-900'>{book.title}</h3>
-          <p className='truncate text-sm text-gray-500'>{book.author}</p>
-          <div className='mt-2 flex flex-wrap items-center gap-2 text-xs text-gray-500'>
+          <h3 className='truncate font-semibold text-navy'>{book.title}</h3>
+          <p className='truncate text-sm text-muted'>{book.author}</p>
+          <div className='mt-2 flex flex-wrap items-center gap-2 text-xs text-muted'>
             <span className='rounded-full bg-gray-100 px-2 py-1'>
               {book.type === "ebook" ? book.format : "Physical book"}
             </span>
@@ -45,7 +45,7 @@ export function BookRow({ book }: { book: BookItem }) {
               <BookOpen className='h-4 w-4' /> Read
             </a>
           ) : (
-            <span className='inline-flex items-center gap-2 rounded-lg bg-gray-100 px-4 py-2.5 text-sm text-gray-400'>
+            <span className='inline-flex items-center gap-2 rounded-lg bg-gray-100 px-4 py-2.5 text-sm text-muted'>
               <BookOpen className='h-4 w-4' /> Reader unavailable
             </span>
           )}
@@ -53,7 +53,7 @@ export function BookRow({ book }: { book: BookItem }) {
             <a
               href={book.downloadUrl}
               download
-              className='inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-orange-200 px-4 py-2.5 text-sm font-semibold text-orange-600 hover:bg-orange-50'
+              className='inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-orange-200 px-4 py-2.5 text-sm font-semibold text-orange-dark hover:bg-orange-50'
             >
               <Download className='h-4 w-4' /> Download
             </a>
@@ -64,7 +64,7 @@ export function BookRow({ book }: { book: BookItem }) {
           <BookStatusBadge status={book.status} />
           <Link
             href={`/dashboard/student/orders/${encodeURIComponent(book.orderId)}`}
-            className='inline-flex items-center gap-2 rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-orange-300 hover:text-orange-600'
+            className='inline-flex items-center gap-2 rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-navy hover:border-orange-300 hover:text-orange-dark'
           >
             <Truck className='h-4 w-4' /> Track order <ExternalLink className='h-3.5 w-3.5' />
           </Link>

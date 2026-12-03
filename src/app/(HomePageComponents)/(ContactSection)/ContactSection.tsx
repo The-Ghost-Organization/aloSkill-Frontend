@@ -100,13 +100,13 @@ export default function ContactSection() {
             <div className='flex items-center gap-3 mb-8'>
               <div
                 className='w-10 h-10 rounded-lg flex items-center justify-center shadow-lg'
-                style={{ backgroundColor: "#da7c36" }}
+                style={{ backgroundColor: "var(--color-orange)" }}
               >
                 <MessageCircle className='w-4 h-4 text-white' />
               </div>
               <div>
                 <h3 className='text-xl font-bold'>Drop us a message</h3>
-                <p className='text-sm md:text-md text-gray-500'>
+                <p className='text-sm md:text-base text-muted'>
                   We will get back to you within 24 hours
                 </p>
               </div>
@@ -142,7 +142,7 @@ export default function ContactSection() {
                 <div className='group'>
                   <label
                     htmlFor='firstName'
-                    className='block text-sm font-semibold text-gray-700 mb-2'
+                    className='block text-sm font-semibold text-navy mb-2'
                   >
                     First Name <span className='text-red-500'>*</span>
                   </label>
@@ -169,7 +169,7 @@ export default function ContactSection() {
                 <div className='group'>
                   <label
                     htmlFor='lastName'
-                    className='block text-sm font-semibold text-gray-700 mb-2'
+                    className='block text-sm font-semibold text-navy mb-2'
                   >
                     Last Name <span className='text-red-500'>*</span>
                   </label>
@@ -198,7 +198,7 @@ export default function ContactSection() {
               <div>
                 <label
                   htmlFor='email'
-                  className='block text-sm font-semibold text-gray-700 mb-2'
+                  className='block text-sm font-semibold text-navy mb-2'
                 >
                   Email Address <span className='text-red-500'>*</span>
                 </label>
@@ -226,7 +226,7 @@ export default function ContactSection() {
               <div>
                 <label
                   htmlFor='subject'
-                  className='block text-sm font-semibold text-gray-700 mb-2'
+                  className='block text-sm font-semibold text-navy mb-2'
                 >
                   Subject <span className='text-red-500'>*</span>
                 </label>
@@ -254,7 +254,7 @@ export default function ContactSection() {
               <div>
                 <label
                   htmlFor='message'
-                  className='block text-sm font-semibold text-gray-700 mb-2'
+                  className='block text-sm font-semibold text-navy mb-2'
                 >
                   Message <span className='text-red-500'>*</span>
                 </label>
@@ -320,11 +320,11 @@ export default function ContactSection() {
             {/* Phone Card */}
             <div
               className='relative rounded-lg p-8 shadow-2xl overflow-hidden group hover:shadow-3xl transition-all duration-300 transform hover:-translate-y-2'
-              style={{ backgroundColor: "#da7c36" }}
+              style={{ backgroundColor: "var(--color-orange)" }}
             >
               <div
                 className='absolute -top-10 -right-10 w-32 h-32 rounded-full opacity-20'
-                style={{ backgroundColor: "#fc9759" }}
+                style={{ backgroundColor: "var(--color-orange-light)" }}
               />
 
               <div className='relative w-16 h-16 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300'>
@@ -335,7 +335,7 @@ export default function ContactSection() {
               <p className='text-white/90 text-sm mb-6 leading-relaxed'>
                 Schedule a call with our experts to discuss your specific needs.
               </p>
-              <button className='px-6 py-2 bg-white text-orange-600 rounded-lg hover:bg-gray-50 transition-all duration-300 font-bold text-sm shadow-lg hover:shadow-xl'>
+              <button className='px-6 py-2 bg-white text-orange-dark rounded-lg hover:bg-gray-50 transition-all duration-300 font-bold text-sm shadow-lg hover:shadow-xl'>
                 Book Now
               </button>
             </div>
@@ -349,7 +349,7 @@ export default function ContactSection() {
             >
               <div
                 className='absolute -bottom-10 -left-10 w-32 h-32 rounded-full opacity-20'
-                style={{ backgroundColor: "#d15100" }}
+                style={{ backgroundColor: "var(--color-orange-dark)" }}
               />
 
               <div className='relative w-16 h-16 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300'>
@@ -360,7 +360,7 @@ export default function ContactSection() {
               <p className='text-white/90 text-sm mb-6 leading-relaxed'>
                 Prefer email? Drop us a line and we will respond promptly.
               </p>
-              <button className='px-6 py-2 bg-white text-orange-600 rounded-lg hover:bg-gray-50 transition-all duration-300 font-bold text-sm shadow-lg hover:shadow-xl'>
+              <button className='px-6 py-2 bg-white text-orange-dark rounded-lg hover:bg-gray-50 transition-all duration-300 font-bold text-sm shadow-lg hover:shadow-xl'>
                 Send Email
               </button>
             </div>
@@ -370,15 +370,15 @@ export default function ContactSection() {
               <div className='flex items-start gap-4'>
                 <div
                   className='w-10 h-10 rounded-xl flex items-center justify-center shrink-0'
-                  style={{ backgroundColor: "#da7c36" }}
+                  style={{ backgroundColor: "var(--color-orange)" }}
                 >
                   <Sparkles className='w-5 h-5 text-white' />
                 </div>
                 <div>
-                  <h4 className='font-bold text-gray-900 mb-1'>Quick Response</h4>
-                  <p className='text-sm text-gray-600'>
+                  <h4 className='font-bold text-navy mb-1'>Quick Response</h4>
+                  <p className='text-sm text-muted'>
                     Average response time:{" "}
-                    <span className='font-semibold text-orange-600'>2 hours</span>
+                    <span className='font-semibold text-orange-dark'>2 hours</span>
                   </p>
                 </div>
               </div>

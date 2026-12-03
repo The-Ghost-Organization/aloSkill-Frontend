@@ -1000,13 +1000,13 @@ export default function CourseCurriculum({
                 <div className='w-[90%] flex items-center gap-3 overflow-hidden'>
                   <Menu
                     size={16}
-                    className='text-gray-500'
+                    className='text-muted'
                   />
-                  <span className='text-sm font-medium text-gray-800 whitespace-nowrap'>
+                  <span className='text-sm font-medium text-navy whitespace-nowrap'>
                     Module 0{moduleIndex + 1} :
                   </span>
                   <span
-                    className={`${module.title.length > 5 ? "text-gray-800" : "text-red-500"} text-sm whitespace-break-spaces`}
+                    className={`${module.title.length > 5 ? "text-navy" : "text-red-500"} text-sm whitespace-break-spaces`}
                   >
                     {module.title}
                   </span>
@@ -1019,7 +1019,7 @@ export default function CourseCurriculum({
                   >
                     <Plus
                       size={18}
-                      className='text-gray-600'
+                      className='text-muted'
                     />
                   </button>
                   <button
@@ -1029,7 +1029,7 @@ export default function CourseCurriculum({
                   >
                     <Pencil
                       size={18}
-                      className='text-gray-600'
+                      className='text-muted'
                     />
                   </button>
                   <button
@@ -1039,7 +1039,7 @@ export default function CourseCurriculum({
                   >
                     <Trash2
                       size={18}
-                      className='text-gray-600'
+                      className='text-muted'
                     />
                   </button>
                 </div>
@@ -1053,10 +1053,10 @@ export default function CourseCurriculum({
                       <div className='flex items-center gap-3 overflow-hidden'>
                         <Menu
                           size={16}
-                          className='text-gray-500'
+                          className='text-muted'
                         />
                         <span
-                          className={`${lesson.title.length > 5 ? "text-gray-800" : "text-red-500"} text-sm whitespace-break-spaces`}
+                          className={`${lesson.title.length > 5 ? "text-navy" : "text-red-500"} text-sm whitespace-break-spaces`}
                         >
                           {lesson.title}
                         </span>
@@ -1067,7 +1067,7 @@ export default function CourseCurriculum({
                           onClick={() =>
                             toggleLectureAndType(module.position, lesson.position, "expanded")
                           }
-                          className='flex items-center gap-2 px-2 py-1.5 bg-orange-50 text-orange-500 rounded text-sm hover:bg-orange-100 transition-colors'
+                          className='flex items-center gap-2 px-2 py-1.5 bg-orange-50 text-orange-dark rounded text-sm hover:bg-orange-100 transition-colors'
                         >
                           Contents
                           {lesson.expanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -1085,7 +1085,7 @@ export default function CourseCurriculum({
                         >
                           <Pencil
                             size={16}
-                            className='text-gray-500'
+                            className='text-muted'
                           />
                         </button>
                         <button
@@ -1095,7 +1095,7 @@ export default function CourseCurriculum({
                         >
                           <Trash2
                             size={16}
-                            className='text-gray-500'
+                            className='text-muted'
                           />
                         </button>
                       </div>
@@ -1254,7 +1254,7 @@ export default function CourseCurriculum({
                         {/* Contents Type Selection */}
                         {lesson.lessonTypeSelection && (
                           <div>
-                            <span className='text-sm text-gray-600 mb-1'>
+                            <span className='text-sm text-muted mb-1'>
                               Select a content type :
                             </span>
                             <div className='flex items-center justify-center gap-10 border border-dashed border-gray-200 p-2'>
@@ -1272,7 +1272,7 @@ export default function CourseCurriculum({
                                     "VIDEO"
                                   );
                                 }}
-                                className='px-3 py-1.5 border border-gray-100 text-gray-800 rounded text-sm hover:bg-gray-100 transition-colors duration-500 cursor-pointer'
+                                className='px-3 py-1.5 border border-gray-100 text-navy rounded text-sm hover:bg-gray-100 transition-colors duration-500 cursor-pointer'
                               >
                                 Video
                               </button>
@@ -1290,7 +1290,7 @@ export default function CourseCurriculum({
                                     "ARTICLE"
                                   );
                                 }}
-                                className='px-3 py-1.5 border border-gray-100 text-gray-800 rounded text-sm hover:bg-gray-100 transition-colors duration-500 cursor-pointer'
+                                className='px-3 py-1.5 border border-gray-100 text-navy rounded text-sm hover:bg-gray-100 transition-colors duration-500 cursor-pointer'
                               >
                                 Article
                               </button>
@@ -1308,7 +1308,7 @@ export default function CourseCurriculum({
                                     "QUIZ"
                                   );
                                 }}
-                                className='px-3 py-1.5 border border-gray-100 text-gray-800 rounded text-sm hover:bg-gray-100 transition-colors duration-500 cursor-pointer'
+                                className='px-3 py-1.5 border border-gray-100 text-navy rounded text-sm hover:bg-gray-100 transition-colors duration-500 cursor-pointer'
                               >
                                 Quiz
                               </button>
@@ -1464,7 +1464,7 @@ export default function CourseCurriculum({
                             )}
                             {/* Notes for Lesson */}
                             <div>
-                              <span className='text-sm text-gray-600 mb-1'>Lecture Note:</span>
+                              <span className='text-sm text-muted mb-1'>Lecture Note:</span>
                               <textarea
                                 {...register(
                                   `section_${module.position}_lecture_${lesson.position}_notes`,
@@ -1517,7 +1517,7 @@ export default function CourseCurriculum({
                             </div>
                             {/* Description for Lesson */}
                             <div>
-                              <span className='text-sm text-gray-600 mb-1'>
+                              <span className='text-sm text-muted mb-1'>
                                 Lecture Description:
                               </span>
                               <textarea
@@ -1619,7 +1619,7 @@ export default function CourseCurriculum({
                               </>
                             )}
                             <div className='mt-2'>
-                              <span className='text-sm text-gray-600 mb-1'>Article Content:</span>
+                              <span className='text-sm text-muted mb-1'>Article Content:</span>
                               <textarea
                                 onChange={e =>
                                   handleTextValueChange(
@@ -1642,7 +1642,7 @@ export default function CourseCurriculum({
                             <div>
                               {/* Quiz Title */}
                               <div>
-                                <span className='text-sm text-gray-600 mb-1'>Quiz Title :</span>
+                                <span className='text-sm text-muted mb-1'>Quiz Title :</span>
                                 <input
                                   type='text'
                                   {...register(
@@ -1696,7 +1696,7 @@ export default function CourseCurriculum({
 
                               {/* Quiz Description */}
                               <div>
-                                <span className='text-sm text-gray-600 mb-1'>
+                                <span className='text-sm text-muted mb-1'>
                                   Quiz Description :
                                 </span>
                                 <textarea
@@ -1748,7 +1748,7 @@ export default function CourseCurriculum({
                               <div className='flex items-baseline gap-3'>
                                 {/* Quiz Duration */}
                                 <div className='w-full'>
-                                  <span className='text-sm text-gray-600 mb-1'>
+                                  <span className='text-sm text-muted mb-1'>
                                     Quiz Duration (in minutes) :
                                   </span>
                                   <input
@@ -1795,7 +1795,7 @@ export default function CourseCurriculum({
 
                                 {/* Quiz passing score */}
                                 <div className='w-full'>
-                                  <span className='text-sm text-gray-600 mb-1'>
+                                  <span className='text-sm text-muted mb-1'>
                                     Quiz Passing Score (% ) :
                                   </span>
                                   <input
@@ -1851,7 +1851,7 @@ export default function CourseCurriculum({
                                   className='bg-white p-3 group'
                                 >
                                   <div className='flex items-center justify-between mb-2'>
-                                    <span className='text-sm text-gray-600'>
+                                    <span className='text-sm text-muted'>
                                       {`Question ${index + 1} : ${question.type}`}
                                     </span>
                                     <Trash
@@ -1868,7 +1868,7 @@ export default function CourseCurriculum({
                                   <div className='grid grid-cols-4 gap-2'>
                                     {/* Quiz Points */}
                                     <div className=''>
-                                      <span className='text-sm text-gray-600 mb-1'>
+                                      <span className='text-sm text-muted mb-1'>
                                         Points of this Qustion :
                                       </span>
                                       <input
@@ -2235,7 +2235,7 @@ export default function CourseCurriculum({
                               ))}
                             {/* Add Quiz */}
                             <div>
-                              <span className='text-sm text-gray-600 mb-1'>Add a Quiz :</span>
+                              <span className='text-sm text-muted mb-1'>Add a Quiz :</span>
                               <div className='flex items-center justify-center gap-10 border border-dashed border-gray-200 p-2'>
                                 <button
                                   type='button'
@@ -2246,7 +2246,7 @@ export default function CourseCurriculum({
                                       "ADD_QUIZ"
                                     );
                                   }}
-                                  className='flex items-center gap-2 px-3 py-1.5 border border-gray-100 text-gray-800 rounded! text-sm hover:bg-gray-100 transition-colors duration-500 cursor-pointer'
+                                  className='flex items-center gap-2 px-3 py-1.5 border border-gray-100 text-navy rounded! text-sm hover:bg-gray-100 transition-colors duration-500 cursor-pointer'
                                 >
                                   <Plus className='w-4 h-4' />
                                   Add Quiz Question
@@ -2257,7 +2257,7 @@ export default function CourseCurriculum({
                             {showAddQuestions && (
                               <>
                                 <div>
-                                  <span className='text-sm text-gray-600 mb-1'>
+                                  <span className='text-sm text-muted mb-1'>
                                     Select Question type :
                                   </span>
                                   <div className='flex items-center justify-center gap-10 border border-dashed border-gray-200 p-2'>
@@ -2274,7 +2274,7 @@ export default function CourseCurriculum({
                                           "MULTIPLE_CHOICE"
                                         );
                                       }}
-                                      className='px-3 py-1.5 border border-gray-100 text-gray-800 rounded text-sm hover:bg-gray-100 transition-colors duration-500 cursor-pointer'
+                                      className='px-3 py-1.5 border border-gray-100 text-navy rounded text-sm hover:bg-gray-100 transition-colors duration-500 cursor-pointer'
                                     >
                                       MULTIPLE_CHOICE
                                     </button>
@@ -2291,7 +2291,7 @@ export default function CourseCurriculum({
                                           "SINGLE_CHOICE"
                                         );
                                       }}
-                                      className='px-3 py-1.5 border border-gray-100 text-gray-800 rounded text-sm hover:bg-gray-100 transition-colors duration-500 cursor-pointer'
+                                      className='px-3 py-1.5 border border-gray-100 text-navy rounded text-sm hover:bg-gray-100 transition-colors duration-500 cursor-pointer'
                                     >
                                       SINGLE_CHOICE
                                     </button>
@@ -2308,7 +2308,7 @@ export default function CourseCurriculum({
                                           "TRUE_FALSE"
                                         );
                                       }}
-                                      className='px-3 py-1.5 border border-gray-100 text-gray-800 rounded text-sm hover:bg-gray-100 transition-colors duration-500 cursor-pointer'
+                                      className='px-3 py-1.5 border border-gray-100 text-navy rounded text-sm hover:bg-gray-100 transition-colors duration-500 cursor-pointer'
                                     >
                                       TRUE_FALSE
                                     </button>
@@ -2330,7 +2330,7 @@ export default function CourseCurriculum({
         <button
           type='button'
           onClick={addSection}
-          className='w-full py-2 bg-orange-50 text-orange-500 rounded font-medium hover:bg-orange-100 transition-colors mt-4 cursor-pointer'
+          className='w-full py-2 bg-orange-50 text-orange-dark rounded font-medium hover:bg-orange-100 transition-colors mt-4 cursor-pointer'
         >
           Add Sections
         </button>

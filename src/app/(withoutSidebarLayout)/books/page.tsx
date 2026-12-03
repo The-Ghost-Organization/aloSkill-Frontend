@@ -18,10 +18,10 @@ export default async function BooksPage() {
           <p className='text-xs font-bold uppercase tracking-[0.22em] text-amber-500 mb-2'>
             Our Collection
           </p>
-          <h1 className='text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 leading-none'>
+          <h1 className='text-3xl sm:text-4xl lg:text-5xl font-black text-navy leading-none'>
             All Books
           </h1>
-          <p className='text-gray-400 mt-2 text-sm'>
+          <p className='text-muted mt-2 text-sm'>
             {books?.length} titles curated for the discerning reader
           </p>
         </div>

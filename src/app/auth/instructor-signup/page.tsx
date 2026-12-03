@@ -134,13 +134,13 @@ const InstructorRegistrationForm = () => {
             <div className='flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500 shadow shadow-orange-200'>
               <span className='text-sm font-extrabold italic text-white'>A</span>
             </div>
-            <span className='text-base font-extrabold text-gray-900'>
-              আলো <span className='text-orange-500'>স্কিল</span>
+            <span className='text-base font-extrabold text-navy'>
+              আলো <span className='text-orange-dark'>স্কিল</span>
             </span>
           </button> */}
 
           {/* Center label */}
-          <span className='hidden text-sm font-medium text-gray-400 sm:block'>
+          <span className='hidden text-sm font-medium text-muted sm:block'>
             Instructor Application
           </span>
 
@@ -148,7 +148,7 @@ const InstructorRegistrationForm = () => {
           <button
             type='button'
             onClick={() => router.push("/")}
-            className='group flex items-center gap-1.5 rounded-lg border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-semibold text-orange-600 transition-all hover:border-orange-300 hover:bg-orange-100'
+            className="group flex items-center gap-1.5 rounded-lg border border-orange-200 bg-orange-50 px-3 py-1.5 text-sm font-semibold text-orange-dark transition-all hover:border-orange-300 hover:bg-orange-100"
           >
             <Home className='h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5' />
             Return Home
@@ -161,14 +161,14 @@ const InstructorRegistrationForm = () => {
         <div className='mb-8 text-center'>
           <div className='mb-3 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1'>
             <div className='h-1.5 w-1.5 rounded-full bg-orange-500' />
-            <span className='text-xs font-semibold text-orange-600'>
+            <span className='text-xs font-semibold text-orange-dark'>
               Join Our Instructor Community
             </span>
           </div>
-          <h1 className='mb-2 text-[26px] font-extrabold tracking-tight text-gray-900'>
-            Become an <span className='text-orange-500'>Instructor</span>
+          <h1 className='mb-2 text-3xl font-extrabold tracking-tight text-navy'>
+            Become an <span className='text-orange-dark'>Instructor</span>
           </h1>
-          <p className='text-sm text-gray-500'>
+          <p className='text-sm text-muted'>
             Share your expertise and empower thousands of learners across Bangladesh
           </p>
         </div>
@@ -188,7 +188,7 @@ const InstructorRegistrationForm = () => {
                           ? "border-green-400 bg-green-400 text-white shadow-md shadow-green-100"
                           : currentStep === step.number
                             ? "border-orange-500 bg-orange-500 text-white shadow-md shadow-orange-200"
-                            : "border-gray-200 bg-white text-gray-300"
+                            : "border-gray-200 bg-white text-muted"
                       }`}
                     >
                       {currentStep > step.number ? (
@@ -198,12 +198,12 @@ const InstructorRegistrationForm = () => {
                       )}
                     </div>
                     <span
-                      className={`hidden text-[10px] font-semibold tracking-wide sm:block ${
+                      className={`hidden text-xs font-semibold tracking-wide sm:block ${
                         currentStep > step.number
                           ? "text-green-500"
                           : currentStep === step.number
-                            ? "text-orange-500"
-                            : "text-gray-300"
+                            ? "text-orange-dark"
+                            : "text-muted"
                       }`}
                     >
                       {step.title}
@@ -237,7 +237,7 @@ const InstructorRegistrationForm = () => {
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>
-              <span className='min-w-[2.5rem] text-right text-[11px] font-bold tabular-nums text-gray-400'>
+              <span className='min-w-[2.5rem] text-right text-xs font-bold tabular-nums text-muted'>
                 {Math.round(progressPercent)}%
               </span>
             </div>
@@ -292,22 +292,22 @@ const InstructorRegistrationForm = () => {
 
           {/* ── Card Footer ── */}
           <div className='flex items-center justify-between border-t border-gray-100 bg-gray-50 px-6 py-3'>
-            <p className='text-[11px] text-gray-400'>
-              Step <span className='font-semibold text-gray-600'>{currentStep + 1}</span> of{" "}
-              <span className='font-semibold text-gray-600'>{STEPS.length}</span>
+            <p className='text-xs text-muted'>
+              Step <span className='font-semibold text-muted'>{currentStep + 1}</span> of{" "}
+              <span className='font-semibold text-muted'>{STEPS.length}</span>
             </p>
-            <p className='text-[11px] text-gray-400'>🔒 Your data is securely encrypted</p>
+            <p className='text-xs text-muted'>🔒 Your data is securely encrypted</p>
           </div>
         </div>
 
         {/* Bottom trust note */}
-        <p className='mt-5 text-center text-xs text-gray-400'>
+        <p className='mt-5 text-center text-xs text-muted'>
           By submitting, you agree to AloSkill&apos;s{" "}
-          <span className='cursor-pointer font-medium text-orange-500 hover:underline'>
+          <span className='cursor-pointer font-medium text-orange-dark hover:underline'>
             Terms of Service
           </span>{" "}
           and{" "}
-          <span className='cursor-pointer font-medium text-orange-500 hover:underline'>
+          <span className='cursor-pointer font-medium text-orange-dark hover:underline'>
             Privacy Policy
           </span>
         </p>

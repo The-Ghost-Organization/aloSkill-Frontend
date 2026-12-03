@@ -139,7 +139,7 @@ const StepItem = ({
         ) : (
           <Icon
             className={`h-4 w-4 transition-colors ${
-              isActive ? "text-white" : "text-gray-400 group-hover:text-orange-400"
+              isActive ? "text-white" : "text-muted group-hover:text-orange-dark"
             }`}
             aria-hidden='true'
           />
@@ -148,10 +148,10 @@ const StepItem = ({
       <span
         className={`hidden text-xs font-semibold tracking-wide transition-colors sm:block ${
           isActive
-            ? "text-orange-500"
+            ? "text-orange-dark"
             : isCompleted
-              ? "text-orange-400"
-              : "text-gray-400 group-hover:text-gray-600"
+              ? "text-orange-dark"
+              : "text-muted group-hover:text-muted"
         }`}
       >
         {step.name}
@@ -173,12 +173,12 @@ const ErrorBanner = ({ message }: { message: string }) => (
 
 // ── Loading overlay ───────────────────────────────────────────────────────────
 const LoadingOverlay = () => (
-  <div className='flex flex-col items-center justify-center gap-3 py-24 text-gray-400'>
+  <div className='flex flex-col items-center justify-center gap-3 py-24 text-muted'>
     <Loader2
-      className='h-8 w-8 animate-spin text-orange-500'
+      className='h-8 w-8 animate-spin text-orange-dark'
       aria-hidden='true'
     />
-    <p className='text-sm font-medium text-gray-500'>Loading course data…</p>
+    <p className='text-sm font-medium text-muted'>Loading course data…</p>
   </div>
 );
 
@@ -297,9 +297,9 @@ export default function CourseCreationForm() {
               <span className='inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-orange-500 text-xs font-bold text-white'>
                 {currentStep}
               </span>
-              <span className='text-sm font-semibold text-gray-900'>{currentStepMeta.name}</span>
+              <span className='text-sm font-semibold text-navy'>{currentStepMeta.name}</span>
             </div>
-            <span className='text-xs font-medium tabular-nums text-gray-400'>
+            <span className='text-xs font-medium tabular-nums text-muted'>
               {currentStep} / {STEPS.length}
             </span>
           </div>

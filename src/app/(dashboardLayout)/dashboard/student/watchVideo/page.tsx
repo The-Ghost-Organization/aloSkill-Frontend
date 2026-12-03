@@ -90,14 +90,14 @@ const LMSVideoPlayer = () => {
         {/* Top Navigation */}
         <div className='flex items-center justify-between px-6 py-4 border-b border-gray-200'>
           <div className='flex items-center gap-4'>
-            <button className='text-gray-600 hover:text-gray-900'>
+            <button className='text-muted hover:text-navy'>
               <ChevronLeft size={24} />
             </button>
             <div>
-              <h1 className='text-lg font-semibold text-gray-900'>
+              <h1 className='text-lg font-semibold text-navy'>
                 Complete Website Responsive Design: From Figma to Webflow to Website Design
               </h1>
-              <div className='flex items-center gap-4 mt-1 text-sm text-gray-500'>
+              <div className='flex items-center gap-4 mt-1 text-sm text-muted'>
                 <span className='flex items-center gap-1'>
                   <PlayCircle size={16} />
                   285 lectures
@@ -110,7 +110,7 @@ const LMSVideoPlayer = () => {
             </div>
           </div>
           <div className='flex items-center gap-3'>
-            <button className='px-4 py-2 text-sm font-medium text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50'>
+            <button className='px-4 py-2 text-sm font-medium text-navy border border-gray-300 rounded-lg hover:bg-gray-50'>
               Write a Review
             </button>
             <button
@@ -144,7 +144,7 @@ const LMSVideoPlayer = () => {
                 <div className='w-20 h-20 rounded-full bg-white bg-opacity-90 flex items-center justify-center group-hover:scale-110 transition-transform'>
                   <Play
                     size={32}
-                    className='text-gray-900 ml-1'
+                    className='text-navy ml-1'
                     fill='currentColor'
                   />
                 </div>
@@ -156,14 +156,14 @@ const LMSVideoPlayer = () => {
               <div className='flex items-center gap-4'>
                 <button
                   onClick={() => setIsPlaying(!isPlaying)}
-                  className='text-white hover:text-gray-300'
+                  className='text-white hover:text-muted'
                 >
                   {isPlaying ? <Pause size={20} /> : <Play size={20} />}
                 </button>
-                <button className='text-white hover:text-gray-300'>
+                <button className='text-white hover:text-muted'>
                   <ChevronLeft size={20} />
                 </button>
-                <button className='text-white hover:text-gray-300'>
+                <button className='text-white hover:text-muted'>
                   <ChevronRight size={20} />
                 </button>
 
@@ -179,10 +179,10 @@ const LMSVideoPlayer = () => {
                   <span className='text-white text-sm'>5:10</span>
                 </div>
 
-                <button className='text-white hover:text-gray-300'>
+                <button className='text-white hover:text-muted'>
                   <Volume2 size={20} />
                 </button>
-                <button className='text-white hover:text-gray-300'>
+                <button className='text-white hover:text-muted'>
                   <Maximize size={20} />
                 </button>
               </div>
@@ -194,36 +194,36 @@ const LMSVideoPlayer = () => {
         <div className='border-t border-gray-200'>
           <div className='flex gap-6 px-6 pt-4'>
             <button
-              className='pb-2 text-sm font-medium border-b-2'
-              style={{ color: "var(--color-text-dark)", borderColor: "var(--color-orange)" }}
+              className="pb-2 text-sm font-medium border-b-2 text-navy"
+              style={{ borderColor: "var(--color-orange)" }}
             >
               Description
             </button>
-            <button className='pb-2 text-sm font-medium text-gray-500 hover:text-gray-900'>
+            <button className='pb-2 text-sm font-medium text-muted hover:text-navy'>
               Lectures Notes
             </button>
-            <button className='pb-2 text-sm font-medium text-gray-500 hover:text-gray-900 flex items-center gap-1'>
+            <button className='pb-2 text-sm font-medium text-muted hover:text-navy flex items-center gap-1'>
               Attach File
               <span
-                className='px-1.5 py-0.5 text-xs rounded'
-                style={{ backgroundColor: "var(--color-orange)", color: "white" }}
+                className="px-1.5 py-0.5 text-xs rounded text-white"
+                style={{ backgroundColor: "var(--color-orange)" }}
               >
                 01
               </span>
             </button>
-            <button className='pb-2 text-sm font-medium text-gray-500 hover:text-gray-900'>
+            <button className='pb-2 text-sm font-medium text-muted hover:text-navy'>
               Comments
             </button>
           </div>
 
           {/* Content */}
           <div className='px-6 py-4 max-h-48 overflow-y-auto'>
-            <h3 className='font-semibold text-gray-900 mb-2'>2. Sign up in Webflow</h3>
-            <div className='flex items-center gap-3 text-sm text-gray-500 mb-4'>
+            <h3 className='font-semibold text-navy mb-2'>2. Sign up in Webflow</h3>
+            <div className='flex items-center gap-3 text-sm text-muted mb-4'>
               <span>Last updated: Oct 26, 2020</span>
               <span>Comments: 354</span>
             </div>
-            <p className='text-sm text-gray-600 leading-relaxed'>
+            <p className='text-sm text-muted leading-relaxed'>
               We can interactively package your idea into your first website. From creating your
               first page through to uploading your website to the internet. For the first time, you
               can build amazing, bespoke websites. There are reasons this you can do whatever task
@@ -238,10 +238,10 @@ const LMSVideoPlayer = () => {
       {/* Sidebar - Course Contents */}
       <div className='w-96 border-l border-gray-200 flex flex-col'>
         <div className='flex items-center justify-between px-6 py-4 border-b border-gray-200'>
-          <h2 className='font-semibold text-gray-900'>Course Contents</h2>
+          <h2 className='font-semibold text-navy'>Course Contents</h2>
           <span
-            className='text-sm font-medium'
-            style={{ color: "var(--color-orange)" }}
+            className="text-sm font-medium text-orange"
+            
           >
             18% Completed
           </span>
@@ -260,19 +260,19 @@ const LMSVideoPlayer = () => {
                 <div className='flex items-center gap-3 flex-1'>
                   <ChevronRight
                     size={16}
-                    className={`text-gray-400 transition-transform ${activeSection === idx ? "rotate-90" : ""}`}
+                    className={`text-muted transition-transform ${activeSection === idx ? "rotate-90" : ""}`}
                   />
                   <div className='text-left flex-1'>
-                    <div className='text-sm font-medium text-gray-900'>{section.title}</div>
-                    <div className='text-xs text-gray-500 mt-0.5'>
+                    <div className='text-sm font-medium text-navy'>{section.title}</div>
+                    <div className='text-xs text-muted mt-0.5'>
                       {section.lectures} lectures • {section.duration}
                     </div>
                   </div>
                 </div>
                 {section.progress > 0 && (
                   <div
-                    className='text-xs font-medium'
-                    style={{ color: "var(--color-orange)" }}
+                    className="text-xs font-medium text-orange"
+                    
                   >
                     {section.progress}%
                   </div>
@@ -292,30 +292,26 @@ const LMSVideoPlayer = () => {
                       <div className='flex-shrink-0'>
                         {item.completed ? (
                           <CheckCircle
-                            size={16}
-                            style={{ color: "var(--color-orange)" }}
-                          />
+                            size={16} className="text-orange"/>
                         ) : item.active ? (
                           <PlayCircle
-                            size={16}
-                            style={{ color: "var(--color-orange)" }}
-                          />
+                            size={16} className="text-orange"/>
                         ) : (
                           <Lock
                             size={16}
-                            className='text-gray-400'
+                            className='text-muted'
                           />
                         )}
                       </div>
                       <div className='flex-1 text-left'>
                         <div
                           className={`text-sm ${item.active ? "font-medium" : ""}`}
-                          style={{ color: item.active ? "var(--color-text-dark)" : undefined }}
+                          style={{ color: item.active ? "var(--color-navy)" : undefined }}
                         >
                           {item.title}
                         </div>
                       </div>
-                      <div className='text-xs text-gray-500'>{item.duration}</div>
+                      <div className='text-xs text-muted'>{item.duration}</div>
                     </button>
                   ))}
                 </div>

@@ -184,7 +184,7 @@ export default function CourseDetailPage() {
       <div className=''>
         <div className='  px-4 sm:px-6 lg:px-8 py-3 sm:py-4'>
           <FadeIn>
-            <nav className='flex items-center gap-2 text-sm text-gray-600 overflow-x-auto'>
+            <nav className='flex items-center gap-2 text-sm text-muted overflow-x-auto'>
               <Link
                 href='/'
                 className='hover:text-orange flex flex-row gap-1 transition-colors whitespace-nowrap'
@@ -195,7 +195,7 @@ export default function CourseDetailPage() {
               <ChevronRight className='w-3 h-3 sm:w-4 sm:h-4 shrink-0' />
               <Link
                 href='/courses'
-                className='hover:text-[#da7c36] transition-colors whitespace-nowrap'
+                className='hover:text-orange transition-colors whitespace-nowrap'
               >
                 All Courses
               </Link>
@@ -214,10 +214,10 @@ export default function CourseDetailPage() {
             {/* Course Header */}
             <FadeIn delay={100}>
               <div className='bg-white rounded-md sm:rounded-md p-4 sm:p-6 lg:p-8 shadow-sm border border-gray-200'>
-                <h1 className='text-xl   font-bold text-[#074079] mb-3 sm:mb-4 leading-tight'>
+                <h1 className='text-xl   font-bold text-navy mb-3 sm:mb-4 leading-tight'>
                   {course?.title}
                 </h1>
-                <p className='text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 leading-relaxed'>
+                <p className='text-sm sm:text-base text-muted mb-4 sm:mb-6 leading-relaxed'>
                   {courseDescriptionParsed.objective}
                 </p>
 
@@ -225,26 +225,26 @@ export default function CourseDetailPage() {
                 <div className='flex flex-wrap items-center gap-3 sm:gap-6 mb-4 sm:mb-6'>
                   {/* Rating */}
                   <div className='flex items-center gap-2'>
-                    <span className='text-lg sm:text-xl text-gray-700'>
+                    <span className='text-lg sm:text-xl text-navy'>
                       {course?.ratingAverage}
                     </span>
                     <div className='flex items-center'>
                       {[1, 2, 3, 4, 5].map(star => (
                         <Star
                           key={star}
-                          className='w-4 h-4 sm:w-5 sm:h-5 fill-[#fc9759] text-[#fc9759]'
+                          className='w-4 h-4 sm:w-5 sm:h-5 fill-orange-light text-orange-light'
                         />
                       ))}
                     </div>
-                    <span className=' text-sm text-gray-600'>
+                    <span className=' text-sm text-muted'>
                       {course?.reviews.length}(reviews)
                     </span>
                   </div>
 
                   {/* Students */}
                   <div className='flex items-center gap-2'>
-                    <Users className='w-4 h-4 sm:w-5 sm:h-5 text-gray-500' />
-                    <span className=' text-sm text-gray-600'>
+                    <Users className='w-4 h-4 sm:w-5 sm:h-5 text-muted' />
+                    <span className=' text-sm text-muted'>
                       {course?.enrollmentCount} enrolled students
                     </span>
                   </div>
@@ -268,15 +268,15 @@ export default function CourseDetailPage() {
                     ))}
                   </div>
                   <div>
-                    <p className=' text-sm text-gray-500'>Created by</p>
-                    <p className='text-sm sm:text-base font-semibold text-[#074079]'>
+                    <p className=' text-sm text-muted'>Created by</p>
+                    <p className='text-sm sm:text-base font-semibold text-navy'>
                       {course?.courseInstructors.map(i => i.displayName).join(", ")}
                     </p>
                   </div>
                 </div>
 
                 {/* Last Updated */}
-                <div className='flex items-center gap-2 mt-3 sm:mt-4  text-sm text-gray-600'>
+                <div className='flex items-center gap-2 mt-3 sm:mt-4  text-sm text-muted'>
                   <Calendar className='w-3 h-3 sm:w-4 sm:h-4' />
                   <span>Last updated {new Date(course?.updatedAt ?? 0).toLocaleDateString()}</span>
                 </div>
@@ -315,17 +315,17 @@ export default function CourseDetailPage() {
                   return (
                     <div
                       key={index}
-                      className='bg-white rounded-lg sm:rounded-md p-3 sm:p-4 border border-gray-200 hover:border-[#da7c36] hover:shadow-md transition-all group'
+                      className='bg-white rounded-lg sm:rounded-md p-3 sm:p-4 border border-gray-200 hover:border-orange hover:shadow-md transition-all group'
                     >
                       <div className='flex flex-col items-center text-center gap-2'>
-                        <div className='w-10 h-10  bg-gradient-to-br from-[#fc9759] to-[#da7c36] rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform'>
+                        <div className='w-10 h-10  bg-gradient-to-br from-orange-light to-orange rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform'>
                           <Icon className='w-5 h-5  text-white' />
                         </div>
                         <div>
-                          <p className='text-sm md:text-md font-bold text-[#074079]'>
+                          <p className='text-sm md:text-base font-bold text-navy'>
                             {stat.value}
                           </p>
-                          <p className=' text-sm md:text-md text-gray-600'>{stat.label}</p>
+                          <p className=' text-sm md:text-base text-muted'>{stat.label}</p>
                         </div>
                       </div>
                     </div>
@@ -343,13 +343,13 @@ export default function CourseDetailPage() {
                     <button
                       key={tab}
                       onClick={() => setActiveTab(tab)}
-                      className={`px-4 sm:px-6 py-3 sm:py-4 font-semibold  text-sm md:text-md whitespace-nowrap transition-all relative ${
-                        activeTab === tab ? "text-[#da7c36]" : "text-gray-600 hover:text-gray-900"
+                      className={`px-4 sm:px-6 py-3 sm:py-4 font-semibold  text-sm md:text-base whitespace-nowrap transition-all relative ${
+                        activeTab === tab ? "text-orange" : "text-muted hover:text-navy"
                       }`}
                     >
                       {tab}
                       {activeTab === tab && (
-                        <div className='absolute bottom-0 left-0 right-0 h-0.5 bg-linear-to-r from-[#d15100] to-[#da7c36]' />
+                        <div className='absolute bottom-0 left-0 right-0 h-0.5 bg-linear-to-r from-orange-dark to-orange' />
                       )}
                     </button>
                   ))}
@@ -417,7 +417,7 @@ export default function CourseDetailPage() {
                           <span className='text-xl font-bold text-orange-dark'>
                             ${course?.discountPrice}
                           </span>
-                          <span className='text-xl text-gray-400 line-through'>
+                          <span className='text-xl text-muted line-through'>
                             ${course?.originalPrice}
                           </span>
                           <span className='px-2 py-1 bg-orange-dark  text-white rounded  font-bold'>
@@ -481,7 +481,7 @@ export default function CourseDetailPage() {
 
                   {/* This course includes */}
                   <div className='p-4 sm:p-6 border-t border-gray-200'>
-                    <h3 className='font-bold text-sm sm:text-base text-[#074079] mb-3 sm:mb-4'>
+                    <h3 className='font-bold text-sm sm:text-base text-navy mb-3 sm:mb-4'>
                       This course includes:
                     </h3>
                     <div className='space-y-2 sm:space-y-3'>
@@ -490,9 +490,9 @@ export default function CourseDetailPage() {
                         return (
                           <div
                             key={index}
-                            className='flex items-center gap-2 sm:gap-3  text-sm text-gray-700 hover:text-[#da7c36] transition-colors group'
+                            className='flex items-center gap-2 sm:gap-3  text-sm text-navy hover:text-orange transition-colors group'
                           >
-                            <Icon className='w-4 h-4 sm:w-5 sm:h-5 text-[#da7c36] shrink-0 group-hover:scale-110 transition-transform' />
+                            <Icon className='w-4 h-4 sm:w-5 sm:h-5 text-orange shrink-0 group-hover:scale-110 transition-transform' />
                             <span>{item.label}</span>
                           </div>
                         );
@@ -503,26 +503,26 @@ export default function CourseDetailPage() {
                   {/* Course Info */}
                   <div className='p-4 sm:p-6 border-t border-gray-200 space-y-2 sm:space-y-3'>
                     <div className='flex items-center justify-between  text-sm'>
-                      <span className='text-gray-600'>Language</span>
-                      <span className='font-semibold text-[#074079]'>{course?.language}</span>
+                      <span className='text-muted'>Language</span>
+                      <span className='font-semibold text-navy'>{course?.language}</span>
                     </div>
                     <div className='flex items-center justify-between  text-sm'>
-                      <span className='text-gray-600'>Subtitle Language</span>
-                      <span className='font-semibold text-[#074079]'>Multiple Language</span>
+                      <span className='text-muted'>Subtitle Language</span>
+                      <span className='font-semibold text-navy'>Multiple Language</span>
                     </div>
                     <div className='flex items-center justify-between  text-sm'>
-                      <span className='text-gray-600'>Subtitle</span>
-                      <span className='font-semibold text-[#074079]'>Yes</span>
+                      <span className='text-muted'>Subtitle</span>
+                      <span className='font-semibold text-navy'>Yes</span>
                     </div>
                     <div className='flex items-center justify-between  text-sm'>
-                      <span className='text-gray-600'>Level</span>
-                      <span className='font-semibold text-[#074079]'>{course?.level}</span>
+                      <span className='text-muted'>Level</span>
+                      <span className='font-semibold text-navy'>{course?.level}</span>
                     </div>
                   </div>
 
                   {/* Share */}
                   <div className='p-4 sm:p-6 border-t border-gray-200'>
-                    <h3 className='font-bold text-sm sm:text-base text-[#074079] mb-3 sm:mb-4'>
+                    <h3 className='font-bold text-sm sm:text-base text-navy mb-3 sm:mb-4'>
                       Share this course:
                     </h3>
                     <div className='flex gap-2 sm:gap-3'>
@@ -535,7 +535,7 @@ export default function CourseDetailPage() {
                       <button className='p-2 sm:p-3 border border-gray-300 rounded-lg hover:border-blue-700 hover:text-blue-700 hover:bg-blue-50 transition-all hover:scale-110 transform'>
                         <Linkedin className='w-4 h-4 sm:w-5 sm:h-5' />
                       </button>
-                      <button className='p-2 sm:p-3 border border-gray-300 rounded-lg hover:border-[#da7c36] hover:text-[#da7c36] hover:bg-orange-50 transition-all hover:scale-110 transform'>
+                      <button className='p-2 sm:p-3 border border-gray-300 rounded-lg hover:border-orange hover:text-orange hover:bg-orange-50 transition-all hover:scale-110 transform'>
                         <Share2 className='w-4 h-4 sm:w-5 sm:h-5' />
                       </button>
                     </div>
@@ -548,7 +548,7 @@ export default function CourseDetailPage() {
                       className={`w-full flex items-center justify-center gap-2 py-2.5 sm:py-3 rounded-lg sm:rounded-md font-semibold text-sm sm:text-base transition-all hover:scale-105 transform ${
                         isInWishlist
                           ? "bg-red-50 text-red-600 border-2 border-red-600"
-                          : "bg-gray-50 text-gray-700 border-2 border-gray-300 hover:border-gray-400"
+                          : "bg-gray-50 text-navy border-2 border-gray-300 hover:border-gray-400"
                       }`}
                     >
                       <Heart
@@ -589,9 +589,9 @@ export default function CourseDetailPage() {
                     setIsModalOpen(false);
                     setModalVideoData(null);
                   }}
-                  className='items-center justify-center p-1 rounded-full bg-orange text-md absolute top-2 right-2 cursor-pointer hidden group-hover:flex transform transition-all duration-1000'
+                  className='items-center justify-center p-1 rounded-full bg-orange text-base absolute top-2 right-2 cursor-pointer hidden group-hover:flex transform transition-all duration-1000'
                 >
-                  <X className='font-semibold text-gray-300 text-md' />
+                  <X className='font-semibold text-muted text-base' />
                 </button>
               </div>
             )}

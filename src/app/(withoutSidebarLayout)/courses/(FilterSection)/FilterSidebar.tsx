@@ -108,11 +108,11 @@ function FilterSidebar({
                 onChange={e => handleFilterChange("category", e.target.value)}
                 className='w-4 h-4 accent-orange-600 border-gray-300 focus:ring-orange-500 focus:ring-2'
               />
-              <span className='text-sm font-medium text-gray-700 group-hover:text-gray-900 transition-colors'>
+              <span className='text-sm font-medium text-navy group-hover:text-navy transition-colors'>
                 All Categories
               </span>
             </div>
-            <span className='text-xs font-semibold text-gray-400 bg-gray-100 px-2 py-1 rounded-md'>
+            <span className='text-xs font-semibold text-muted bg-gray-100 px-2 py-1 rounded-md'>
               {0}
             </span>
           </label>
@@ -133,11 +133,11 @@ function FilterSidebar({
                       onChange={e => handleFilterChange("category", e.target.value)}
                       className='w-4 h-4 accent-orange-600 border-gray-300 focus:ring-orange-500 focus:ring-2'
                     />
-                    <span className='text-sm font-medium text-gray-700 group-hover:text-gray-900 transition-colors'>
+                    <span className='text-sm font-medium text-navy group-hover:text-navy transition-colors'>
                       {cat.name}
                     </span>
                   </div>
-                  <span className='text-xs font-semibold text-gray-400 bg-gray-100 px-2 py-1 rounded-md'>
+                  <span className='text-xs font-semibold text-muted bg-gray-100 px-2 py-1 rounded-md'>
                     {0}
                   </span>
                 </label>
@@ -174,13 +174,13 @@ function FilterSidebar({
                         className={`w-4 h-4 ${
                           i < Math.floor(parseFloat(rating.value))
                             ? "text-yellow-400 fill-yellow-400"
-                            : "text-gray-300"
+                            : "text-muted"
                         }`}
                       />
                     ))}
                   </div>
                 )}
-                <span className='text-sm font-medium text-gray-700 group-hover:text-gray-900 transition-colors'>
+                <span className='text-sm font-medium text-navy group-hover:text-navy transition-colors'>
                   {rating.label}
                 </span>
               </div>
@@ -210,11 +210,11 @@ function FilterSidebar({
                   onChange={e => handleFilterChange("level", e.target.value)}
                   className='w-4 h-4 accent-orange-600 border-gray-300 focus:ring-orange-500 focus:ring-2'
                 />
-                <span className='text-sm font-medium text-gray-700 group-hover:text-gray-900 transition-colors'>
+                <span className='text-sm font-medium text-navy group-hover:text-navy transition-colors'>
                   {level.label}
                 </span>
               </div>
-              <span className='text-xs font-semibold text-gray-400 bg-gray-100 px-2 py-1 rounded-md'>
+              <span className='text-xs font-semibold text-muted bg-gray-100 px-2 py-1 rounded-md'>
                 {level.count}
               </span>
             </label>
@@ -243,11 +243,11 @@ function FilterSidebar({
                   onChange={e => handleFilterChange("language", e.target.value)}
                   className='w-4 h-4 accent-orange-600 focus:ring-orange-500 border-gray-300 focus:ring-2'
                 />
-                <span className='text-sm font-medium text-gray-700 group-hover:text-gray-900 transition-colors'>
+                <span className='text-sm font-medium text-navy group-hover:text-navy transition-colors'>
                   {lang.label}
                 </span>
               </div>
-              <span className='text-xs font-semibold text-gray-400 bg-gray-100 px-2 py-1 rounded-md'>
+              <span className='text-xs font-semibold text-muted bg-gray-100 px-2 py-1 rounded-md'>
                 {lang.count}
               </span>
             </label>
@@ -264,21 +264,21 @@ function FilterSidebar({
         <div className='space-y-5'>
           {/* <div className='flex items-center justify-between px-1'>
             <div className='flex flex-col'>
-              <span className='text-xs text-gray-500 font-medium'>Min</span>
-              <span className='text-lg font-bold text-gray-900'>${minPrice}</span>
+              <span className='text-xs text-muted font-medium'>Min</span>
+              <span className='text-lg font-bold text-navy'>${minPrice}</span>
             </div>
             <div className='h-px w-8 bg-gray-300'></div>
             <div className='flex flex-col items-end'>
-              <span className='text-xs text-gray-500 font-medium'>Max</span>
-              <span className='text-lg font-bold text-gray-900'>${maxPrice}</span>
+              <span className='text-xs text-muted font-medium'>Max</span>
+              <span className='text-lg font-bold text-navy'>${maxPrice}</span>
             </div>
           </div> */}
 
           <div className='flex gap-3'>
             <div className='flex-1'>
-              <label className='text-xs font-medium text-gray-600 mb-1.5 block'>Min Price</label>
+              <label className="text-sm font-medium text-muted mb-1.5 block">Min Price</label>
               <div className='relative'>
-                <span className='absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm font-medium'>
+                <span className='absolute left-3 top-1/2 -translate-y-1/2 text-muted text-sm font-medium'>
                   $
                 </span>
                 <input
@@ -292,9 +292,9 @@ function FilterSidebar({
               </div>
             </div>
             <div className='flex-1'>
-              <label className='text-xs font-medium text-gray-600 mb-1.5 block'>Max Price</label>
+              <label className="text-sm font-medium text-muted mb-1.5 block">Max Price</label>
               <div className='relative'>
-                <span className='absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm font-medium'>
+                <span className='absolute left-3 top-1/2 -translate-y-1/2 text-muted text-sm font-medium'>
                   $
                 </span>
                 <input

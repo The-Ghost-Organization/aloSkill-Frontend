@@ -190,13 +190,13 @@ function StatChip({
   return (
     <div className='flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white/80 px-3.5 py-2.5 shadow-sm backdrop-blur-sm'>
       <div className='flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-orange-50'>
-        <Icon className='h-3.5 w-3.5 text-orange-500' />
+        <Icon className='h-3.5 w-3.5 text-orange-dark' />
       </div>
 
       <div className='min-w-0'>
-        <p className='text-[12px] font-bold uppercase tracking-wider text-slate-400'>{label}</p>
+        <p className='text-xs font-bold uppercase tracking-wider text-muted'>{label}</p>
 
-        <p className='truncate text-sm font-semibold text-slate-800'>{value}</p>
+        <p className='truncate text-sm font-semibold text-navy'>{value}</p>
       </div>
     </div>
   );
@@ -256,17 +256,17 @@ function FormatOption({
     >
       <div className='flex items-start justify-between gap-4'>
         <div className='min-w-0'>
-          <p className={`text-sm font-bold ${selected ? "text-slate-900" : "text-slate-800"}`}>
+          <p className={`text-sm font-bold ${selected ? "text-navy" : "text-navy"}`}>
             {title}
           </p>
 
           {highlight && (
-            <span className='mt-1.5 inline-flex rounded-full bg-emerald-100 px-2 py-0.5 text-[12px] font-black uppercase tracking-wide text-emerald-700 ring-1 ring-emerald-200'>
+            <span className='mt-1.5 inline-flex rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-black uppercase tracking-wide text-emerald-700 ring-1 ring-emerald-200'>
               {highlight}
             </span>
           )}
 
-          <p className='mt-1 text-sm leading-relaxed text-slate-500'>
+          <p className='mt-1 text-sm leading-relaxed text-muted'>
             {disabled && disabledMessage ? disabledMessage : description}
           </p>
         </div>
@@ -286,12 +286,12 @@ function FormatOption({
       </div>
 
       <div className='mt-4 flex flex-wrap items-baseline gap-2'>
-        <span className='text-xl font-black text-slate-900'>{formatPrice(currentPrice)}</span>
+        <span className='text-xl font-black text-navy'>{formatPrice(currentPrice)}</span>
 
         {normalizedRegularPrice !== null &&
           normalizedSalePrice !== null &&
           normalizedRegularPrice !== normalizedSalePrice && (
-            <span className='text-sm text-slate-400 line-through'>
+            <span className='text-sm text-muted line-through'>
               {formatPrice(normalizedRegularPrice)}
             </span>
           )}
@@ -654,7 +654,7 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
   // ───────────────────────────────────────────────────────────────────────────
 
   return (
-    <main className='relative min-h-screen overflow-hidden bg-white pb-24 text-slate-900 lg:pb-0'>
+    <main className='relative min-h-screen overflow-hidden bg-white pb-24 text-navy lg:pb-0'>
       <style>{KEYFRAMES}</style>
 
       {/* ═══════════════════════════════════════════════════════════════════════
@@ -681,41 +681,41 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
         <div className='border-b border-slate-200/80 bg-white/70 backdrop-blur-md'>
           <div className='mx-auto max-w-7xl px-4 py-3.5 sm:px-6 lg:px-8'>
             <nav
-              className='flex items-center gap-1.5 text-sm text-slate-500'
+              className='flex items-center gap-1.5 text-sm text-muted'
               aria-label='Breadcrumb'
             >
               <Link
                 href='/'
-                className='transition-colors hover:text-orange-500'
+                className='transition-colors hover:text-orange-dark'
               >
                 Home
               </Link>
 
-              <ChevronRight className='h-3 w-3 text-slate-300' />
+              <ChevronRight className='h-3 w-3 text-muted' />
 
               <Link
                 href='/books'
-                className='transition-colors hover:text-orange-500'
+                className='transition-colors hover:text-orange-dark'
               >
                 Books
               </Link>
 
               {book.category && (
                 <>
-                  <ChevronRight className='h-3 w-3 text-slate-300' />
+                  <ChevronRight className='h-3 w-3 text-muted' />
 
                   <Link
                     href={`/books?genre=${encodeURIComponent(book.category.name)}`}
-                    className='transition-colors hover:text-orange-500'
+                    className='transition-colors hover:text-orange-dark'
                   >
                     {book.category.name}
                   </Link>
                 </>
               )}
 
-              <ChevronRight className='h-3 w-3 text-slate-300' />
+              <ChevronRight className='h-3 w-3 text-muted' />
 
-              <span className='max-w-[180px] truncate text-slate-800 sm:max-w-sm'>
+              <span className='max-w-[180px] truncate text-navy sm:max-w-sm'>
                 {book.title}
               </span>
             </nav>
@@ -729,7 +729,7 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
         <section className='mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12'>
           <Link
             href='/books'
-            className='group mb-6 inline-flex items-center gap-1.5 text-sm text-slate-500 transition-colors hover:text-orange-500'
+            className='group mb-6 inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-orange-dark'
           >
             <ArrowLeft className='h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5' />
             Back to all books
@@ -763,17 +763,17 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
               <div className='flex items-center justify-center gap-3 lg:justify-between'>
                 <AvailabilityPill stock={book.stock} />
 
-                {book.stock > 0 && <p className='text-sm text-slate-500'>{book.stock} available</p>}
+                {book.stock > 0 && <p className='text-sm text-muted'>{book.stock} available</p>}
               </div>
 
               <div className='hidden flex-col gap-2 rounded-xl border border-slate-200 bg-white/80 p-3.5 shadow-sm backdrop-blur-sm sm:flex'>
-                <div className='flex items-center gap-2.5 text-sm text-slate-500'>
-                  <ShieldCheck className='h-3.5 w-3.5 shrink-0 text-orange-500' />
+                <div className='flex items-center gap-2.5 text-sm text-muted'>
+                  <ShieldCheck className='h-3.5 w-3.5 shrink-0 text-orange-dark' />
                   Secure checkout, every order
                 </div>
 
-                <div className='flex items-center gap-2.5 text-sm text-slate-500'>
-                  <Truck className='h-3.5 w-3.5 shrink-0 text-orange-500' />
+                <div className='flex items-center gap-2.5 text-sm text-muted'>
+                  <Truck className='h-3.5 w-3.5 shrink-0 text-orange-dark' />
                   Fast dispatch on in-stock titles
                 </div>
               </div>
@@ -792,7 +792,7 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
               <div className='mb-4 flex flex-wrap items-center gap-2'>
                 {book.category && (
                   <>
-                    <span className='text-sm font-bold uppercase tracking-[0.2em] text-orange-500'>
+                    <span className='text-sm font-bold uppercase tracking-[0.2em] text-orange-dark'>
                       {book.category.name}
                     </span>
 
@@ -803,7 +803,7 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
                 {book.formats.map((format, index) => (
                   <span
                     key={`${format}-${index}`}
-                    className='rounded-lg border border-slate-200 bg-white/70 px-2.5 py-0.5 text-sm font-semibold text-slate-500'
+                    className='rounded-lg border border-slate-200 bg-white/70 px-2.5 py-0.5 text-sm font-semibold text-muted'
                   >
                     {format}
                   </span>
@@ -812,32 +812,32 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
 
               {/* Title */}
 
-              <h1 className='mb-3 text-2xl font-black leading-[1.1] tracking-tight text-slate-950 sm:text-4xl lg:text-4xl'>
+              <h1 className='mb-3 text-2xl font-black leading-[1.1] tracking-tight text-navy sm:text-4xl lg:text-4xl'>
                 {book.title}
               </h1>
 
               {/* Author */}
 
-              <p className='mb-6 text-base leading-relaxed text-slate-500'>
-                by <span className='font-semibold text-slate-800'>{book.author}</span>
+              <p className='mb-6 text-base leading-relaxed text-muted'>
+                by <span className='font-semibold text-navy'>{book.author}</span>
                 {book.translator && (
                   <>
                     {" "}
                     · Translated by{" "}
-                    <span className='font-medium text-slate-800'>{book.translator}</span>
+                    <span className='font-medium text-navy'>{book.translator}</span>
                   </>
                 )}
                 {book.editor && (
                   <>
                     {" "}
-                    · Edited by <span className='font-medium text-slate-800'>{book.editor}</span>
+                    · Edited by <span className='font-medium text-navy'>{book.editor}</span>
                   </>
                 )}
                 {book.publisher && (
                   <>
                     {" "}
                     · Published by{" "}
-                    <span className='font-medium text-slate-800'>{book.publisher}</span>
+                    <span className='font-medium text-navy'>{book.publisher}</span>
                   </>
                 )}
               </p>
@@ -900,8 +900,8 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
                     onClick={() => setActiveTab(tab.key)}
                     className={`relative px-3 py-3 text-sm font-semibold transition-colors ${
                       activeTab === tab.key
-                        ? "text-slate-900"
-                        : "text-slate-500 hover:text-slate-900"
+                        ? "text-navy"
+                        : "text-muted hover:text-navy"
                     }`}
                   >
                     {tab.label}
@@ -926,9 +926,9 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
 
                 {activeTab === "description" && (
                   <div className='flex items-start gap-2'>
-                    <BookOpen className='mt-0.5 h-3.5 w-3.5 shrink-0 text-orange-500' />
+                    <BookOpen className='mt-0.5 h-3.5 w-3.5 shrink-0 text-orange-dark' />
 
-                    <p className='whitespace-pre-line text-sm leading-relaxed text-slate-500'>
+                    <p className='whitespace-pre-line text-sm leading-relaxed text-muted'>
                       {book.description || "No description is available for this book."}
                     </p>
                   </div>
@@ -939,9 +939,9 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
                 {activeTab === "details" && (
                   <div className='rounded-2xl border border-slate-200 bg-white/80 p-5 shadow-sm backdrop-blur-sm'>
                     <div className='mb-4 flex items-center gap-2'>
-                      <FileText className='h-3.5 w-3.5 text-orange-500' />
+                      <FileText className='h-3.5 w-3.5 text-orange-dark' />
 
-                      <h2 className='text-sm font-bold uppercase tracking-wider text-slate-500'>
+                      <h2 className='text-sm font-bold uppercase tracking-wider text-muted'>
                         Book Information
                       </h2>
                     </div>
@@ -1008,8 +1008,8 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
                   <div className='overflow-hidden rounded-2xl border border-slate-200 bg-white/80 shadow-sm backdrop-blur-sm'>
                     <div className='border-b border-slate-100 bg-linear-to-r from-orange-50/80 via-white to-sky-50/70 px-5 py-4'>
                       <div className='flex items-center gap-2'>
-                        <User className='h-3.5 w-3.5 text-orange-500' />
-                        <h2 className='text-sm font-bold uppercase tracking-wider text-slate-500'>
+                        <User className='h-3.5 w-3.5 text-orange-dark' />
+                        <h2 className='text-sm font-bold uppercase tracking-wider text-muted'>
                           Author Profile
                         </h2>
                       </div>
@@ -1028,21 +1028,21 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
                             />
                           ) : (
                             <User
-                              className='h-8 w-8 text-orange-500'
+                              className='h-8 w-8 text-orange-dark'
                               aria-hidden='true'
                             />
                           )}
                         </div>
 
                         <div className='min-w-0 flex-1'>
-                          <p className='text-[12px] font-bold uppercase tracking-[0.18em] text-orange-500'>
+                          <p className='text-xs font-bold uppercase tracking-[0.18em] text-orange-dark'>
                             Written by
                           </p>
 
-                          <h3 className='mt-1 text-xl font-black text-slate-900'>{book.author}</h3>
+                          <h3 className='mt-1 text-xl font-black text-navy'>{book.author}</h3>
 
                           {book.owner?.instructorProfile?.qualifications && (
-                            <p className='mt-1 text-sm font-medium text-slate-500'>
+                            <p className='mt-1 text-sm font-medium text-muted'>
                               {book.owner.instructorProfile.qualifications}
                             </p>
                           )}
@@ -1050,17 +1050,17 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
                           <div className='mt-4 border-t border-slate-100 pt-4'>
                             {book.owner?.instructorProfile?.expertise ? (
                               <>
-                                <p className='mb-1.5 text-[12px] font-bold uppercase tracking-wider text-slate-400'>
+                                <p className='mb-1.5 text-xs font-bold uppercase tracking-wider text-muted'>
                                   Expertise
                                 </p>
-                                <p className='whitespace-pre-line text-sm leading-relaxed text-slate-600'>
+                                <p className='whitespace-pre-line text-sm leading-relaxed text-muted'>
                                   {book.owner.instructorProfile.expertise}
                                 </p>
                               </>
                             ) : (
-                              <p className='text-sm leading-relaxed text-slate-500'>
+                              <p className='text-sm leading-relaxed text-muted'>
                                 Author of{" "}
-                                <span className='font-semibold text-slate-700'>{book.title}</span>.
+                                <span className='font-semibold text-navy'>{book.title}</span>.
                               </p>
                             )}
                           </div>
@@ -1073,7 +1073,7 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
 
               {/* ISBN / Book ID */}
 
-              <div className='mt-4 flex flex-wrap items-center gap-4 text-sm text-slate-400'>
+              <div className='mt-4 flex flex-wrap items-center gap-4 text-sm text-muted'>
                 {book.isbn && (
                   <div className='flex items-center gap-1.5'>
                     <Hash className='h-3 w-3' />
@@ -1121,11 +1121,11 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
             <div className='mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8'>
               <div className='mb-8 flex items-end justify-between'>
                 <div>
-                  <p className='mb-1.5 text-sm font-bold uppercase tracking-[0.2em] text-orange-500'>
+                  <p className='mb-1.5 text-sm font-bold uppercase tracking-[0.2em] text-orange-dark'>
                     More Like This
                   </p>
 
-                  <h2 className='text-2xl font-black tracking-tight text-slate-900'>
+                  <h2 className='text-2xl font-black tracking-tight text-navy'>
                     Related Books
                   </h2>
                 </div>
@@ -1133,7 +1133,7 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
                 {book.category && (
                   <Link
                     href={`/books?genre=${encodeURIComponent(book.category.name)}`}
-                    className='flex items-center gap-1 text-sm font-semibold text-orange-500 transition-colors hover:underline hover:underline-offset-2'
+                    className='flex items-center gap-1 text-sm font-semibold text-orange-dark transition-colors hover:underline hover:underline-offset-2'
                   >
                     All {book.category.name}
                     <ChevronRight className='h-3 w-3' />
@@ -1163,7 +1163,7 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
         <div className='fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-4 py-3 shadow-[0_-8px_30px_rgba(15,23,42,0.08)] backdrop-blur-md lg:hidden'>
           <div className='flex items-center justify-between gap-4'>
             <div className='min-w-0'>
-              <p className='truncate text-sm text-slate-500'>
+              <p className='truncate text-sm text-muted'>
                 {selectedFormat
                   ? selectedFormat === "PHYSICAL"
                     ? hasDigital
@@ -1173,7 +1173,7 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
                   : "No format selected"}
               </p>
 
-              <p className='text-lg font-black text-slate-900'>
+              <p className='text-lg font-black text-navy'>
                 {selectedFormat ? formatPrice(totalPrice) : "—"}
               </p>
             </div>
@@ -1233,9 +1233,9 @@ function BuyBox({
         <div className='mb-4'>
           <div className='flex items-center justify-between'>
             <div className='flex items-center gap-2'>
-              <Tag className='h-3.5 w-3.5 text-orange-500' />
+              <Tag className='h-3.5 w-3.5 text-orange-dark' />
 
-              <h2 className='text-sm font-bold uppercase tracking-wider text-slate-700'>
+              <h2 className='text-sm font-bold uppercase tracking-wider text-navy'>
                 Choose Your Format
               </h2>
             </div>
@@ -1243,7 +1243,7 @@ function BuyBox({
             <AvailabilityPill stock={book.stock} />
           </div>
 
-          <p className='mt-1.5 text-sm text-slate-600'>Choose one purchase option</p>
+          <p className='mt-1.5 text-sm text-muted'>Choose one purchase option</p>
         </div>
 
         <div
@@ -1290,11 +1290,11 @@ function BuyBox({
 
       <div className='mb-4 rounded-xl border border-slate-200 bg-slate-50/80 p-3.5'>
         <div className='flex items-center justify-between'>
-          <span className='text-sm font-bold uppercase tracking-wider text-slate-500'>
+          <span className='text-sm font-bold uppercase tracking-wider text-muted'>
             Selected
           </span>
 
-          <span className='text-sm font-semibold text-slate-700'>
+          <span className='text-sm font-semibold text-navy'>
             {selectedFormat ? "1 option" : "None"}
           </span>
         </div>
@@ -1303,11 +1303,11 @@ function BuyBox({
           <div className='mt-2 flex flex-wrap gap-1.5'>
             {selectedFormat === "PHYSICAL" && (
               <>
-                <span className='rounded-full bg-orange-100 px-2 py-1 text-[12px] font-semibold text-orange-700'>
+                <span className='rounded-full bg-orange-100 px-2 py-1 text-xs font-semibold text-orange-dark'>
                   Hardcover
                 </span>
                 {hasDigital && (
-                  <span className='rounded-full bg-emerald-100 px-2 py-1 text-[12px] font-semibold text-emerald-700'>
+                  <span className='rounded-full bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-700'>
                     + Free E-book
                   </span>
                 )}
@@ -1315,7 +1315,7 @@ function BuyBox({
             )}
 
             {selectedFormat === "EBOOK" && (
-              <span className='rounded-full bg-blue-100 px-2 py-1 text-[12px] font-semibold text-blue-700'>
+              <span className='rounded-full bg-blue-100 px-2 py-1 text-xs font-semibold text-blue-700'>
                 E-book
               </span>
             )}
@@ -1326,9 +1326,9 @@ function BuyBox({
       {/* Total */}
 
       <div className='mb-4 flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3.5 py-3'>
-        <span className='text-sm font-bold uppercase tracking-wider text-slate-500'>Total</span>
+        <span className='text-sm font-bold uppercase tracking-wider text-muted'>Total</span>
 
-        <span className='text-xl font-black text-slate-950'>
+        <span className='text-xl font-black text-navy'>
           {selectedFormat ? formatPrice(totalPrice) : "—"}
         </span>
       </div>
@@ -1336,7 +1336,7 @@ function BuyBox({
       {/* Validation messages */}
 
       {!selectedFormat && (
-        <p className='mb-3 text-sm text-slate-400'>Select a format to continue.</p>
+        <p className='mb-3 text-sm text-muted'>Select a format to continue.</p>
       )}
 
       {physicalUnavailable && selectedFormat === "PHYSICAL" && (
@@ -1352,7 +1352,7 @@ function BuyBox({
           type='button'
           disabled={!canPurchase}
           onClick={onAddToCart}
-          className='flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 py-3 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:bg-orange-600 active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400'
+          className='flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 py-3 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:bg-orange-600 active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-muted'
         >
           <ShoppingCart className='h-4 w-4' />
           Add to Cart
@@ -1362,7 +1362,7 @@ function BuyBox({
           type='button'
           disabled={!canPurchase}
           onClick={onBuyNow}
-          className='flex w-full items-center justify-center gap-2 rounded-xl border-2 border-orange-500 py-3 text-sm font-bold text-orange-600 transition-all duration-200 hover:bg-orange-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-400'
+          className='flex w-full items-center justify-center gap-2 rounded-xl border-2 border-orange-500 py-3 text-sm font-bold text-orange-dark transition-all duration-200 hover:bg-orange-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-muted'
         >
           <CreditCard className='h-4 w-4' />
           Buy Now
@@ -1370,9 +1370,9 @@ function BuyBox({
 
         <button
           type='button'
-          className='flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white py-3 text-sm font-medium text-slate-700 transition-all duration-200 hover:border-orange-300 hover:bg-orange-50/50'
+          className='flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white py-3 text-sm font-medium text-navy transition-all duration-200 hover:border-orange-300 hover:bg-orange-50/50'
         >
-          <Heart className='h-4 w-4 text-slate-400' />
+          <Heart className='h-4 w-4 text-muted' />
           Add to Wishlist
         </button>
       </div>
@@ -1382,7 +1382,7 @@ function BuyBox({
       <div className='mt-5 flex items-center justify-center gap-2 border-t border-slate-100 pt-4'>
         <ShieldCheck className='h-3.5 w-3.5 text-emerald-500' />
 
-        <span className='text-[11px] text-slate-400'>Secure checkout</span>
+        <span className='text-xs text-muted'>Secure checkout</span>
       </div>
     </div>
   );
@@ -1395,9 +1395,9 @@ function BuyBox({
 function InfoRow({ label, value }: { label: string; value: string }) {
   return (
     <div className='flex items-start justify-between gap-4 border-b border-slate-100 pb-2.5 last:border-0'>
-      <span className='text-sm text-slate-400'>{label}</span>
+      <span className='text-sm text-muted'>{label}</span>
 
-      <span className='text-right text-sm font-medium text-slate-600'>{value}</span>
+      <span className='text-right text-sm font-medium text-muted'>{value}</span>
     </div>
   );
 }

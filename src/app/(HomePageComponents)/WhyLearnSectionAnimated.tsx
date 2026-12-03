@@ -86,24 +86,24 @@ export function WhyLearnSectionAnimated() {
                   <div className='space-y-2'>
                     <h3
                       className={`
-                      text-xl  transition-colors duration-300 text-gray-900 hover:text-orange-600
+                      text-xl  transition-colors duration-300 text-navy hover:text-orange-dark
                     `}
-                      // ${isHovered ? "text-orange-600" : "text-gray-900"}
+                      // ${isHovered ? "text-orange-dark" : "text-navy"}
                     >
                       {feature.step}. {feature.title}{" "}
                     </h3>
-                    <p className='text-gray-600 text-sm md:text-base leading-relaxed'>
+                    <p className='text-muted text-sm md:text-base leading-relaxed'>
                       {feature.description}
                     </p>
                   </div>
 
                   {/* Hover Arrow */}
                   <div className='hidden hover:flex justify-center pt-4 animate-fade-in'>
-                    <ArrowRight className='w-6 h-6 text-orange-500 animate-pulse' />
+                    <ArrowRight className='w-6 h-6 text-orange-dark animate-pulse' />
                   </div>
                   {/* {isHovered && (
                     <div className='flex justify-center pt-4 animate-fade-in'>
-                      <ArrowRight className='w-6 h-6 text-orange-500 animate-pulse' />
+                      <ArrowRight className='w-6 h-6 text-orange-dark animate-pulse' />
                     </div>
                   )} */}
                 </div>

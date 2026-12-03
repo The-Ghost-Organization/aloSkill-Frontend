@@ -92,7 +92,7 @@ const kpis = [
         color='#da7c36'
       />
     ),
-    accentColor: "#da7c36",
+    accentColor: "var(--color-orange)",
   },
   {
     label: "Total Revenue",
@@ -168,31 +168,24 @@ export default function AdminDashboardPage() {
           <div className='flex justify-between items-center mb-6'>
             <div>
               <div
-                className='font-bold text-[15px]'
-                style={{ fontFamily: "'Syne', sans-serif", color: "#e8f0fe" }}
+                className="font-bold text-base text-text"
+                
               >
                 Revenue &amp; Enrollment Trends
               </div>
               {/* metricLabel */}
               <div
-                className='text-[11px] uppercase tracking-[1px] mt-0.75'
-                style={{ fontFamily: "'DM Mono', monospace", color: "#3d5a80" }}
+                className="text-xs uppercase tracking-[1px] mt-0.75 text-soft"
+                
               >
                 Last 7 months
               </div>
             </div>
             {/* select → custom styled */}
             <select
-              className='text-[12px] rounded-[9px] outline-none cursor-pointer appearance-none transition-[border] duration-180'
-              style={{
-                background:
-                  "#070f1e url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%233d5a80' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E\") no-repeat right 12px center",
-                border: "1px solid #1a3158",
-                padding: "6px 28px 6px 10px",
-                color: "#e8f0fe",
-                fontFamily: "'Outfit', sans-serif",
-                width: "auto",
-              }}
+              className="text-sm rounded-[9px] outline-none cursor-pointer appearance-none transition-[border] duration-180 text-text"
+              style={{ background:
+                  "#070f1e url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%233d5a80' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E\") no-repeat right 12px center", border: "1px solid #1a3158", padding: "6px 28px 6px 10px", width: "auto" }}
             >
               <option>Last 7 Months</option>
               <option>Last Year</option>
@@ -248,12 +241,12 @@ export default function AdminDashboardPage() {
               />
               <XAxis
                 dataKey='m'
-                tick={{ fontSize: 11, fill: "#3d5a80", fontFamily: "'DM Mono', monospace" }}
+                tick={{ fontSize: 12, fill: "var(--color-soft)", fontFamily: "inherit" }}
                 axisLine={false}
                 tickLine={false}
               />
               <YAxis
-                tick={{ fontSize: 11, fill: "#3d5a80", fontFamily: "'DM Mono', monospace" }}
+                tick={{ fontSize: 12, fill: "var(--color-soft)", fontFamily: "inherit" }}
                 axisLine={false}
                 tickLine={false}
               />
@@ -284,14 +277,14 @@ export default function AdminDashboardPage() {
           className='p-6'
         >
           <div
-            className='font-bold text-[15px] mb-1'
-            style={{ fontFamily: "'Syne', sans-serif", color: "#e8f0fe" }}
+            className="font-bold text-base mb-1 text-text"
+            
           >
             Revenue Split
           </div>
           <div
-            className='text-[11px] uppercase tracking-[1px] mb-4'
-            style={{ fontFamily: "'DM Mono', monospace", color: "#3d5a80" }}
+            className="text-xs uppercase tracking-[1px] mb-4 text-soft"
+            
           >
             Courses vs Books
           </div>
@@ -318,7 +311,7 @@ export default function AdminDashboardPage() {
                   background: "#0d1f3c",
                   border: "1px solid #1a3158",
                   borderRadius: 8,
-                  color: "#e8f0fe",
+                  color: "var(--color-text)",
                   fontSize: 12,
                 }}
               />
@@ -337,10 +330,10 @@ export default function AdminDashboardPage() {
                   style={{ background: i === 0 ? "#4a9eff" : "#da7c36" }}
                 />
                 <span
-                  className='text-[12px]'
-                  style={{ color: "#7a9cc4" }}
+                  className="text-xs text-soft"
+                  
                 >
-                  {d.name} <strong style={{ color: "#e8f0fe" }}>{d.value}%</strong>
+                  {d.name} <strong className="text-text">{d.value}%</strong>
                 </span>
               </div>
             ))}
@@ -363,14 +356,14 @@ export default function AdminDashboardPage() {
               className='flex justify-between mb-2'
             >
               <span
-                className='text-[11px] uppercase tracking-[1px]'
-                style={{ fontFamily: "'DM Mono', monospace", color: "#3d5a80" }}
+                className="text-xs uppercase tracking-[1px] text-soft"
+                
               >
                 {x.l}
               </span>
               <span
-                className='text-[13px] font-semibold'
-                style={{ color: "#e8f0fe" }}
+                className="text-sm font-semibold text-text"
+                
               >
                 {x.v}
               </span>
@@ -385,14 +378,14 @@ export default function AdminDashboardPage() {
           className='p-6'
         >
           <div
-            className='font-bold text-[15px] mb-1'
-            style={{ fontFamily: "'Syne', sans-serif", color: "#e8f0fe" }}
+            className="font-bold text-base mb-1 text-text"
+            
           >
             Revenue by Category
           </div>
           <div
-            className='text-[11px] uppercase tracking-[1px] mb-5'
-            style={{ fontFamily: "'DM Mono', monospace", color: "#3d5a80" }}
+            className="text-xs uppercase tracking-[1px] mb-5 text-soft"
+            
           >
             This month
           </div>
@@ -411,12 +404,12 @@ export default function AdminDashboardPage() {
               />
               <XAxis
                 dataKey='cat'
-                tick={{ fontSize: 11, fill: "#3d5a80", fontFamily: "'DM Mono', monospace" }}
+                tick={{ fontSize: 12, fill: "var(--color-soft)", fontFamily: "inherit" }}
                 axisLine={false}
                 tickLine={false}
               />
               <YAxis
-                tick={{ fontSize: 11, fill: "#3d5a80", fontFamily: "'DM Mono', monospace" }}
+                tick={{ fontSize: 12, fill: "var(--color-soft)", fontFamily: "inherit" }}
                 axisLine={false}
                 tickLine={false}
               />
@@ -437,8 +430,8 @@ export default function AdminDashboardPage() {
           className='p-6'
         >
           <div
-            className='font-bold text-[15px] mb-5'
-            style={{ fontFamily: "'Syne', sans-serif", color: "#e8f0fe" }}
+            className="font-bold text-base mb-5 text-text"
+            
           >
             Top Performing Courses
           </div>
@@ -450,8 +443,8 @@ export default function AdminDashboardPage() {
             >
               {/* Rank number — monoText */}
               <div
-                className='text-right text-[11px] w-4'
-                style={{ fontFamily: "'DM Mono', monospace", color: "#3d5a80" }}
+                className="text-right text-xs w-4 text-soft"
+                
               >
                 0{i + 1}
               </div>
@@ -459,14 +452,14 @@ export default function AdminDashboardPage() {
               {/* Course info */}
               <div className='flex-1 min-w-0'>
                 <div
-                  className='text-[13px] font-semibold truncate'
-                  style={{ color: "#e8f0fe" }}
+                  className="text-sm font-semibold truncate text-text"
+                  
                 >
                   {c.name}
                 </div>
                 <div
-                  className='text-[11px]'
-                  style={{ color: "#3d5a80" }}
+                  className="text-xs text-soft"
+                  
                 >
                   {c.instructor}
                 </div>
@@ -475,14 +468,14 @@ export default function AdminDashboardPage() {
               {/* Revenue + rating */}
               <div className='text-right shrink-0'>
                 <div
-                  className='text-[13px] font-bold'
-                  style={{ color: "#00e5a0" }}
+                  className="text-sm font-bold text-green"
+                  
                 >
                   {c.rev}
                 </div>
                 <div
-                  className='text-[11px]'
-                  style={{ color: "#3d5a80" }}
+                  className="text-xs text-soft"
+                  
                 >
                   ⭐ {c.rating}
                 </div>

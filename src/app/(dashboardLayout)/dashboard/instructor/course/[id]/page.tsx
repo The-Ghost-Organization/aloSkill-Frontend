@@ -76,14 +76,14 @@ const CourseDetailPage = () => {
       value: courseDetails.language,
       label: "Language",
       bgColor: "bg-gray-50",
-      iconColor: "text-gray-700",
+      iconColor: "text-navy",
     },
     {
       icon: Award,
       value: courseDetails.content.totalFiles,
       label: "Total File Size",
       bgColor: "bg-orange-50",
-      iconColor: "text-orange-500",
+      iconColor: "text-orange-dark",
     },
     {
       icon: Heart,
@@ -97,7 +97,7 @@ const CourseDetailPage = () => {
       value: courseDetails.views,
       label: "View",
       bgColor: "bg-gray-50",
-      iconColor: "text-gray-700",
+      iconColor: "text-navy",
     },
   ];
   // console.log("course details", courseDetails);
@@ -105,12 +105,12 @@ const CourseDetailPage = () => {
   return (
     <div className='min-h-screen'>
       {/* Breadcrumb Navigation */}
-      <div className='flex items-center text-sm text-gray-500 space-x-2 mb-4'>
-        <span className='hover:text-gray-700 cursor-pointer'>All Courses</span>
+      <div className='flex items-center text-sm text-muted space-x-2 mb-4'>
+        <span className='hover:text-navy cursor-pointer'>All Courses</span>
         <span>/</span>
-        <span className='hover:text-gray-700 cursor-pointer'>{courseDetails.category}</span>
+        <span className='hover:text-navy cursor-pointer'>{courseDetails.category}</span>
         <span>/</span>
-        <span className='text-gray-900 font-medium'>{courseDetails.title}</span>
+        <span className='text-navy font-medium'>{courseDetails.title}</span>
       </div>
 
       <div className='w-full flex flex-col gap-4'>
@@ -136,15 +136,15 @@ const CourseDetailPage = () => {
             <div className='flex-1 flex flex-col gap-2'>
               {/* Course Creation info */}
               <div className='flex items-center gap-6'>
-                <span className='text-xs text-gray-500'>
+                <span className='text-xs text-muted'>
                   Uploaded On: {new Date(courseDetails.createdAt).toLocaleDateString()}
                 </span>
-                <span className='text-xs text-gray-500'>
+                <span className='text-xs text-muted'>
                   Updated On: {new Date(courseDetails.updatedAt).toLocaleDateString()}
                 </span>
               </div>
               {/* Title */}
-              <h4 className='font-bold text-gray-900'>{courseDetails.title}</h4>
+              <h4 className='font-bold text-navy'>{courseDetails.title}</h4>
               {/* Instructor Info */}
               <div className='w-full flex items-center justify-between'>
                 <div className='flex items-center space-x-3'>
@@ -156,10 +156,10 @@ const CourseDetailPage = () => {
                     className='w-10 h-10 rounded-full'
                   />
                   <div>
-                    <p className='text-sm font-medium text-gray-900'>
+                    <p className='text-sm font-medium text-navy'>
                       {courseDetails.createdBy.displayName}
                     </p>
-                    <p className='text-xs text-gray-500'>
+                    <p className='text-xs text-muted'>
                       Primary Instructor • {courseDetails.totalWishListed} Wishlist
                     </p>
                   </div>
@@ -171,14 +171,14 @@ const CourseDetailPage = () => {
                     {[...Array(5)].map((_, i) => (
                       <Star
                         key={i}
-                        className='w-4 h-4 text-orange-400 fill-current'
+                        className='w-4 h-4 text-orange-dark fill-current'
                       />
                     ))}
                   </div>
-                  <span className='text-sm font-semibold text-gray-900'>
+                  <span className='text-sm font-semibold text-navy'>
                     {courseDetails.ratingAverage}
                   </span>
-                  <span className='text-sm text-gray-500'>
+                  <span className='text-sm text-muted'>
                     ({courseDetails.ratingCount} Rating)
                   </span>
                 </div>
@@ -196,7 +196,7 @@ const CourseDetailPage = () => {
                       </>
                     )}
                     <span
-                      className={`text-lg text-gray-600 ${courseDetails.isDiscountActive && "line-through"}`}
+                      className={`text-lg text-muted ${courseDetails.isDiscountActive && "line-through"}`}
                     >
                       BDT {courseDetails.originalPrice}
                     </span>
@@ -206,7 +206,7 @@ const CourseDetailPage = () => {
                   {courseDetails.tags.map((tag, idx) => (
                     <span
                       key={idx}
-                      className='px-2 py-1 bg-gray-200 text-sm text-gray-900 rounded'
+                      className='px-2 py-1 bg-gray-200 text-sm text-navy rounded'
                     >
                       #{tag}
                     </span>
@@ -234,8 +234,8 @@ const CourseDetailPage = () => {
                   </div>
                 </div>
                 <div>
-                  <div className='text-xl font-bold text-gray-800'>{stat.value}</div>
-                  <div className='text-sm text-gray-500'>{stat.label}</div>
+                  <div className='text-xl font-bold text-navy'>{stat.value}</div>
+                  <div className='text-sm text-muted'>{stat.label}</div>
                 </div>
               </div>
             ))}
@@ -246,7 +246,7 @@ const CourseDetailPage = () => {
               <h4 className='font-semibold'>Overall Course Ratings</h4>
               <a
                 href='#'
-                className='text-sm text-orange-500 hover:text-orange-600'
+                className='text-sm text-orange-dark hover:text-orange-dark'
               >
                 See more →
               </a>
@@ -255,14 +255,14 @@ const CourseDetailPage = () => {
               <div className='flex flex-col gap-4'>
                 <div className='flex items-center gap-2 px-4 py-3 border-b border-gray-200'>
                   <div className='flex flex-col gap-1 items-center justify-center bg-[#FFF2E5] w-[40%] aspect-square rounded'>
-                    <div className='text-3xl font-bold text-gray-800'>
+                    <div className='text-3xl font-bold text-navy'>
                       {courseDetails.ratingAverage}
                     </div>
                     <div className='flex items-center justify-center'>
                       {[...Array(5)].map((_, i) => (
                         <svg
                           key={i}
-                          className='w-4 h-4 text-orange-400'
+                          className='w-4 h-4 text-orange-dark'
                           fill='currentColor'
                           viewBox='0 0 20 20'
                         >
@@ -270,7 +270,7 @@ const CourseDetailPage = () => {
                         </svg>
                       ))}
                     </div>
-                    <div className='text-sm text-gray-500'>Course Rating</div>
+                    <div className='text-sm text-muted'>Course Rating</div>
                   </div>
                   <svg
                     viewBox='0 0 200 80'
@@ -294,7 +294,7 @@ const CourseDetailPage = () => {
                         {[...Array(5)].map((_, i) => (
                           <svg
                             key={i}
-                            className={`w-4 h-4 ${i < stars.star ? "text-orange-400" : "text-gray-300"}`}
+                            className={`w-4 h-4 ${i < stars.star ? "text-orange-dark" : "text-muted"}`}
                             fill='currentColor'
                             viewBox='0 0 20 20'
                           >
@@ -308,7 +308,7 @@ const CourseDetailPage = () => {
                           style={{ width: `${stars.percentage}` }}
                         ></div>
                       </div>
-                      <span className='text-sm text-gray-600 w-10 text-right'>
+                      <span className='text-sm text-muted w-10 text-right'>
                         {stars.percentage}
                       </span>
                     </div>
@@ -327,7 +327,7 @@ const CourseDetailPage = () => {
               <h4 className='font-semibold'>Reviews</h4>
               <a
                 href='#'
-                className='text-sm text-orange-500 hover:text-orange-600'
+                className='text-sm text-orange-dark hover:text-orange-dark'
               >
                 See more →
               </a>
@@ -351,10 +351,10 @@ const CourseDetailPage = () => {
 
                     <div className='flex-1 flex flex-col gap-1'>
                       <div className='flex items-center justify-between'>
-                        <p className='text-sm font-semibold text-gray-900'>
+                        <p className='text-sm font-semibold text-navy'>
                           {review.userDisplayName || "Anonymous"}
                         </p>
-                        <span className='text-xs text-gray-500'>
+                        <span className='text-xs text-muted'>
                           {new Date(review.createdAt).toLocaleDateString()}
                         </span>
                       </div>
@@ -365,20 +365,20 @@ const CourseDetailPage = () => {
                           <Star
                             key={i}
                             className={`w-4 h-4 ${
-                              i < review.rating ? "text-orange-400 fill-current" : "text-gray-300"
+                              i < review.rating ? "text-orange-dark fill-current" : "text-muted"
                             }`}
                           />
                         ))}
                       </div>
 
                       {/* Review Body */}
-                      {review.body && <p className='text-sm text-gray-700 mt-1'>{review.body}</p>}
+                      {review.body && <p className='text-sm text-navy mt-1'>{review.body}</p>}
                     </div>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className='p-4 text-gray-500'>No reviews yet.</p>
+              <p className='p-4 text-muted'>No reviews yet.</p>
             )}
           </div>
 
@@ -388,12 +388,12 @@ const CourseDetailPage = () => {
               <h4 className='font-semibold'>Course Overview</h4>
               <a
                 href='#'
-                className='text-sm text-orange-500 hover:text-orange-600'
+                className='text-sm text-orange-dark hover:text-orange-dark'
               >
                 Today →
               </a>
             </div>
-            <div className='p-4 text-gray-700'>
+            <div className='p-4 text-navy'>
               {courseDetails.objective || "No overview available."}
             </div>
           </div>

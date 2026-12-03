@@ -60,19 +60,19 @@ export default function CoursesPage() {
   return (
     <div className='space-y-6'>
       <div className='flex flex-col gap-4 md:flex-row md:items-end md:justify-between'>
-        <div><h1 className='text-2xl font-bold text-gray-900'>My Courses</h1><p className='mt-1 text-sm text-gray-500'>Continue learning from the courses you enrolled in.</p></div>
-        <button type='button' onClick={() => void loadCourses()} className='inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:border-orange-300'><RefreshCw className='h-4 w-4' /> Refresh</button>
+        <div><h1 className='text-2xl font-bold text-navy'>My Courses</h1><p className='mt-1 text-sm text-muted'>Continue learning from the courses you enrolled in.</p></div>
+        <button type='button' onClick={() => void loadCourses()} className='inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-navy hover:border-orange-300'><RefreshCw className='h-4 w-4' /> Refresh</button>
       </div>
 
       <div className='flex flex-col gap-3 rounded-xl border border-gray-200 bg-white p-4 sm:flex-row'>
-        <div className='relative flex-1'><Search className='absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400' /><input type='search' className='w-full rounded-lg border border-gray-200 py-2.5 pl-10 pr-4 text-sm focus:border-orange-400 focus:outline-none' placeholder='Search enrolled courses…' value={searchQuery} onChange={event => setSearchQuery(event.target.value)} /></div>
-        <select className='rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-700 focus:border-orange-400 focus:outline-none' value={filter} onChange={event => setFilter(event.target.value as CourseFilter)}><option value='All'>All statuses</option><option value='In Progress'>In progress</option><option value='Completed'>Completed</option></select>
+        <div className='relative flex-1'><Search className='absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted' /><input type='search' className='w-full rounded-lg border border-gray-200 py-2.5 pl-10 pr-4 text-sm focus:border-orange-400 focus:outline-none' placeholder='Search enrolled courses…' value={searchQuery} onChange={event => setSearchQuery(event.target.value)} /></div>
+        <select className='rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-navy focus:border-orange-400 focus:outline-none' value={filter} onChange={event => setFilter(event.target.value as CourseFilter)}><option value='All'>All statuses</option><option value='In Progress'>In progress</option><option value='Completed'>Completed</option></select>
       </div>
 
       {filteredCourses.length > 0 ? (
         <div className='grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3'>{filteredCourses.map(course => <CourseCard key={course.id} course={course} isEnrolled={true} />)}</div>
       ) : (
-        <DashboardState kind='empty' title='No courses match your filters' description='Try a different course title or progress status.' action={<button type='button' onClick={() => { setSearchQuery(""); setFilter("All"); }} className='rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-orange-300'>Clear filters</button>} />
+        <DashboardState kind='empty' title='No courses match your filters' description='Try a different course title or progress status.' action={<button type='button' onClick={() => { setSearchQuery(""); setFilter("All"); }} className='rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-navy hover:border-orange-300'>Clear filters</button>} />
       )}
     </div>
   );

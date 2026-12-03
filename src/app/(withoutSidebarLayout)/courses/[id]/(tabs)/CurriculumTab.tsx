@@ -23,8 +23,8 @@ export function CurriculumTab({
     <div className='space-y-4 sm:space-y-6'>
       {/* Header */}
       <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-3'>
-        <h2 className='text-xl font-bold text-[#074079]'>Course Curriculum</h2>
-        <div className='flex items-center gap-3 sm:gap-4  text-sm text-gray-600'>
+        <h2 className='text-xl font-bold text-navy'>Course Curriculum</h2>
+        <div className='flex items-center gap-3 sm:gap-4  text-sm text-muted'>
           <span>{curriculum.length} Modules</span>
           <span>{totalLectures} Lectures</span>
           <span>{totalDuration} total</span>
@@ -48,21 +48,21 @@ export function CurriculumTab({
                   <div
                     className={`w-8 h-8  rounded-md flex items-center justify-center transition-all shrink-0 ${
                       expandedSections.has(index)
-                        ? "bg-linear-to-br from-[#d15100] to-[#da7c36] "
-                        : "bg-white border-2 border-gray-300 group-hover:border-[#da7c36]"
+                        ? "bg-linear-to-br from-orange-dark to-orange "
+                        : "bg-white border-2 border-gray-300 group-hover:border-orange"
                     }`}
                   >
                     <ChevronDown
                       className={`w-4 h-4 sm:w-5 sm:h-5 transition-all duration-300 ${
-                        expandedSections.has(index) ? "rotate-180 text-white" : "text-gray-600"
+                        expandedSections.has(index) ? "rotate-180 text-white" : "text-muted"
                       }`}
                     />
                   </div>
                   <div className='text-left min-w-0'>
-                    <h3 className='font-bold text-sm sm:text-base text-[#074079] group-hover:text-[#da7c36] transition-colors truncate'>
+                    <h3 className='font-bold text-sm sm:text-base text-navy group-hover:text-orange transition-colors truncate'>
                       {module.title}
                     </h3>
-                    <p className=' text-sm text-gray-600 mt-1'>
+                    <p className=' text-sm text-muted mt-1'>
                       {module.lessons.length} Lectures • {module.duration} minutes
                     </p>
                   </div>
@@ -91,9 +91,9 @@ export function CurriculumTab({
                         {lesson?.contentUrl ? (
                           <Play className='w-3 h-3 sm:w-4 sm:h-4 text-green-600 shrink-0 group-hover:scale-125 transition-transform' />
                         ) : (
-                          <Lock className='w-3 h-3 sm:w-4 sm:h-4 text-gray-400 shrink-0' />
+                          <Lock className='w-3 h-3 sm:w-4 sm:h-4 text-muted shrink-0' />
                         )}
-                        <span className=' text-sm text-gray-700 group-hover:text-gray-900 truncate'>
+                        <span className=' text-sm text-navy group-hover:text-navy truncate'>
                           {lesson.title}
                         </span>
                         {lesson?.contentUrl && (
@@ -102,7 +102,7 @@ export function CurriculumTab({
                           </span>
                         )}
                       </div>
-                      <span className=' text-sm text-gray-500 flex items-center gap-1 sm:gap-2 shrink-0 ml-2'>
+                      <span className=' text-sm text-muted flex items-center gap-1 sm:gap-2 shrink-0 ml-2'>
                         <Clock className='w-3 h-3' />
                         {lesson.duration}
                       </span>

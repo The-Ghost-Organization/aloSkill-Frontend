@@ -40,7 +40,7 @@ const InstructorsLayout = ({ children }: { children: React.ReactNode }) => {
     navItems.find(item => item.path !== "/dashboard" && isActive(item.path))?.label ?? "Instructor";
 
   return (
-    <div className='min-h-screen w-full bg-[#F7F8FC] text-slate-900 lg:flex'>
+    <div className='min-h-screen w-full bg-[#F7F8FC] text-navy lg:flex'>
       {/* Desktop Sidebar */}
       <aside className='hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-72 lg:flex-col border-r border-white/10 bg-[#111827] text-white'>
         <div className='px-5 pt-6 pb-5'>
@@ -50,13 +50,13 @@ const InstructorsLayout = ({ children }: { children: React.ReactNode }) => {
             </span>
             <div>
               <p className='text-lg font-bold tracking-tight'>AloSkill</p>
-              <p className='text-[11px] font-medium uppercase tracking-[0.18em] text-slate-400'>Instructor Studio</p>
+              <p className='text-xs font-medium uppercase tracking-[0.18em] text-soft'>Instructor Studio</p>
             </div>
           </Link>
         </div>
 
         <div className='px-5 pb-3'>
-          <p className='px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500'>Workspace</p>
+          <p className='px-3 text-xs font-semibold uppercase tracking-[0.2em] text-soft'>Workspace</p>
         </div>
 
         <nav className='flex-1 space-y-1.5 overflow-y-auto px-4 pb-4'>
@@ -69,15 +69,15 @@ const InstructorsLayout = ({ children }: { children: React.ReactNode }) => {
                 className={`group flex w-full items-center justify-between rounded-xl px-3.5 py-3 text-sm font-medium transition-all duration-200 ${
                   active
                     ? "bg-orange-500 text-white shadow-lg shadow-orange-950/20"
-                    : "text-slate-400 hover:bg-white/[0.06] hover:text-white"
+                    : "text-soft hover:bg-white/[0.06] hover:text-white"
                 }`}
               >
                 <div className='flex items-center gap-3'>
-                  <item.icon className={`h-[18px] w-[18px] shrink-0 ${active ? "text-white" : "text-slate-500 group-hover:text-slate-300"}`} />
+                  <item.icon className={`h-[18px] w-[18px] shrink-0 ${active ? "text-white" : "text-soft group-hover:text-text"}`} />
                   <span>{item.label}</span>
                 </div>
                 {item.badge ? (
-                  <span className={`min-w-5 rounded-full px-1.5 py-0.5 text-center text-[10px] font-bold ${active ? "bg-white/20 text-white" : "bg-white/[0.08] text-slate-400"}`}>
+                  <span className={`min-w-5 rounded-full px-1.5 py-0.5 text-center text-xs font-bold ${active ? "bg-white/20 text-white" : "bg-white/[0.08] text-soft"}`}>
                     {item.badge}
                   </span>
                 ) : null}
@@ -91,10 +91,10 @@ const InstructorsLayout = ({ children }: { children: React.ReactNode }) => {
             <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-500/15 text-sm font-bold text-orange-300'>VS</div>
             <div className='min-w-0 flex-1'>
               <p className='truncate text-sm font-semibold text-white'>Instructor Account</p>
-              <p className='truncate text-xs text-slate-500'>Manage your workspace</p>
+              <p className='truncate text-xs text-soft'>Manage your workspace</p>
             </div>
           </div>
-          <Link href='/dashboard' className='mt-3 flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-slate-400 transition hover:bg-white/[0.06] hover:text-white'>
+          <Link href='/dashboard' className='mt-3 flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-soft transition hover:bg-white/[0.06] hover:text-white'>
             <LogOut className='h-4 w-4' /> Sign Out
           </Link>
         </div>
@@ -105,21 +105,21 @@ const InstructorsLayout = ({ children }: { children: React.ReactNode }) => {
         <header className='sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 px-4 py-3 backdrop-blur-xl sm:px-6 lg:px-8'>
           <div className='mx-auto flex max-w-[1600px] items-center justify-between gap-4'>
             <div className='min-w-0'>
-              <p className='text-[11px] font-semibold uppercase tracking-[0.16em] text-orange-500'>Instructor</p>
-              <h1 className='truncate text-lg font-bold tracking-tight text-slate-900 sm:text-xl'>{currentPage}</h1>
+              <p className='text-xs font-semibold uppercase tracking-[0.16em] text-orange-dark'>Instructor</p>
+              <h1 className='truncate text-lg font-bold tracking-tight text-navy sm:text-xl'>{currentPage}</h1>
             </div>
 
             <div className='flex items-center gap-2 sm:gap-3'>
               <div className='relative hidden md:block'>
-                <Search className='absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400' />
+                <Search className='absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted' />
                 <input
                   type='text'
                   placeholder='Search workspace'
-                  className='h-10 w-60 rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-orange-300 focus:bg-white focus:ring-4 focus:ring-orange-500/10'
+                  className='h-10 w-60 rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm text-navy outline-none transition placeholder:text-muted focus:border-orange-300 focus:bg-white focus:ring-4 focus:ring-orange-500/10'
                 />
               </div>
 
-              <button className='relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-800'>
+              <button className='relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-muted transition hover:border-slate-300 hover:bg-slate-50 hover:text-navy'>
                 <Bell className='h-[18px] w-[18px]' />
                 <span className='absolute right-2 top-2 h-2 w-2 rounded-full border-2 border-white bg-orange-500' />
               </button>
@@ -143,10 +143,10 @@ const InstructorsLayout = ({ children }: { children: React.ReactNode }) => {
               key={item.path}
               href={item.path}
               aria-label={item.label}
-              className={`relative flex h-11 min-w-11 items-center justify-center rounded-xl transition ${active ? "bg-orange-500 text-white" : "text-slate-400 hover:bg-slate-100 hover:text-slate-700"}`}
+              className={`relative flex h-11 min-w-11 items-center justify-center rounded-xl transition ${active ? "bg-orange-500 text-white" : "text-muted hover:bg-slate-100 hover:text-navy"}`}
             >
               <item.icon className='h-[19px] w-[19px]' />
-              {item.badge ? <span className={`absolute right-1.5 top-1 min-w-4 rounded-full px-1 text-center text-[9px] font-bold ${active ? "bg-white text-orange-600" : "bg-orange-500 text-white"}`}>{item.badge}</span> : null}
+              {item.badge ? <span className={`absolute right-1.5 top-1 min-w-4 rounded-full px-1 text-center text-xs font-bold ${active ? "bg-white text-orange-dark" : "bg-orange-500 text-white"}`}>{item.badge}</span> : null}
             </Link>
           );
         })}

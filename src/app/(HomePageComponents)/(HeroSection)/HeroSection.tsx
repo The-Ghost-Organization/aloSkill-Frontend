@@ -149,7 +149,7 @@ export default function HeroSection() {
 
       {/* Floating Decorative Elements */}
       <motion.div
-        className='absolute top-20 left-10 text-orange-400 opacity-20'
+        className='absolute top-20 left-10 text-orange-dark opacity-20'
         variants={floatingVariants}
         animate='animate'
       >
@@ -227,7 +227,7 @@ export default function HeroSection() {
                 <Star className='w-4 h-4 text-yellow-500 fill-yellow-500' />
               </motion.div>
             ))}
-            <span className='text-sm font-bold text-gray-800 ml-2'>5.0</span>
+            <span className='text-sm font-bold text-navy ml-2'>5.0</span>
           </motion.div>
 
           {/* Reviews Badge */}
@@ -236,7 +236,7 @@ export default function HeroSection() {
             variants={scaleVariants}
             whileHover='hover'
           >
-            <p className='text-sm font-semibold text-gray-800'>
+            <p className='text-sm font-semibold text-navy'>
               <span className='text-blue-600 font-bold'>178+</span> Reviews
             </p>
           </motion.div>
@@ -259,8 +259,8 @@ export default function HeroSection() {
               ease: "easeInOut",
             }}
           />
-          <p className='text-sm font-bold text-gray-800'>Learning and Reading at One Place</p>
-          <Sparkles className='w-4 h-4 text-orange-500' />
+          <p className='text-sm font-bold text-navy'>Learning and Reading at One Place</p>
+          <Sparkles className='w-4 h-4 text-orange-dark' />
         </motion.div>
 
         {/* Main Heading with Gradient Animation */}
@@ -269,7 +269,7 @@ export default function HeroSection() {
           variants={itemVariants}
         >
           <motion.h1
-            className='text-4xl sm:text-6xl  font-black text-gray-900 leading-tight'
+            className='text-4xl sm:text-6xl  font-black text-navy leading-tight'
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
@@ -295,7 +295,7 @@ export default function HeroSection() {
 
           {/* Subheading */}
           <motion.p
-            className='text-base sm:text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed px-4'
+            className='text-base sm:text-lg md:text-xl text-muted max-w-3xl mx-auto leading-relaxed px-4'
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4, duration: 0.8 }}
@@ -327,7 +327,7 @@ export default function HeroSection() {
               >
                 {stat.value}
               </motion.p>
-              <p className='text-sm text-gray-600 font-medium'>{stat.label}</p>
+              <p className='text-sm text-muted font-medium'>{stat.label}</p>
             </motion.div>
           ))}
         </motion.div>
@@ -390,7 +390,7 @@ export default function HeroSection() {
             return (
               <motion.div
                 key={index}
-                className='flex items-center gap-2 text-sm font-semibold text-gray-700 bg-white/80 backdrop-blur-md px-5 py-3 rounded-full shadow-md border border-gray-200'
+                className='flex items-center gap-2 text-sm font-semibold text-navy bg-white/80 backdrop-blur-md px-5 py-3 rounded-full shadow-md border border-gray-200'
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.8 + index * 0.1 }}
@@ -411,7 +411,7 @@ export default function HeroSection() {
                     delay: index * 0.3,
                   }}
                 >
-                  <Icon className='w-5 h-5 text-orange-500' />
+                  <Icon className='w-5 h-5 text-orange-dark' />
                 </motion.div>
                 <span>{feature.label}</span>
               </motion.div>
@@ -427,7 +427,7 @@ export default function HeroSection() {
           transition={{ delay: 1.2 }}
         >
           <motion.p
-            className='text-sm text-gray-500 font-medium'
+            className='text-sm text-muted font-medium'
             animate={{
               opacity: [0.5, 1, 0.5],
             }}

@@ -52,7 +52,7 @@ const WishListPage = () => {
 
   //     {/* Table Header */}
   //     <div className='px-8 py-4 bg-gray-50 border-b border-gray-200'>
-  //       <div className='grid grid-cols-12 gap-4 text-sm font-semibold text-gray-600 uppercase tracking-wider'>
+  //       <div className='grid grid-cols-12 gap-4 text-sm font-semibold text-muted uppercase tracking-wider'>
   //         <div className='col-span-6'>Course</div>
   //         <div className='col-span-2 text-start'>Prices</div>
   //         <div className='col-span-4 text-center'>Action</div>
@@ -78,15 +78,15 @@ const WishListPage = () => {
   //               />
   //               <div className='flex-1'>
   //                 <div className='flex items-center gap-2'>
-  //                   <Star className='w-4 h-4 fill-orange-400 text-orange-400' />
-  //                   <span className='text-sm font-semibold text-gray-900'>{item.rating}</span>
-  //                   <span className='text-xs text-gray-500'>({item.reviews})</span>
+  //                   <Star className='w-4 h-4 fill-orange-400 text-orange-dark' />
+  //                   <span className='text-sm font-semibold text-navy'>{item.rating}</span>
+  //                   <span className='text-xs text-muted'>({item.reviews})</span>
   //                 </div>
-  //                 <h4 className='text-base font-semibold text-gray-900 mb-2 leading-snug'>
+  //                 <h4 className='text-base font-semibold text-navy mb-2 leading-snug'>
   //                   {item.title}
   //                 </h4>
-  //                 <p className='text-xs text-gray-600'>
-  //                   Course by: <span className='text-gray-700 font-medium'>{item.instructors}</span>
+  //                 <p className='text-xs text-muted'>
+  //                   Course by: <span className='text-navy font-medium'>{item.instructors}</span>
   //                 </p>
   //               </div>
   //             </div>
@@ -94,11 +94,11 @@ const WishListPage = () => {
   //             {/* Price */}
   //             <div className='col-span-2 text-center'>
   //               <div className='flex items-center justify-start gap-2'>
-  //                 <span className='text-md font-bold text-orange-500'>
+  //                 <span className='text-base font-bold text-orange-dark'>
   //                   ${item.price.toFixed(2)}
   //                 </span>
   //                 {item.originalPrice && (
-  //                   <span className='text-sm text-gray-400 line-through'>
+  //                   <span className='text-sm text-muted line-through'>
   //                     ${item.originalPrice.toFixed(2)}
   //                   </span>
   //                 )}
@@ -107,7 +107,7 @@ const WishListPage = () => {
 
   //             {/* Actions */}
   //             <div className='col-span-4 flex items-center justify-center gap-3'>
-  //               <button className='px-4 py-1 bg-white border-1 border-gray-300 text-gray-700 rounded font-medium hover:border-gray-400 hover:bg-gray-200 transition-all'>
+  //               <button className='px-4 py-1 bg-white border-1 border-gray-300 text-navy rounded font-medium hover:border-gray-400 hover:bg-gray-200 transition-all'>
   //                 Buy Now
   //               </button>
   //               <button className='px-4 py-1 bg-orange-500 text-white rounded font-medium hover:bg-orange-600 transition-all shadow-sm'>
@@ -128,9 +128,9 @@ const WishListPage = () => {
   //     {/* Empty State */}
   //     {wishlistItems.length === 0 && (
   //       <div className='px-8 py-16 text-center'>
-  //         <Heart className='w-16 h-16 text-gray-300 mx-auto mb-4' />
-  //         <h3 className='text-xl font-semibold text-gray-700 mb-2'>Your wishlist is empty</h3>
-  //         <p className='text-gray-500'>Add courses you &apos;re interested in to your wishlist</p>
+  //         <Heart className='w-16 h-16 text-muted mx-auto mb-4' />
+  //         <h3 className='text-xl font-semibold text-navy mb-2'>Your wishlist is empty</h3>
+  //         <p className='text-muted'>Add courses you &apos;re interested in to your wishlist</p>
   //       </div>
   //     )}
   //   </div>

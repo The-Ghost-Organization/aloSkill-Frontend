@@ -37,7 +37,7 @@ export default function InstructorsPage() {
                 ].map(head => (
                   <th
                     key={head}
-                    className='bg-slate-950/50 text-slate-500 text-[11px] font-semibold uppercase tracking-widest p-3.5 text-left font-mono'
+                    className='bg-slate-950/50 text-soft text-xs font-semibold uppercase tracking-widest p-3.5 text-left font-sans'
                   >
                     {head}
                   </th>
@@ -50,7 +50,7 @@ export default function InstructorsPage() {
                   key={inst.id}
                   className='border-b border-slate-800/50 hover:bg-slate-800/40 transition-colors last:border-0'
                 >
-                  <td className='p-4 text-[13.5px] text-slate-100'>
+                  <td className='p-4 text-sm text-text'>
                     <div className='flex items-center gap-3'>
                       <Avatar
                         name={inst.name}
@@ -59,17 +59,17 @@ export default function InstructorsPage() {
                       />
                       <div>
                         <div className='font-semibold'>{inst.name}</div>
-                        <div className='text-xs text-slate-500'>{inst.email}</div>
+                        <div className='text-xs text-soft'>{inst.email}</div>
                       </div>
                     </div>
                   </td>
                   <td className='p-4'>
                     <Badge variant='blue'>{inst.courses}</Badge>
                   </td>
-                  <td className='p-4 font-mono text-[13.5px] text-slate-400'>
+                  <td className='p-4 font-sans text-sm text-soft'>
                     {inst.students.toLocaleString()}
                   </td>
-                  <td className='p-4 font-mono font-semibold text-[13.5px] text-emerald-400'>
+                  <td className='p-4 font-sans font-semibold text-sm text-emerald-400'>
                     ${inst.revenue.toLocaleString()}
                   </td>
                   <td className='p-4'>
@@ -92,7 +92,7 @@ export default function InstructorsPage() {
                   <td className='p-4'>
                     <div className='flex gap-2'>
                       <button
-                        className='inline-flex items-center justify-center p-1.5 rounded-lg border border-slate-800 text-slate-400 hover:bg-slate-800 hover:text-slate-100 transition-all cursor-pointer'
+                        className='inline-flex items-center justify-center p-1.5 rounded-lg border border-slate-800 text-soft hover:bg-slate-800 hover:text-text transition-all cursor-pointer'
                         onClick={() => {
                           setPanel(inst);
                           setComm(inst.commission);
@@ -131,8 +131,8 @@ export default function InstructorsPage() {
               gradient='135deg, #da7c36, #d15100'
             />
             <div>
-              <div className="font-['Syne'] font-bold text-lg text-slate-100">{panel.name}</div>
-              <div className='text-[13px] text-slate-500'>{panel.email}</div>
+              <div className="font-sans font-bold text-lg text-text">{panel.name}</div>
+              <div className='text-sm text-soft'>{panel.email}</div>
               <div className='flex gap-2 mt-2 flex-wrap'>
                 <Badge variant={panel.status === "Approved" ? "green" : "orange"}>
                   {panel.status}
@@ -154,8 +154,8 @@ export default function InstructorsPage() {
                 key={s.l}
                 className='bg-slate-900 border border-slate-800 rounded-xl p-3 text-center'
               >
-                <div className="font-['Syne'] text-[15px] font-bold text-orange-500">{s.v}</div>
-                <div className='font-mono text-[11px] uppercase tracking-widest text-slate-500 mt-1'>
+                <div className="font-sans text-base font-bold text-orange">{s.v}</div>
+                <div className='font-sans text-xs uppercase tracking-widest text-soft mt-1'>
                   {s.l}
                 </div>
               </div>
@@ -163,20 +163,20 @@ export default function InstructorsPage() {
           </div>
 
           <div className='bg-orange-500/10 border border-orange-500/20 rounded-xl p-4 mb-5'>
-            <div className='text-[13px] font-semibold text-orange-400 mb-3'>
+            <div className='text-sm font-semibold text-orange-light mb-3'>
               Set Commission Rate
             </div>
             <div className='flex gap-3 items-center'>
               <input
-                className='bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-[13.5px] text-slate-100 outline-none w-24 focus:border-orange-500 focus:ring-3 focus:ring-orange-500/10 transition-all'
+                className='bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-text outline-none w-24 focus:border-orange-500 focus:ring-3 focus:ring-orange-500/10 transition-all'
                 type='number'
                 value={comm}
                 onChange={e => setComm(Number(e.target.value))}
                 min={0}
                 max={100}
               />
-              <span className='text-slate-400 font-mono'>%</span>
-              <button className='ml-auto inline-flex items-center px-4 py-2 rounded-lg bg-linear-to-br from-orange-500 to-orange-700 text-white text-[13px] font-semibold shadow-lg shadow-orange-500/20 hover:shadow-orange-500/40 hover:-translate-y-px transition-all cursor-pointer'>
+              <span className='text-soft font-sans'>%</span>
+              <button className='ml-auto inline-flex items-center px-4 py-2 rounded-lg bg-linear-to-br from-orange-500 to-orange-700 text-white text-sm font-semibold shadow-lg shadow-orange-500/20 hover:shadow-orange-500/40 hover:-translate-y-px transition-all cursor-pointer'>
                 Update
               </button>
             </div>
@@ -196,10 +196,10 @@ export default function InstructorsPage() {
                 key={k}
                 className={`flex justify-between py-2 ${i < arr.length - 1 ? "border-b border-slate-800" : ""}`}
               >
-                <span className='font-mono text-[11px] uppercase tracking-widest text-slate-500'>
+                <span className='font-sans text-xs uppercase tracking-widest text-soft'>
                   {k}
                 </span>
-                <span className='text-[13px] font-semibold text-slate-100'>{v}</span>
+                <span className='text-sm font-semibold text-text'>{v}</span>
               </div>
             ))}
           </div>
@@ -207,26 +207,26 @@ export default function InstructorsPage() {
           <div className='grid grid-cols-2 gap-2 mb-2'>
             {panel.status === "Pending" ? (
               <>
-                <button className='flex justify-center items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[13px] font-semibold hover:bg-emerald-500/20 transition-all cursor-pointer'>
+                <button className='flex justify-center items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm font-semibold hover:bg-emerald-500/20 transition-all cursor-pointer'>
                   ✓ Approve
                 </button>
-                <button className='flex justify-center items-center gap-1.5 px-4 py-2 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-[13px] font-semibold hover:bg-red-500/20 transition-all cursor-pointer'>
+                <button className='flex justify-center items-center gap-1.5 px-4 py-2 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-semibold hover:bg-red-500/20 transition-all cursor-pointer'>
                   ✗ Reject
                 </button>
               </>
             ) : (
               <>
-                <button className='flex justify-center items-center gap-1.5 px-4 py-2 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-[13px] font-semibold hover:bg-red-500/20 transition-all cursor-pointer'>
+                <button className='flex justify-center items-center gap-1.5 px-4 py-2 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-semibold hover:bg-red-500/20 transition-all cursor-pointer'>
                   Suspend
                 </button>
-                <button className='flex justify-center items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-800 text-slate-400 text-[13px] font-semibold hover:bg-slate-800 hover:text-slate-100 transition-all cursor-pointer'>
+                <button className='flex justify-center items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-800 text-soft text-sm font-semibold hover:bg-slate-800 hover:text-text transition-all cursor-pointer'>
                   Assign Badge
                 </button>
               </>
             )}
           </div>
 
-          <button className='w-full flex justify-center items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[13px] font-semibold hover:bg-emerald-500/20 transition-all cursor-pointer'>
+          <button className='w-full flex justify-center items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm font-semibold hover:bg-emerald-500/20 transition-all cursor-pointer'>
             <DollarSign
               size={13}
               className='text-emerald-400'

@@ -24,7 +24,7 @@ const Dashboard = async () => {
   if (!data) {
     return (
       <div className='w-full flex items-center justify-center h-64'>
-        <p className='text-gray-500 text-sm'>Failed to load dashboard data.</p>
+        <p className='text-muted text-sm'>Failed to load dashboard data.</p>
       </div>
     );
   }
@@ -36,7 +36,7 @@ const Dashboard = async () => {
       value: data?.data?.counters.totalCourses,
       icon: BookOpen,
       color: "bg-orange-100",
-      iconColor: "text-orange-500",
+      iconColor: "text-orange-dark",
     },
     {
       label: "Total Students",
@@ -50,7 +50,7 @@ const Dashboard = async () => {
       value: data?.data?.counters.totalOtherInstructors,
       icon: Users,
       color: "bg-orange-100",
-      iconColor: "text-orange-500",
+      iconColor: "text-orange-dark",
     },
     {
       label: "Total Enrolled",
@@ -64,7 +64,7 @@ const Dashboard = async () => {
     //   value: "357",
     //   icon: BookOpen,
     //   color: "bg-orange-100",
-    //   iconColor: "text-orange-500",
+    //   iconColor: "text-orange-dark",
     // },
     // {
     //   label: "Total Students",
@@ -78,7 +78,7 @@ const Dashboard = async () => {
     //   value: "241",
     //   icon: Users,
     //   color: "bg-orange-100",
-    //   iconColor: "text-orange-500",
+    //   iconColor: "text-orange-dark",
     // },
     // {
     //   label: "Total Enrolled",
@@ -133,8 +133,8 @@ const Dashboard = async () => {
               </div>
 
               <div>
-                <div className='text-2xl font-bold tracking-tight text-slate-900'>{stat.value}</div>
-                <div className='mt-0.5 text-xs font-medium text-slate-500'>{stat.label}</div>
+                <div className='text-2xl font-bold tracking-tight text-navy'>{stat.value}</div>
+                <div className='mt-0.5 text-xs font-medium text-muted'>{stat.label}</div>
               </div>
             </div>
           ))}
@@ -185,10 +185,10 @@ const Dashboard = async () => {
           {/* Recent Activity */}
           <div className='max-h-[420px] overflow-y-auto rounded-2xl border border-slate-200/80 bg-white shadow-sm xl:col-span-4'>
             <div className='flex items-center justify-between border-b border-slate-100 p-5'>
-              <h4 className='text-sm font-bold text-slate-900'>Recent Activity</h4>
+              <h4 className='text-sm font-bold text-navy'>Recent Activity</h4>
               <a
                 href='#'
-                className='text-xs font-semibold text-orange-600 hover:text-orange-700'
+                className='text-xs font-semibold text-orange-dark hover:text-orange-dark'
               >
                 See more →
               </a>
@@ -202,11 +202,11 @@ const Dashboard = async () => {
                 >
                   <div className={`w-3.5 h-3.5 ${activity.color} rounded-full mt-1`}></div>
                   <div className='flex-1 flex flex-col gap-1'>
-                    <p className='text-xs sm:text-sm font-medium text-gray-800'>
+                    <p className='text-xs sm:text-sm font-medium text-navy'>
                       {activity.action}
                     </p>
-                    <p className='text-xs text-gray-500'>{activity.detail}</p>
-                    <p className='text-xs text-gray-400'>{activity.time}</p>
+                    <p className='text-xs text-muted'>{activity.detail}</p>
+                    <p className='text-xs text-muted'>{activity.time}</p>
                   </div>
                 </div>
               ))}
@@ -216,10 +216,10 @@ const Dashboard = async () => {
           {/* Reviews */}
           <div className='max-h-[420px] overflow-y-auto rounded-2xl border border-slate-200/80 bg-white shadow-sm xl:col-span-5'>
             <div className='flex items-center justify-between border-b border-slate-100 p-5'>
-              <h4 className='text-sm font-bold text-slate-900'>Reviews</h4>
+              <h4 className='text-sm font-bold text-navy'>Reviews</h4>
               <a
                 href='#'
-                className='text-xs font-semibold text-orange-600 hover:text-orange-700'
+                className='text-xs font-semibold text-orange-dark hover:text-orange-dark'
               >
                 See more →
               </a>
@@ -229,10 +229,10 @@ const Dashboard = async () => {
           {/* Profile View */}
           <div className='max-h-[420px] overflow-y-auto rounded-2xl border border-slate-200/80 bg-white shadow-sm xl:col-span-3'>
             <div className='flex items-center justify-between border-b border-slate-100 p-5'>
-              <h4 className='text-sm font-bold text-slate-900'>Profile View</h4>
+              <h4 className='text-sm font-bold text-navy'>Profile View</h4>
               <a
                 href='#'
-                className='text-xs font-semibold text-orange-600 hover:text-orange-700'
+                className='text-xs font-semibold text-orange-dark hover:text-orange-dark'
               >
                 Today →
               </a>
@@ -245,10 +245,10 @@ const Dashboard = async () => {
           {/* Ratings */}
           <div className='max-h-[420px] overflow-y-auto rounded-2xl border border-slate-200/80 bg-white shadow-sm xl:col-span-5'>
             <div className='flex items-center justify-between border-b border-slate-100 p-5'>
-              <h4 className='text-sm font-bold text-slate-900'>Overall Course Ratings</h4>
+              <h4 className='text-sm font-bold text-navy'>Overall Course Ratings</h4>
               <a
                 href='#'
-                className='text-xs font-semibold text-orange-600 hover:text-orange-700'
+                className='text-xs font-semibold text-orange-dark hover:text-orange-dark'
               >
                 See more →
               </a>
@@ -257,8 +257,8 @@ const Dashboard = async () => {
             <div className='flex flex-col gap-4 p-4'>
               <div className='flex flex-col sm:flex-row items-center gap-4 border-b border-gray-200 pb-4'>
                 <div className='flex flex-col items-center justify-center bg-[#FFF2E5] w-32 sm:w-[40%] aspect-square rounded'>
-                  <div className='text-2xl sm:text-3xl font-bold text-gray-800'>4.6</div>
-                  <div className='mt-0.5 text-xs font-medium text-slate-500'>Course Rating</div>
+                  <div className='text-2xl sm:text-3xl font-bold text-navy'>4.6</div>
+                  <div className='mt-0.5 text-xs font-medium text-muted'>Course Rating</div>
                 </div>
 
                 <svg
@@ -284,7 +284,7 @@ const Dashboard = async () => {
                       <svg
                         key={i}
                         className={`w-3.5 sm:w-4 h-3.5 sm:h-4 ${
-                          i < stars ? "text-orange-400" : "text-gray-300"
+                          i < stars ? "text-orange-dark" : "text-muted"
                         }`}
                         fill='currentColor'
                         viewBox='0 0 20 20'
@@ -301,7 +301,7 @@ const Dashboard = async () => {
                     ></div>
                   </div>
 
-                  <span className='text-xs sm:text-sm text-gray-600 w-10 text-right'>
+                  <span className='text-xs sm:text-sm text-muted w-10 text-right'>
                     {[55, 27, 10, 5, 3][idx]}%
                   </span>
                 </div>
@@ -312,10 +312,10 @@ const Dashboard = async () => {
           {/* Course Overview */}
           <div className='max-h-[420px] overflow-y-auto rounded-2xl border border-slate-200/80 bg-white shadow-sm xl:col-span-7'>
             <div className='flex items-center justify-between border-b border-slate-100 p-5'>
-              <h4 className='text-sm font-bold text-slate-900'>Course Overview</h4>
+              <h4 className='text-sm font-bold text-navy'>Course Overview</h4>
               <a
                 href='#'
-                className='text-xs font-semibold text-orange-600 hover:text-orange-700'
+                className='text-xs font-semibold text-orange-dark hover:text-orange-dark'
               >
                 See more →
               </a>

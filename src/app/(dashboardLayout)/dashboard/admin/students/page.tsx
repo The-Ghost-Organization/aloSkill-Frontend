@@ -16,7 +16,7 @@
 //         title='Student Management'
 //         sub={`${students.length} registered students`}
 //         action={
-//           <button className='inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded-lg bg-linear-to-br from-orange-500 to-orange-700 text-white font-semibold text-[13px] shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 transition-all cursor-pointer border-none'>
+//           <button className='inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded-lg bg-linear-to-br from-orange-500 to-orange-700 text-white font-semibold text-sm shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 transition-all cursor-pointer border-none'>
 //             <Plus
 //               size={14}
 //               color='white'

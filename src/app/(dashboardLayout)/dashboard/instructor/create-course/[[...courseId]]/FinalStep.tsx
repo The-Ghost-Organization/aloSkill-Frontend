@@ -323,7 +323,7 @@ const FinalStep = ({
           {/* Add Message here */}
           <div className='flex items-center gap-4'>
             <div className='w-full'>
-              <label className='block text-xs font-medium text-gray-700 mb-1'>
+              <label className="block text-sm font-medium text-navy mb-1">
                 Welcome Message
               </label>
               <textarea
@@ -337,7 +337,7 @@ const FinalStep = ({
                 maxLength={1000}
                 defaultValue={courseData.welcomeMessage}
                 placeholder='Enter Course Welcome Message here...'
-                className={`w-full px-3 py-1.5 border text-sm rounded focus:outline-none focus:ring-1 focus:ring-orange-light focus:border-transparent placeholder:text-gray-400 placeholder:text-sm resize-none ${errors["welcomeMessage"] ? "border-red-200 bg-red-50" : "border-gray-200"}`}
+                className={`w-full px-3 py-1.5 border text-sm rounded focus:outline-none focus:ring-1 focus:ring-orange-light focus:border-transparent placeholder:text-muted placeholder:text-sm resize-none ${errors["welcomeMessage"] ? "border-red-200 bg-red-50" : "border-gray-200"}`}
               />
               {errors["welcomeMessage"] && (
                 <p className='text-xs! text-red-500 mt-1'>
@@ -346,7 +346,7 @@ const FinalStep = ({
               )}
             </div>
             <div className='w-full'>
-              <label className='block text-xs font-medium text-gray-700 mb-1'>
+              <label className="block text-sm font-medium text-navy mb-1">
                 Congratulations Message
               </label>
               <textarea
@@ -360,7 +360,7 @@ const FinalStep = ({
                 maxLength={1000}
                 defaultValue={courseData.congratulationsMessage}
                 placeholder='Enter Your Course Complete Message here...'
-                className={`w-full px-3 py-1.5 border text-sm rounded focus:outline-none focus:ring-1 focus:ring-orange-light focus:border-transparent placeholder:text-gray-400 placeholder:text-sm resize-none ${errors["congratulationsMessage"] ? "border-red-200 bg-red-50" : "border-gray-200"}`}
+                className={`w-full px-3 py-1.5 border text-sm rounded focus:outline-none focus:ring-1 focus:ring-orange-light focus:border-transparent placeholder:text-muted placeholder:text-sm resize-none ${errors["congratulationsMessage"] ? "border-red-200 bg-red-50" : "border-gray-200"}`}
               />
               {errors["congratulationsMessage"] && (
                 <p className='text-xs! text-red-500 mt-1'>
@@ -369,7 +369,7 @@ const FinalStep = ({
               )}
             </div>
           </div>
-          <h5 className='font-medium text-gray-800'>Price</h5>
+          <h5 className='font-medium text-navy'>Price</h5>
           <div className='w-3/4'>
             <div className='w-full flex items-center relative'>
               <div
@@ -377,11 +377,11 @@ const FinalStep = ({
                   ${paymentSelection === "free" ? "translate-x-full" : "translate-x-0"}
                 `}
               >
-                <span className='text-md'>{paymentSelection === "paid" ? "Paid" : "Free"}</span>
+                <span className='text-base'>{paymentSelection === "paid" ? "Paid" : "Free"}</span>
               </div>
               <button
                 type='button'
-                className={`w-full py-2 text-md bg-gray-400/60 transition-colors duration-500 cursor-pointer`}
+                className={`w-full py-2 text-base bg-gray-400/60 transition-colors duration-500 cursor-pointer`}
                 onClick={() => {
                   setPaymentSelection("paid");
                   setValue("paymentSelection", "paid");
@@ -391,7 +391,7 @@ const FinalStep = ({
               </button>
               <button
                 type='button'
-                className={`w-full py-2 text-md bg-gray-400/60 transition-colors duration-500 cursor-pointer`}
+                className={`w-full py-2 text-base bg-gray-400/60 transition-colors duration-500 cursor-pointer`}
                 onClick={() => {
                   setPaymentSelection("free");
                   setValue("paymentSelection", "free");
@@ -413,7 +413,7 @@ const FinalStep = ({
               <div className='mt-4 flex flex-col gap-3'>
                 <div className='w-full flex gap-3'>
                   <div className='w-full'>
-                    <span className='text-sm text-gray-500 font-medium mb-2'>Original Price:</span>
+                    <span className='text-sm text-muted font-medium mb-2'>Original Price:</span>
                     <input
                       {...register("originalPrice", {
                         required: true,
@@ -432,7 +432,7 @@ const FinalStep = ({
                     )}
                   </div>
                   <div className='w-full'>
-                    <span className='text-sm text-gray-500 font-medium mb-2'>Discount Price:</span>
+                    <span className='text-sm text-muted font-medium mb-2'>Discount Price:</span>
                     <input
                       {...register("discountPrice")}
                       type='number'
@@ -450,7 +450,7 @@ const FinalStep = ({
                   </div>
                 </div>
                 <div className='w-full'>
-                  <span className='text-sm text-gray-500 font-medium mb-2'>Discount End Date:</span>
+                  <span className='text-sm text-muted font-medium mb-2'>Discount End Date:</span>
                   <input
                     {...register("discountEndDate")}
                     type='date'
@@ -478,10 +478,10 @@ const FinalStep = ({
           </div>
           {/* Add Instructor here */}
           <div className='space-y-4 w-full mt-8'>
-            <h5 className='font-medium text-gray-800'>Add Instructors</h5>
+            <h5 className='font-medium text-navy'>Add Instructors</h5>
             <div className='flex flex-col gap-2 items-start'>
               <div className='relative rounded w-full'>
-                <Search className='absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400' />
+                <Search className='absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-muted' />
                 <input
                   type='text'
                   onChange={e => setQuery(e.target.value)}

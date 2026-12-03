@@ -24,19 +24,19 @@ export default function TeachersPage() {
             />
           </div>
           <div>
-            <h3 className='font-bold text-gray-900 leading-tight'>Instructor Name</h3>
-            <p className='text-xs text-gray-500'>Full Stack Developer</p>
+            <h3 className='font-bold text-navy leading-tight'>Instructor Name</h3>
+            <p className='text-xs text-muted'>Full Stack Developer</p>
           </div>
         </div>
         <div className='flex gap-2'>
           <Link
             href='/dashboard/student/message'
-            className='flex-1 flex items-center justify-center gap-2 py-2 bg-orange-50 text-orange-600 rounded-lg text-sm font-semibold hover:bg-orange-100'
+            className='flex-1 flex items-center justify-center gap-2 py-2 bg-orange-50 text-orange-dark rounded-lg text-sm font-semibold hover:bg-orange-100'
           >
             <MessageSquare className='w-4 h-4' /> Message
           </Link>
           <button className='p-2 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors'>
-            <User className='w-4 h-4 text-gray-400' />
+            <User className='w-4 h-4 text-muted' />
           </button>
         </div>
       </div>

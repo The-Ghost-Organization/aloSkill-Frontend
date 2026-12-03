@@ -18,32 +18,32 @@ function Badge({
     blue: {
       background: "rgba(74,158,255,0.1)",
       border: "1px solid rgba(74,158,255,0.2)",
-      color: "#4a9eff",
+      color: "var(--color-blue)",
     },
     red: {
       background: "rgba(255,71,87,0.1)",
       border: "1px solid rgba(255,71,87,0.2)",
-      color: "#ff4757",
+      color: "var(--color-red)",
     },
     green: {
       background: "rgba(0,229,160,0.1)",
       border: "1px solid rgba(0,229,160,0.2)",
-      color: "#00e5a0",
+      color: "var(--color-green)",
     },
     orange: {
       background: "rgba(218,124,54,0.12)",
       border: "1px solid rgba(218,124,54,0.25)",
-      color: "#fc9759",
+      color: "var(--color-orange-light)",
     },
     gray: {
       background: "rgba(122,156,196,0.08)",
       border: "1px solid rgba(122,156,196,0.15)",
-      color: "#7a9cc4",
+      color: "var(--color-soft)",
     },
   };
   return (
     <span
-      className='inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold'
+      className='inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-sans text-xs font-semibold'
       style={styles[variant]}
     >
       {children}
@@ -103,20 +103,16 @@ function ApprovalCard({ item }: { item: (typeof APPROVALS_DETAIL)[0] }) {
           <Badge variant='blue'>{item.type}</Badge>
           {item.priority === "High" && <Badge variant='red'>🔴 High Priority</Badge>}
         </div>
-        <div className='font-bold text-sm text-slate-100 mb-0.5 truncate'>{item.title}</div>
-        <div className='text-xs text-slate-500 font-medium'>
+        <div className='font-bold text-sm text-text mb-0.5 truncate'>{item.title}</div>
+        <div className='text-xs text-soft font-medium'>
           {item.by} · {item.date} · {item.id}
         </div>
       </div>
       <div className='flex items-center gap-2 shrink-0 flex-wrap'>
         <Link
           href={`/dashboard/admin/approvals/${item.id}`}
-          className='inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-mono text-[12px] font-semibold transition-all'
-          style={{
-            background: "rgba(218,124,54,0.1)",
-            border: "1px solid rgba(218,124,54,0.25)",
-            color: "#fc9759",
-          }}
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-sans text-xs font-semibold transition-all text-orange-light"
+          style={{ background: "rgba(218,124,54,0.1)", border: "1px solid rgba(218,124,54,0.25)" }}
         >
           <svg
             viewBox='0 0 24 24'
@@ -150,12 +146,12 @@ export default async function ApprovalsPage() {
       <div className='flex justify-between items-start mb-6 flex-wrap gap-3'>
         <div>
           <h1
-            className='text-[22px] font-extrabold text-slate-100'
-            style={{ fontFamily: "'Syne', sans-serif", letterSpacing: "-0.3px" }}
+            className='text-2xl font-extrabold text-text'
+            style={{ letterSpacing: "-0.3px" }}
           >
             Approval Workflow
           </h1>
-          <p className='text-[13px] text-slate-500 mt-1'>
+          <p className='text-sm text-soft mt-1'>
             {APPROVALS_DETAIL.length} items awaiting review ·{" "}
             <span className='text-red-400'>{highPriority.length} high priority</span>
           </p>
@@ -168,7 +164,7 @@ export default async function ApprovalsPage() {
             className='w-2 h-2 rounded-full'
             style={{ background: "#ff4757", boxShadow: "0 0 6px #ff4757" }}
           />
-          <span className='font-mono text-[11px] text-red-400 uppercase tracking-wider'>
+          <span className='font-sans text-xs text-red-400 uppercase tracking-wider'>
             {highPriority.length} urgent
           </span>
         </div>
@@ -181,7 +177,7 @@ export default async function ApprovalsPage() {
               className='h-px flex-1'
               style={{ background: "rgba(255,71,87,0.2)" }}
             />
-            <span className='font-mono text-[10px] uppercase tracking-widest text-red-500/70'>
+            <span className='font-sans text-xs uppercase tracking-widest text-red-500/70'>
               High Priority
             </span>
             <div
@@ -208,7 +204,7 @@ export default async function ApprovalsPage() {
                 className='h-px flex-1'
                 style={{ background: "#1a3158" }}
               />
-              <span className='font-mono text-[10px] uppercase tracking-widest text-slate-600'>
+              <span className='font-sans text-xs uppercase tracking-widest text-soft'>
                 Normal
               </span>
               <div

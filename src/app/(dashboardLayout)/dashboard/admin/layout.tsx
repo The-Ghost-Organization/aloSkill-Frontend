@@ -8,7 +8,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className={`flex bg-[#070F1D]`}>
+    <div className={`flex bg-[#070F1D] text-text`}>
       <Sidebar
         collapsed={collapsed}
         setCollapsed={setCollapsed}

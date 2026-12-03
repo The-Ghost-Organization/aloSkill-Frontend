@@ -219,7 +219,7 @@ export default function CartManager() {
 
   if (isLoading) {
     return (
-      <div className='text-center py-12 text-gray-500 font-medium'>
+      <div className='text-center py-12 text-muted font-medium'>
         Updating cart items and prices...
       </div>
     );
@@ -228,17 +228,17 @@ export default function CartManager() {
   if (cartItems.courses?.length === 0 && cartItems.books?.length === 0) {
     return (
       <div className='text-center py-16 bg-white rounded shadow-sm'>
-        <h2 className='text-xl font-semibold text-gray-700 mb-4'>Your cart is empty</h2>
+        <h2 className='text-xl font-semibold text-navy mb-4'>Your cart is empty</h2>
         <div className='flex flex-col sm:flex-row justify-center items-center gap-4'>
           <Link
             href='/courses'
-            className='px-6 py-2 bg-[#DA7C36] text-white rounded font-medium inline-flex items-center gap-2'
+            className='px-6 py-2 bg-orange text-white rounded font-medium inline-flex items-center gap-2'
           >
             <ArrowLeft className='w-4 h-4' /> Discover Courses
           </Link>
           <Link
             href='/books'
-            className='px-6 py-2 bg-[#DA7C36] text-white rounded font-medium inline-flex items-center gap-2'
+            className='px-6 py-2 bg-orange text-white rounded font-medium inline-flex items-center gap-2'
           >
             <ArrowLeft className='w-4 h-4' /> Discover Books
           </Link>
@@ -250,7 +250,7 @@ export default function CartManager() {
   return (
     <>
       <div className='mb-6'>
-        <h2 className='text-xl font-semibold text-[#074079] mb-2'>
+        <h2 className='text-xl font-semibold text-navy mb-2'>
           Shopping Cart ({cartItems.courses?.length + storedCartItems.books?.length})
         </h2>
       </div>
@@ -258,7 +258,7 @@ export default function CartManager() {
       <div className='grid grid-cols-1 lg:grid-cols-3 gap-8'>
         {/* Products List Panel */}
         <div className='lg:col-span-2 space-y-4'>
-          <div className='hidden md:grid md:grid-cols-12 gap-4 pb-4 border-b border-gray-200 text-sm font-medium text-gray-600'>
+          <div className='hidden md:grid md:grid-cols-12 gap-4 pb-4 border-b border-gray-200 text-sm font-medium text-muted'>
             <div className='col-span-6'>PRODUCTS</div>
             <div className='col-span-2 text-center'>PRICE</div>
             <div className='col-span-2 text-center'>QUANTITY</div>
@@ -288,7 +288,7 @@ export default function CartManager() {
                     {!pricing.isFree ? (
                       <button
                         onClick={() => removeBookItem(item.id, storedBook.format)}
-                        className='text-gray-400 hover:text-red-500 transition-colors self-center'
+                        className='text-muted hover:text-red-500 transition-colors self-center'
                       >
                         <X className='w-5 h-5' />
                       </button>
@@ -306,17 +306,17 @@ export default function CartManager() {
                         />
                       )}
                       <div className='space-y-1.5'>
-                        <h3 className='text-base font-medium text-gray-700 line-clamp-2 leading-tight'>
+                        <h3 className='text-base font-medium text-navy line-clamp-2 leading-tight'>
                           {item.title}
                         </h3>
 
                         <div>
                           {storedBook.format === "PHYSICAL" ? (
-                            <span className='inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/20 px-2 py-0.5 rounded'>
+                            <span className='inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/20 px-2 py-0.5 rounded'>
                               📖 Physical Book
                             </span>
                           ) : (
-                            <span className='inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 ring-1 ring-blue-600/20 px-2 py-0.5 rounded'>
+                            <span className='inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider bg-blue-50 text-blue-700 ring-1 ring-blue-600/20 px-2 py-0.5 rounded'>
                               📱 eBook {pricing.isFree ? "(Free with Physical)" : "Only"}
                             </span>
                           )}
@@ -327,12 +327,12 @@ export default function CartManager() {
 
                   {/* Price Display */}
                   <div className='col-span-1 md:col-span-2 flex md:justify-center items-center gap-2'>
-                    <span className='md:hidden text-sm text-gray-600 font-medium'>Price:</span>
+                    <span className='md:hidden text-sm text-muted font-medium'>Price:</span>
                     <div className='flex gap-2 items-center'>
                       {pricing.isFree ? (
                         <span className='text-emerald-600 font-bold uppercase text-sm'>Free</span>
                       ) : (
-                        <span className='text-[#DA7C36] font-bold'>${pricing.price}</span>
+                        <span className='text-orange font-bold'>${pricing.price}</span>
                       )}
                     </div>
                   </div>
@@ -341,7 +341,7 @@ export default function CartManager() {
                   <div className='col-span-1 md:col-span-2 flex md:justify-center items-center gap-2'>
                     {!pricing.isFree ? (
                       <>
-                        <span className='md:hidden text-sm text-gray-600 font-medium'>
+                        <span className='md:hidden text-sm text-muted font-medium'>
                           Quantity:
                         </span>
                         <div className='flex items-center gap-2 bg-gray-100 rounded p-1'>
@@ -349,28 +349,28 @@ export default function CartManager() {
                             onClick={() => updateQuantity(item.id, storedBook.format, "minus")}
                             className='w-7 h-7 flex items-center justify-center hover:bg-white rounded'
                           >
-                            <Minus className='w-3 h-3 text-gray-600' />
+                            <Minus className='w-3 h-3 text-muted' />
                           </button>
-                          <span className='w-6 text-center font-medium text-[#074079]'>
+                          <span className='w-6 text-center font-medium text-navy'>
                             {currentQty}
                           </span>
                           <button
                             onClick={() => updateQuantity(item.id, storedBook.format, "plus")}
                             className='w-7 h-7 flex items-center justify-center hover:bg-white rounded'
                           >
-                            <Plus className='w-3 h-3 text-gray-600' />
+                            <Plus className='w-3 h-3 text-muted' />
                           </button>
                         </div>
                       </>
                     ) : (
-                      <span className='text-xs text-gray-400 italic'>Included</span>
+                      <span className='text-xs text-muted italic'>Included</span>
                     )}
                   </div>
 
                   {/* Subtotal Item */}
                   <div className='col-span-1 md:col-span-2 flex md:justify-center items-center gap-2'>
-                    <span className='md:hidden text-sm text-gray-600 font-medium'>Subtotal:</span>
-                    <span className='text-[#074079] font-bold'>
+                    <span className='md:hidden text-sm text-muted font-medium'>Subtotal:</span>
+                    <span className='text-navy font-bold'>
                       ${(pricing.price * currentQty).toFixed(2)}
                     </span>
                   </div>
@@ -395,7 +395,7 @@ export default function CartManager() {
                   <div className='col-span-1 md:col-span-6 flex gap-4'>
                     <button
                       onClick={() => removeCourseItem(item.id)}
-                      className='text-gray-400 hover:text-red-500 transition-colors self-center'
+                      className='text-muted hover:text-red-500 transition-colors self-center'
                     >
                       <X className='w-5 h-5' />
                     </button>
@@ -409,7 +409,7 @@ export default function CartManager() {
                           className='w-20 h-20 object-cover rounded'
                         />
                       )}
-                      <h3 className='text-base font-medium text-gray-700 line-clamp-2'>
+                      <h3 className='text-base font-medium text-navy line-clamp-2'>
                         {item.title}
                       </h3>
                     </div>
@@ -417,26 +417,26 @@ export default function CartManager() {
 
                   {/* Price Display */}
                   <div className='col-span-1 md:col-span-2 flex md:justify-center items-center gap-2'>
-                    <span className='md:hidden text-sm text-gray-600 font-medium'>Price:</span>
+                    <span className='md:hidden text-sm text-muted font-medium'>Price:</span>
                     <div className='flex gap-2 items-center'>
                       {item.discountPrice > 0 ? (
                         <>
-                          <span className='text-[#DA7C36] font-bold'>${item.discountPrice}</span>
-                          <span className='text-gray-400 line-through text-xs'>
+                          <span className='text-orange font-bold'>${item.discountPrice}</span>
+                          <span className='text-muted line-through text-xs'>
                             ${item.originalPrice}
                           </span>
                         </>
                       ) : (
-                        <span className='text-[#DA7C36] font-bold'>${item.originalPrice}</span>
+                        <span className='text-orange font-bold'>${item.originalPrice}</span>
                       )}
                     </div>
                   </div>
 
                   {/* Quantity Display */}
                   <div className='col-span-1 md:col-span-2 flex md:justify-center items-center gap-2'>
-                    <span className='md:hidden text-sm text-gray-600 font-medium'>Quantity:</span>
+                    <span className='md:hidden text-sm text-muted font-medium'>Quantity:</span>
                     <div className='flex items-center gap-2 bg-gray-100 rounded p-1'>
-                      <span className='w-6 text-center font-medium text-[#074079]'>
+                      <span className='w-6 text-center font-medium text-navy'>
                         {currentQty}
                       </span>
                     </div>
@@ -444,8 +444,8 @@ export default function CartManager() {
 
                   {/* Subtotal Item */}
                   <div className='col-span-1 md:col-span-2 flex md:justify-center items-center gap-2'>
-                    <span className='md:hidden text-sm text-gray-600 font-medium'>Subtotal:</span>
-                    <span className='text-[#074079] font-bold'>
+                    <span className='md:hidden text-sm text-muted font-medium'>Subtotal:</span>
+                    <span className='text-navy font-bold'>
                       ${(activePrice * currentQty).toFixed(2)}
                     </span>
                   </div>
@@ -459,7 +459,7 @@ export default function CartManager() {
               href='/courses'
               className='flex-1 sm:flex-none'
             >
-              <button className='w-full flex items-center justify-center gap-2 px-6 py-2 border-2 border-[#DA7C36] text-[#DA7C36] rounded hover:bg-[#DA7C36] hover:text-white transition-all font-medium'>
+              <button className='w-full flex items-center justify-center gap-2 px-6 py-2 border-2 border-orange text-orange rounded hover:bg-orange hover:text-white transition-all font-medium'>
                 <ArrowLeft className='w-4 h-4' /> RETURN TO SHOP
               </button>
             </Link>
@@ -470,7 +470,7 @@ export default function CartManager() {
         <div className='lg:col-span-1'>
           <div className='bg-white rounded shadow-md p-6 sticky top-36 space-y-6'>
             <div className='space-y-3'>
-              <label className='text-sm font-medium text-[#074079] flex items-center gap-2'>
+              <label className='text-sm font-medium text-navy flex items-center gap-2'>
                 <Tag className='w-4 h-4' /> Apply coupon code
               </label>
               <div className='flex gap-2'>
@@ -488,7 +488,7 @@ export default function CartManager() {
             </div>
 
             <div className='space-y-4 border-t border-gray-200 pt-4 text-sm'>
-              <div className='flex justify-between text-gray-700'>
+              <div className='flex justify-between text-navy'>
                 <span>Subtotal</span>
                 <span className='font-semibold'>${subtotal.toFixed(2)} BDT</span>
               </div>
@@ -497,7 +497,7 @@ export default function CartManager() {
             <button
               onClick={handleProceedToCheckout}
               disabled={cartItems.courses.length === 0 && storedCartItems.books.length === 0}
-              className={`w-full mt-4 py-2.5 bg-linear-to-r from-[#DA7C36] to-orange-dark text-white rounded font-bold transition-all flex items-center justify-center gap-2 shadow-sm hover:shadow-md ${cartItems.courses.length === 0 && storedCartItems.books.length === 0 ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}
+              className={`w-full mt-4 py-2.5 bg-linear-to-r from-orange to-orange-dark text-white rounded font-bold transition-all flex items-center justify-center gap-2 shadow-sm hover:shadow-md ${cartItems.courses.length === 0 && storedCartItems.books.length === 0 ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}
             >
               {isProcessing ? "Securing Session..." : "Proceed to Checkout"}
             </button>

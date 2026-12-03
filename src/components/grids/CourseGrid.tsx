@@ -62,10 +62,10 @@ const CourseGrid = memo(function CourseGrid({
     return (
       <div className='flex flex-col items-center justify-center py-16 px-4'>
         <div className='w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mb-6'>
-          <BookOpen className='w-12 h-12 text-gray-400' />
+          <BookOpen className='w-12 h-12 text-muted' />
         </div>
-        <h3 className='text-xl font-bold text-gray-900 mb-2'>No Courses Found</h3>
-        <p className='text-gray-600 text-center max-w-md'>{emptyStateMessage}</p>
+        <h3 className='text-xl font-bold text-navy mb-2'>No Courses Found</h3>
+        <p className='text-muted text-center max-w-md'>{emptyStateMessage}</p>
       </div>
     );
   }

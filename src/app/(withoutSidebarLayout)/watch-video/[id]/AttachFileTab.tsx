@@ -25,8 +25,8 @@ export default function AttachFileTab({content}: {content: PrivateLesson | null}
                 <File className="w-6 h-6 text-blue-500" />
               </div>
               <div>
-                <h4 className="font-semibold text-gray-900">{file.name}</h4>
-                {/* <div className="flex items-center space-x-3 mt-1 text-sm text-gray-600">
+                <h4 className="font-semibold text-navy">{file.name}</h4>
+                {/* <div className="flex items-center space-x-3 mt-1 text-sm text-muted">
                   <span>{file.type}</span>
                   <span>•</span>
                   <span>{file.size}</span>
@@ -42,8 +42,8 @@ export default function AttachFileTab({content}: {content: PrivateLesson | null}
           </div>
         ))
       ) : (
-        <div className="text-center py-12 text-gray-500">
-          <File className="w-12 h-12 mx-auto mb-3 text-gray-300" />
+        <div className="text-center py-12 text-muted">
+          <File className="w-12 h-12 mx-auto mb-3 text-muted" />
           <p>No attachments available for this lecture</p>
         </div>
       )}

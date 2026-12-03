@@ -697,21 +697,21 @@ export default function AddBookPage() {
   };
 
   return (
-    <div className='min-h-screen bg-[#F6F8FB] text-slate-900 font-sans'>
+    <div className='min-h-screen bg-[#F6F8FB] text-navy font-sans'>
       {/* Sticky Top Bar */}
       <header className='sticky top-0 z-30 bg-white/95 backdrop-blur-xl border-b border-slate-200/80'>
         <div className='px-7 h-16 flex items-center justify-between'>
           <div className='flex items-center gap-3'>
             <Link
               href='/dashboard/instructor/books'
-              className='p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all'
+              className='p-2 rounded-lg text-muted hover:text-navy hover:bg-slate-100 transition-all'
             >
               <ArrowLeft size={20} />
             </Link>
             <div className='flex items-center gap-2 text-sm'>
-              <span className='text-slate-400'>Books</span>
-              <span className='text-slate-300'>/</span>
-              <span className='text-slate-800 font-semibold'>
+              <span className='text-muted'>Books</span>
+              <span className='text-muted'>/</span>
+              <span className='text-navy font-semibold'>
                 {editBookId ? "Edit" : "Add New"}
               </span>
             </div>
@@ -731,7 +731,7 @@ export default function AddBookPage() {
                   type='button'
                   onClick={() => submitWithStatus("DRAFT")}
                   disabled={isSubmitting}
-                  className='px-4 py-2 text-sm font-semibold text-slate-600 border border-slate-200 rounded-lg bg-white hover:bg-slate-50 hover:text-slate-900 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer'
+                  className='px-4 py-2 text-sm font-semibold text-muted border border-slate-200 rounded-lg bg-white hover:bg-slate-50 hover:text-navy transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer'
                 >
                   Save Draft
                 </button>
@@ -778,10 +778,10 @@ export default function AddBookPage() {
             <BookOpen size={11} />
             {editBookId ? "Edit Entry" : "New Entry"}
           </div>
-          <h1 className='text-3xl font-bold tracking-tight text-slate-950'>
+          <h1 className='text-3xl font-bold tracking-tight text-navy'>
             {editBookId ? "Edit Book" : "Add New Book"}
           </h1>
-          <p className='text-slate-500 text-sm mt-1'>
+          <p className='text-muted text-sm mt-1'>
             Your submission will be published only after an administrator approves it.
           </p>
         </div>
@@ -828,15 +828,15 @@ export default function AddBookPage() {
                         readOnly
                         aria-readonly='true'
                         value={instructorName}
-                        className={`${getInputClass(!!errors.author)} pl-10 cursor-not-allowed bg-slate-50 text-slate-600`}
+                        className={`${getInputClass(!!errors.author)} pl-10 cursor-not-allowed bg-slate-50 text-muted`}
                         placeholder='Instructor name from profile'
                       />
                       <User
                         size={16}
-                        className='absolute left-3.5 top-3.5 text-slate-400'
+                        className='absolute left-3.5 top-3.5 text-muted'
                       />
                     </div>
-                    <p className='mt-1.5 text-xs leading-5 text-slate-400'>
+                    <p className='mt-1.5 text-xs leading-5 text-muted'>
                       Author is fixed to your instructor profile and cannot be changed here.
                     </p>
                   </Field>
@@ -853,7 +853,7 @@ export default function AddBookPage() {
                       />
                       <Building
                         size={16}
-                        className='absolute left-3.5 top-3.5 text-slate-400'
+                        className='absolute left-3.5 top-3.5 text-muted'
                       />
                     </div>
                   </Field>
@@ -873,7 +873,7 @@ export default function AddBookPage() {
                       />
                       <Languages
                         size={16}
-                        className='absolute left-3.5 top-3.5 text-slate-400'
+                        className='absolute left-3.5 top-3.5 text-muted'
                       />
                     </div>
                   </Field>
@@ -890,7 +890,7 @@ export default function AddBookPage() {
                       />
                       <PenTool
                         size={16}
-                        className='absolute left-3.5 top-3.5 text-slate-400'
+                        className='absolute left-3.5 top-3.5 text-muted'
                       />
                     </div>
                   </Field>
@@ -908,7 +908,7 @@ export default function AddBookPage() {
                       />
                       <Calendar
                         size={16}
-                        className='absolute left-3.5 top-3.5 text-slate-400'
+                        className='absolute left-3.5 top-3.5 text-muted'
                       />
                     </div>
                   </Field>
@@ -925,7 +925,7 @@ export default function AddBookPage() {
                       />
                       <Star
                         size={16}
-                        className='absolute left-3.5 top-3.5 text-slate-400'
+                        className='absolute left-3.5 top-3.5 text-muted'
                       />
                     </div>
                   </Field>
@@ -1172,7 +1172,7 @@ export default function AddBookPage() {
                 }
               >
                 {imageUploadLoading ? (
-                  <div className='p-6 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 flex items-center justify-center gap-2'>
+                  <div className='p-6 rounded-lg border border-slate-200 bg-slate-50 text-muted flex items-center justify-center gap-2'>
                     <Loader className='animate-spin' /> Uploading...
                   </div>
                 ) : (
@@ -1194,7 +1194,7 @@ export default function AddBookPage() {
                         >
                           <X size={16} />
                         </button>
-                        <div className='absolute bottom-2 left-2 px-2 py-1 bg-slate-950/70 backdrop-blur rounded-md text-[10px] text-white'>
+                        <div className='absolute bottom-2 left-2 px-2 py-1 bg-slate-950/70 backdrop-blur rounded-md text-xs text-white'>
                           130 × 186px
                         </div>
                       </div>
@@ -1212,13 +1212,13 @@ export default function AddBookPage() {
                           <div className='w-11 h-11 rounded-xl bg-orange/10 border border-orange/15 flex items-center justify-center mb-3'>
                             <Upload
                               size={18}
-                              className='text-slate-400'
+                              className='text-muted'
                             />
                           </div>
-                          <p className='text-sm font-semibold text-slate-600 text-center'>
+                          <p className='text-sm font-semibold text-muted text-center'>
                             Upload Cover
                           </p>
-                          <span className='text-xs text-slate-400 mt-1'>Required: 130 × 186px</span>
+                          <span className='text-xs text-muted mt-1'>Required: 130 × 186px</span>
                         </div>
                       </div>
                     )}
@@ -1243,7 +1243,7 @@ export default function AddBookPage() {
                 error={(errors.previewPdf?.message as string) || fileUploadError}
               >
                 {fileLoading ? (
-                  <div className='p-6 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 flex items-center justify-center gap-2'>
+                  <div className='p-6 rounded-lg border border-slate-200 bg-slate-50 text-muted flex items-center justify-center gap-2'>
                     <Loader className='animate-spin' /> Uploading file...
                   </div>
                 ) : (
@@ -1266,9 +1266,9 @@ export default function AddBookPage() {
                         <div className='border-2 border-dashed border-slate-200 rounded-xl p-6 flex flex-col items-center justify-center bg-slate-50/70 hover:border-orange/40 hover:bg-orange/5 transition-all'>
                           <Upload
                             size={18}
-                            className='text-slate-400 mb-2'
+                            className='text-muted mb-2'
                           />
-                          <span className='text-xs text-slate-500'>Upload PDF for Preview</span>
+                          <span className='text-xs text-muted'>Upload PDF for Preview</span>
                         </div>
                       </div>
                     )}
@@ -1368,7 +1368,7 @@ export default function AddBookPage() {
                     error={errors.ebookPdf?.message as string}
                   >
                     {fileLoading ? (
-                      <div className='p-6 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 flex items-center justify-center gap-2'>
+                      <div className='p-6 rounded-lg border border-slate-200 bg-slate-50 text-muted flex items-center justify-center gap-2'>
                         <Loader className='animate-spin' /> Uploading file...
                       </div>
                     ) : (
@@ -1390,9 +1390,9 @@ export default function AddBookPage() {
                             <div className='border-2 border-dashed border-slate-200 rounded-xl p-6 flex flex-col items-center justify-center bg-slate-50/70 hover:border-orange/40 hover:bg-orange/5 transition-all'>
                               <Upload
                                 size={18}
-                                className='text-slate-400 mb-2'
+                                className='text-muted mb-2'
                               />
-                              <span className='text-xs text-slate-500'>Upload Full Book PDF</span>
+                              <span className='text-xs text-muted'>Upload Full Book PDF</span>
                             </div>
                           </div>
                         )}
@@ -1441,8 +1441,8 @@ function FilePreviewItem({
         />
       </div>
       <div className='flex-1 min-w-0'>
-        <p className='text-sm font-semibold truncate text-slate-700'>{file.name || fileName}</p>
-        <p className='text-[10px] text-slate-400'>{(file.size / 1024 / 1024).toFixed(2)} MB</p>
+        <p className='text-sm font-semibold truncate text-navy'>{file.name || fileName}</p>
+        <p className='text-xs text-muted'>{(file.size / 1024 / 1024).toFixed(2)} MB</p>
       </div>
       <div className='flex items-center gap-1'>
         {onPreview && (
@@ -1481,11 +1481,11 @@ function Field({
   return (
     <div className='space-y-2'>
       <div className='flex justify-between items-center'>
-        <label className='block text-[11px] font-semibold uppercase tracking-widest text-slate-500'>
+        <label className="block text-sm font-semibold uppercase tracking-widest text-muted">
           {label}
         </label>
         {error && (
-          <span className='flex items-center gap-1 text-[10px] text-red-500 font-medium'>
+          <span className='flex items-center gap-1 text-xs text-red-500 font-medium'>
             <AlertCircle size={10} /> {error}
           </span>
         )}
@@ -1510,7 +1510,7 @@ function Card({
     <div className='bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-sm shadow-slate-200/40'>
       <div className='flex items-center gap-3 px-6 py-4 border-b border-slate-100 bg-slate-50/50'>
         <div className={`p-2 rounded ${iconBg}`}>{icon}</div>
-        <h2 className='text-sm font-semibold text-slate-800'>{title}</h2>
+        <h2 className='text-sm font-semibold text-navy'>{title}</h2>
       </div>
       <div className='p-6'>{children}</div>
     </div>
@@ -1518,7 +1518,7 @@ function Card({
 }
 
 const getInputClass = (hasError: boolean) =>
-  `w-full bg-white border rounded-xl px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none [&>option]:bg-white [&>option]:text-slate-800 [&::-webkit-inner-spin-button]:appearance-none transition-all ${
+  `w-full bg-white border rounded-xl px-4 py-3 text-sm text-navy placeholder:text-muted focus:outline-none [&>option]:bg-white [&>option]:text-navy [&::-webkit-inner-spin-button]:appearance-none transition-all ${
     hasError
       ? "border-red-300 bg-red-50/30 focus:border-red-400 focus:ring-2 focus:ring-red-100"
       : "border-slate-200 hover:border-slate-300 focus:border-orange focus:ring-2 focus:ring-orange/10"

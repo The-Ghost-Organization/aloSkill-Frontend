@@ -34,21 +34,21 @@ export default function AccountSettings() {
                   alt='Profile'
                   className='rounded w-full h-full'
                 />
-                <button className='absolute bottom-0 left-1/2 -translate-x-1/2 bg-gray-100/20 text-white px-2 py-1.5 text-xs flex items-center justify-center gap-2 hover:bg-gray-100/40 transition-colors w-full cursor-pointer'>
+                <button className="absolute bottom-0 left-1/2 -translate-x-1/2 bg-gray-100/20 text-white px-2 py-1.5 text-sm flex items-center justify-center gap-2 hover:bg-gray-100/40 transition-colors w-full cursor-pointer">
                   <Upload size={16} />
                   Upload Photo
                 </button>
               </div>
-              <p className='text-xs text-gray-800 text-start'>
+              <p className='text-xs text-navy text-start'>
                 Image size should be under 1MB and image ratio needs to be 1:1
               </p>
             </div>
             <div className='flex-1 flex flex-col gap-4'>
-              <h3 className='font-semibold text-gray-900'>Account Settings</h3>
+              <h3 className='font-semibold text-navy'>Account Settings</h3>
               {/* Full Name */}
               <div className='w-full flex items-center gap-3'>
                 <div className='w-full'>
-                  <label className='block text-xs font-medium text-gray-700 mb-1'>Full name</label>
+                  <label className="block text-sm font-medium text-navy mb-1">Full name</label>
                   <input
                     type='text'
                     placeholder='First name'
@@ -56,7 +56,7 @@ export default function AccountSettings() {
                   />
                 </div>
                 <div className='w-full'>
-                  <label className='block text-xs font-medium text-gray-700 mb-1 opacity-0'>
+                  <label className="block text-sm font-medium text-navy mb-1 opacity-0">
                     Last
                   </label>
                   <input
@@ -69,7 +69,7 @@ export default function AccountSettings() {
 
               {/* Username */}
               <div>
-                <label className='block text-xs font-medium text-gray-700 mb-1'>Username</label>
+                <label className="block text-sm font-medium text-navy mb-1">Username</label>
                 <input
                   type='text'
                   placeholder='Enter your username'
@@ -79,7 +79,7 @@ export default function AccountSettings() {
 
               {/* Phone Number */}
               <div>
-                <label className='block text-xs font-medium text-gray-700 mb-1'>Phone Number</label>
+                <label className="block text-sm font-medium text-navy mb-1">Phone Number</label>
                 <input
                   type='tel'
                   placeholder='Your Phone number'
@@ -91,7 +91,7 @@ export default function AccountSettings() {
 
           {/* Title */}
           <div>
-            <label className='block text-xs font-medium text-gray-700 mb-2'>Title</label>
+            <label className="block text-sm font-medium text-navy mb-2">Title</label>
             <div className='relative'>
               <input
                 type='text'
@@ -99,13 +99,13 @@ export default function AccountSettings() {
                 maxLength={50}
                 className='w-full px-3 py-1 border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-orange-light focus:border-transparent placeholder:text-sm'
               />
-              <span className='absolute right-3 top-2 text-xs text-gray-400'>0/50</span>
+              <span className='absolute right-3 top-2 text-xs text-muted'>0/50</span>
             </div>
           </div>
 
           {/* Biography */}
           <div>
-            <label className='block text-xs font-medium text-gray-700 mb-2'>Biography</label>
+            <label className="block text-sm font-medium text-navy mb-2">Biography</label>
             <textarea
               placeholder='Your title, profession or email biography'
               rows={4}
@@ -121,14 +121,14 @@ export default function AccountSettings() {
 
       {/* Social Profile Section */}
       <div className='bg-white w-full rounded p-4'>
-        <h3 className='font-semibold text-gray-900 mb-4'>Social Profile</h3>
+        <h3 className='font-semibold text-navy mb-4'>Social Profile</h3>
 
         <div className=' flex flex-col gap-4'>
           {/* Personal Website */}
           <div>
-            <label className='block text-xs font-medium text-gray-700 mb-2'>Personal Website</label>
+            <label className="block text-sm font-medium text-navy mb-2">Personal Website</label>
             <div className='relative'>
-              <span className='absolute left-3 top-1/2 -translate-y-1/2 text-orange-500 pr-2 border-r border-gray-200'>
+              <span className='absolute left-3 top-1/2 -translate-y-1/2 text-orange-dark pr-2 border-r border-gray-200'>
                 🌐
               </span>
               <input
@@ -142,9 +142,9 @@ export default function AccountSettings() {
           {/* Facebook and Instagram */}
           <div className='flex items-center gap-4'>
             <div className='w-full'>
-              <label className='block text-xs font-medium text-gray-700 mb-2'>Facebook</label>
+              <label className="block text-sm font-medium text-navy mb-2">Facebook</label>
               <div className='relative'>
-                <span className='absolute left-3 top-1/2 -translate-y-1/2 text-orange-500 pr-2 border-r border-gray-200'>
+                <span className='absolute left-3 top-1/2 -translate-y-1/2 text-orange-dark pr-2 border-r border-gray-200'>
                   f
                 </span>
                 <input
@@ -155,9 +155,9 @@ export default function AccountSettings() {
               </div>
             </div>
             <div className='w-full'>
-              <label className='block text-sm font-medium text-gray-700 mb-2'>Instagram</label>
+              <label className='block text-sm font-medium text-navy mb-2'>Instagram</label>
               <div className='relative'>
-                <span className='absolute left-3 top-1/2 -translate-y-1/2 text-orange-500 pr-2 border-r border-gray-200'>
+                <span className='absolute left-3 top-1/2 -translate-y-1/2 text-orange-dark pr-2 border-r border-gray-200'>
                   📷
                 </span>
                 <input
@@ -172,9 +172,9 @@ export default function AccountSettings() {
           {/* Twitter and WhatsApp */}
           <div className='grid grid-cols-2 gap-4'>
             <div>
-              <label className='block text-xs font-medium text-gray-700 mb-2'>Twitter</label>
+              <label className="block text-sm font-medium text-navy mb-2">Twitter</label>
               <div className='relative'>
-                <span className='absolute left-3 top-1/2 -translate-y-1/2 text-orange-500 pr-2 border-r border-gray-200'>
+                <span className='absolute left-3 top-1/2 -translate-y-1/2 text-orange-dark pr-2 border-r border-gray-200'>
                   🐦
                 </span>
                 <input
@@ -185,9 +185,9 @@ export default function AccountSettings() {
               </div>
             </div>
             <div>
-              <label className='block text-xs font-medium text-gray-700 mb-2'>Whatsapp</label>
+              <label className="block text-sm font-medium text-navy mb-2">Whatsapp</label>
               <div className='relative'>
-                <span className='absolute left-3 top-1/2 -translate-y-1/2 text-orange-500 pr-2 border-r border-gray-200'>
+                <span className='absolute left-3 top-1/2 -translate-y-1/2 text-orange-dark pr-2 border-r border-gray-200'>
                   📱
                 </span>
                 <input
@@ -202,9 +202,9 @@ export default function AccountSettings() {
           {/* LinkedIn and Youtube */}
           <div className='grid grid-cols-2 gap-4'>
             <div>
-              <label className='block text-xs font-medium text-gray-700 mb-2'>LinkedIn</label>
+              <label className="block text-sm font-medium text-navy mb-2">LinkedIn</label>
               <div className='relative'>
-                <span className='absolute left-3 top-1/2 -translate-y-1/2 text-orange-500 pr-2 border-r border-gray-200'>
+                <span className='absolute left-3 top-1/2 -translate-y-1/2 text-orange-dark pr-2 border-r border-gray-200'>
                   in
                 </span>
                 <input
@@ -215,9 +215,9 @@ export default function AccountSettings() {
               </div>
             </div>
             <div>
-              <label className='block text-xs font-medium text-gray-700 mb-2'>Youtube</label>
+              <label className="block text-sm font-medium text-navy mb-2">Youtube</label>
               <div className='relative'>
-                <span className='absolute left-3 top-1/2 -translate-y-1/2 text-orange-500 pr-2 border-r border-gray-200'>
+                <span className='absolute left-3 top-1/2 -translate-y-1/2 text-orange-dark pr-2 border-r border-gray-200'>
                   ▶
                 </span>
                 <input
@@ -238,7 +238,7 @@ export default function AccountSettings() {
       <div className='flex items-center gap-4'>
         {/* Notifications Section */}
         <div className='bg-white rounded p-4 w-full h-full'>
-          <h3 className='font-semibold text-gray-900 mb-4'>Notifications</h3>
+          <h3 className='font-semibold text-navy mb-4'>Notifications</h3>
           <div className='space-y-5'>
             {[
               "I want to know about my course",
@@ -254,9 +254,9 @@ export default function AccountSettings() {
               >
                 <input
                   type='checkbox'
-                  className='mt-1 w-4 h-4 text-orange-500 border-gray-300 rounded focus:ring-orange-500 cursor-pointer'
+                  className='mt-1 w-4 h-4 text-orange-dark border-gray-300 rounded focus:ring-orange-500 cursor-pointer'
                 />
-                <span className='text-sm text-gray-700 group-hover:text-gray-900'>{text}</span>
+                <span className='text-sm text-navy group-hover:text-navy'>{text}</span>
               </label>
             ))}
           </div>
@@ -267,12 +267,12 @@ export default function AccountSettings() {
         </div>
         {/* Change Password Section */}
         <div className='bg-white rounded p-4 w-full h-full'>
-          <h3 className='font-semibold text-gray-900 mb-4'>Change password</h3>
+          <h3 className='font-semibold text-navy mb-4'>Change password</h3>
 
           <div className='space-y-4'>
             {/* Current Password */}
             <div>
-              <label className='block text-xs font-medium text-gray-700 mb-2'>
+              <label className="block text-sm font-medium text-navy mb-2">
                 Current Password
               </label>
               <div className='relative'>
@@ -284,7 +284,7 @@ export default function AccountSettings() {
                 <button
                   type='button'
                   onClick={() => togglePasswordVisibility("current")}
-                  className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600'
+                  className='absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-muted'
                 >
                   {showPasswords.current ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
@@ -293,7 +293,7 @@ export default function AccountSettings() {
 
             {/* New Password */}
             <div>
-              <label className='block text-xs font-medium text-gray-700 mb-2'>New Password</label>
+              <label className="block text-sm font-medium text-navy mb-2">New Password</label>
               <div className='relative'>
                 <input
                   type={showPasswords.new ? "text" : "password"}
@@ -303,7 +303,7 @@ export default function AccountSettings() {
                 <button
                   type='button'
                   onClick={() => togglePasswordVisibility("new")}
-                  className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600'
+                  className='absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-muted'
                 >
                   {showPasswords.new ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
@@ -312,7 +312,7 @@ export default function AccountSettings() {
 
             {/* Confirm Password */}
             <div>
-              <label className='block text-xs font-medium text-gray-700 mb-2'>
+              <label className="block text-sm font-medium text-navy mb-2">
                 Confirm Password
               </label>
               <div className='relative'>
@@ -324,7 +324,7 @@ export default function AccountSettings() {
                 <button
                   type='button'
                   onClick={() => togglePasswordVisibility("confirm")}
-                  className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600'
+                  className='absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-muted'
                 >
                   {showPasswords.confirm ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>

@@ -266,7 +266,7 @@ const BasicInformaton = ({
           <div className='space-y-4'>
             {/* Title */}
             <div>
-              <label className='block text-xs font-medium text-gray-700 mb-2'>Tittle</label>
+              <label className="block text-sm font-medium text-navy mb-2">Tittle</label>
               <div className='relative'>
                 <input
                   {...register("title")}
@@ -277,7 +277,7 @@ const BasicInformaton = ({
                   className={`w-full px-4 py-1.5 border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-orange-light focus:border-transparent placeholder:text-sm ${errors.title ? "border-red-200 bg-red-50" : "border-gray-200"}`}
                 />
                 <span
-                  className={`absolute right-4 ${errors.title ? "top-[20%] bg-red-50" : "top-1/2 -translate-y-1/2 bg-white"} text-xs text-gray-400 pl-2`}
+                  className={`absolute right-4 ${errors.title ? "top-[20%] bg-red-50" : "top-1/2 -translate-y-1/2 bg-white"} text-xs text-muted pl-2`}
                 >
                   {courseData?.title?.length}/100
                 </span>
@@ -289,7 +289,7 @@ const BasicInformaton = ({
 
             {/* Slug */}
             <div>
-              <label className='block text-xs font-medium text-gray-700 mb-2'>Slug</label>
+              <label className="block text-sm font-medium text-navy mb-2">Slug</label>
               <div className='relative'>
                 <input
                   {...register("slug", {
@@ -317,7 +317,7 @@ const BasicInformaton = ({
                   className={`w-full px-4 py-1.5 border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-orange-light focus:border-transparent placeholder:text-sm ${slugError || errors.slug ? "border-red-200 bg-red-50" : "border-gray-200"}`}
                 />
                 <span
-                  className={`absolute right-4 ${slugError || errors.slug ? "top-[20%] bg-red-50" : "top-1/2 -translate-y-1/2 bg-white"} text-xs text-gray-400 pl-2`}
+                  className={`absolute right-4 ${slugError || errors.slug ? "top-[20%] bg-red-50" : "top-1/2 -translate-y-1/2 bg-white"} text-xs text-muted pl-2`}
                 >
                   {courseData?.slug?.length}/50
                 </span>
@@ -332,7 +332,7 @@ const BasicInformaton = ({
 
             {/* Course Tags */}
             <div>
-              <label className='block text-xs font-medium text-gray-700 mb-2'>
+              <label className="block text-sm font-medium text-navy mb-2">
                 Course Tags / Keywords (For SEO)
               </label>
               <div className=''>
@@ -395,14 +395,14 @@ const BasicInformaton = ({
             {/* Category and Sub-category */}
             <div className='flex items-center gap-4'>
               <div className='w-full'>
-                <label className='block text-xs font-medium text-gray-700 mb-2'>
+                <label className="block text-sm font-medium text-navy mb-2">
                   Course Category
                 </label>
                 <select
                   {...register("category")}
                   defaultValue={watchedCategory}
                   onChange={handleCategoryChange}
-                  className='w-full px-4 py-2.5 border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-orange-light focus:border-transparent bg-white appearance-none cursor-pointer text-sm text-gray-400'
+                  className='w-full px-4 py-2.5 border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-orange-light focus:border-transparent bg-white appearance-none cursor-pointer text-sm text-muted'
                   style={{
                     backgroundImage: `url("data:image/svg+xml,%3Csvg width='8' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")`,
                     backgroundRepeat: "no-repeat",
@@ -430,14 +430,14 @@ const BasicInformaton = ({
               </div>
 
               <div className='w-full'>
-                <label className='block text-xs font-medium text-gray-700 mb-2'>
+                <label className="block text-sm font-medium text-navy mb-2">
                   Course Sub-category
                 </label>
                 <select
                   {...register("subCategory")}
                   defaultValue={selectedSubCategory}
                   onChange={handleSubCategoryChange}
-                  className={`w-full px-4 py-2.5 border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-orange-light focus:border-transparent bg-white appearance-none cursor-pointer text-sm text-gray-400 ${errors.subCategory ? "border-red-200 bg-red-50" : "border-gray-200"}`}
+                  className={`w-full px-4 py-2.5 border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-orange-light focus:border-transparent bg-white appearance-none cursor-pointer text-sm text-muted ${errors.subCategory ? "border-red-200 bg-red-50" : "border-gray-200"}`}
                   style={{
                     backgroundImage: `url("data:image/svg+xml,%3Csvg width='8' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")`,
                     backgroundRepeat: "no-repeat",
@@ -463,13 +463,13 @@ const BasicInformaton = ({
             {/* Language, Subtitle Language, Level, Duration */}
             <div className='flex items-center gap-4'>
               <div className='w-full'>
-                <label className='block text-xs font-medium text-gray-700 mb-2'>
+                <label className="block text-sm font-medium text-navy mb-2">
                   Course Language
                 </label>
                 <select
                   {...register("language")}
                   defaultValue={courseData.language}
-                  className={`w-full px-4 py-2.5 border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-orange-light focus:border-transparent bg-white appearance-none cursor-pointer text-sm text-gray-400 ${errors.language ? "border-red-200 bg-red-50" : "border-gray-200"}`}
+                  className={`w-full px-4 py-2.5 border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-orange-light focus:border-transparent bg-white appearance-none cursor-pointer text-sm text-muted ${errors.language ? "border-red-200 bg-red-50" : "border-gray-200"}`}
                   style={{
                     backgroundImage: `url("data:image/svg+xml,%3Csvg width='8' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")`,
                     backgroundRepeat: "no-repeat",
@@ -486,11 +486,11 @@ const BasicInformaton = ({
               </div>
 
               <div className='w-full'>
-                <label className='block text-xs font-medium text-gray-700 mb-2'>Course Level</label>
+                <label className="block text-sm font-medium text-navy mb-2">Course Level</label>
                 <select
                   {...register("level")}
                   defaultValue={courseData.level}
-                  className={`w-full px-4 py-2.5 border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-orange-light focus:border-transparent bg-white appearance-none cursor-pointer text-sm text-gray-400 ${errors.level ? "border-red-200 bg-red-50" : "border-gray-200"}`}
+                  className={`w-full px-4 py-2.5 border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-orange-light focus:border-transparent bg-white appearance-none cursor-pointer text-sm text-muted ${errors.level ? "border-red-200 bg-red-50" : "border-gray-200"}`}
                   style={{
                     backgroundImage: `url("data:image/svg+xml,%3Csvg width='8' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")`,
                     backgroundRepeat: "no-repeat",

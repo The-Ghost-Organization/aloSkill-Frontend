@@ -58,14 +58,14 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
                 </div>
 
                 <div>
-                  <h2 className='text-base sm:text-lg font-semibold text-gray-900'>{user?.name}</h2>
+                  <h2 className='text-base sm:text-lg font-semibold text-navy'>{user?.name}</h2>
                 </div>
               </div>
 
               {/* Become Instructor Button */}
               <Link
                 href={"/auth/instructor-signup"}
-                className='w-full sm:w-auto text-center px-3 sm:px-4 py-2 bg-orange-50 text-orange-500 rounded font-medium hover:bg-orange-100 transition-colors flex items-center justify-center gap-2 text-sm sm:text-base'
+                className='w-full sm:w-auto text-center px-3 sm:px-4 py-2 bg-orange-50 text-orange-dark rounded font-medium hover:bg-orange-100 transition-colors flex items-center justify-center gap-2 text-sm sm:text-base'
               >
                 Become Instructor
                 <ChevronRight />
@@ -81,8 +81,8 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
                     href={item.path}
                     className={`whitespace-nowrap pb-2 font-medium text-sm sm:text-base transition-colors relative ${
                       pathname === item.path || pathname.startsWith(`${item.path}/`)
-                        ? "text-orange-500"
-                        : "text-gray-600 hover:text-gray-900"
+                        ? "text-orange-dark"
+                        : "text-muted hover:text-navy"
                     }`}
                   >
                     {item.name}

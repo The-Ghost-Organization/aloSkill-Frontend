@@ -106,7 +106,7 @@ const CourseCard = memo(function CourseCard({
   const STATUS_CONFIG: Record<CourseStatus, { label: string; className: string }> = {
     DRAFT: {
       label: "Draft",
-      className: "bg-gray-200 text-gray-700",
+      className: "bg-gray-200 text-navy",
     },
     PUBLISHED: {
       label: "Published",
@@ -114,7 +114,7 @@ const CourseCard = memo(function CourseCard({
     },
     ARCHIVED: {
       label: "Archived",
-      className: "bg-slate-200 text-slate-700",
+      className: "bg-slate-200 text-navy",
     },
   };
   return (
@@ -151,7 +151,7 @@ const CourseCard = memo(function CourseCard({
               className='w-8 h-8 bg-white rounded-full shadow-md flex items-center justify-center hover:bg-gray-100'
               aria-label='Course actions'
             >
-              <MoreVertical className='w-4 h-4 text-gray-600' />
+              <MoreVertical className='w-4 h-4 text-muted' />
             </button>
 
             {showMenu && (
@@ -162,7 +162,7 @@ const CourseCard = memo(function CourseCard({
                 {dashboardActions.onView && (
                   <button
                     onClick={() => dashboardActions.onView?.(id)}
-                    className='w-full px-4 py-2 text-left text-sm text-orange-600 hover:bg-orange-50 flex items-center gap-2'
+                    className='w-full px-4 py-2 text-left text-sm text-orange-dark hover:bg-orange-50 flex items-center gap-2'
                   >
                     <Eye className='w-4 h-4' />
                     View Details
@@ -205,15 +205,15 @@ const CourseCard = memo(function CourseCard({
           className={`absolute top-4 right-4 z-10 bg-white rounded px-3 shadow-lg ${dashboardActions && "mr-8"}`}
         >
           <div className='flex items-center gap-1'>
-            {price > 0 && <span className='text-orange-600 font-black text-md '>${price}</span>}
+            {price > 0 && <span className='text-orange-dark font-black text-base '>${price}</span>}
             {originalPrice && originalPrice > price && (
-              <span className='text-gray-400 text-md line-through'>${originalPrice}</span>
+              <span className='text-muted text-base line-through'>${originalPrice}</span>
             )}
           </div>
         </div>
 
         {discountPercentage > 0 && (
-          <div className='absolute bottom-4 right-4 z-10 bg-red-500 text-white text-md font-bold px-2 py-1 rounded shadow-lg'>
+          <div className='absolute bottom-4 right-4 z-10 bg-red-500 text-white text-base font-bold px-2 py-1 rounded shadow-lg'>
             {discountPercentage}% OFF
           </div>
         )}
@@ -224,7 +224,7 @@ const CourseCard = memo(function CourseCard({
           className={`absolute bottom-4 left-4 z-10 p-2 rounded-full backdrop-blur-sm transition-all duration-300 ${
             isInWishlist
               ? "bg-red-500 text-white"
-              : "bg-white/90 text-gray-700 hover:bg-red-500 hover:text-white"
+              : "bg-white/90 text-navy hover:bg-red-500 hover:text-white"
           } ${isWishlistLoading ? "opacity-50 cursor-not-allowed" : ""}`}
           aria-label={isInWishlist ? "Remove from wishlist" : "Add to wishlist"}
         >
@@ -237,10 +237,10 @@ const CourseCard = memo(function CourseCard({
         {hasProgress && (
           <div className='mb-4'>
             <div className='flex justify-between items-end mb-1'>
-              <span className='text-xs font-bold text-orange-600 uppercase tracking-wider'>
+              <span className='text-xs font-bold text-orange-dark uppercase tracking-wider'>
                 Progress
               </span>
-              <span className='text-xs font-medium text-gray-600'>{overallProgress}%</span>
+              <span className='text-xs font-medium text-muted'>{overallProgress}%</span>
             </div>
             <div className='w-full bg-gray-200 rounded-full h-2'>
               <div
@@ -261,13 +261,13 @@ const CourseCard = memo(function CourseCard({
                 <Star
                   key={i}
                   className={`w-4 h-4 ${
-                    i < Math.floor(rating) ? "fill-orange-400 text-orange-400" : "text-gray-300"
+                    i < Math.floor(rating) ? "fill-orange-400 text-orange-dark" : "text-muted"
                   }`}
                 />
               ))}
             </div>
-            <span className='text-sm font-semibold text-gray-900'>{rating}</span>
-            <span className='text-sm text-gray-500'>({reviewCount})</span>
+            <span className='text-sm font-semibold text-navy'>{rating}</span>
+            <span className='text-sm text-muted'>({reviewCount})</span>
           </div>
           <div>
             {/* Course Badge */}
@@ -284,31 +284,31 @@ const CourseCard = memo(function CourseCard({
         </div>
 
         <Link href={`/courses/${id}`}>
-          <h3 className='text-lg font-semibold  mb-4 line-clamp-2 min-h-14 group-hover:text-orange-600 transition-colors cursor-pointer'>
+          <h3 className='text-lg font-semibold  mb-4 line-clamp-2 min-h-14 group-hover:text-orange-dark transition-colors cursor-pointer'>
             {title}
           </h3>
         </Link>
 
-        <div className='flex items-center gap-4 text-sm text-gray-600 mb-4 flex-wrap'>
+        <div className='flex items-center gap-4 text-sm text-muted mb-4 flex-wrap'>
           <div
             className='flex items-center gap-1'
             title={`${lessons} lessons`}
           >
-            <BookOpen className='w-4 h-4 text-orange-600 shrink-0' />
+            <BookOpen className='w-4 h-4 text-orange-dark shrink-0' />
             <span className='whitespace-nowrap'>{lessons} Lessons</span>
           </div>
           <div
             className='flex items-center gap-1'
             title={`Duration: ${totalDurationInFormatted}`}
           >
-            <Clock className='w-4 h-4 text-orange-600 shrink-0' />
+            <Clock className='w-4 h-4 text-orange-dark shrink-0' />
             <span className='whitespace-nowrap'>{totalDurationInFormatted}</span>
           </div>
           <div
             className='flex items-center gap-1'
             title={`${students} students enrolled`}
           >
-            <Users className='w-4 h-4 text-orange-600 shrink-0' />
+            <Users className='w-4 h-4 text-orange-dark shrink-0' />
             <span className='whitespace-nowrap'>{students}</span>
           </div>
         </div>
@@ -327,11 +327,11 @@ const CourseCard = memo(function CourseCard({
                   />
                 ) : (
                   <div className='w-full h-full rounded-full bg-orange-200 flex items-center justify-center'>
-                    <Users className='w-4 h-4 text-orange-600' />
+                    <Users className='w-4 h-4 text-orange-dark' />
                   </div>
                 )}
               </div>
-              <span className='text-sm font-medium text-gray-700 truncate'>{instructor.name}</span>
+              <span className='text-sm font-medium text-navy truncate'>{instructor.name}</span>
             </div>
 
             <div className={isOwner ? "hidden" : "flex items-center gap-2 shrink-0"}>
@@ -339,7 +339,7 @@ const CourseCard = memo(function CourseCard({
                 <Link href={`/watch-video/${id}`}>
                   <button
                     type='button'
-                    className='px-4 py-1 bg-orange-600 text-white rounded text-md font-semibold hover:bg-orange-700 transition-all shadow-md hover:shadow-lg cursor-pointer'
+                    className='px-4 py-1 bg-orange-600 text-white rounded text-base font-semibold hover:bg-orange-700 transition-all shadow-md hover:shadow-lg cursor-pointer'
                   >
                     Continue
                   </button>
@@ -355,7 +355,7 @@ const CourseCard = memo(function CourseCard({
                       className={`p-2 rounded transition-all cursor-pointer ${
                         isInCart
                           ? "bg-green-100 text-green-600 cursor-default"
-                          : "bg-gray-100 text-gray-700 hover:bg-orange-100 hover:text-orange-600"
+                          : "bg-gray-100 text-navy hover:bg-orange-100 hover:text-orange-dark"
                       }`}
                       title={isInCart ? "In cart" : "Add to cart"}
                     >
@@ -366,7 +366,7 @@ const CourseCard = memo(function CourseCard({
                   <Link href={`/checkout/${id}`}>
                     <button
                       type='button'
-                      className='px-4 py-1 bg-linear-to-r from-orange-500 to-orange-600 text-white rounded text-md font-semibold hover:from-orange-600 hover:to-orange-700 transition-all shadow-md hover:shadow-lg whitespace-nowrap cursor-pointer'
+                      className='px-4 py-1 bg-linear-to-r from-orange-500 to-orange-600 text-white rounded text-base font-semibold hover:from-orange-600 hover:to-orange-700 transition-all shadow-md hover:shadow-lg whitespace-nowrap cursor-pointer'
                     >
                       Enroll
                     </button>
@@ -376,7 +376,7 @@ const CourseCard = memo(function CourseCard({
                 <Link href={`/watch-video/${id}`}>
                   <button
                     type='button'
-                    className='px-4 py-1 bg-orange-600 text-white rounded text-md font-semibold hover:bg-orange-700 transition-all shadow-md hover:shadow-lg cursor-pointer'
+                    className='px-4 py-1 bg-orange-600 text-white rounded text-base font-semibold hover:bg-orange-700 transition-all shadow-md hover:shadow-lg cursor-pointer'
                   >
                     Continue
                   </button>

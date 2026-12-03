@@ -25,8 +25,8 @@ export default function FeatureCard({
         <div className='p-3 bg-white rounded-xl shadow-sm group-hover:scale-110 transition-transform duration-300'>
           {icon}
         </div>
-        <h3 className='text-lg font-bold text-gray-900'>{title}</h3>
-        <p className='text-sm text-gray-600 leading-relaxed'>{description}</p>
+        <h3 className='text-lg font-bold text-navy'>{title}</h3>
+        <p className='text-sm text-muted leading-relaxed'>{description}</p>
       </div>
     </div>
   );

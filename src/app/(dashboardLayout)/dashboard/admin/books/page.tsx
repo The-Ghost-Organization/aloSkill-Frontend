@@ -18,7 +18,7 @@ export default async function BooksPage() {
           <div className='flex flex-wrap items-center gap-2'>
             <BulkBookImportModal />
             <Link href='/dashboard/admin/books/upload-books'>
-              <button className="inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded bg-linear-to-br from-orange to-orange-dark text-white font-['Outfit'] font-semibold text-[13px] shadow shadow-orange-500/25 hover:shadow-orange-500/45 hover:-translate-y-px transition-all cursor-pointer border-none">
+              <button className="inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded bg-linear-to-br from-orange to-orange-dark text-white font-sans font-semibold text-sm shadow shadow-orange-500/25 hover:shadow-orange-500/45 hover:-translate-y-px transition-all cursor-pointer border-none">
                 <Plus
                   size={14}
                   color='white'
@@ -48,7 +48,7 @@ export default async function BooksPage() {
           {
             l: "Physical Stock",
             v: bookData?.totalStock,
-            text: "text-orange-500",
+            text: "text-orange",
             border: "after:bg-orange-500",
           },
           {
@@ -62,8 +62,8 @@ export default async function BooksPage() {
             key={s.l}
             className={`group relative bg-slate-900 border border-slate-800 rounded p-3 pl-4 transition-all duration-250 hover:border-slate-700 hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-black/40 overflow-hidden after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:opacity-40 hover:after:opacity-100 after:transition-opacity ${s.border}`}
           >
-            <div className={`font-['Syne'] text-[22px] font-bold mb-1 ${s.text}`}>{s.v}</div>
-            <div className='font-mono text-[11px] uppercase tracking-widest text-slate-500'>
+            <div className={`font-sans text-2xl font-bold mb-1 ${s.text}`}>{s.v}</div>
+            <div className='font-sans text-xs uppercase tracking-widest text-soft'>
               {s.l}
             </div>
           </div>
@@ -90,7 +90,7 @@ export default async function BooksPage() {
                 ].map(h => (
                   <th
                     key={h}
-                    className='bg-slate-900 text-slate-500 text-[11px] font-semibold uppercase tracking-widest p-3.5 px-4.5 text-left font-mono border-b border-slate-800'
+                    className='bg-slate-900 text-soft text-xs font-semibold uppercase tracking-widest p-3.5 px-4.5 text-left font-sans border-b border-slate-800'
                   >
                     {h}
                   </th>
@@ -106,13 +106,13 @@ export default async function BooksPage() {
                     key={i + b.title.slice(0, 5)}
                     className='transition-colors hover:bg-slate-800/60'
                   >
-                    <td className='p-4 px-4.5 text-[13.5px] text-slate-100 font-semibold'>
+                    <td className='p-4 px-4.5 text-sm text-text font-semibold'>
                       {i + 1 + "."}
                     </td>
-                    <td className='p-4 px-4.5 text-[13.5px] text-slate-100 font-semibold'>
+                    <td className='p-4 px-4.5 text-sm text-text font-semibold'>
                       {b.title.length > 20 ? b.title.slice(0, 20) + "..." : b.title}
                     </td>
-                    <td className='p-4 px-4.5 text-[13.5px] text-slate-400'>{b.author}</td>
+                    <td className='p-4 px-4.5 text-sm text-soft'>{b.author}</td>
                     <td className='p-4 px-4.5 flex flex-col items-center gap-1'>
                       <Badge
                         fontSize='9'
@@ -129,22 +129,22 @@ export default async function BooksPage() {
                         </Badge>
                       )}
                     </td>
-                    <td className='p-4 px-4.5 text-[13.5px] text-slate-100 font-mono font-semibold'>
+                    <td className='p-4 px-4.5 text-sm text-text font-sans font-semibold'>
                       ৳ {salePrice}
                     </td>
-                    <td className='p-4 px-4.5 text-gray-200 font-mono text-xs!'>
+                    <td className="p-4 px-4.5 text-text font-sans text-sm!">
                       {b.orderItem.length}
                     </td>
-                    <td className='p-4 px-4.5 text-[13.5px] text-emerald-400 font-mono font-semibold'>
+                    <td className='p-4 px-4.5 text-sm text-emerald-400 font-sans font-semibold'>
                       ${b.totalEarning}
                     </td>
                     <td
-                      className={`p-4 px-4.5 text-[13.5px] font-mono ${
+                      className={`p-4 px-4.5 text-sm font-sans ${
                         b.stock === null
-                          ? "text-slate-600"
+                          ? "text-soft"
                           : b.stock < 20
                             ? "text-red-500"
-                            : "text-slate-400"
+                            : "text-soft"
                       }`}
                     >
                       {b.stock === null ? "∞" : b.stock}

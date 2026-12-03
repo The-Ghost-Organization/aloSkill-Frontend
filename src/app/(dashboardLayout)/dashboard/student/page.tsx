@@ -55,7 +55,7 @@ export default function DashboardPage() {
 
   if (isLoading) {
     return (
-      <p className='text-md font-semibold text-gray-600 flex items-center gap-2'>
+      <p className='text-base font-semibold text-muted flex items-center gap-2'>
         <Loader className='animate-spin' /> Loading...
       </p>
     );
@@ -100,8 +100,8 @@ export default function DashboardPage() {
             <div className='flex items-center gap-4'>
               <div className='text-3xl'>{stat.icon}</div>
               <div>
-                <div className='text-3xl font-bold text-gray-900'>{stat.value}</div>
-                <div className='text-sm text-gray-600'>{stat.label}</div>
+                <div className='text-3xl font-bold text-navy'>{stat.value}</div>
+                <div className='text-sm text-muted'>{stat.label}</div>
               </div>
             </div>
           </div>
@@ -111,14 +111,14 @@ export default function DashboardPage() {
       {/* Course Section */}
       <div>
         <div className='flex items-center justify-between mb-4'>
-          <h3 className='text-xl font-semibold text-gray-900'>
+          <h3 className='text-xl font-semibold text-navy'>
             Let &apos;s start learning, {user?.name}
           </h3>
           <div className='flex gap-2'>
-            <button className='w-10 h-10 rounded-lg border border-orange-300 text-orange-500'>
+            <button className='w-10 h-10 rounded-lg border border-orange-300 text-orange-dark'>
               ←
             </button>
-            <button className='w-10 h-10 rounded-lg border border-orange-300 text-orange-500'>
+            <button className='w-10 h-10 rounded-lg border border-orange-300 text-orange-dark'>
               →
             </button>
           </div>

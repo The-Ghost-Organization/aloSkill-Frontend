@@ -66,7 +66,7 @@ export default function BookCardActions({
     <div className='flex items-center justify-between gap-1.5 relative w-full h-8 mt-2'>
       <button
         onClick={handleCartClick}
-        className={`w-full h-full border-gray-300 border rounded flex items-center justify-center text-gray-700 shadow transition-transform duration-150 hover:scale-110 active:scale-95 ${isInCart ? "bg-amber-400 hover:bg-amber-500 text-white" : "bg-white hover:bg-gray-50 text-gray-700"}`}
+        className={`w-full h-full border-gray-300 border rounded flex items-center justify-center text-navy shadow transition-transform duration-150 hover:scale-110 active:scale-95 ${isInCart ? "bg-amber-400 hover:bg-amber-500 text-white" : "bg-white hover:bg-gray-50 text-navy"}`}
         aria-label={`Add ${bookTitle} to cart`}
         title='add to cart'
       >
@@ -75,7 +75,7 @@ export default function BookCardActions({
 
       <button
         onClick={handleBuyNow}
-        className='w-full h-full rounded border-gray-300 border bg-white hover:bg-gray-50 flex items-center justify-center text-gray-700 shadow transition-transform duration-150 hover:scale-110 active:scale-95'
+        className='w-full h-full rounded border-gray-300 border bg-white hover:bg-gray-50 flex items-center justify-center text-navy shadow transition-transform duration-150 hover:scale-110 active:scale-95'
         aria-label={`Buy ${bookTitle} now`}
         title='Buy Now'
       >
@@ -101,13 +101,13 @@ export default function BookCardActions({
                 stop(e);
                 setIsModalOpen(false);
               }}
-              className='absolute top-3 right-3 text-gray-400 hover:text-gray-600 p-1 rounded-full hover:bg-gray-50 transition-colors'
+              className='absolute top-3 right-3 text-muted hover:text-muted p-1 rounded-full hover:bg-gray-50 transition-colors'
             >
               <X className='w-4 h-4' />
             </button>
 
-            <h3 className='font-bold text-gray-900 text-base mb-0.5 pr-6'>Select Format</h3>
-            <p className='text-xs text-gray-500 mb-4 line-clamp-1'>{bookTitle}</p>
+            <h3 className='font-bold text-navy text-base mb-0.5 pr-6'>Select Format</h3>
+            <p className='text-xs text-muted mb-4 line-clamp-1'>{bookTitle}</p>
 
             {/* Radio Group Selection */}
             <div className='space-y-2.5 mb-5'>
@@ -125,9 +125,9 @@ export default function BookCardActions({
                   >
                     <div className='flex items-center gap-2.5'>
                       <div className='flex items-center gap-2'>
-                        <Truck className='w-4 h-4 text-gray-400 shrink-0' />
+                        <Truck className='w-4 h-4 text-muted shrink-0' />
                         <div>
-                          <span className='block font-semibold text-xs text-gray-800'>
+                          <span className='block font-semibold text-xs text-navy'>
                             {formatName === "PHYSICAL" ? "Hard Cover" : "E-Book"}
                           </span>
                           <span className='block text-xs text-orange'>
@@ -137,7 +137,7 @@ export default function BookCardActions({
                             &nbsp;tk
                           </span>
                           {formatName === "PHYSICAL" && (
-                            <span className='block text-[9px] text-emerald-600 font-medium'>
+                            <span className='block text-xs text-emerald-600 font-medium'>
                               Includes FREE eBook!
                             </span>
                           )}
@@ -153,7 +153,7 @@ export default function BookCardActions({
             <button
               onClick={handleConfirmAdd}
               disabled={!selectedFormat}
-              className='w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 px-4 rounded shadow-sm transition-colors text-xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed'
+              className="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 px-4 rounded shadow-sm transition-colors text-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Add to Cart
             </button>
@@ -179,13 +179,13 @@ export default function BookCardActions({
                 stop(e);
                 setIsBuyModalOpen(false);
               }}
-              className='absolute top-3 right-3 text-gray-400 hover:text-gray-600 p-1 rounded-full hover:bg-gray-50 transition-colors'
+              className='absolute top-3 right-3 text-muted hover:text-muted p-1 rounded-full hover:bg-gray-50 transition-colors'
             >
               <X className='w-4 h-4' />
             </button>
 
-            <h3 className='font-bold text-gray-900 text-base mb-0.5 pr-6'>Select Format</h3>
-            <p className='text-xs text-gray-500 mb-4 line-clamp-1'>{bookTitle}</p>
+            <h3 className='font-bold text-navy text-base mb-0.5 pr-6'>Select Format</h3>
+            <p className='text-xs text-muted mb-4 line-clamp-1'>{bookTitle}</p>
 
             {/* Radio Group Selection */}
             <div className='space-y-2.5 mb-5'>
@@ -203,9 +203,9 @@ export default function BookCardActions({
                   >
                     <div className='flex items-center gap-2.5'>
                       <div className='flex items-center gap-2'>
-                        <Truck className='w-4 h-4 text-gray-400 shrink-0' />
+                        <Truck className='w-4 h-4 text-muted shrink-0' />
                         <div>
-                          <span className='block font-semibold text-xs text-gray-800'>
+                          <span className='block font-semibold text-xs text-navy'>
                             {formatName === "PHYSICAL" ? "Hard Cover" : "E-Book"}
                           </span>
                           <span className='block text-xs text-orange'>
@@ -215,7 +215,7 @@ export default function BookCardActions({
                             &nbsp;tk
                           </span>
                           {formatName === "PHYSICAL" && (
-                            <span className='block text-[9px] text-emerald-600 font-medium'>
+                            <span className='block text-xs text-emerald-600 font-medium'>
                               Includes FREE eBook!
                             </span>
                           )}
@@ -231,7 +231,7 @@ export default function BookCardActions({
             <button
               onClick={handleConfirmBuy}
               disabled={!selectedFormat}
-              className='w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 px-4 rounded shadow-sm transition-colors text-xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed'
+              className="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 px-4 rounded shadow-sm transition-colors text-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Buy Now
             </button>

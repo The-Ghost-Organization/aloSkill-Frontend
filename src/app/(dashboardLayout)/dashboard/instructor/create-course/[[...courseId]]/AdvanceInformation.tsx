@@ -114,8 +114,8 @@ const FloatingTextarea = ({
         placeholder=' '
         rows={rows}
         className={cx(
-          "peer w-full px-3.5 pt-6 pb-3 text-sm text-gray-900 rounded-xl border",
-          "outline-none resize-none transition-all duration-200 placeholder:text-gray-400",
+          "peer w-full px-3.5 pt-6 pb-3 text-sm text-navy rounded-xl border",
+          "outline-none resize-none transition-all duration-200 placeholder:text-muted",
           hasError
             ? "border-red-300 bg-red-50/40 focus:ring-2 focus:ring-red-100 focus:border-red-400"
             : "border-gray-200 bg-white hover:border-gray-300 focus:border-orange-400 focus:ring-2 focus:ring-orange-100",
@@ -128,14 +128,14 @@ const FloatingTextarea = ({
         className={cx(
           "pointer-events-none absolute left-3.5 transition-all duration-200 select-none",
           // Floated (filled / focused)
-          "top-[7px] text-[11px] font-medium",
+          "top-[7px] text-sm font-medium",
           // Resting — input is empty, not focused
           "peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm",
-          "peer-placeholder-shown:font-normal peer-placeholder-shown:text-gray-400",
+          "peer-placeholder-shown:font-normal peer-placeholder-shown:text-muted",
           // Focus lifts label regardless
           hasError
             ? "text-red-400 peer-focus:text-red-500"
-            : "text-gray-400 peer-focus:text-orange-500 peer-[:not(:placeholder-shown)]:text-gray-500"
+            : "text-muted peer-focus:text-orange-dark peer-[:not(:placeholder-shown)]:text-muted"
         )}
       >
         {label}
@@ -149,7 +149,7 @@ const FloatingTextarea = ({
         {error}
       </p>
     )}
-    {!error && hint && <p className='mt-1.5 text-xs text-gray-400'>{hint}</p>}
+    {!error && hint && <p className='mt-1.5 text-xs text-muted'>{hint}</p>}
   </div>
 );
 
@@ -193,8 +193,8 @@ const ListSection = ({
       {/* Section header */}
       <div className='flex items-center justify-between mb-4'>
         <div className='flex items-center gap-2'>
-          <h4 className='text-sm font-semibold text-gray-900'>{title}</h4>
-          <span className='inline-flex items-center justify-center px-2 py-0.5 text-[11px] font-semibold text-gray-400 bg-gray-100 rounded-full tabular-nums'>
+          <h4 className='text-sm font-semibold text-navy'>{title}</h4>
+          <span className='inline-flex items-center justify-center px-2 py-0.5 text-xs font-semibold text-muted bg-gray-100 rounded-full tabular-nums'>
             {items.length}/5
           </span>
         </div>
@@ -203,10 +203,10 @@ const ListSection = ({
           onClick={onAdd}
           disabled={items.length >= 5}
           className={cx(
-            "inline-flex items-center gap-1 text-xs font-semibold transition-colors",
+            "inline-flex items-center gap-1 text-sm font-semibold transition-colors",
             items.length >= 5
-              ? "text-gray-300 cursor-not-allowed"
-              : "text-orange-500 hover:text-orange-600 cursor-pointer"
+              ? "text-muted cursor-not-allowed"
+              : "text-orange-dark hover:text-orange-dark cursor-pointer"
           )}
         >
           <Plus className='w-3.5 h-3.5' />
@@ -220,7 +220,7 @@ const ListSection = ({
           <div key={index}>
             <div className='flex items-center gap-2.5'>
               {/* Index badge */}
-              <span className='shrink-0 w-6 h-6 flex items-center justify-center rounded-full bg-gray-100 text-[10px] font-bold text-gray-400 tabular-nums'>
+              <span className='shrink-0 w-6 h-6 flex items-center justify-center rounded-full bg-gray-100 text-xs font-bold text-muted tabular-nums'>
                 {String(index + 1).padStart(2, "0")}
               </span>
 
@@ -234,14 +234,14 @@ const ListSection = ({
                   onChange={e => onChange(index, e.target.value)}
                   maxLength={120}
                   className={cx(
-                    "w-full px-3.5 py-2.5 pr-20 text-sm border rounded-xl outline-none transition-all duration-200 placeholder:text-gray-400",
+                    "w-full px-3.5 py-2.5 pr-20 text-sm border rounded-xl outline-none transition-all duration-200 placeholder:text-muted",
                     fieldErrors?.[index]
                       ? "border-red-300 bg-red-50/40 focus:ring-2 focus:ring-red-100 focus:border-red-400"
                       : "border-gray-200 hover:border-gray-300 focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
                   )}
                 />
                 {/* Character counter */}
-                <span className='pointer-events-none absolute right-9 top-1/2 -translate-y-1/2 text-[11px] tabular-nums text-gray-300'>
+                <span className='pointer-events-none absolute right-9 top-1/2 -translate-y-1/2 text-xs tabular-nums text-muted'>
                   {item.length}/120
                 </span>
                 {/* Delete button inline */}
@@ -249,7 +249,7 @@ const ListSection = ({
                   type='button'
                   onClick={() => onDelete(index)}
                   aria-label={`Remove item ${index + 1}`}
-                  className='absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-gray-300 hover:text-red-400 hover:bg-red-50 transition-colors'
+                  className='absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-muted hover:text-red-400 hover:bg-red-50 transition-colors'
                 >
                   <Trash className='w-3.5 h-3.5' />
                 </button>
@@ -294,7 +294,7 @@ const UploadCard = ({
   onChange: (e: ChangeEvent<HTMLInputElement>) => void;
 }) => (
   <div className='flex flex-col gap-3'>
-    <h4 className='text-sm font-semibold text-gray-900'>{title}</h4>
+    <h4 className='text-sm font-semibold text-navy'>{title}</h4>
 
     {/* Preview area — aspect-video makes it fully responsive */}
     <div className='w-full aspect-video rounded-xl bg-gray-50 border border-gray-200 overflow-hidden flex items-center justify-center'>
@@ -307,13 +307,13 @@ const UploadCard = ({
         <p className='text-xs text-red-500 font-medium'>{uploadError}</p>
       ) : (
         <>
-          <p className='text-xs text-gray-500 leading-relaxed'>{description}</p>
-          {specs && <p className='text-xs text-gray-400'>{specs}</p>}
+          <p className='text-xs text-muted leading-relaxed'>{description}</p>
+          {specs && <p className='text-xs text-muted'>{specs}</p>}
         </>
       )}
       <label
         htmlFor={inputId}
-        className='inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-orange-600 bg-orange-50 border border-orange-200 rounded-lg hover:bg-orange-100 transition-colors cursor-pointer'
+        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold text-orange-dark bg-orange-50 border border-orange-200 rounded-lg hover:bg-orange-100 transition-colors cursor-pointer"
       >
         <Upload className='w-3.5 h-3.5' />
         {buttonLabel}
@@ -691,7 +691,7 @@ function AdvanceInformation({
               onChange={handleFileSelect}
               previewSlot={
                 imageUploadLoading ? (
-                  <Loader className='w-6 h-6 animate-spin text-gray-400' />
+                  <Loader className='w-6 h-6 animate-spin text-muted' />
                 ) : preview ? (
                   <Image
                     width={640}
@@ -701,7 +701,7 @@ function AdvanceInformation({
                     className='w-full h-full object-contain'
                   />
                 ) : (
-                  <div className='flex flex-col items-center gap-2 text-gray-300'>
+                  <div className='flex flex-col items-center gap-2 text-muted'>
                     <ImageIcon
                       size={48}
                       strokeWidth={1}
@@ -722,11 +722,11 @@ function AdvanceInformation({
               onChange={handleFileSelect}
               previewSlot={
                 loading ? (
-                  <Loader className='w-6 h-6 animate-spin text-gray-400' />
+                  <Loader className='w-6 h-6 animate-spin text-muted' />
                 ) : uploadPercentage ? (
                   <div className='flex flex-col items-center gap-3 px-6 w-full'>
-                    <div className='flex items-center gap-2 text-sm text-gray-500'>
-                      <CloudUpload className='w-4 h-4 animate-pulse text-orange-500' />
+                    <div className='flex items-center gap-2 text-sm text-muted'>
+                      <CloudUpload className='w-4 h-4 animate-pulse text-orange-dark' />
                       Uploading {uploadPercentage}
                     </div>
                     <div className='w-full h-1.5 bg-gray-200 rounded-full overflow-hidden'>
@@ -752,7 +752,7 @@ function AdvanceInformation({
                     Your browser does not support the video tag.
                   </video>
                 ) : (
-                  <div className='flex flex-col items-center gap-2 text-gray-300'>
+                  <div className='flex flex-col items-center gap-2 text-muted'>
                     <Play
                       size={48}
                       strokeWidth={1}
@@ -774,7 +774,7 @@ function AdvanceInformation({
 
         {/* ── Objectives & Description ── */}
         <section className='px-4 sm:px-6 py-6 border-b border-gray-100 space-y-4'>
-          <h4 className='text-sm font-semibold text-gray-900'>Course Description & Objectives</h4>
+          <h4 className='text-sm font-semibold text-navy'>Course Description & Objectives</h4>
 
           <FloatingTextarea
             {...register("objectives")}

@@ -7,7 +7,7 @@ const StepHeader = ({
 }) => {
   return (
     <div className='flex items-center justify-between border-b p-4 border-gray-200'>
-      <h2 className='font-semibold text-gray-900'>{headingText}</h2>
+      <h2 className='font-semibold text-navy'>{headingText}</h2>
     </div>
   );
 };

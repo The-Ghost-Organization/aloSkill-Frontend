@@ -234,7 +234,7 @@ const MessagePage = () => {
   //         {/* Search */}
   //         <div className='relative'>
   //           <Search
-  //             className='absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400'
+  //             className='absolute left-3 top-1/2 transform -translate-y-1/2 text-muted'
   //             size={18}
   //           />
   //           <input
@@ -266,10 +266,10 @@ const MessagePage = () => {
 
   //             <div className='flex-1 min-w-0'>
   //               <div className='flex items-center justify-between mb-1'>
-  //                 <h5 className='text-sm font-semibold text-gray-900 truncate'>{contact.name}</h5>
-  //                 <span className='text-xs text-gray-500'>{contact.time}</span>
+  //                 <h5 className='text-sm font-semibold text-navy truncate'>{contact.name}</h5>
+  //                 <span className='text-xs text-muted'>{contact.time}</span>
   //               </div>
-  //               <p className='text-xs text-gray-600 truncate'>{contact.message}</p>
+  //               <p className='text-xs text-muted truncate'>{contact.message}</p>
   //             </div>
 
   //             {contact.unread > 0 && (
@@ -296,7 +296,7 @@ const MessagePage = () => {
   //             )}
   //           </div>
   //           <div>
-  //             <h2 className='text-base font-semibold text-gray-900'>{currentContact?.name}</h2>
+  //             <h2 className='text-base font-semibold text-navy'>{currentContact?.name}</h2>
   //             <p className='text-xs text-green-600'>
   //               {currentContact?.active ? "Active Now" : "Offline"}
   //             </p>
@@ -305,7 +305,7 @@ const MessagePage = () => {
   //         <button className='p-2 hover:bg-gray-100 rounded-lg'>
   //           <MoreVertical
   //             size={20}
-  //             className='text-gray-600'
+  //             className='text-muted'
   //           />
   //         </button>
   //       </div>
@@ -319,7 +319,7 @@ const MessagePage = () => {
   //           >
   //             {message.time && !message.isOwn && (
   //               <div className='text-center mb-4'>
-  //                 <span className='px-3 py-1 bg-gray-100 text-xs text-gray-600 rounded-full'>
+  //                 <span className='px-3 py-1 bg-gray-100 text-xs text-muted rounded-full'>
   //                   {message.time}
   //                 </span>
   //               </div>
@@ -336,17 +336,17 @@ const MessagePage = () => {
   //                 className={`flex flex-col ${message.isOwn ? "items-end" : "items-start"} max-w-lg`}
   //               >
   //                 {!message.isOwn && (
-  //                   <span className='text-xs font-medium text-gray-700 mb-1'>{message.sender}</span>
+  //                   <span className='text-xs font-medium text-navy mb-1'>{message.sender}</span>
   //                 )}
   //                 <div
   //                   className={`px-4 py-3 rounded-2xl ${
-  //                     message.isOwn ? "bg-orange-500 text-white" : "bg-gray-100 text-gray-800"
+  //                     message.isOwn ? "bg-orange-500 text-white" : "bg-gray-100 text-navy"
   //                   }`}
   //                 >
   //                   <p className='text-sm leading-relaxed'>{message.text}</p>
   //                 </div>
   //                 {message.isOwn && message.time === "Now" && (
-  //                   <span className='text-xs text-gray-500 mt-1'>{message.time}</span>
+  //                   <span className='text-xs text-muted mt-1'>{message.time}</span>
   //                 )}
   //               </div>
   //             </div>

@@ -87,7 +87,7 @@ const SettingsPage = () => {
       {/* Account Settings Section */}
       <div className='rounded shadow overflow-hidden'>
         <div className='p-8'>
-          <h3 className='font-bold text-gray-800 mb-4'>Account settings</h3>
+          <h3 className='font-bold text-navy mb-4'>Account settings</h3>
 
           <div className='grid grid-cols-1 lg:grid-cols-3 gap-8'>
             {/* Profile Image Section */}
@@ -117,7 +117,7 @@ const SettingsPage = () => {
                   className='hidden'
                 />
               </div>
-              <p className='text-xs text-gray-500 text-center mt-3'>
+              <p className='text-xs text-muted text-center mt-3'>
                 Image size should be under 4MB and image ratio needs to be 1:1
               </p>
             </div>
@@ -127,7 +127,7 @@ const SettingsPage = () => {
               {/* First Name & Last Name */}
               <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
                 <div>
-                  <label className='block text-sm font-medium text-gray-700 mb-2'>Full name</label>
+                  <label className='block text-sm font-medium text-navy mb-2'>Full name</label>
                   <input
                     type='text'
                     name='firstName'
@@ -138,7 +138,7 @@ const SettingsPage = () => {
                   />
                 </div>
                 <div>
-                  <label className='block text-sm font-medium text-gray-700 mb-2 opacity-0'>
+                  <label className='block text-sm font-medium text-navy mb-2 opacity-0'>
                     Last name
                   </label>
                   <input
@@ -154,7 +154,7 @@ const SettingsPage = () => {
 
               {/* Username */}
               <div>
-                <label className='block text-sm font-medium text-gray-700 mb-2'>Username</label>
+                <label className='block text-sm font-medium text-navy mb-2'>Username</label>
                 <input
                   type='text'
                   name='userName'
@@ -167,7 +167,7 @@ const SettingsPage = () => {
 
               {/* Email */}
               <div>
-                <label className='block text-sm font-medium text-gray-700 mb-2'>Email</label>
+                <label className='block text-sm font-medium text-navy mb-2'>Email</label>
                 <input
                   type='text'
                   name='email'
@@ -180,7 +180,7 @@ const SettingsPage = () => {
 
               {/* Title */}
               <div>
-                <label className='block text-sm font-medium text-gray-700 mb-2'>Title</label>
+                <label className='block text-sm font-medium text-navy mb-2'>Title</label>
                 <div className='relative'>
                   <textarea
                     name='title'
@@ -191,7 +191,7 @@ const SettingsPage = () => {
                     maxLength={60}
                     className='w-full px-3 py-2 bg-white border-0 rounded focus:outline-none focus:ring-1 focus:ring-orange-light transition-all resize-none placeholder:text-sm'
                   />
-                  <span className='absolute bottom-3 right-3 text-xs text-gray-500'>
+                  <span className='absolute bottom-3 right-3 text-xs text-muted'>
                     {titleLength}/60
                   </span>
                 </div>
@@ -214,12 +214,12 @@ const SettingsPage = () => {
       {/* Change Password Section */}
       <div className='rounded shadow overflow-hidden'>
         <div className='p-8'>
-          <h3 className='font-bold text-gray-800 mb-8'>Change password</h3>
+          <h3 className='font-bold text-navy mb-8'>Change password</h3>
 
           <div className='max-w-xl space-y-5'>
             {/* Current Password */}
             <div>
-              <label className='block text-sm font-medium text-gray-700 mb-2'>
+              <label className='block text-sm font-medium text-navy mb-2'>
                 Current Password
               </label>
               <div className='relative'>
@@ -234,7 +234,7 @@ const SettingsPage = () => {
                 <button
                   type='button'
                   onClick={() => togglePasswordVisibility("current")}
-                  className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 transition-colors'
+                  className='absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-navy transition-colors'
                 >
                   {showPasswords.current ? (
                     <EyeOff className='w-5 h-5' />
@@ -247,7 +247,7 @@ const SettingsPage = () => {
 
             {/* New Password */}
             <div>
-              <label className='block text-sm font-medium text-gray-700 mb-2'>New Password</label>
+              <label className='block text-sm font-medium text-navy mb-2'>New Password</label>
               <div className='relative'>
                 <input
                   type={showPasswords.new ? "text" : "password"}
@@ -260,7 +260,7 @@ const SettingsPage = () => {
                 <button
                   type='button'
                   onClick={() => togglePasswordVisibility("new")}
-                  className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 transition-colors'
+                  className='absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-navy transition-colors'
                 >
                   {showPasswords.new ? <EyeOff className='w-5 h-5' /> : <Eye className='w-5 h-5' />}
                 </button>
@@ -269,7 +269,7 @@ const SettingsPage = () => {
 
             {/* Confirm Password */}
             <div>
-              <label className='block text-sm font-medium text-gray-700 mb-2'>
+              <label className='block text-sm font-medium text-navy mb-2'>
                 Confirm Password
               </label>
               <div className='relative'>
@@ -284,7 +284,7 @@ const SettingsPage = () => {
                 <button
                   type='button'
                   onClick={() => togglePasswordVisibility("confirm")}
-                  className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 transition-colors'
+                  className='absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-navy transition-colors'
                 >
                   {showPasswords.confirm ? (
                     <EyeOff className='w-5 h-5' />

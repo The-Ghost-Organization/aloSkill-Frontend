@@ -92,7 +92,7 @@ export default function Sidebar({
       <aside
         className={[
           "flex flex-col shrink-0 overflow-hidden h-screen",
-          "bg-[linear-gradient(180deg,#070f1e_0%,#050d1a_100%)] border-r border-[#1a3158]",
+          "bg-[linear-gradient(180deg,#070f1e_0%,#050d1a_100%)] border-r border-navy-border",
           "lg:sticky lg:top-0",
           "lg:transition-[width] lg:duration-300 lg:ease-[cubic-bezier(0.4,0,0.2,1)]",
           collapsed && !mobileOpen ? "lg:w-[68px]" : "lg:w-[260px]",
@@ -113,7 +113,7 @@ export default function Sidebar({
         ──────────────────────────────────────────────────────── */}
         <div
           className={[
-            "border-b border-[#1a3158] min-h-[68px]",
+            "border-b border-navy-border min-h-[68px]",
             // Expanded: single row
             showLogoText
               ? "flex flex-row items-center gap-2.5 px-3.5 py-4"
@@ -132,10 +132,10 @@ export default function Sidebar({
           {/* Brand text — only when expanded */}
           {showLogoText && (
             <div className='flex-1 overflow-hidden'>
-              <div className='font-extrabold text-[16px] text-[#e8f0fe] tracking-[-0.3px]'>
+              <div className='font-extrabold text-base text-text tracking-[-0.3px]'>
                 AloSkill
               </div>
-              <div className='text-[10px] text-[#3d5a80] uppercase tracking-[1.5px]'>
+              <div className='text-xs text-soft uppercase tracking-[1.5px]'>
                 Admin Panel
               </div>
             </div>
@@ -148,7 +148,7 @@ export default function Sidebar({
               "flex items-center justify-center flex-shrink-0",
               "bg-transparent border-none cursor-pointer",
               "w-7 h-7 rounded-lg",
-              "text-[#3d5a80] hover:text-[#8aa4c8]",
+              "text-soft hover:text-soft",
               "hover:bg-[rgba(255,255,255,0.06)]",
               "transition-colors duration-150",
             ].join(" ")}
@@ -171,21 +171,18 @@ export default function Sidebar({
                 title={collapsed && !mobileOpen ? item.label : undefined}
                 className={[
                   "relative flex items-center gap-2.5 px-3 py-2.5 rounded-[10px] cursor-pointer mb-0.5",
-                  "text-[13.5px] font-medium transition-all duration-150 select-none",
+                  "text-sm font-medium transition-all duration-150 select-none",
                   collapsed && !mobileOpen ? "justify-center" : "justify-start",
                   isActive
                     ? "bg-[linear-gradient(135deg,rgba(218,124,54,0.18),rgba(218,124,54,0.08))] text-white border border-[rgba(218,124,54,0.25)]"
-                    : "text-[#3d5a80] hover:bg-[rgba(255,255,255,0.04)] hover:text-[#8aa4c8]",
+                    : "text-soft hover:bg-[rgba(255,255,255,0.04)] hover:text-soft",
                 ]
                   .filter(Boolean)
                   .join(" ")}
               >
                 <span
-                  className='flex flex-shrink-0'
-                  style={{
-                    color: isActive ? "#da7c36" : "#3d5a80",
-                    filter: isActive ? "drop-shadow(0 0 6px rgba(218,124,54,0.6))" : "none",
-                  }}
+                  className={`flex flex-shrink-0 ${isActive ? "text-orange" : "text-soft"}`}
+                  style={{ filter: isActive ? "drop-shadow(0 0 6px rgba(218,124,54,0.6))" : "none" }}
                 >
                   {NAV_ICONS[item.id]}
                 </span>
@@ -194,7 +191,7 @@ export default function Sidebar({
                   <>
                     <span className='flex-1'>{item.label}</span>
                     {item.badge && (
-                      <span className='bg-[#da7c36] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none'>
+                      <span className='bg-orange text-white text-xs font-bold px-1.5 py-0.5 rounded-full leading-none'>
                         {item.badge}
                       </span>
                     )}
@@ -202,7 +199,7 @@ export default function Sidebar({
                 )}
 
                 {collapsed && !mobileOpen && item.badge && (
-                  <div className='absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-[#da7c36] text-[9px] flex items-center justify-center text-white font-bold'>
+                  <div className='absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-orange text-xs flex items-center justify-center text-white font-bold'>
                     {item.badge}
                   </div>
                 )}
@@ -212,8 +209,8 @@ export default function Sidebar({
         </nav>
 
         {/* Profile */}
-        <div className='px-2 py-3 border-t border-[#1a3158]'>
-          <div className='flex items-center gap-2.5 p-2.5 rounded-[10px] bg-[#0d1f3c] border border-[#1a3158]'>
+        <div className='px-2 py-3 border-t border-navy-border'>
+          <div className='flex items-center gap-2.5 p-2.5 rounded-[10px] bg-navy border border-navy-border'>
             <Avatar
               name='Super Admin'
               size={34}
@@ -223,10 +220,10 @@ export default function Sidebar({
             {showLogoText && (
               <>
                 <div className='flex-1 min-w-0'>
-                  <div className='text-[13px] font-semibold text-[#e8f0fe] truncate'>
+                  <div className='text-sm font-semibold text-text truncate'>
                     Super Admin
                   </div>
-                  <div className='text-[10px] text-[#3d5a80] uppercase tracking-[1.5px]'>
+                  <div className='text-xs text-soft uppercase tracking-[1.5px]'>
                     FULL ACCESS
                   </div>
                 </div>

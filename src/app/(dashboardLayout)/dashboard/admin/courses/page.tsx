@@ -45,14 +45,14 @@ export default function CoursesPage() {
             <button
               key={s}
               onClick={() => setStatusFilter(s)}
-              className={`px-4.5 py-2 rounded-lg text-[13px] font-semibold cursor-pointer transition-all font-['Outfit'] whitespace-nowrap border ${
+              className={`px-4.5 py-2 rounded-lg text-sm font-semibold cursor-pointer transition-all font-sans whitespace-nowrap border ${
                 statusFilter === s
-                  ? "bg-slate-900 text-orange-400 border-orange-500/25 shadow-lg"
-                  : "bg-transparent text-slate-500 border-transparent hover:text-slate-400"
+                  ? "bg-slate-900 text-orange-light border-orange-500/25 shadow-lg"
+                  : "bg-transparent text-soft border-transparent hover:text-soft"
               }`}
             >
               {s.charAt(0).toUpperCase() + s.slice(1)}{" "}
-              <span className='opacity-60 text-[11px]'>({counts[s]})</span>
+              <span className='opacity-60 text-xs'>({counts[s]})</span>
             </button>
           ))}
         </div>
@@ -61,10 +61,10 @@ export default function CoursesPage() {
         <div className='relative'>
           <Search
             size={14}
-            className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-500'
+            className='absolute left-3 top-1/2 -translate-y-1/2 text-soft'
           />
           <input
-            className="w-56 bg-slate-950 border border-slate-800 rounded-lg py-2.5 pl-9 pr-3.5 text-sm text-slate-100 font-['Outfit'] outline-none transition-all focus:border-orange-500 focus:ring-3 focus:ring-orange-500/10 placeholder:text-slate-500"
+            className="w-56 bg-slate-950 border border-slate-800 rounded-lg py-2.5 pl-9 pr-3.5 text-sm text-text font-sans outline-none transition-all focus:border-orange-500 focus:ring-3 focus:ring-orange-500/10 placeholder:text-soft"
             placeholder='Search courses...'
             value={search}
             onChange={e => setSearch(e.target.value)}
@@ -82,22 +82,22 @@ export default function CoursesPage() {
             {/* Header / Featured Ribbon */}
             <div className='bg-linear-to-br from-slate-950 to-slate-900 px-5 py-4 border-b border-slate-800 relative'>
               {c.featured && (
-                <div className='absolute top-0 right-0 bg-orange-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-bl-lg font-mono tracking-wider'>
+                <div className='absolute top-0 right-0 bg-orange-500 text-white text-xs font-bold px-2.5 py-1 rounded-bl-lg font-sans tracking-wider'>
                   FEATURED
                 </div>
               )}
               <div className='flex justify-between items-center'>
                 <Badge variant={statusV[c.status]}>{c.status}</Badge>
-                <span className='font-mono text-[11px] text-slate-500'>{c.cat}</span>
+                <span className='font-sans text-xs text-soft'>{c.cat}</span>
               </div>
             </div>
 
             {/* Body */}
             <div className='p-5'>
-              <div className="font-['Syne'] font-bold text-sm text-slate-100 mb-1 leading-snug">
+              <div className="font-sans font-bold text-sm text-text mb-1 leading-snug">
                 {c.title}
               </div>
-              <div className='text-xs text-slate-500 mb-4'>by {c.instructor}</div>
+              <div className='text-xs text-soft mb-4'>by {c.instructor}</div>
 
               {/* Stats Grid */}
               <div className='grid grid-cols-4 gap-2 mb-3.5'>
@@ -111,8 +111,8 @@ export default function CoursesPage() {
                     key={s.l}
                     className='text-center'
                   >
-                    <div className='font-mono text-sm font-bold text-slate-100'>{s.v}</div>
-                    <div className='font-mono text-[10px] uppercase tracking-widest text-slate-500 mt-0.5'>
+                    <div className='font-sans text-sm font-bold text-text'>{s.v}</div>
+                    <div className='font-sans text-xs uppercase tracking-widest text-soft mt-0.5'>
                       {s.l}
                     </div>
                   </div>
@@ -123,10 +123,10 @@ export default function CoursesPage() {
               {c.pct > 0 && (
                 <div className='mb-3.5'>
                   <div className='flex justify-between mb-1'>
-                    <span className='font-mono text-[10px] uppercase tracking-widest text-slate-500'>
+                    <span className='font-sans text-xs uppercase tracking-widest text-soft'>
                       Completion Rate
                     </span>
-                    <span className='font-mono text-[11px] text-orange-400'>{c.pct}%</span>
+                    <span className='font-sans text-xs text-orange-light'>{c.pct}%</span>
                   </div>
                   <ProgressBar value={c.pct} />
                 </div>
@@ -134,16 +134,16 @@ export default function CoursesPage() {
 
               {/* Action Buttons */}
               <div className='flex gap-2 flex-wrap'>
-                <button className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg font-['Outfit'] text-xs font-semibold transition-all bg-transparent text-slate-400 border border-slate-800 hover:bg-slate-800 hover:text-slate-100 hover:border-slate-700 cursor-pointer">
+                <button className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg font-sans text-sm font-semibold transition-all bg-transparent text-soft border border-slate-800 hover:bg-slate-800 hover:text-text hover:border-slate-700 cursor-pointer">
                   <Eye size={12} /> View
                 </button>
 
                 {c.status === "Pending" && (
                   <>
-                    <button className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg font-['Outfit'] text-xs font-semibold transition-all bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20 cursor-pointer">
+                    <button className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg font-sans text-sm font-semibold transition-all bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20 cursor-pointer">
                       ✓ Approve
                     </button>
-                    <button className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg font-['Outfit'] text-xs font-semibold transition-all bg-red-500/10 text-red-400 border border-red-500/20 hover:bg-red-500/20 cursor-pointer">
+                    <button className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg font-sans text-sm font-semibold transition-all bg-red-500/10 text-red-400 border border-red-500/20 hover:bg-red-500/20 cursor-pointer">
                       ✗ Reject
                     </button>
                   </>
@@ -151,10 +151,10 @@ export default function CoursesPage() {
 
                 {c.status === "Approved" && (
                   <>
-                    <button className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg font-['Outfit'] text-xs font-semibold transition-all bg-transparent text-slate-400 border border-slate-800 hover:bg-slate-800 hover:text-slate-100 hover:border-slate-700 cursor-pointer">
+                    <button className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg font-sans text-sm font-semibold transition-all bg-transparent text-soft border border-slate-800 hover:bg-slate-800 hover:text-text hover:border-slate-700 cursor-pointer">
                       <Home size={12} /> Feature
                     </button>
-                    <button className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg font-['Outfit'] text-xs font-semibold transition-all bg-transparent text-slate-400 border border-slate-800 hover:bg-slate-800 hover:text-slate-100 hover:border-slate-700 cursor-pointer">
+                    <button className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg font-sans text-sm font-semibold transition-all bg-transparent text-soft border border-slate-800 hover:bg-slate-800 hover:text-text hover:border-slate-700 cursor-pointer">
                       <Archive size={12} /> Archive
                     </button>
                   </>

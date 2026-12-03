@@ -20,10 +20,10 @@ export function CertificateSectionSimple() {
                 </div>
 
                 {/* Certificate Text */}
-                <h3 className='font-bold text-gray-900'>Willie Smith</h3>
-                <p className='text-sm text-gray-600'>has successfully completed</p>
-                <h4 className='font-bold text-gray-900 text-xl py-2'>Leadership and Motivation</h4>
-                <p className='text-xs text-gray-500 max-w-md mx-auto'>
+                <h3 className='font-bold text-navy'>Willie Smith</h3>
+                <p className='text-sm text-muted'>has successfully completed</p>
+                <h4 className='font-bold text-navy text-xl py-2'>Leadership and Motivation</h4>
+                <p className='text-xs text-muted max-w-md mx-auto'>
                   Certificate awarded in recognition of effort and accomplishment
                 </p>
 
@@ -31,11 +31,11 @@ export function CertificateSectionSimple() {
                 <div className='grid grid-cols-2 gap-6 pt-8 mt-8 border-t border-gray-200'>
                   <div>
                     <p className='font-semibold text-sm'>Athena Rodriguez</p>
-                    <p className='text-xs text-gray-500'>Super Advisor</p>
+                    <p className='text-xs text-muted'>Super Advisor</p>
                   </div>
                   <div>
                     <p className='font-semibold text-sm'>James Braddock</p>
-                    <p className='text-xs text-gray-500'>Senior Director</p>
+                    <p className='text-xs text-muted'>Senior Director</p>
                   </div>
                 </div>
               </div>
@@ -45,10 +45,10 @@ export function CertificateSectionSimple() {
           {/* Right - Content */}
           <div className='order-1 lg:order-2 space-y-6'>
             <div>
-              <h2 className='text-gray-900 font-black mb-4'>
+              <h2 className='text-navy font-black mb-4'>
                 Get Certified for Every Skill You Learn
               </h2>
-              <p className='text-gray-600 leading-relaxed'>
+              <p className='text-muted leading-relaxed'>
                 AloSkill-এ কোর্স শেষ করলেই পান verified digital certificate— যা ব্যবহার করতে পারবেন
                 CV, LinkedIn কিংবা নিজের professional profile-এ।
               </p>
@@ -58,7 +58,7 @@ export function CertificateSectionSimple() {
               <button className='px-6 py-3 bg-(--color-orange) text-white rounded-full hover:bg-orange-dark transition-all duration-300 shadow-lg font-semibold'>
                 Take a Test
               </button>
-              <button className='px-6 py-3 bg-white text-gray-900 border-2 border-gray-300 rounded-full hover:border-(--color-orange) transition-all duration-300 font-semibold'>
+              <button className='px-6 py-3 bg-white text-navy border-2 border-gray-300 rounded-full hover:border-(--color-orange) transition-all duration-300 font-semibold'>
                 Join a Competition
               </button>
             </div>
@@ -66,22 +66,22 @@ export function CertificateSectionSimple() {
             <div className='grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4'>
               <div className='flex items-start gap-3 p-4 bg-gray-50 rounded-xl hover:bg-(--color-orange)/5 transition-colors'>
                 <div className='w-10 h-10 bg-(--color-orange)/10 rounded-full flex items-center justify-center shrink-0'>
-                  <Award className='w-5 h-5 text-(--color-orange)' />
+                  <Award className='w-5 h-5 text-orange' />
                 </div>
                 <div>
-                  <h5 className='font-semibold text-gray-900 mb-1'>Verified Certificates</h5>
-                  <p className='text-sm text-gray-600'>
+                  <h5 className='font-semibold text-navy mb-1'>Verified Certificates</h5>
+                  <p className='text-sm text-muted'>
                     Industry-relevant & skill-based certification
                   </p>
                 </div>
               </div>
               <div className='flex items-start gap-3 p-4 bg-gray-50 rounded-xl hover:bg-(--color-orange)/5 transition-colors'>
                 <div className='w-10 h-10 bg-(--color-orange)/10 rounded-full flex items-center justify-center shrink-0'>
-                  <Trophy className='w-5 h-5 text-(--color-orange)' />
+                  <Trophy className='w-5 h-5 text-orange' />
                 </div>
                 <div>
-                  <h5 className='font-semibold text-gray-900 mb-1'>Shareable Badges</h5>
-                  <p className='text-sm text-gray-600'>
+                  <h5 className='font-semibold text-navy mb-1'>Shareable Badges</h5>
+                  <p className='text-sm text-muted'>
                     Share your achievement on LinkedIn & social media
                   </p>
                 </div>

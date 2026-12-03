@@ -54,35 +54,27 @@ export default async function ApprovalReviewPage({ params }: { params: { id: str
           </div>
           <div className='min-w-0'>
             <h1
-              className='text-xl font-extrabold text-slate-100 leading-tight truncate'
-              style={{ fontFamily: "'Syne', sans-serif" }}
+              className='text-xl font-extrabold text-text leading-tight truncate'
+              
             >
               {approval.title}
             </h1>
             <div className='flex items-center gap-2 mt-0.5 flex-wrap'>
               <span
-                className='inline-flex items-center px-2 py-0.5 rounded-md font-mono text-[10px] font-semibold'
-                style={{
-                  background: "rgba(74,158,255,0.1)",
-                  border: "1px solid rgba(74,158,255,0.2)",
-                  color: "#4a9eff",
-                }}
+                className="inline-flex items-center px-2 py-0.5 rounded-md font-sans text-xs font-semibold text-blue"
+                style={{ background: "rgba(74,158,255,0.1)", border: "1px solid rgba(74,158,255,0.2)" }}
               >
                 {approval.type}
               </span>
               {approval.priority === "High" && (
                 <span
-                  className='inline-flex items-center px-2 py-0.5 rounded-md font-mono text-[10px] font-semibold'
-                  style={{
-                    background: "rgba(255,71,87,0.1)",
-                    border: "1px solid rgba(255,71,87,0.2)",
-                    color: "#ff4757",
-                  }}
+                  className="inline-flex items-center px-2 py-0.5 rounded-md font-sans text-xs font-semibold text-red"
+                  style={{ background: "rgba(255,71,87,0.1)", border: "1px solid rgba(255,71,87,0.2)" }}
                 >
                   🔴 High Priority
                 </span>
               )}
-              <span className='text-[11px] text-slate-500 font-mono'>
+              <span className='text-xs text-soft font-sans'>
                 {approval.by} · {approval.date} · {approval.id}
               </span>
             </div>

@@ -39,7 +39,7 @@ export function BookCover({
         id
       )}`}
     >
-      <span className="text-lg font-serif font-semibold text-white/90">{initial}</span>
+      <span className="text-lg font-sans font-semibold text-white/90">{initial}</span>
     </div>
   );
 }

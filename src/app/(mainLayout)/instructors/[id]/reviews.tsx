@@ -18,7 +18,7 @@ export function ReviewsTab({ reviews }: { reviews: Review[] }) {
       {reviews.map((review, index) => (
         <div
           key={review.id}
-          className='bg-gradient-to-br from-gray-50 to-white p-6 rounded-xl border-2 border-gray-100 hover:border-[#DA7C36] transition-all duration-300 animate-slide-in'
+          className='bg-gradient-to-br from-gray-50 to-white p-6 rounded-xl border-2 border-gray-100 hover:border-orange transition-all duration-300 animate-slide-in'
           style={{ animationDelay: `${index * 100}ms` }}
         >
           <div className='flex items-start gap-4'>
@@ -27,25 +27,25 @@ export function ReviewsTab({ reviews }: { reviews: Review[] }) {
               height={48}
               src={review.studentImage}
               alt={review.studentName}
-              className='w-12 h-12 rounded-full object-cover border-2 border-[#DA7C36]'
+              className='w-12 h-12 rounded-full object-cover border-2 border-orange'
             />
             <div className='flex-1'>
               <div className='flex items-center justify-between mb-2'>
-                <h4 className='font-bold text-[#074079]'>{review.studentName}</h4>
-                <span className='text-xs text-gray-500'>{review.date}</span>
+                <h4 className='font-bold text-navy'>{review.studentName}</h4>
+                <span className='text-xs text-muted'>{review.date}</span>
               </div>
               <div className='flex items-center gap-1 mb-2'>
                 {[...Array(5)].map((_, i) => (
                   <Star
                     key={i}
                     className={`w-4 h-4 ${
-                      i < review.rating ? "text-yellow-400 fill-yellow-400" : "text-gray-300"
+                      i < review.rating ? "text-yellow-400 fill-yellow-400" : "text-muted"
                     }`}
                   />
                 ))}
               </div>
-              <p className='text-gray-600 text-sm mb-2'>{review.comment}</p>
-              <p className='text-xs text-[#DA7C36] font-semibold'>Course: {review.courseTitle}</p>
+              <p className='text-muted text-sm mb-2'>{review.comment}</p>
+              <p className='text-xs text-orange font-semibold'>Course: {review.courseTitle}</p>
             </div>
           </div>
         </div>

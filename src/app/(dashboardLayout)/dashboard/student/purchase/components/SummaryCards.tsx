@@ -29,7 +29,7 @@ const STAT_CARDS: Array<{
     label: "Total Spent",
     Icon: Wallet,
     bg: "bg-orange-50",
-    fg: "text-orange-600",
+    fg: "text-orange-dark",
     render: fmt,
   },
   {
@@ -53,8 +53,8 @@ const SummaryCards = memo(({ stats }: Props) => (
           <Icon className="w-5 h-5" aria-hidden="true" />
         </div>
         <div>
-          <p className="text-xs text-gray-500 font-medium">{label}</p>
-          <p className="text-lg font-bold text-gray-900">{render(stats[key])}</p>
+          <p className="text-xs text-muted font-medium">{label}</p>
+          <p className="text-lg font-bold text-navy">{render(stats[key])}</p>
         </div>
       </div>
     ))}

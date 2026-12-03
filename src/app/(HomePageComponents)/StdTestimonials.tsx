@@ -75,7 +75,7 @@ export default function StdTestimonials() {
             <Star className='h-3 w-3 fill-current' />
             Client Outcomes
           </div>
-          <h2 className='text-4xl font-bold tracking-tight text-slate-900 md:text-6xl '>
+          <h2 className='text-4xl font-bold tracking-tight text-navy md:text-6xl '>
             Results that <br />
             <span className='text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-fuchsia-600 to-pink-600'>
               speak for themselves.
@@ -106,13 +106,13 @@ export default function StdTestimonials() {
 
                 {/* Quote Icon */}
                 <Quote
-                  className={`mb-6 h-8 w-8 ${t.highlight ? "text-indigo-500" : "text-slate-300 "}`}
+                  className={`mb-6 h-8 w-8 ${t.highlight ? "text-indigo-500" : "text-muted "}`}
                 />
 
                 {/* The Review Text */}
                 <p
-                  className={`relative z-10 text-md font-medium leading-relaxed ${
-                    t.highlight ? "text-slate-900 " : "text-slate-600 "
+                  className={`relative z-10 text-base font-medium leading-relaxed ${
+                    t.highlight ? "text-navy " : "text-muted "
                   }`}
                 >
                   {t.content}
@@ -144,8 +144,8 @@ export default function StdTestimonials() {
                     />
                   </div>
                   <div>
-                    <div className='font-bold text-slate-900 '>{t.author}</div>
-                    <div className='text-sm text-slate-500 '>{t.role}</div>
+                    <div className='font-bold text-navy '>{t.author}</div>
+                    <div className='text-sm text-muted '>{t.role}</div>
                   </div>
                 </div>
               </div>
@@ -158,7 +158,7 @@ export default function StdTestimonials() {
               <TrendingUp className='h-4 w-4 text-white ' />
             </div>
             <h3 className='text-xl font-bold text-white'>Ready to be our next success story?</h3>
-            <button className='group mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-white py-3 text-sm font-bold text-slate-900 transition hover:bg-indigo-50 '>
+            <button className='group mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-white py-3 text-sm font-bold text-navy transition hover:bg-indigo-50 '>
               Write Your Story
               <ArrowUpRight className='h-6 w-6 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1' />
             </button>

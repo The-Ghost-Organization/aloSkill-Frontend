@@ -175,8 +175,8 @@ export default function AllCoursesClientPage({ initialCourses }: ClientPageProps
           <div className='lg:hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm'>
             <div className='absolute left-0 top-0 bottom-0 w-80 max-w-[85vw] bg-white shadow-2xl overflow-y-auto'>
               <div className='sticky top-0 bg-white/95 backdrop-blur-md border-b border-gray-100 p-4 flex items-center justify-between z-10'>
-                <h2 className='text-lg font-bold text-gray-900 flex items-center gap-2'>
-                  <Filter className='w-5 h-5 text-orange-600' />
+                <h2 className='text-lg font-bold text-navy flex items-center gap-2'>
+                  <Filter className='w-5 h-5 text-orange-dark' />
                   Filters
                 </h2>
                 <button
@@ -204,16 +204,16 @@ export default function AllCoursesClientPage({ initialCourses }: ClientPageProps
           <aside className='hidden lg:block w-72 xl:w-80 shrink-0 bg-white/80 backdrop-blur-sm border-r border-gray-100 h-screen sticky top-0 overflow-y-auto shadow-sm pl-4  '>
             <div className='p-6'>
               <div className='flex items-center justify-between mb-6 pb-4 border-b border-gray-100'>
-                <h2 className='text-xl font-bold text-gray-900 flex items-center gap-2'>
+                <h2 className='text-xl font-bold text-navy flex items-center gap-2'>
                   <div className='p-2 bg-orange-50 rounded-lg'>
-                    <Filter className='w-5 h-5 text-orange-600' />
+                    <Filter className='w-5 h-5 text-orange-dark' />
                   </div>
                   Filters
                 </h2>
                 {hasActiveFilters && (
                   <button
                     onClick={clearAllFilters}
-                    className='text-sm text-orange-600 hover:text-orange-700 font-semibold hover:underline transition-all'
+                    className='text-sm text-orange-dark hover:text-orange-dark font-semibold hover:underline transition-all'
                   >
                     Clear All
                   </button>
@@ -240,7 +240,7 @@ export default function AllCoursesClientPage({ initialCourses }: ClientPageProps
                 {/* Search Bar */}
                 <div>
                   <div className='relative max-w-2xl'>
-                    <div className='absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400'>
+                    <div className='absolute left-4 top-1/2 transform -translate-y-1/2 text-muted'>
                       <Search className='w-5 h-5' />
                     </div>
                     <input
@@ -248,7 +248,7 @@ export default function AllCoursesClientPage({ initialCourses }: ClientPageProps
                       placeholder='Search for courses...'
                       value={searchQuery}
                       onChange={e => setSearchQuery(e.target.value)}
-                      className='w-full pl-12 pr-4 py-2 rounded-lg border-2 border-gray-200 focus:border-orange-500 focus:outline-none focus:ring-4 focus:ring-orange-500/10 text-gray-900 placeholder-gray-400 transition-all shadow-sm hover:shadow-md'
+                      className='w-full pl-12 pr-4 py-2 rounded-lg border-2 border-gray-200 focus:border-orange-500 focus:outline-none focus:ring-4 focus:ring-orange-500/10 text-navy placeholder-gray-400 transition-all shadow-sm hover:shadow-md'
                     />
                   </div>
                 </div>
@@ -261,7 +261,7 @@ export default function AllCoursesClientPage({ initialCourses }: ClientPageProps
                       <select
                         value={sortBy}
                         onChange={e => setSortBy(e.target.value)}
-                        className='appearance-none px-5 py-2 pr-10 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 text-sm bg-white font-medium text-gray-700 cursor-pointer transition-all shadow-sm hover:shadow-md'
+                        className='appearance-none px-5 py-2 pr-10 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 text-sm bg-white font-medium text-navy cursor-pointer transition-all shadow-sm hover:shadow-md'
                       >
                         {SORT_OPTIONS.map(option => (
                           <option
@@ -272,7 +272,7 @@ export default function AllCoursesClientPage({ initialCourses }: ClientPageProps
                           </option>
                         ))}
                       </select>
-                      <ChevronRight className='absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 rotate-90 pointer-events-none' />
+                      <ChevronRight className='absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted rotate-90 pointer-events-none' />
                     </div>
 
                     {/* View Mode */}
@@ -281,8 +281,8 @@ export default function AllCoursesClientPage({ initialCourses }: ClientPageProps
                         onClick={() => setViewMode("grid")}
                         className={`p-2 rounded-lg transition-all duration-200 ${
                           viewMode === "grid"
-                            ? "bg-white text-orange-600 shadow-sm"
-                            : "text-gray-500 hover:text-gray-700"
+                            ? "bg-white text-orange-dark shadow-sm"
+                            : "text-muted hover:text-navy"
                         }`}
                         aria-label='Grid view'
                       >
@@ -292,8 +292,8 @@ export default function AllCoursesClientPage({ initialCourses }: ClientPageProps
                         onClick={() => setViewMode("list")}
                         className={`p-2 rounded-lg transition-all duration-200 ${
                           viewMode === "list"
-                            ? "bg-white text-orange-600 shadow-sm"
-                            : "text-gray-500 hover:text-gray-700"
+                            ? "bg-white text-orange-dark shadow-sm"
+                            : "text-muted hover:text-navy"
                         }`}
                         aria-label='List view'
                       >

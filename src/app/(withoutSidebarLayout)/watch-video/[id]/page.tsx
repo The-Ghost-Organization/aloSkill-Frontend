@@ -259,8 +259,8 @@ export default function CoursePage() {
   if (isLoading) {
     return (
       <div className='min-h-screen flex gap-3 items-center justify-center'>
-        <Loader className='w-8 h-8 text-gray-500 animate-spin' />
-        <p className='text-gray-500'>Loading course details...</p>
+        <Loader className='w-8 h-8 text-muted animate-spin' />
+        <p className='text-muted'>Loading course details...</p>
       </div>
     );
   }
@@ -268,7 +268,7 @@ export default function CoursePage() {
   if (!course) {
     return (
       <div className='min-h-screen flex gap-3 items-center justify-center'>
-        <p className='text-gray-500'>
+        <p className='text-muted'>
           You are not Enrolled in this course or No course available with this request
         </p>
       </div>
@@ -302,13 +302,13 @@ export default function CoursePage() {
                 className='cursor-pointer'
                 onClick={() => router.back()}
               >
-                <ChevronLeft className='w-5 h-5 text-gray-700' />
+                <ChevronLeft className='w-5 h-5 text-navy' />
               </button>
               <div>
-                <h1 className='text-md sm:text-lg mb-2 font-semibold text-gray-900'>
+                <h1 className='text-base sm:text-lg mb-2 font-semibold text-navy'>
                   {course?.title || "Loading Course Title..."}
                 </h1>
-                <div className='flex items-center space-x-4 mt-1 text-sm text-gray-600'>
+                <div className='flex items-center space-x-4 mt-1 text-sm text-muted'>
                   <span className='flex items-center space-x-1'>
                     <FileText className='w-4 h-4' />
                     <span>{course?.modules.length} Modules</span>
@@ -354,8 +354,8 @@ export default function CoursePage() {
                   </>
                 ) : (
                   <div className='min-h-screen flex gap-3 items-center justify-center'>
-                    <Loader className='w-8 h-8 text-gray-500 animate-spin' />
-                    <p className='text-gray-500'>Loading Lesson Video.</p>
+                    <Loader className='w-8 h-8 text-muted animate-spin' />
+                    <p className='text-muted'>Loading Lesson Video.</p>
                   </div>
                 )}
               </div> */}
@@ -376,8 +376,8 @@ export default function CoursePage() {
                     />
                   ) : (
                     <div className='min-h-screen flex gap-3 items-center justify-center'>
-                      <Loader className='w-8 h-8 text-gray-500 animate-spin' />
-                      <p className='text-gray-500'>Loading Lesson Video.</p>
+                      <Loader className='w-8 h-8 text-muted animate-spin' />
+                      <p className='text-muted'>Loading Lesson Video.</p>
                     </div>
                   )}
                 </VideoProtectionWrapper>
@@ -400,8 +400,8 @@ export default function CoursePage() {
             </div> */}
             {/* Lecture Title */}
             <div className='bg-transparent border-b border-gray-300 mt-4 pb-4'>
-              <h2 className='text-lg font-bold text-gray-900'>{activeContent?.title}</h2>
-              <span className='text-sm text-gray-500'>
+              <h2 className='text-lg font-bold text-navy'>{activeContent?.title}</h2>
+              <span className='text-sm text-muted'>
                 Last updated:{" "}
                 {new Date(course.updatedAt).toLocaleDateString("en-GB", {
                   day: "2-digit",
@@ -421,8 +421,8 @@ export default function CoursePage() {
                       onClick={() => setActiveTab(tab.id)}
                       className={`p-4 font-medium text-sm relative ${
                         activeTab === tab.id
-                          ? "text-orange-500"
-                          : "text-gray-600 hover:text-gray-900"
+                          ? "text-orange-dark"
+                          : "text-muted hover:text-navy"
                       }`}
                     >
                       <span className='flex items-center space-x-2'>
@@ -452,7 +452,7 @@ export default function CoursePage() {
             <div className='bg-white rounded py-6 pb-0 sticky top-22'>
               <div className='pb-6 mb-3 border-b border-gray-200'>
                 <div className='px-4 flex items-center justify-between mb-3'>
-                  <h3 className='text-md font-semibold text-gray-900'>Course Contents</h3>
+                  <h3 className='text-base font-semibold text-navy'>Course Contents</h3>
                   <span className='text-sm font-semibold text-orange'>
                     {progressCount()}% Completed
                   </span>
@@ -479,13 +479,13 @@ export default function CoursePage() {
                     >
                       <div className='flex items-center space-x-3'>
                         {expandedSections.includes(section.position) ? (
-                          <ChevronUp className='w-5 h-5 text-orange-500' />
+                          <ChevronUp className='w-5 h-5 text-orange-dark' />
                         ) : (
-                          <ChevronDown className='w-5 h-5 text-gray-400' />
+                          <ChevronDown className='w-5 h-5 text-muted' />
                         )}
                         <div className='text-left'>
-                          <h4 className='font-semibold text-gray-900 text-sm'>{section.title}</h4>
-                          <div className='flex items-center space-x-3 mt-1 text-xs text-gray-500'>
+                          <h4 className='font-semibold text-navy text-sm'>{section.title}</h4>
+                          <div className='flex items-center space-x-3 mt-1 text-xs text-muted'>
                             <span className='flex items-center space-x-1'>
                               <Play className='w-3 h-3' />
                               <span>{section.lessons.length} lectures</span>
@@ -536,18 +536,18 @@ export default function CoursePage() {
                           >
                             <div className='flex items-center space-x-3'>
                               {lesson.lessonProgress[0]?.completed ? (
-                                <CheckCircle2 className='w-4 h-4 text-orange-500' />
+                                <CheckCircle2 className='w-4 h-4 text-orange-dark' />
                               ) : (
-                                <Lock className='w-4 h-4 text-gray-300' />
+                                <Lock className='w-4 h-4 text-muted' />
                               )}
-                              <span className='text-sm text-gray-700'>{lesson.title}</span>
+                              <span className='text-sm text-navy'>{lesson.title}</span>
                             </div>
                             <div className='flex items-center space-x-2'>
-                              <span className='text-xs text-gray-500'>{lesson.duration}</span>
+                              <span className='text-xs text-muted'>{lesson.duration}</span>
                               {activeContent?.id === lesson.id ? (
-                                <Pause className='w-4 h-4 text-gray-700' />
+                                <Pause className='w-4 h-4 text-navy' />
                               ) : (
-                                <Play className='w-4 h-4 text-gray-400' />
+                                <Play className='w-4 h-4 text-muted' />
                               )}
                             </div>
                           </div>

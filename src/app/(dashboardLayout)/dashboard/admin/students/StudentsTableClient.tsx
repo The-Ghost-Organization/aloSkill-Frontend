@@ -133,17 +133,17 @@
 //               />
 //             </div>
 //             <div>
-//               <div className="font-['Syne'] font-bold text-slate-100 text-[15px]">
+//               <div className="font-sans font-bold text-text text-base">
 //                 Manual Enrollment
 //               </div>
-//               <div className='text-[11px] text-slate-500 font-mono uppercase tracking-wider'>
+//               <div className='text-xs text-soft font-sans uppercase tracking-wider'>
 //                 {student.studentProfile?.displayName}
 //               </div>
 //             </div>
 //           </div>
 //           <button
 //             onClick={onClose}
-//             className='w-8 h-8 flex items-center justify-center rounded-lg border border-slate-800 text-slate-500 hover:text-slate-300 hover:border-slate-700 transition-all'
+//             className='w-8 h-8 flex items-center justify-center rounded-lg border border-slate-800 text-soft hover:text-text hover:border-slate-700 transition-all'
 //           >
 //             <X size={15} />
 //           </button>
@@ -164,10 +164,10 @@
 //                   color='#00e5a0'
 //                 />
 //               </div>
-//               <div className="font-['Syne'] font-bold text-slate-100 text-[15px]">
+//               <div className="font-sans font-bold text-text text-base">
 //                 Enrolled Successfully
 //               </div>
-//               <div className='text-[12px] text-slate-500'>
+//               <div className='text-xs text-soft'>
 //                 {student.studentProfile?.displayName} has been enrolled in {selectedCourse?.title}
 //               </div>
 //             </div>
@@ -175,16 +175,16 @@
 //             <>
 //               {/* Search courses */}
 //               <div>
-//                 <label className='font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-2 block'>
+//                 <label className='font-sans text-xs uppercase tracking-widest text-soft mb-2 block'>
 //                   Select Course
 //                 </label>
 //                 <div className='relative mb-2'>
 //                   <Search
 //                     size={13}
-//                     className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-500'
+//                     className='absolute left-3 top-1/2 -translate-y-1/2 text-soft'
 //                   />
 //                   <input
-//                     className='w-full bg-slate-950 border border-slate-800 rounded-lg py-2.5 pl-8 pr-3 text-[13px] text-slate-100 outline-none focus:border-orange-500 transition-all placeholder:text-slate-600'
+//                     className='w-full bg-slate-950 border border-slate-800 rounded-lg py-2.5 pl-8 pr-3 text-sm text-text outline-none focus:border-orange-500 transition-all placeholder:text-soft'
 //                     placeholder='Search by title, instructor or category...'
 //                     value={search}
 //                     onChange={e => setSearch(e.target.value)}
@@ -195,7 +195,7 @@
 //                   style={{ maxHeight: 240, overflowY: "auto" }}
 //                 >
 //                   {filtered.length === 0 ? (
-//                     <div className='px-4 py-6 text-center text-[13px] text-slate-500'>
+//                     <div className='px-4 py-6 text-center text-sm text-soft'>
 //                       No courses found
 //                     </div>
 //                   ) : (
@@ -211,16 +211,16 @@
 //                       >
 //                         <div>
 //                           <div
-//                             className={`text-[13px] font-semibold ${selected === c.id ? "text-orange-400" : "text-slate-200"}`}
+//                             className={`text-sm font-semibold ${selected === c.id ? "text-orange-light" : "text-text"}`}
 //                           >
 //                             {c.title}
 //                           </div>
-//                           <div className='text-[11px] text-slate-500 mt-0.5'>
-//                             {c.instructor} &middot; <span className='text-slate-600'>{c.cat}</span>
+//                           <div className='text-xs text-soft mt-0.5'>
+//                             {c.instructor} &middot; <span className='text-soft'>{c.cat}</span>
 //                           </div>
 //                         </div>
 //                         <div className='flex items-center gap-2 flex-shrink-0 ml-3'>
-//                           <span className='font-mono text-[12px] font-bold text-emerald-400'>
+//                           <span className='font-sans text-xs font-bold text-emerald-400'>
 //                             ${c.price}
 //                           </span>
 //                           {selected === c.id && (
@@ -238,11 +238,11 @@
 
 //               {/* Enrollment type */}
 //               <div>
-//                 <label className='font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-2 block'>
+//                 <label className='font-sans text-xs uppercase tracking-widest text-soft mb-2 block'>
 //                   Enrollment Type
 //                 </label>
 //                 <div className='relative'>
-//                   <select className='w-full bg-slate-950 border border-slate-800 rounded-lg py-2.5 pl-3.5 pr-8 text-[13px] text-slate-100 outline-none focus:border-orange-500 transition-all appearance-none cursor-pointer'>
+//                   <select className='w-full bg-slate-950 border border-slate-800 rounded-lg py-2.5 pl-3.5 pr-8 text-sm text-text outline-none focus:border-orange-500 transition-all appearance-none cursor-pointer'>
 //                     <option value='free'>Free (Admin Override)</option>
 //                     <option value='paid'>Paid — Mark as Paid</option>
 //                     <option value='scholarship'>Scholarship</option>
@@ -250,34 +250,34 @@
 //                   </select>
 //                   <ChevronDown
 //                     size={13}
-//                     className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none'
+//                     className='absolute right-3 top-1/2 -translate-y-1/2 text-soft pointer-events-none'
 //                   />
 //                 </div>
 //               </div>
 
 //               {/* Access expiry */}
 //               <div>
-//                 <label className='font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-2 block'>
+//                 <label className='font-sans text-xs uppercase tracking-widest text-soft mb-2 block'>
 //                   Access Expiry{" "}
-//                   <span className='text-slate-600 normal-case tracking-normal'>
+//                   <span className='text-soft normal-case tracking-normal'>
 //                     (leave blank = lifetime)
 //                   </span>
 //                 </label>
 //                 <input
 //                   type='date'
-//                   className='w-full bg-slate-950 border border-slate-800 rounded-lg py-2.5 px-3.5 text-[13px] text-slate-100 outline-none focus:border-orange-500 transition-all'
+//                   className='w-full bg-slate-950 border border-slate-800 rounded-lg py-2.5 px-3.5 text-sm text-text outline-none focus:border-orange-500 transition-all'
 //                   style={{ colorScheme: "dark" }}
 //                 />
 //               </div>
 
 //               {/* Admin note */}
 //               <div>
-//                 <label className='font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-2 block'>
+//                 <label className='font-sans text-xs uppercase tracking-widest text-soft mb-2 block'>
 //                   Internal Note{" "}
-//                   <span className='text-slate-600 normal-case tracking-normal'>(optional)</span>
+//                   <span className='text-soft normal-case tracking-normal'>(optional)</span>
 //                 </label>
 //                 <textarea
-//                   className='w-full bg-slate-950 border border-slate-800 rounded-lg p-3.5 text-[13px] text-slate-100 outline-none focus:border-orange-500 transition-all resize-none placeholder:text-slate-600'
+//                   className='w-full bg-slate-950 border border-slate-800 rounded-lg p-3.5 text-sm text-text outline-none focus:border-orange-500 transition-all resize-none placeholder:text-soft'
 //                   rows={2}
 //                   placeholder='Reason for manual enrollment...'
 //                   value={note}
@@ -299,12 +299,12 @@
 //                     color='#da7c36'
 //                   />
 //                   <div className='flex-1 min-w-0'>
-//                     <div className='text-[13px] font-semibold text-orange-400 truncate'>
+//                     <div className='text-sm font-semibold text-orange-light truncate'>
 //                       {selectedCourse.title}
 //                     </div>
-//                     <div className='text-[11px] text-slate-500'>{selectedCourse.instructor}</div>
+//                     <div className='text-xs text-soft'>{selectedCourse.instructor}</div>
 //                   </div>
-//                   <span className='font-mono text-[12px] font-bold text-emerald-400 flex-shrink-0'>
+//                   <span className='font-sans text-xs font-bold text-emerald-400 flex-shrink-0'>
 //                     ${selectedCourse.price}
 //                   </span>
 //                 </div>
@@ -318,14 +318,14 @@
 //           <div className='px-6 py-4 border-t border-slate-800 flex gap-3'>
 //             <button
 //               onClick={onClose}
-//               className='flex-1 py-2.5 rounded-lg border border-slate-800 text-slate-400 text-[13px] font-semibold hover:bg-slate-800 hover:text-slate-100 transition-all'
+//               className='flex-1 py-2.5 rounded-lg border border-slate-800 text-soft text-sm font-semibold hover:bg-slate-800 hover:text-text transition-all'
 //             >
 //               Cancel
 //             </button>
 //             <button
 //               onClick={handleEnroll}
 //               disabled={!selected || loading}
-//               className='flex-1 py-2.5 rounded-lg text-white text-[13px] font-semibold transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2'
+//               className='flex-1 py-2.5 rounded-lg text-white text-sm font-semibold transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2'
 //               style={{
 //                 background: "linear-gradient(135deg, #da7c36, #d15100)",
 //                 boxShadow: selected ? "0 4px 14px rgba(218,124,54,0.3)" : "none",
@@ -373,7 +373,7 @@
 //   {
 //     id: "None",
 //     label: "No Badge",
-//     color: "#7a9cc4",
+//     color: "var(--color-soft)",
 //     bg: "rgba(122,156,196,0.08)",
 //     border: "rgba(122,156,196,0.15)",
 //     icon: "—",
@@ -382,7 +382,7 @@
 //   {
 //     id: "Gold",
 //     label: "Gold",
-//     color: "#ffc107",
+//     color: "var(--color-gold)",
 //     bg: "rgba(255,193,7,0.08)",
 //     border: "rgba(255,193,7,0.2)",
 //     icon: "🥇",
@@ -391,7 +391,7 @@
 //   {
 //     id: "Platinum",
 //     label: "Platinum",
-//     color: "#b47aff",
+//     color: "var(--color-purple)",
 //     bg: "rgba(180,122,255,0.08)",
 //     border: "rgba(180,122,255,0.2)",
 //     icon: "💎",
@@ -400,7 +400,7 @@
 //   {
 //     id: "Premium",
 //     label: "Premium",
-//     color: "#da7c36",
+//     color: "var(--color-orange)",
 //     bg: "rgba(218,124,54,0.08)",
 //     border: "rgba(218,124,54,0.2)",
 //     icon: "⭐",
@@ -459,15 +459,15 @@
 //               />
 //             </div>
 //             <div>
-//               <div className="font-['Syne'] font-bold text-slate-100 text-[15px]">Assign Badge</div>
-//               <div className='text-[11px] text-slate-500 font-mono uppercase tracking-wider'>
+//               <div className="font-sans font-bold text-text text-base">Assign Badge</div>
+//               <div className='text-xs text-soft font-sans uppercase tracking-wider'>
 //                 {student.studentProfile?.displayName}
 //               </div>
 //             </div>
 //           </div>
 //           <button
 //             onClick={onClose}
-//             className='w-8 h-8 flex items-center justify-center rounded-lg border border-slate-800 text-slate-500 hover:text-slate-300 hover:border-slate-700 transition-all'
+//             className='w-8 h-8 flex items-center justify-center rounded-lg border border-slate-800 text-soft hover:text-text hover:border-slate-700 transition-all'
 //           >
 //             <X size={15} />
 //           </button>
@@ -485,10 +485,10 @@
 //               >
 //                 {selectedBadge.icon}
 //               </div>
-//               <div className="font-['Syne'] font-bold text-slate-100 text-[15px]">
+//               <div className="font-sans font-bold text-text text-base">
 //                 Badge Updated
 //               </div>
-//               <div className='text-[12px] text-slate-500'>
+//               <div className='text-xs text-soft'>
 //                 {student.studentProfile?.displayName} is now{" "}
 //                 <span style={{ color: selectedBadge.color }}>{selectedBadge.label}</span>
 //               </div>
@@ -504,21 +504,21 @@
 //                 }}
 //               >
 //                 <div>
-//                   <div className='font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-1'>
+//                   <div className='font-sans text-xs uppercase tracking-widest text-soft mb-1'>
 //                     Current Badge
 //                   </div>
-//                   <div className='text-[13px] font-semibold text-slate-300'>
+//                   <div className='text-sm font-semibold text-text'>
 //                     {BADGES.find(b => b.id === (student.badge ?? "None"))?.icon}{" "}
 //                     {student.badge ?? "No Badge"}
 //                   </div>
 //                 </div>
 //                 <div className='text-2xl opacity-50'>→</div>
 //                 <div className='text-right'>
-//                   <div className='font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-1'>
+//                   <div className='font-sans text-xs uppercase tracking-widest text-soft mb-1'>
 //                     New Badge
 //                   </div>
 //                   <div
-//                     className='text-[13px] font-semibold'
+//                     className='text-sm font-semibold'
 //                     style={{ color: selectedBadge.color }}
 //                   >
 //                     {selectedBadge.icon} {selectedBadge.label}
@@ -528,7 +528,7 @@
 
 //               {/* Badge options */}
 //               <div>
-//                 <label className='font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-2 block'>
+//                 <label className='font-sans text-xs uppercase tracking-widest text-soft mb-2 block'>
 //                   Select Badge
 //                 </label>
 //                 <div className='grid grid-cols-2 gap-2'>
@@ -556,12 +556,12 @@
 //                       )}
 //                       <div className='text-xl mb-1.5'>{b.icon}</div>
 //                       <div
-//                         className='text-[13px] font-semibold'
-//                         style={{ color: selected === b.id ? b.color : "#e8f0fe" }}
+//                         className='text-sm font-semibold'
+//                         style={{ color: selected === b.id ? b.color : "var(--color-text)" }}
 //                       >
 //                         {b.label}
 //                       </div>
-//                       <div className='text-[10px] text-slate-500 mt-1 leading-tight'>
+//                       <div className='text-xs text-soft mt-1 leading-tight'>
 //                         {b.criteria}
 //                       </div>
 //                     </button>
@@ -571,12 +571,12 @@
 
 //               {/* Reason */}
 //               <div>
-//                 <label className='font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-2 block'>
+//                 <label className='font-sans text-xs uppercase tracking-widest text-soft mb-2 block'>
 //                   Reason for Override{" "}
-//                   <span className='text-slate-600 normal-case tracking-normal'>(optional)</span>
+//                   <span className='text-soft normal-case tracking-normal'>(optional)</span>
 //                 </label>
 //                 <textarea
-//                   className='w-full bg-slate-950 border border-slate-800 rounded-lg p-3.5 text-[13px] text-slate-100 outline-none focus:border-orange-500 transition-all resize-none placeholder:text-slate-600'
+//                   className='w-full bg-slate-950 border border-slate-800 rounded-lg p-3.5 text-sm text-text outline-none focus:border-orange-500 transition-all resize-none placeholder:text-soft'
 //                   rows={2}
 //                   placeholder='e.g. Exceptional contribution to the community...'
 //                   value={reason}
@@ -593,8 +593,8 @@
 //                 }}
 //               >
 //                 <div>
-//                   <div className='text-[13px] font-semibold text-slate-200'>Notify Student</div>
-//                   <div className='text-[11px] text-slate-500 mt-0.5'>
+//                   <div className='text-sm font-semibold text-text'>Notify Student</div>
+//                   <div className='text-xs text-soft mt-0.5'>
 //                     Send email notification about badge change
 //                   </div>
 //                 </div>
@@ -618,14 +618,14 @@
 //           <div className='px-6 py-4 border-t border-slate-800 flex gap-3'>
 //             <button
 //               onClick={onClose}
-//               className='flex-1 py-2.5 rounded-lg border border-slate-800 text-slate-400 text-[13px] font-semibold hover:bg-slate-800 hover:text-slate-100 transition-all'
+//               className='flex-1 py-2.5 rounded-lg border border-slate-800 text-soft text-sm font-semibold hover:bg-slate-800 hover:text-text transition-all'
 //             >
 //               Cancel
 //             </button>
 //             <button
 //               onClick={handleAssign}
 //               disabled={!changed || loading}
-//               className='flex-1 py-2.5 rounded-lg text-white text-[13px] font-semibold transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2'
+//               className='flex-1 py-2.5 rounded-lg text-white text-sm font-semibold transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2'
 //               style={{
 //                 background: "linear-gradient(135deg, #da7c36, #d15100)",
 //                 boxShadow: changed ? "0 4px 14px rgba(218,124,54,0.3)" : "none",
@@ -729,17 +729,17 @@
 //               )}
 //             </div>
 //             <div>
-//               <div className="font-['Syne'] font-bold text-slate-100 text-[15px]">
+//               <div className="font-sans font-bold text-text text-base">
 //                 {isActivating ? "Activate Account" : "Suspend Account"}
 //               </div>
-//               <div className='text-[11px] text-slate-500 font-mono uppercase tracking-wider'>
+//               <div className='text-xs text-soft font-sans uppercase tracking-wider'>
 //                 {student.studentProfile?.displayName}
 //               </div>
 //             </div>
 //           </div>
 //           <button
 //             onClick={onClose}
-//             className='w-8 h-8 flex items-center justify-center rounded-lg border border-slate-800 text-slate-500 hover:text-slate-300 hover:border-slate-700 transition-all'
+//             className='w-8 h-8 flex items-center justify-center rounded-lg border border-slate-800 text-soft hover:text-text hover:border-slate-700 transition-all'
 //           >
 //             <X size={15} />
 //           </button>
@@ -760,12 +760,12 @@
 //                   color={isActivating ? "#00e5a0" : "#ff4757"}
 //                 />
 //               </div>
-//               <div className="font-['Syne'] font-bold text-slate-100 text-[15px]">
+//               <div className="font-sans font-bold text-text text-base">
 //                 {isActivating ? "Account Activated" : "Account Suspended"}
 //               </div>
-//               <div className='text-[12px] text-slate-500 text-center'>
+//               <div className='text-xs text-soft text-center'>
 //                 {student.studentProfile?.displayName}&apos;s account has been{" "}
-//                 <span style={{ color: isActivating ? "#00e5a0" : "#ff4757" }}>
+//                 <span style={{ color: isActivating ? "var(--color-green)" : "var(--color-red)" }}>
 //                   {isActivating ? "activated" : "suspended"}
 //                 </span>
 //                 {notify && " and they have been notified by email."}
@@ -784,12 +784,12 @@
 //                 <div className='text-lg leading-none mt-0.5'>{isActivating ? "✅" : "⚠️"}</div>
 //                 <div>
 //                   <div
-//                     className='text-[13px] font-semibold mb-1'
-//                     style={{ color: isActivating ? "#00e5a0" : "#ff4757" }}
+//                     className='text-sm font-semibold mb-1'
+//                     style={{ color: isActivating ? "var(--color-green)" : "var(--color-red)" }}
 //                   >
 //                     {isActivating ? "Restore full access" : "This will block all access"}
 //                   </div>
-//                   <div className='text-[12px] text-slate-500 leading-relaxed'>
+//                   <div className='text-xs text-soft leading-relaxed'>
 //                     {isActivating
 //                       ? "The student will regain access to all their enrolled courses, purchases, and platform features immediately."
 //                       : "The student will be logged out and unable to access any courses, content, or make purchases until reactivated."}
@@ -815,11 +815,11 @@
 //                       key={k}
 //                       className='flex justify-between py-1.5 first:pt-0 last:pb-0'
 //                     >
-//                       <span className='font-mono text-[10px] uppercase tracking-wider text-slate-500'>
+//                       <span className='font-sans text-xs uppercase tracking-wider text-soft'>
 //                         {k}
 //                       </span>
 //                       <span
-//                         className='text-[12px] font-medium'
+//                         className='text-xs font-medium'
 //                         style={{
 //                           color:
 //                             k === "Current Status"
@@ -838,21 +838,21 @@
 
 //               {/* Reason textarea — required for suspend, optional for activate */}
 //               <div>
-//                 <label className='font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-2 flex items-center gap-1.5'>
+//                 <label className='font-sans text-xs uppercase tracking-widest text-soft mb-2 flex items-center gap-1.5'>
 //                   {isActivating ? "Reason for Reactivation" : "Reason for Suspension"}
 //                   {!isActivating && (
-//                     <span className='text-red-500 normal-case tracking-normal font-sans text-[10px]'>
+//                     <span className='text-red-500 normal-case tracking-normal font-sans text-xs'>
 //                       * required
 //                     </span>
 //                   )}
 //                   {isActivating && (
-//                     <span className='text-slate-600 normal-case tracking-normal font-sans text-[10px]'>
+//                     <span className='text-soft normal-case tracking-normal font-sans text-xs'>
 //                       (optional)
 //                     </span>
 //                   )}
 //                 </label>
 //                 <textarea
-//                   className={`w-full bg-slate-950 border rounded-lg p-3.5 text-[13px] text-slate-100 outline-none transition-all resize-none placeholder:text-slate-600 ${
+//                   className={`w-full bg-slate-950 border rounded-lg p-3.5 text-sm text-text outline-none transition-all resize-none placeholder:text-soft ${
 //                     !isActivating && reason.trim().length === 0
 //                       ? "border-slate-800 focus:border-red-500/60"
 //                       : "border-slate-800 focus:border-orange-500"
@@ -867,7 +867,7 @@
 //                   onChange={e => setReason(e.target.value)}
 //                 />
 //                 {!isActivating && reason.trim().length === 0 && (
-//                   <p className='text-[11px] text-red-400/70 mt-1.5'>
+//                   <p className='text-xs text-red-400/70 mt-1.5'>
 //                     A reason is required before suspending an account.
 //                   </p>
 //                 )}
@@ -876,14 +876,14 @@
 //               {/* Duration (suspend only) */}
 //               {!isActivating && (
 //                 <div>
-//                   <label className='font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-2 block'>
+//                   <label className='font-sans text-xs uppercase tracking-widest text-soft mb-2 block'>
 //                     Suspension Duration{" "}
-//                     <span className='text-slate-600 normal-case tracking-normal font-sans'>
+//                     <span className='text-soft normal-case tracking-normal font-sans'>
 //                       (leave blank = indefinite)
 //                     </span>
 //                   </label>
 //                   <div className='relative'>
-//                     <select className='w-full bg-slate-950 border border-slate-800 rounded-lg py-2.5 pl-3.5 pr-8 text-[13px] text-slate-100 outline-none focus:border-orange-500 transition-all appearance-none cursor-pointer'>
+//                     <select className='w-full bg-slate-950 border border-slate-800 rounded-lg py-2.5 pl-3.5 pr-8 text-sm text-text outline-none focus:border-orange-500 transition-all appearance-none cursor-pointer'>
 //                       <option value=''>Indefinite</option>
 //                       <option value='1d'>1 Day</option>
 //                       <option value='3d'>3 Days</option>
@@ -894,7 +894,7 @@
 //                     </select>
 //                     <ChevronDown
 //                       size={13}
-//                       className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none'
+//                       className='absolute right-3 top-1/2 -translate-y-1/2 text-soft pointer-events-none'
 //                     />
 //                   </div>
 //                 </div>
@@ -909,10 +909,10 @@
 //                 }}
 //               >
 //                 <div>
-//                   <div className='text-[13px] font-semibold text-slate-200'>
+//                   <div className='text-sm font-semibold text-text'>
 //                     Notify Student by Email
 //                   </div>
-//                   <div className='text-[11px] text-slate-500 mt-0.5'>
+//                   <div className='text-xs text-soft mt-0.5'>
 //                     {isActivating
 //                       ? "Send a reactivation confirmation to the student"
 //                       : "Send a suspension notice with the reason to the student"}
@@ -941,14 +941,14 @@
 //           >
 //             <button
 //               onClick={onClose}
-//               className='flex-1 py-2.5 rounded-lg border border-slate-800 text-slate-400 text-[13px] font-semibold hover:bg-slate-800 hover:text-slate-100 transition-all'
+//               className='flex-1 py-2.5 rounded-lg border border-slate-800 text-soft text-sm font-semibold hover:bg-slate-800 hover:text-text transition-all'
 //             >
 //               Cancel
 //             </button>
 //             <button
 //               onClick={handleSubmit}
 //               disabled={reasonRequired || loading}
-//               className='flex-1 py-2.5 rounded-lg text-white text-[13px] font-semibold transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2'
+//               className='flex-1 py-2.5 rounded-lg text-white text-sm font-semibold transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2'
 //               style={{
 //                 background: isActivating
 //                   ? "linear-gradient(135deg, #00e5a0, #00b87a)"
@@ -1100,10 +1100,10 @@
 //               />
 //             </div>
 //             <div>
-//               <div className="font-['Syne'] font-bold text-slate-100 text-[15px]">
+//               <div className="font-sans font-bold text-text text-base">
 //                 Trigger Refund
 //               </div>
-//               <div className='text-[11px] text-slate-500 font-mono uppercase tracking-wider'>
+//               <div className='text-xs text-soft font-sans uppercase tracking-wider'>
 //                 {student.studentProfile?.displayName}
 //               </div>
 //             </div>
@@ -1126,7 +1126,7 @@
 //             </div>
 //             <button
 //               onClick={onClose}
-//               className='w-8 h-8 flex items-center justify-center rounded-lg border border-slate-800 text-slate-500 hover:text-slate-300 hover:border-slate-700 transition-all'
+//               className='w-8 h-8 flex items-center justify-center rounded-lg border border-slate-800 text-soft hover:text-text hover:border-slate-700 transition-all'
 //             >
 //               <X size={15} />
 //             </button>
@@ -1149,12 +1149,12 @@
 //                   color='#00e5a0'
 //                 />
 //               </div>
-//               <div className="font-['Syne'] font-bold text-slate-100 text-[15px]">
+//               <div className="font-sans font-bold text-text text-base">
 //                 Refund Initiated
 //               </div>
-//               <div className='text-[12px] text-slate-500 text-center leading-relaxed'>
+//               <div className='text-xs text-soft text-center leading-relaxed'>
 //                 <span className='text-emerald-400 font-semibold'>${refundAmount.toFixed(2)}</span>{" "}
-//                 refund for <span className='text-slate-300'>{order?.course}</span> has been
+//                 refund for <span className='text-text'>{order?.course}</span> has been
 //                 submitted.
 //                 {notify && " Student will be notified by email."}
 //               </div>
@@ -1163,7 +1163,7 @@
 //             /* ── Step 1: Select order ── */
 //             <>
 //               <div>
-//                 <label className='font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-2 block'>
+//                 <label className='font-sans text-xs uppercase tracking-widest text-soft mb-2 block'>
 //                   Select Order to Refund
 //                 </label>
 //                 {orders.length === 0 ? (
@@ -1178,7 +1178,7 @@
 //                       size={20}
 //                       color='#3d5a80'
 //                     />
-//                     <div className='text-[13px] text-slate-500'>
+//                     <div className='text-sm text-soft'>
 //                       No orders found for this student
 //                     </div>
 //                   </div>
@@ -1196,20 +1196,20 @@
 //                       >
 //                         <div className='flex-1 min-w-0'>
 //                           <div
-//                             className={`text-[13px] font-semibold truncate ${
-//                               selectedOrder === o.id ? "text-blue-400" : "text-slate-200"
+//                             className={`text-sm font-semibold truncate ${
+//                               selectedOrder === o.id ? "text-blue-400" : "text-text"
 //                             }`}
 //                           >
 //                             {o.course}
 //                           </div>
 //                           <div className='flex items-center gap-2 mt-0.5'>
-//                             <span className='font-mono text-[10px] text-slate-600'>{o.id}</span>
-//                             <span className='text-slate-700'>·</span>
-//                             <span className='text-[11px] text-slate-500'>{o.date}</span>
+//                             <span className='font-sans text-xs text-soft'>{o.id}</span>
+//                             <span className='text-soft'>·</span>
+//                             <span className='text-xs text-soft'>{o.date}</span>
 //                           </div>
 //                         </div>
 //                         <div className='flex items-center gap-2 ml-3 flex-shrink-0'>
-//                           <span className='font-mono text-[13px] font-bold text-emerald-400'>
+//                           <span className='font-sans text-sm font-bold text-emerald-400'>
 //                             ${o.amount}
 //                           </span>
 //                           {selectedOrder === o.id && (
@@ -1228,7 +1228,7 @@
 //               {/* Refund type */}
 //               {selectedOrder && (
 //                 <div>
-//                   <label className='font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-2 block'>
+//                   <label className='font-sans text-xs uppercase tracking-widest text-soft mb-2 block'>
 //                     Refund Type
 //                   </label>
 //                   <div className='grid grid-cols-2 gap-2'>
@@ -1245,8 +1245,8 @@
 //                       >
 //                         <div className='flex items-center justify-between mb-1'>
 //                           <span
-//                             className='text-[13px] font-semibold capitalize'
-//                             style={{ color: refundType === t ? "#4a9eff" : "#e8f0fe" }}
+//                             className='text-sm font-semibold capitalize'
+//                             style={{ color: refundType === t ? "var(--color-blue)" : "var(--color-text)" }}
 //                           >
 //                             {t} Refund
 //                           </span>
@@ -1257,7 +1257,7 @@
 //                             />
 //                           )}
 //                         </div>
-//                         <div className='text-[11px] text-slate-500'>
+//                         <div className='text-xs text-soft'>
 //                           {t === "full"
 //                             ? `Full $${order?.amount} returned`
 //                             : "Specify a custom amount"}
@@ -1268,11 +1268,11 @@
 
 //                   {refundType === "partial" && (
 //                     <div className='mt-2'>
-//                       <label className='font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-2 block'>
+//                       <label className='font-sans text-xs uppercase tracking-widest text-soft mb-2 block'>
 //                         Partial Amount (max ${order?.amount})
 //                       </label>
 //                       <div className='relative'>
-//                         <span className='absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-[13px] font-mono'>
+//                         <span className='absolute left-3.5 top-1/2 -translate-y-1/2 text-soft text-sm font-sans'>
 //                           $
 //                         </span>
 //                         <input
@@ -1280,14 +1280,14 @@
 //                           min='0.01'
 //                           max={order?.amount}
 //                           step='0.01'
-//                           className='w-full bg-slate-950 border border-slate-800 rounded-lg py-2.5 pl-7 pr-3.5 text-[13px] text-slate-100 outline-none focus:border-blue-500 transition-all placeholder:text-slate-600'
+//                           className='w-full bg-slate-950 border border-slate-800 rounded-lg py-2.5 pl-7 pr-3.5 text-sm text-text outline-none focus:border-blue-500 transition-all placeholder:text-soft'
 //                           placeholder={`0.00 – ${order?.amount}.00`}
 //                           value={partialAmount}
 //                           onChange={e => setPartialAmount(e.target.value)}
 //                         />
 //                       </div>
 //                       {partialAmount && parseFloat(partialAmount) > (order?.amount ?? 0) && (
-//                         <p className='text-[11px] text-red-400/70 mt-1.5'>
+//                         <p className='text-xs text-red-400/70 mt-1.5'>
 //                           Amount cannot exceed the original order value (${order?.amount}).
 //                         </p>
 //                       )}
@@ -1309,23 +1309,23 @@
 //               >
 //                 <div className='flex justify-between items-start'>
 //                   <div>
-//                     <div className='text-[12px] font-semibold text-blue-400'>{order?.course}</div>
-//                     <div className='font-mono text-[10px] text-slate-500 mt-0.5'>
+//                     <div className='text-xs font-semibold text-blue-400'>{order?.course}</div>
+//                     <div className='font-sans text-xs text-soft mt-0.5'>
 //                       {order?.id} · {order?.date}
 //                     </div>
 //                   </div>
 //                   <div className='text-right'>
-//                     <div className='font-mono text-[13px] font-bold text-emerald-400'>
+//                     <div className='font-sans text-sm font-bold text-emerald-400'>
 //                       ${refundAmount.toFixed(2)}
 //                     </div>
-//                     <div className='text-[10px] text-slate-500 capitalize'>{refundType} refund</div>
+//                     <div className='text-xs text-soft capitalize'>{refundType} refund</div>
 //                   </div>
 //                 </div>
 //               </div>
 
 //               {/* Reason */}
 //               <div>
-//                 <label className='font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-2 block'>
+//                 <label className='font-sans text-xs uppercase tracking-widest text-soft mb-2 block'>
 //                   Reason for Refund <span className='text-red-500'>*</span>
 //                 </label>
 //                 <div className='grid grid-cols-1 gap-1.5 mb-2'>
@@ -1333,10 +1333,10 @@
 //                     <button
 //                       key={r}
 //                       onClick={() => setReason(r)}
-//                       className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left text-[13px] transition-all cursor-pointer ${
+//                       className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left text-sm transition-all cursor-pointer ${
 //                         reason === r
 //                           ? "bg-blue-500/10 text-blue-400 border border-blue-500/25"
-//                           : "text-slate-400 border border-slate-800/60 hover:border-slate-700 hover:text-slate-200"
+//                           : "text-soft border border-slate-800/60 hover:border-slate-700 hover:text-text"
 //                       }`}
 //                     >
 //                       {r}
@@ -1351,7 +1351,7 @@
 //                 </div>
 //                 {reason === "Other" && (
 //                   <textarea
-//                     className='w-full bg-slate-950 border border-slate-800 rounded-lg p-3.5 text-[13px] text-slate-100 outline-none focus:border-blue-500 transition-all resize-none placeholder:text-slate-600 mt-1'
+//                     className='w-full bg-slate-950 border border-slate-800 rounded-lg p-3.5 text-sm text-text outline-none focus:border-blue-500 transition-all resize-none placeholder:text-soft mt-1'
 //                     rows={2}
 //                     placeholder='Describe the reason...'
 //                     value={reasonOther}
@@ -1370,10 +1370,10 @@
 //                 }}
 //               >
 //                 <div>
-//                   <div className='text-[13px] font-semibold text-slate-200'>
+//                   <div className='text-sm font-semibold text-text'>
 //                     Notify Student by Email
 //                   </div>
-//                   <div className='text-[11px] text-slate-500 mt-0.5'>
+//                   <div className='text-xs text-soft mt-0.5'>
 //                     Send a refund confirmation with transaction details
 //                   </div>
 //                 </div>
@@ -1402,7 +1402,7 @@
 //                   color='#ffc107'
 //                   className='flex-shrink-0 mt-0.5'
 //                 />
-//                 <div className='text-[11px] text-yellow-600/90 leading-relaxed'>
+//                 <div className='text-xs text-yellow-600/90 leading-relaxed'>
 //                   Refunds are irreversible. The student will lose access to the course once the
 //                   refund is processed.
 //                 </div>
@@ -1419,7 +1419,7 @@
 //                 if (step === 2) setStep(1);
 //                 else onClose();
 //               }}
-//               className='flex-1 py-2.5 rounded-lg border border-slate-800 text-slate-400 text-[13px] font-semibold hover:bg-slate-800 hover:text-slate-100 transition-all'
+//               className='flex-1 py-2.5 rounded-lg border border-slate-800 text-soft text-sm font-semibold hover:bg-slate-800 hover:text-text transition-all'
 //             >
 //               {step === 2 ? "← Back" : "Cancel"}
 //             </button>
@@ -1427,7 +1427,7 @@
 //               <button
 //                 onClick={() => setStep(2)}
 //                 disabled={!canProceedStep1 || orders.length === 0}
-//                 className='flex-1 py-2.5 rounded-lg text-white text-[13px] font-semibold transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2'
+//                 className='flex-1 py-2.5 rounded-lg text-white text-sm font-semibold transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2'
 //                 style={{
 //                   background: "linear-gradient(135deg, #4a9eff, #1a6fd4)",
 //                   boxShadow: canProceedStep1 ? "0 4px 14px rgba(74,158,255,0.25)" : "none",
@@ -1439,7 +1439,7 @@
 //               <button
 //                 onClick={handleSubmit}
 //                 disabled={!canConfirm || loading}
-//                 className='flex-1 py-2.5 rounded-lg text-white text-[13px] font-semibold transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2'
+//                 className='flex-1 py-2.5 rounded-lg text-white text-sm font-semibold transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2'
 //                 style={{
 //                   background: "linear-gradient(135deg, #4a9eff, #1a6fd4)",
 //                   boxShadow: canConfirm ? "0 4px 14px rgba(74,158,255,0.25)" : "none",
@@ -1520,10 +1520,10 @@
 //         <div className='relative flex-1 max-w-90'>
 //           <Search
 //             size={14}
-//             className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-500'
+//             className='absolute left-3 top-1/2 -translate-y-1/2 text-soft'
 //           />
 //           <input
-//             className='w-full bg-slate-950 border border-slate-800 rounded-lg py-2.5 pl-9 pr-3.5 text-[13.5px] text-slate-100 outline-none focus:border-orange-500'
+//             className='w-full bg-slate-950 border border-slate-800 rounded-lg py-2.5 pl-9 pr-3.5 text-sm text-text outline-none focus:border-orange-500'
 //             placeholder='Search students...'
 //             value={search}
 //             onChange={e => setSearch(e.target.value)}
@@ -1534,10 +1534,10 @@
 //           {["all", "active", "suspended"].map(f => (
 //             <button
 //               key={f}
-//               className={`px-4.5 py-2 rounded-lg text-[13px] font-semibold cursor-pointer ${
+//               className={`px-4.5 py-2 rounded-lg text-sm font-semibold cursor-pointer ${
 //                 filter === f
-//                   ? "bg-slate-900 text-orange-400 border border-orange-500/25"
-//                   : "text-slate-500 hover:text-slate-300"
+//                   ? "bg-slate-900 text-orange-light border border-orange-500/25"
+//                   : "text-soft hover:text-text"
 //               }`}
 //               onClick={() => setFilter(f)}
 //             >
@@ -1565,7 +1565,7 @@
 //                 ].map(h => (
 //                   <th
 //                     key={h}
-//                     className='bg-slate-950/50 text-slate-500 text-[11px] font-semibold uppercase p-3.5 px-4 text-left border-b border-slate-800'
+//                     className='bg-slate-950/50 text-soft text-xs font-semibold uppercase p-3.5 px-4 text-left border-b border-slate-800'
 //                   >
 //                     {h}
 //                   </th>
@@ -1599,14 +1599,14 @@
 //                         />
 //                       )}
 //                       <div>
-//                         <div className='font-semibold text-slate-100'>
+//                         <div className='font-semibold text-text'>
 //                           {s.studentProfile?.displayName}
 //                         </div>
-//                         <div className='text-xs text-slate-500'>{s.email}</div>
+//                         <div className='text-xs text-soft'>{s.email}</div>
 //                       </div>
 //                     </div>
 //                   </td>
-//                   <td className='p-4 px-4.5 text-xs text-slate-400'>
+//                   <td className='p-4 px-4.5 text-xs text-soft'>
 //                     {s.studentProfile?.encryptedPhone}
 //                   </td>
 //                   <td className='p-4 px-4.5'>
@@ -1619,13 +1619,13 @@
 //                   <td className='p-4 px-4.5'>
 //                     <Badge variant={s.status === "Active" ? "green" : "red"}>{s.status}</Badge>
 //                   </td>
-//                   <td className='p-4 px-4.5 text-slate-500'>
+//                   <td className='p-4 px-4.5 text-soft'>
 //                     {new Date(s.createdAt).toLocaleDateString()}
 //                   </td>
 //                   <td className='p-4 px-4.5'>
 //                     <button
 //                       onClick={() => setPanel(s)}
-//                       className='p-1.5 rounded-lg border border-slate-800 hover:bg-slate-800 text-slate-400'
+//                       className='p-1.5 rounded-lg border border-slate-800 hover:bg-slate-800 text-soft'
 //                     >
 //                       <Eye size={13} />
 //                     </button>
@@ -1659,10 +1659,10 @@
 //               />
 //             )}
 //             <div>
-//               <div className="font-bold text-lg text-slate-100 font-['Syne']">
+//               <div className="font-bold text-lg text-text font-sans">
 //                 {panel.studentProfile?.displayName}
 //               </div>
-//               <div className='text-[13px] text-slate-500'>{panel.email}</div>
+//               <div className='text-sm text-soft'>{panel.email}</div>
 //               <div className='flex gap-2 mt-2'>
 //                 <Badge variant={panel.status === "Active" ? "green" : "red"}>{panel.status}</Badge>
 //                 <Badge variant={badgeVariant[panel.badge]}>{panel.badge}</Badge>
@@ -1680,8 +1680,8 @@
 //                 key={s.l}
 //                 className='bg-slate-900 border border-slate-800 rounded-xl p-3.5 text-center'
 //               >
-//                 <div className="font-['Syne'] text-xl font-bold text-orange-500">{s.v}</div>
-//                 <div className='font-mono text-[10px] uppercase tracking-wider text-slate-500 mt-1'>
+//                 <div className="font-sans text-xl font-bold text-orange">{s.v}</div>
+//                 <div className='font-sans text-xs uppercase tracking-wider text-soft mt-1'>
 //                   {s.l}
 //                 </div>
 //               </div>
@@ -1689,7 +1689,7 @@
 //           </div>
 
 //           <div className='mb-5'>
-//             <div className='font-mono text-[11px] uppercase tracking-widest text-slate-500 mb-2'>
+//             <div className='font-sans text-xs uppercase tracking-widest text-soft mb-2'>
 //               Completion Progress
 //             </div>
 //             <ProgressBar value={panel.pct} />
@@ -1705,10 +1705,10 @@
 //                 key={k}
 //                 className='flex justify-between py-2 first:pt-0 last:pb-0'
 //               >
-//                 <span className='font-mono text-[11px] uppercase tracking-wider text-slate-500'>
+//                 <span className='font-sans text-xs uppercase tracking-wider text-soft'>
 //                   {k}
 //                 </span>
-//                 <span className='text-[13px] text-slate-100 font-medium'>{v}</span>
+//                 <span className='text-sm text-text font-medium'>{v}</span>
 //               </div>
 //             ))}
 //           </div>
@@ -1716,14 +1716,14 @@
 //           <div className='grid grid-cols-2 gap-2 mb-3'>
 //             <button
 //               onClick={() => setEnrollModal(true)}
-//               className="flex justify-center items-center gap-1.5 px-4 py-2.5 rounded-lg bg-linear-to-br from-orange-500 to-orange-700 text-white font-['Outfit'] font-semibold text-[13px] shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 transition-all cursor-pointer"
+//               className="flex justify-center items-center gap-1.5 px-4 py-2.5 rounded-lg bg-linear-to-br from-orange-500 to-orange-700 text-white font-sans font-semibold text-sm shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 transition-all cursor-pointer"
 //             >
 //               <BookOpen size={13} />
 //               Manual Enroll
 //             </button>
 //             <button
 //               onClick={() => setBadgeModal(true)}
-//               className='flex justify-center items-center gap-1.5 px-4 py-2.5 rounded-lg bg-transparent text-slate-400 border border-slate-800 hover:bg-slate-900 hover:text-slate-100 transition-all cursor-pointer'
+//               className='flex justify-center items-center gap-1.5 px-4 py-2.5 rounded-lg bg-transparent text-soft border border-slate-800 hover:bg-slate-900 hover:text-text transition-all cursor-pointer'
 //             >
 //               <Award size={13} />
 //               Assign Badge
@@ -1736,7 +1736,7 @@
 //             </button>
 //             <button
 //               onClick={() => setRefundModal(true)}
-//               className='flex justify-center items-center gap-1.5 px-4 py-2.5 rounded-lg bg-transparent text-slate-400 border border-slate-800 hover:bg-slate-900 hover:text-slate-100 transition-all cursor-pointer'
+//               className='flex justify-center items-center gap-1.5 px-4 py-2.5 rounded-lg bg-transparent text-soft border border-slate-800 hover:bg-slate-900 hover:text-text transition-all cursor-pointer'
 //             >
 //               <ReceiptText size={13} />
 //               Trigger Refund
@@ -1744,15 +1744,15 @@
 //           </div>
 
 //           <div className='mt-5'>
-//             <div className='font-mono text-[11px] uppercase tracking-widest text-slate-500 mb-2'>
+//             <div className='font-sans text-xs uppercase tracking-widest text-soft mb-2'>
 //               Admin Note (Private)
 //             </div>
 //             <textarea
-//               className="w-full bg-slate-950 border border-slate-800 rounded-lg p-3.5 text-[13.5px] text-slate-100 font-['Outfit'] outline-none focus:border-orange-500 transition-all resize-none"
+//               className="w-full bg-slate-950 border border-slate-800 rounded-lg p-3.5 text-sm text-text font-sans outline-none focus:border-orange-500 transition-all resize-none"
 //               rows={3}
 //               placeholder='Add internal note...'
 //             />
-//             <button className="w-full mt-2 inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-linear-to-br from-orange-500 to-orange-700 text-white font-['Outfit'] font-semibold text-[13px] shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 transition-all cursor-pointer">
+//             <button className="w-full mt-2 inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-linear-to-br from-orange-500 to-orange-700 text-white font-sans font-semibold text-sm shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 transition-all cursor-pointer">
 //               Save Note
 //             </button>
 //           </div>

@@ -27,7 +27,7 @@ const WithdrawalPage = () => {
       amount: "$13,804.00",
       label: "Total Revenue",
       bgColor: "bg-orange-50",
-      iconColor: "text-orange-500",
+      iconColor: "text-orange-dark",
     },
     {
       icon: CreditCard,
@@ -97,14 +97,14 @@ const WithdrawalPage = () => {
       method: "Visa",
       company: "American Express",
       status: "Pending",
-      statusColor: "text-orange-600 bg-orange-50",
+      statusColor: "text-orange-dark bg-orange-50",
     },
     {
       date: "31 Sep, 2021 at 2:14 AM",
       method: "Visa",
       company: "American Express",
       status: "Pending",
-      statusColor: "text-orange-600 bg-orange-50",
+      statusColor: "text-orange-dark bg-orange-50",
     },
     {
       date: "27 Sep, 2021 at 2:14 AM",
@@ -149,8 +149,8 @@ const WithdrawalPage = () => {
               <stat.icon className={`w-6 h-6 ${stat.iconColor}`} />
             </div>
             <div>
-              <div className='text-lg font-bold text-gray-900'>{stat.amount}</div>
-              <div className='text-sm text-gray-500'>{stat.label}</div>
+              <div className='text-lg font-bold text-navy'>{stat.amount}</div>
+              <div className='text-sm text-muted'>{stat.label}</div>
             </div>
           </div>
         ))}
@@ -165,7 +165,7 @@ const WithdrawalPage = () => {
               <h4 className='font-semibold'>Statistics</h4>
               <a
                 href='#'
-                className='text-sm text-orange-500 hover:text-orange-600'
+                className='text-sm text-orange-dark hover:text-orange-dark'
               >
                 See more →
               </a>
@@ -177,7 +177,7 @@ const WithdrawalPage = () => {
               <h4 className='font-semibold'>Cards</h4>
               <a
                 href='#'
-                className='text-sm text-orange-500 hover:text-orange-600'
+                className='text-sm text-orange-dark hover:text-orange-dark'
               >
                 Today →
               </a>
@@ -258,10 +258,10 @@ const WithdrawalPage = () => {
                 {/* Next Card Arrow */}
                 <div className='flex items-center gap-1'>
                   <button className='w-10 h-10 bg-white rounded flex items-center justify-center hover:bg-gray-50 transition-colors'>
-                    <ChevronLeft className='w-5 h-5 text-gray-600' />
+                    <ChevronLeft className='w-5 h-5 text-muted' />
                   </button>
                   <button className='w-10 h-10 bg-white rounded flex items-center justify-center hover:bg-gray-50 transition-colors'>
-                    <ChevronRight className='w-5 h-5 text-gray-600' />
+                    <ChevronRight className='w-5 h-5 text-muted' />
                   </button>
                 </div>
               </div>
@@ -273,7 +273,7 @@ const WithdrawalPage = () => {
                   onClick={() => setModalOpen(true)}
                   className='w-full py-2 bg-white rounded flex items-center justify-center hover:bg-gray-50 transition-colors cursor-pointer'
                 >
-                  <Plus className='w-5 h-5 text-gray-600 mr-3' />
+                  <Plus className='w-5 h-5 text-muted mr-3' />
                   Add New Card
                 </button>
               </div>
@@ -288,7 +288,7 @@ const WithdrawalPage = () => {
               <h4 className='font-semibold'>Withdraw Your Money</h4>
               <a
                 href='#'
-                className='text-sm text-orange-500 hover:text-orange-600'
+                className='text-sm text-orange-dark hover:text-orange-dark'
               >
                 See more →
               </a>
@@ -313,13 +313,13 @@ const WithdrawalPage = () => {
 
                       {/* Card Info */}
                       <div>
-                        <div className='font-medium text-gray-900'>{method.number}</div>
-                        <div className='text-sm text-gray-500'>{method.expiry}</div>
+                        <div className='font-medium text-navy'>{method.number}</div>
+                        <div className='text-sm text-muted'>{method.expiry}</div>
                       </div>
                     </div>
 
                     <div className='flex items-center space-x-4'>
-                      <span className='text-sm text-gray-600'>{method.holder}</span>
+                      <span className='text-sm text-muted'>{method.holder}</span>
                       {method.verified ? (
                         <CheckCircle className='w-5 h-5 text-green-500' />
                       ) : (
@@ -334,7 +334,7 @@ const WithdrawalPage = () => {
                   <div className='w-6 h-6 bg-blue-600 rounded flex items-center justify-center text-white font-bold text-xs shrink-0'>
                     P
                   </div>
-                  <p className='text-sm text-gray-600'>
+                  <p className='text-sm text-muted'>
                     Your will be redirected to your PayPal after withdrawing your order
                   </p>
                 </div>
@@ -343,8 +343,8 @@ const WithdrawalPage = () => {
               {/* Current Balance and Button */}
               <div className='flex items-center justify-between px-4 py-3 border-t border-gray-200'>
                 <div>
-                  <div className='text-xl font-bold text-gray-800'>$16,593.00</div>
-                  <div className='text-sm text-gray-500'>Current Balance</div>
+                  <div className='text-xl font-bold text-navy'>$16,593.00</div>
+                  <div className='text-sm text-muted'>Current Balance</div>
                 </div>
                 <button className='px-4 py-2 bg-orange-500 text-white font-semibold rounded hover:bg-orange-600 transition-colors'>
                   Withdraw Money
@@ -358,7 +358,7 @@ const WithdrawalPage = () => {
               <h4 className='font-semibold'>Withdraw History</h4>
               <a
                 href='#'
-                className='text-sm text-orange-500 hover:text-orange-600'
+                className='text-sm text-orange-dark hover:text-orange-dark'
               >
                 Today →
               </a>
@@ -366,7 +366,7 @@ const WithdrawalPage = () => {
             <div className='p-3'>
               {/* Table Header */}
               <div className='px-2 py-1 bg-gray-50 border-b border-gray-200'>
-                <div className='grid grid-cols-12 text-xs text-gray-600 uppercase tracking-wider'>
+                <div className='grid grid-cols-12 text-xs text-muted uppercase tracking-wider'>
                   <div className='col-span-4'>Date</div>
                   <div className='col-span-3 text-start'>Method</div>
                   <div className='col-span-3 text-start'>Amount</div>

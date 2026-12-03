@@ -15,14 +15,14 @@ function FilterSection({ title, isExpanded, onToggle, children }: FilterSectionP
         onClick={onToggle}
         className='w-full flex items-center justify-between  p-2  hover:bg-gray-50 rounded-xl transition-all group'
       >
-        <h3 className='text-sm font-bold text-gray-600 tracking-wider uppercase group-hover:text-gray-900 transition-colors'>
+        <h3 className='text-sm font-bold text-muted tracking-wider uppercase group-hover:text-navy transition-colors'>
           {title}
         </h3>
         <div
           className={`p-1.5 bg-gray-100 rounded-lg group-hover:bg-orange-100 transition-all ${isExpanded ? "rotate-90" : ""}`}
         >
           <ChevronRight
-            className={`w-3.5 h-3.5 text-gray-500 group-hover:text-orange-600 transition-all`}
+            className={`w-3.5 h-3.5 text-muted group-hover:text-orange-dark transition-all`}
           />
         </div>
       </button>

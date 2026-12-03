@@ -51,7 +51,7 @@ const InstructorStep3 = ({
   const selectBase =
     "w-full min-w-0 appearance-none text-sm px-3 py-2.5 pr-9 rounded-lg border " +
     "focus:ring-2 focus:ring-orange-400/30 focus:border-orange-400 focus:outline-none " +
-    "transition-all bg-gray-50 focus:bg-white text-gray-700 cursor-pointer";
+    "transition-all bg-gray-50 focus:bg-white text-navy cursor-pointer";
   const selectError = "border-red-300 bg-red-50 focus:ring-red-200 focus:border-red-400";
   const selectNormal = "border-gray-200";
 
@@ -60,7 +60,7 @@ const InstructorStep3 = ({
     <div className='relative'>
       {children}
       <ChevronDown
-        className='pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400'
+        className='pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted'
         aria-hidden='true'
       />
     </div>
@@ -80,9 +80,9 @@ const InstructorStep3 = ({
     children: React.ReactNode;
     required?: boolean;
   }) => (
-    <label className='mb-1.5 block text-xs font-semibold uppercase tracking-wide text-gray-500'>
+    <label className="mb-1.5 block text-sm font-semibold uppercase tracking-wide text-muted">
       {children}
-      {required && <span className='ml-0.5 text-orange-500'>*</span>}
+      {required && <span className='ml-0.5 text-orange-dark'>*</span>}
     </label>
   );
 
@@ -94,8 +94,8 @@ const InstructorStep3 = ({
       >
         {/* ── Section header ── */}
         <div>
-          <h2 className='text-lg font-extrabold text-gray-900 sm:text-xl'>Course Details</h2>
-          <p className='mt-0.5 text-xs text-gray-400'>
+          <h2 className='text-lg font-extrabold text-navy sm:text-xl'>Course Details</h2>
+          <p className='mt-0.5 text-xs text-muted'>
             Tell us about the course you plan to create on AloSkill.
           </p>
         </div>

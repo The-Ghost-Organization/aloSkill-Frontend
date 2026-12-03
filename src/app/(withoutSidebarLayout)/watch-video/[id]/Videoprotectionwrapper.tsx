@@ -223,8 +223,8 @@ export default function VideoProtectionWrapper({
             {Array.from({ length: 60 }).map((_, i) => (
               <span
                 key={i}
-                className='text-xs font-semibold text-gray-900 whitespace-nowrap px-8 py-6'
-                style={{ fontSize: "11px", letterSpacing: "0.05em" }}
+                className="font-semibold text-navy whitespace-nowrap px-8 py-6 text-xs"
+                style={{ letterSpacing: "0.05em" }}
               >
                 {watermarkText}
               </span>
@@ -255,8 +255,8 @@ export default function VideoProtectionWrapper({
                 />
               </svg>
             </div>
-            <h3 className='text-lg font-semibold text-gray-900 mb-2'>Content Protected</h3>
-            <p className='text-sm text-gray-600'>
+            <h3 className='text-lg font-semibold text-navy mb-2'>Content Protected</h3>
+            <p className='text-sm text-muted'>
               Developer tools detected. Please close them to continue watching.
             </p>
           </div>

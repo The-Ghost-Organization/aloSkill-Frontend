@@ -99,7 +99,7 @@ const InstructorStep0 = ({
 
   // ── Shared input class helpers ──────────────────────────────────────────────
   const inputBase =
-    "w-full min-w-0 text-sm px-3 py-2.5 rounded-lg border focus:ring-2 focus:ring-orange-400/30 focus:border-orange-400 focus:outline-none transition-all placeholder:text-gray-400 placeholder:text-sm bg-gray-50 focus:bg-white disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed";
+    "w-full min-w-0 text-sm px-3 py-2.5 rounded-lg border focus:ring-2 focus:ring-orange-400/30 focus:border-orange-400 focus:outline-none transition-all placeholder:text-muted placeholder:text-sm bg-gray-50 focus:bg-white disabled:bg-gray-100 disabled:text-muted disabled:cursor-not-allowed";
 
   const inputError = "border-red-300 bg-red-50 focus:ring-red-200 focus:border-red-400";
   const inputNormal = "border-gray-200";
@@ -112,8 +112,8 @@ const InstructorStep0 = ({
       >
         {/* ── Section header ── */}
         <div className='mb-1'>
-          <h2 className='text-lg font-extrabold text-gray-900 sm:text-xl'>Login Information</h2>
-          <p className='mt-0.5 text-xs text-gray-400'>
+          <h2 className='text-lg font-extrabold text-navy sm:text-xl'>Login Information</h2>
+          <p className='mt-0.5 text-xs text-muted'>
             {isLoggedIn
               ? "You're already signed in — your email is pre-filled."
               : "Create your instructor account credentials."}
@@ -124,8 +124,8 @@ const InstructorStep0 = ({
         <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
           {/* Email — full width on all sizes */}
           <div className='col-span-1 sm:col-span-2'>
-            <label className='mb-1.5 block text-xs font-semibold uppercase tracking-wide text-gray-500'>
-              Email <span className='text-orange-500'>*</span>
+            <label className="mb-1.5 block text-sm font-semibold uppercase tracking-wide text-muted">
+              Email <span className='text-orange-dark'>*</span>
             </label>
             <input
               {...register("email")}
@@ -145,8 +145,8 @@ const InstructorStep0 = ({
 
           {/* Password */}
           <div className='col-span-1 min-w-0'>
-            <label className='mb-1.5 block text-xs font-semibold uppercase tracking-wide text-gray-500'>
-              Password{!isLoggedIn && <span className='text-orange-500'> *</span>}
+            <label className="mb-1.5 block text-sm font-semibold uppercase tracking-wide text-muted">
+              Password{!isLoggedIn && <span className='text-orange-dark'> *</span>}
             </label>
             <div className='relative'>
               <input
@@ -159,7 +159,7 @@ const InstructorStep0 = ({
               <button
                 type='button'
                 onClick={() => setShowPassword(v => !v)}
-                className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 transition-colors hover:text-gray-600'
+                className='absolute right-3 top-1/2 -translate-y-1/2 text-muted transition-colors hover:text-muted'
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? <EyeOff className='h-4 w-4' /> : <Eye className='h-4 w-4' />}
@@ -175,8 +175,8 @@ const InstructorStep0 = ({
 
           {/* Confirm Password */}
           <div className='col-span-1 min-w-0'>
-            <label className='mb-1.5 block text-xs font-semibold uppercase tracking-wide text-gray-500'>
-              Confirm Password{!isLoggedIn && <span className='text-orange-500'> *</span>}
+            <label className="mb-1.5 block text-sm font-semibold uppercase tracking-wide text-muted">
+              Confirm Password{!isLoggedIn && <span className='text-orange-dark'> *</span>}
             </label>
             <div className='relative'>
               <input
@@ -189,7 +189,7 @@ const InstructorStep0 = ({
               <button
                 type='button'
                 onClick={() => setShowConfirm(v => !v)}
-                className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 transition-colors hover:text-gray-600'
+                className='absolute right-3 top-1/2 -translate-y-1/2 text-muted transition-colors hover:text-muted'
                 aria-label={showConfirm ? "Hide confirm password" : "Show confirm password"}
               >
                 {showConfirm ? <EyeOff className='h-4 w-4' /> : <Eye className='h-4 w-4' />}
@@ -207,8 +207,8 @@ const InstructorStep0 = ({
         {/* ── Password hint (only shown when not logged in) ── */}
         {!isLoggedIn && (
           <div className='rounded-lg border border-orange-100 bg-orange-50 px-3.5 py-3'>
-            <p className='text-xs font-semibold text-orange-700'>Password requirements:</p>
-            <ul className='mt-1.5 space-y-0.5 text-xs text-orange-600'>
+            <p className='text-xs font-semibold text-orange-dark'>Password requirements:</p>
+            <ul className='mt-1.5 space-y-0.5 text-xs text-orange-dark'>
               <li className='flex items-center gap-1.5'>
                 <span className='h-1 w-1 shrink-0 rounded-full bg-orange-400' />
                 At least 8 characters

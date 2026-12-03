@@ -65,8 +65,8 @@ export default function AllInstructorsPage() {
     return (
       <div className='min-h-screen bg-linear-to-br from-orange-50 via-purple-50 to-blue-50 flex items-center justify-center'>
         <div className='text-center'>
-          <Loader2 className='w-16 h-16 text-[#074079] animate-spin mx-auto mb-4' />
-          <p className='text-lg text-gray-600 font-semibold'>Loading instructors...</p>
+          <Loader2 className='w-16 h-16 text-navy animate-spin mx-auto mb-4' />
+          <p className='text-lg text-muted font-semibold'>Loading instructors...</p>
         </div>
       </div>
     );
@@ -79,7 +79,7 @@ export default function AllInstructorsPage() {
         <div className='max-w-md mx-auto text-center p-8 bg-white rounded-2xl shadow-xl'>
           <div className='text-6xl mb-4'>⚠️</div>
           <h2 className='text-2xl font-bold text-red-600 mb-2'>Error Loading Instructors</h2>
-          <p className='text-gray-600 mb-6'>{error}</p>
+          <p className='text-muted mb-6'>{error}</p>
           <button
             onClick={() => window.location.reload()}
             className='px-6 py-3 bg-[#074079] text-white rounded-lg hover:bg-[#053052] transition-colors font-semibold'
@@ -107,18 +107,18 @@ export default function AllInstructorsPage() {
           {/* Stats */}
           <div className=' flex justify-center gap-8 animate-fade-in'>
             <div className='text-center'>
-              <div className='text-3xl font-bold text-[#074079]'>{instructors.length}</div>
-              <div className='text-sm text-gray-600'>Total Instructors</div>
+              <div className='text-3xl font-bold text-navy'>{instructors.length}</div>
+              <div className='text-sm text-muted'>Total Instructors</div>
             </div>
             <div className='text-center'>
-              <div className='text-3xl font-bold text-[#074079]'>
+              <div className='text-3xl font-bold text-navy'>
                 {instructors.reduce((sum, i) => sum + i.totalCourses, 0)}
               </div>
-              <div className='text-sm text-gray-600'>Total Courses</div>
+              <div className='text-sm text-muted'>Total Courses</div>
             </div>
             <div className='text-center'>
-              <div className='text-3xl font-bold text-[#074079]'>{filteredInstructors.length}</div>
-              <div className='text-sm text-gray-600'>Showing</div>
+              <div className='text-3xl font-bold text-navy'>{filteredInstructors.length}</div>
+              <div className='text-sm text-muted'>Showing</div>
             </div>
           </div>
         </div>
@@ -128,9 +128,9 @@ export default function AllInstructorsPage() {
       {filteredInstructors.length === 0 ? (
         <section className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16'>
           <div className='text-center py-16 bg-white rounded-2xl shadow-lg'>
-            <Users className='w-16 h-16 text-gray-400 mx-auto mb-4' />
-            <h3 className='text-xl font-semibold text-gray-700 mb-2'>No Instructors Found</h3>
-            <p className='text-gray-600 mb-4'>
+            <Users className='w-16 h-16 text-muted mx-auto mb-4' />
+            <h3 className='text-xl font-semibold text-navy mb-2'>No Instructors Found</h3>
+            <p className='text-muted mb-4'>
               {searchQuery
                 ? "Try adjusting your search query"
                 : "No instructors available at the moment"}
