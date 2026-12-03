@@ -1,6 +1,7 @@
 "use client";
 
 import { useSessionContext } from "@/app/contexts/SessionContext.tsx";
+import { couponStorage, describeCoupon, type CouponSummary } from "@/lib/coupon/couponStorage";
 import { resetCheckoutRequest } from "@/lib/course/checkout";
 import { apiClient } from "@/lib/api/client";
 import {
@@ -65,6 +66,9 @@ export default function CartManager() {
     products: [],
   });
   const [couponCode, setCouponCode] = useState("");
+  const [appliedCoupon, setAppliedCoupon] = useState<CouponSummary | null>(null);
+  const [couponMessage, setCouponMessage] = useState<{ tone: "error" | "success"; text: string } | null>(null);
+  const [couponBusy, setCouponBusy] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isProcessing, setIsProcessing] = useState(false);
   const router = useRouter();
@@ -179,6 +183,46 @@ export default function CartManager() {
       courses: prev.courses.filter(item => item.id !== id),
     }));
     setCartUpdate?.(prev => !prev);
+  };
+
+  // Re-check a code remembered from earlier in this tab.
+  useEffect(() => {
+    const saved = couponStorage.get();
+    if (!saved || !user?.id) return;
+    setCouponCode(saved);
+    void apiClient.post<CouponSummary>("/coupon/validate", { code: saved }).then(response => {
+      if (response.success && response.data) setAppliedCoupon(response.data);
+      else couponStorage.clear();
+    });
+  }, [user?.id]);
+
+  const applyCoupon = async () => {
+    const code = couponCode.trim().toUpperCase();
+    if (!code) return;
+    if (!user) {
+      setCouponMessage({ tone: "error", text: "Please sign in to use a coupon." });
+      return;
+    }
+    setCouponBusy(true);
+    setCouponMessage(null);
+    const response = await apiClient.post<CouponSummary>("/coupon/validate", { code });
+    setCouponBusy(false);
+    if (!response.success || !response.data) {
+      setAppliedCoupon(null);
+      couponStorage.clear();
+      setCouponMessage({ tone: "error", text: response.message ?? "This coupon cannot be used." });
+      return;
+    }
+    setAppliedCoupon(response.data);
+    couponStorage.set(response.data.code);
+    setCouponMessage({ tone: "success", text: "Coupon applied. Your discount is shown at checkout." });
+  };
+
+  const removeCoupon = () => {
+    setAppliedCoupon(null);
+    setCouponCode("");
+    setCouponMessage(null);
+    couponStorage.clear();
   };
 
   const handleProceedToCheckout = async () => {
@@ -584,18 +628,54 @@ export default function CartManager() {
               <label className='text-sm font-medium text-navy flex items-center gap-2'>
                 <Tag className='w-4 h-4' /> Apply coupon code
               </label>
-              <div className='flex gap-2'>
-                <input
-                  type='text'
-                  value={couponCode}
-                  onChange={e => setCouponCode(e.target.value)}
-                  placeholder='Coupon code'
-                  className='flex-1 px-3 py-1.5 border border-gray-200 rounded text-sm focus:outline-none focus:ring-1 focus:ring-orange'
-                />
-                <button className='px-4 py-1.5 bg-orange-500 text-white rounded hover:bg-orange-600 transition-colors text-sm font-medium'>
-                  Apply
-                </button>
-              </div>
+              {appliedCoupon ? (
+                <div className='flex items-start justify-between gap-2 rounded border border-emerald-200 bg-emerald-50 px-3 py-2'>
+                  <div>
+                    <p className='text-sm font-semibold text-emerald-800'>{appliedCoupon.code}</p>
+                    <p className='text-xs text-emerald-700'>{describeCoupon(appliedCoupon)}</p>
+                  </div>
+                  <button
+                    type='button'
+                    onClick={removeCoupon}
+                    className='text-xs font-semibold text-emerald-800 underline'
+                  >
+                    Remove
+                  </button>
+                </div>
+              ) : (
+                <form
+                  className='flex gap-2'
+                  onSubmit={e => {
+                    e.preventDefault();
+                    void applyCoupon();
+                  }}
+                >
+                  <input
+                    type='text'
+                    value={couponCode}
+                    onChange={e => setCouponCode(e.target.value)}
+                    placeholder='Coupon code'
+                    maxLength={40}
+                    aria-label='Coupon code'
+                    className='flex-1 px-3 py-1.5 border border-gray-200 rounded text-sm uppercase focus:outline-none focus:ring-1 focus:ring-orange'
+                  />
+                  <button
+                    type='submit'
+                    disabled={couponBusy || !couponCode.trim()}
+                    className='px-4 py-1.5 bg-orange-500 text-white rounded hover:bg-orange-600 transition-colors text-sm font-medium disabled:opacity-50'
+                  >
+                    {couponBusy ? "Checking…" : "Apply"}
+                  </button>
+                </form>
+              )}
+              {couponMessage && (
+                <p
+                  role='status'
+                  className={`text-xs ${couponMessage.tone === "error" ? "text-red-600" : "text-emerald-700"}`}
+                >
+                  {couponMessage.text}
+                </p>
+              )}
             </div>
 
             <div className='space-y-4 border-t border-gray-200 pt-4 text-sm'>

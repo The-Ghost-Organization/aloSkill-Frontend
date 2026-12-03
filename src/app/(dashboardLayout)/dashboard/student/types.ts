@@ -29,6 +29,9 @@ export type StudentOrder = {
   id: string;
   totalAmount: number;
   shippingCost: number;
+  /** Coupon discount in BDT, if a coupon was used. */
+  discountAmount?: number;
+  couponCode?: string | null;
   totalWeight: number;
   currency: string;
   status: OrderStatus;

@@ -147,7 +147,8 @@ export default function OrderTrackingPage() {
     order.status,
   );
   const cancelled = order.status === "CANCELLED" || order.status === "FAILED";
-  const subtotal = Number(order.totalAmount) - Number(order.shippingCost);
+  const discount = Number(order.discountAmount ?? 0);
+  const subtotal = Number(order.totalAmount) - Number(order.shippingCost) + discount;
   const courierItem = order.orderItems.find((item) => item.trackingNumber || item.courierName);
   const courierName = order.courierName ?? courierItem?.courierName;
   const trackingCode = order.courierTrackingCode ?? courierItem?.trackingNumber;
@@ -373,6 +374,12 @@ export default function OrderTrackingPage() {
                 <dt>Subtotal</dt>
                 <dd>৳{subtotal.toFixed(2)}</dd>
               </div>
+              {discount > 0 && (
+                <div className='flex justify-between text-emerald-700'>
+                  <dt>Coupon {order.couponCode}</dt>
+                  <dd>−৳{discount.toFixed(2)}</dd>
+                </div>
+              )}
               <div className='flex justify-between text-muted'>
                 <dt>Shipping</dt>
                 <dd>৳{Number(order.shippingCost).toFixed(2)}</dd>

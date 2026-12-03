@@ -117,6 +117,9 @@ export function clearPurchasedCartItems(
 
 export type CheckoutQuote = {
   subtotal: number;
+  /** Coupon discount in BDT (0 when no coupon). */
+  discount?: number;
+  coupon?: { code: string; discount: number } | null;
   shippingCost: number;
   total: number;
   totalWeight: number;
@@ -132,5 +135,6 @@ export type CheckoutQuote = {
     format: "PHYSICAL" | "DIGITAL";
     price: string;
     quantity: number;
+    discountAmount?: string;
   }[];
 };

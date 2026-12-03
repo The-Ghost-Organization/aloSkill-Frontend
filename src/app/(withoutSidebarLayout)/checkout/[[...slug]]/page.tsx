@@ -13,6 +13,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { couponStorage } from "@/lib/coupon/couponStorage";
 import { apiClient } from "../../../../lib/api/client";
 import {
   rememberCheckoutOrder,
@@ -111,6 +112,17 @@ export default function CheckoutPage() {
   const [quoteError, setQuoteError] = useState("");
   const [checkoutError, setCheckoutError] = useState("");
   const [quoteRevision, setQuoteRevision] = useState(0);
+  // Coupon code carried over from the cart (or typed here). The server
+  // validates it and works out the discount in the checkout quote.
+  const [couponCode, setCouponCode] = useState("");
+  const [couponInput, setCouponInput] = useState("");
+  useEffect(() => {
+    const saved = couponStorage.get();
+    if (saved) {
+      setCouponCode(saved);
+      setCouponInput(saved);
+    }
+  }, []);
   const [orderSummary, setOrderSummary] = useState<OrderSummary>({
     items: { books: [], courses: [], products: [] },
     quantities: { courses: [], books: [], products: [] },
@@ -498,6 +510,7 @@ export default function CheckoutPage() {
     paymentMethod: "ONLINE_PAYMENT",
     shippingDetails: requestShipping,
     orderSummary,
+    ...(couponCode ? { couponCode } : {}),
   });
   useEffect(() => {
     let stale = false;
@@ -612,6 +625,7 @@ export default function CheckoutPage() {
         return;
       }
       rememberCheckoutOrder(response.data.orderId);
+      couponStorage.clear();
       if (response.data.gatewayUrl && response.data.paymentType === "ONLINE_PAYMENT") {
         window.location.assign(response.data.gatewayUrl);
       } else {
@@ -1165,6 +1179,48 @@ export default function CheckoutPage() {
             >
               <h2 className='text-xl font-bold text-navy mb-6'>Order Summary</h2>
 
+              <form
+                className='mb-4 flex gap-2'
+                onSubmit={e => {
+                  e.preventDefault();
+                  const next = couponInput.trim().toUpperCase();
+                  setCouponCode(next);
+                  if (next) couponStorage.set(next);
+                  else couponStorage.clear();
+                }}
+              >
+                <input
+                  type='text'
+                  value={couponInput}
+                  onChange={e => setCouponInput(e.target.value)}
+                  placeholder='Coupon code'
+                  maxLength={40}
+                  aria-label='Coupon code'
+                  className='min-w-0 flex-1 rounded border border-gray-200 px-3 py-1.5 text-sm uppercase focus:outline-none focus:ring-1 focus:ring-orange'
+                />
+                {couponCode && couponInput.trim().toUpperCase() === couponCode ? (
+                  <button
+                    type='button'
+                    onClick={() => {
+                      setCouponCode("");
+                      setCouponInput("");
+                      couponStorage.clear();
+                    }}
+                    className='rounded border border-gray-300 px-3 py-1.5 text-sm font-medium text-navy hover:bg-gray-50'
+                  >
+                    Remove
+                  </button>
+                ) : (
+                  <button
+                    type='submit'
+                    disabled={!couponInput.trim() && !couponCode}
+                    className='rounded bg-orange-500 px-3 py-1.5 text-sm font-medium text-white hover:bg-orange-600 disabled:opacity-50'
+                  >
+                    Apply
+                  </button>
+                )}
+              </form>
+
               <div className='space-y-3 border-t border-gray-200 pt-4'>
                 <div className='flex justify-between text-navy'>
                   <span>Sub-total</span>
@@ -1172,6 +1228,12 @@ export default function CheckoutPage() {
                     ৳{Number(quote?.subtotal ?? orderSummary.subtotal ?? 0).toFixed(2)}
                   </span>
                 </div>
+                {Number(quote?.discount ?? 0) > 0 && (
+                  <div className='flex justify-between text-emerald-700'>
+                    <span>Coupon {quote?.coupon?.code}</span>
+                    <span className='font-semibold'>−৳{Number(quote?.discount).toFixed(2)}</span>
+                  </div>
+                )}
                 <div className='flex justify-between text-navy'>
                   <span>Shipping</span>
                   <span className='font-semibold'>
@@ -1206,6 +1268,19 @@ export default function CheckoutPage() {
                   className='mt-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800'
                 >
                   <p>{quoteError || checkoutError}</p>
+                  {quoteError && couponCode && /coupon/i.test(quoteError) && (
+                    <button
+                      type='button'
+                      className='mt-2 mr-3 font-semibold underline'
+                      onClick={() => {
+                        setCouponCode("");
+                        setCouponInput("");
+                        couponStorage.clear();
+                      }}
+                    >
+                      Remove coupon
+                    </button>
+                  )}
                   <button
                     type='button'
                     className='mt-2 font-semibold underline'
