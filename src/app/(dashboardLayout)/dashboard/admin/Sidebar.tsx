@@ -22,6 +22,7 @@ import {
   ShoppingBag,
   Star,
   Tag,
+  UserCog,
   Users,
   Zap,
 } from "lucide-react";
@@ -29,7 +30,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { apiClient } from "@/lib/api/client";
 import { Avatar } from "./Components";
-import { NAV_ITEMS } from "./Data";
+import type { AdminAccess } from "@/lib/gamification/types";
+import { NAV_ITEMS, NAV_PERMISSION } from "./Data";
 
 const NAV_ICONS: Record<string, React.ReactNode> = {
   dashboard: <LayoutDashboard size={17} />,
@@ -54,6 +56,7 @@ const NAV_ICONS: Record<string, React.ReactNode> = {
   security: <Shield size={17} />,
   settings: <Settings size={17} />,
   gamification: <Gamepad2 size={17} />,
+  team: <UserCog size={17} />,
 };
 
 interface SidebarProps {
@@ -86,6 +89,26 @@ export default function Sidebar({
       active = false;
     };
   }, [pathname]);
+  // Hide pages this admin's permissions don't cover. The server enforces the
+  // same rules; this only keeps the menu honest.
+  const [access, setAccess] = useState<AdminAccess | null>(null);
+  useEffect(() => {
+    let active = true;
+    void apiClient.get<AdminAccess>("/admin/me/access").then(response => {
+      if (active && response.success && response.data) setAccess(response.data);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+  const canSee = (id: string): boolean => {
+    if (!access || access.fullAccess) return true;
+    const needed = NAV_PERMISSION[id] ?? "full";
+    if (needed === "any") return true;
+    if (needed === "full") return false;
+    return access.permissions.includes(needed);
+  };
+
   const badgeFor = (id: string): string | null => {
     const value = counts[id];
     if (!value || value <= 0) return null;
@@ -186,7 +209,7 @@ export default function Sidebar({
 
         {/* Nav */}
         <nav className='flex-1 overflow-y-auto py-2.5 px-2'>
-          {NAV_ITEMS.map((navItem) => {
+          {NAV_ITEMS.filter(navItem => canSee(navItem.id)).map((navItem) => {
             const item = { ...navItem, badge: badgeFor(navItem.id) };
             const isActive = activeId === item.id;
             return (

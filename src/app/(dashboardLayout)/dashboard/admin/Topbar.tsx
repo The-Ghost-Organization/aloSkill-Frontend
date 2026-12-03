@@ -25,6 +25,7 @@ const PAGE_LABELS: Record<string, string> = {
   security: "Security & Control",
   settings: "Platform Settings",
   gamification: "Gamification",
+  team: "Admin Team",
 };
 
 export default function Topbar({ onMenuClick }: { onMenuClick?: () => void }) {

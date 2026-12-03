@@ -1,6 +1,7 @@
 "use client";
 
 import { apiClient } from "@/lib/api/client.ts";
+import InstructorTierBadge from "@/components/gamification/InstructorTierBadge";
 import {
   BookOpen,
   Facebook,
@@ -132,6 +133,7 @@ export default function InstructorDetailsClient({ booksTab }: { booksTab: ReactN
                   <h1 className='text-2xl sm:text-3xl font-bold text-navy mb-1'>
                     {instructor.displayName}
                   </h1>
+                  <InstructorTierBadge instructorId={instructorId} />
                   <p className='text-muted mb-3'>{instructor.skills.join(", ")}</p>
 
                   {instructor.authorProfile && (

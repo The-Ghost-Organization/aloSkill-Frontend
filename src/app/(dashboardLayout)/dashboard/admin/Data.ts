@@ -112,4 +112,36 @@ export const NAV_ITEMS: { id: string; label: string; badge: number | null }[] = 
   { id: "security", label: "Security", badge: null },
   { id: "settings", label: "Settings", badge: null },
   { id: "gamification", label: "Gamification", badge: null },
+  { id: "team", label: "Admin Team", badge: null },
 ];
+
+/**
+ * The admin permission each sidebar page needs (see the server's
+ * adminPermissions.logic.ts). "any" pages are open to every admin;
+ * "full" pages only to admins with full access.
+ */
+export const NAV_PERMISSION: Record<string, string> = {
+  dashboard: "any",
+  users: "users",
+  instructors: "users",
+  authors: "books",
+  courses: "courses",
+  books: "books",
+  products: "books",
+  orders: "orders",
+  finance: "finance",
+  reviews: "reviews",
+  badges: "gamification",
+  coupons: "coupons",
+  bundles: "bundles",
+  certificates: "certificates",
+  approvals: "approvals",
+  cms: "cms",
+  analytics: "analytics",
+  notifications: "notifications",
+  messages: "messages",
+  security: "security",
+  settings: "settings",
+  gamification: "gamification",
+  team: "full",
+};

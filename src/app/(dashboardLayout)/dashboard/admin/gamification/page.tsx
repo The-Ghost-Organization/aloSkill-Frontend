@@ -1,147 +1,230 @@
 "use client";
 
-import { Plus } from "lucide-react";
-import { Avatar, Badge, SectionHeader } from "../Components";
+import { Save, SlidersHorizontal } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { apiClient } from "@/lib/api/client";
+import type { GamificationOverview, GamificationSettings } from "@/lib/gamification/types";
+import { buttonClass, cardClass, EmptyRow, inputClass, Notice, StatTile } from "../AdminUi";
+import { SectionHeader } from "../Components";
 
-const leaderboard = [
-  { rank: 1, name: "Fatima Al-Hassan", pts: 4820, streak: 42, medal: "🥇" },
-  { rank: 2, name: "Priya Sharma", pts: 4210, streak: 38, medal: "🥈" },
-  { rank: 3, name: "Yuki Tanaka", pts: 3940, streak: 31, medal: "🥉" },
-  { rank: 4, name: "Aisha Rahman", pts: 3480, streak: 28, medal: "🎖️" },
-  { rank: 5, name: "Carlos Mendez", pts: 2100, streak: 14, medal: "🎖️" },
+type PointsForm = Pick<GamificationSettings, "isEnabled" | "lessonPoints" | "coursePoints" | "quizPoints" | "reviewPoints">;
+
+const POINT_FIELDS: { key: keyof Omit<PointsForm, "isEnabled">; label: string }[] = [
+  { key: "lessonPoints", label: "Lesson completed" },
+  { key: "coursePoints", label: "Course completed" },
+  { key: "quizPoints", label: "Quiz passed (first pass)" },
+  { key: "reviewPoints", label: "Review posted" },
 ];
 
-const achievements = [
-  { name: "First Course", icon: "🌱", desc: "Complete first course", pts: 100 },
-  { name: "Speed Learner", icon: "⚡", desc: "Finish course in under 3 days", pts: 250 },
-  { name: "Perfect Score", icon: "💯", desc: "Score 100% on any quiz", pts: 300 },
-  { name: "7-Day Streak", icon: "🔥", desc: "Learn 7 days in a row", pts: 200 },
-  { name: "Top Reviewer", icon: "⭐", desc: "Write 10 helpful reviews", pts: 150 },
-];
+const n = (v: number) => v.toLocaleString("en-US");
 
-const stats = [
-  {
-    l: "Active Streaks",
-    v: "3,240",
-    icon: "🔥",
-    text: "text-orange",
-    border: "hover:border-orange-500/50",
-  },
-  {
-    l: "Achievements Earned",
-    v: "18,420",
-    icon: "🏆",
-    text: "text-amber-400",
-    border: "hover:border-amber-400/50",
-  },
-  {
-    l: "Points Redeemed",
-    v: "124,800",
-    icon: "⭐",
-    text: "text-purple-400",
-    border: "hover:border-purple-400/50",
-  },
-  {
-    l: "Daily Active",
-    v: "2,840",
-    icon: "⚡",
-    text: "text-blue-400",
-    border: "hover:border-blue-400/50",
-  },
-];
+export default function AdminGamificationPage() {
+  const [overview, setOverview] = useState<GamificationOverview | null>(null);
+  const [form, setForm] = useState<PointsForm | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [adjust, setAdjust] = useState({ email: "", points: "", note: "" });
+  const [adjusting, setAdjusting] = useState(false);
 
-export default function GamificationPage() {
+  const load = useCallback(async () => {
+    const [o, s] = await Promise.all([
+      apiClient.get<GamificationOverview>("/gamification/admin/overview"),
+      apiClient.get<GamificationSettings>("/gamification/admin/settings"),
+    ]);
+    if (o.success && o.data) setOverview(o.data);
+    else setError(o.message ?? "Could not load gamification.");
+    if (s.success && s.data) {
+      const { isEnabled, lessonPoints, coursePoints, quizPoints, reviewPoints } = s.data;
+      setForm({ isEnabled, lessonPoints, coursePoints, quizPoints, reviewPoints });
+    }
+  }, []);
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const save = async () => {
+    if (!form) return;
+    setSaving(true);
+    const r = await apiClient.patch("/gamification/admin/settings", form);
+    setSaving(false);
+    if (!r.success) {
+      setError(r.message ?? "Could not save settings.");
+      return;
+    }
+    setError(null);
+    setNotice("Points settings saved. New activity uses these values; points already earned stay as they are.");
+    void load();
+  };
+
+  const submitAdjust = async () => {
+    const points = Number(adjust.points);
+    if (!Number.isInteger(points) || points === 0) {
+      setError("Enter a whole number of points, positive to add or negative to remove.");
+      return;
+    }
+    setAdjusting(true);
+    const r = await apiClient.post<{ total: number }>("/gamification/admin/points", {
+      email: adjust.email.trim(),
+      points,
+      note: adjust.note.trim(),
+    });
+    setAdjusting(false);
+    if (!r.success) {
+      setError(r.message ?? "Could not adjust points.");
+      return;
+    }
+    setError(null);
+    setNotice(`Points adjusted. ${adjust.email.trim()} now has ${n(r.data?.total ?? 0)} points.`);
+    setAdjust({ email: "", points: "", note: "" });
+    void load();
+  };
+
   return (
     <div className='animate-[pageEnter_0.3s_ease-out]'>
       <SectionHeader
         title='Gamification'
-        sub='Leaderboards, points, achievements and rewards'
+        sub='Students earn points for finishing lessons and courses, passing quizzes and writing reviews.'
       />
+      {notice && <Notice tone='success'>{notice}</Notice>}
+      {error && <Notice tone='error'>{error}</Notice>}
 
-      {/* KPI Grid */}
-      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-6'>
-        {stats.map(s => (
-          <div
-            key={s.l}
-            className={`bg-slate-900 border border-slate-800 rounded-2xl p-5.5 text-center transition-all duration-250 relative overflow-hidden group hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-black/40 ${s.border}`}
-          >
-            <div className='text-3xl mb-2'>{s.icon}</div>
-            <div className={`font-sans text-2xl font-bold ${s.text}`}>{s.v}</div>
-            <div className='font-mono text-[11px] uppercase tracking-widest text-slate-500 mt-1'>
-              {s.l}
-            </div>
-            {/* Bottom Accent Line */}
-            <div
-              className={`absolute bottom-0 left-0 right-0 h-0.5 bg-current opacity-40 group-hover:opacity-100 transition-opacity ${s.text}`}
-            />
-          </div>
-        ))}
+      <div className='mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3'>
+        <StatTile label='Points awarded, all time' value={overview ? n(overview.totalPoints) : "…"} tone='text-orange-400' />
+        <StatTile label='Points, last 30 days' value={overview ? n(overview.pointsLast30Days) : "…"} tone='text-amber-400' />
+        <StatTile label='Students earning, last 30 days' value={overview ? n(overview.activeEarnersLast30Days) : "…"} />
       </div>
 
-      <div className='grid grid-cols-1 md:grid-cols-2 gap-5'>
-        {/* Leaderboard Card */}
-        <div className='bg-slate-900 border border-slate-800 rounded-2xl p-6 relative overflow-hidden before:absolute before:inset-0 before:bg-linear-to-br before:from-white/5 before:to-transparent before:pointer-events-none'>
-          <div className="font-sans font-bold text-[15px] text-slate-100 mb-5">
-            🏆 Student Leaderboard
-          </div>
-          <div className='flex flex-col'>
-            {leaderboard.map((s, i) => (
-              <div
-                key={s.rank}
-                className={`flex items-center gap-4 py-3 ${i < leaderboard.length - 1 ? "border-b border-slate-800/60" : ""}`}
-              >
-                <div className='text-xl w-7 text-center'>{s.medal}</div>
-                <Avatar
-                  name={s.name}
-                  size={32}
+      <div className='mb-6 grid grid-cols-1 gap-6 xl:grid-cols-2'>
+        <section className={`${cardClass} p-5`}>
+          <h3 className='mb-4 flex items-center gap-2 font-semibold text-slate-100'>
+            <SlidersHorizontal size={16} className='text-orange-400' /> Points per action
+          </h3>
+          {!form ? (
+            <EmptyRow>Loading settings…</EmptyRow>
+          ) : (
+            <div className='grid gap-3'>
+              <label className='flex cursor-pointer items-center gap-2 text-sm text-slate-300'>
+                <input
+                  type='checkbox'
+                  checked={form.isEnabled}
+                  onChange={e => setForm({ ...form, isEnabled: e.target.checked })}
+                  className='accent-orange-500'
                 />
-                <div className='flex-1'>
-                  <div className='font-semibold text-sm text-text'>{s.name}</div>
-                  <div className='font-sans text-xs text-soft'>
-                    🔥 {s.streak}-day streak
-                  </div>
-                </div>
-                <div className='font-sans font-bold text-sm text-orange'>
-                  {s.pts.toLocaleString()} pts
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Achievements Card */}
-        <div className='bg-slate-900 border border-slate-800 rounded-2xl p-6 relative overflow-hidden before:absolute before:inset-0 before:bg-linear-to-br before:from-white/5 before:to-transparent before:pointer-events-none'>
-          <div className='flex justify-between items-center mb-5'>
-            <div className="font-sans font-bold text-[15px] text-slate-100">
-              🎯 Achievements
-            </div>
-            <button className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-linear-to-br from-orange-500 to-orange-700 text-white text-sm font-semibold shadow-lg shadow-orange-500/20 hover:shadow-orange-500/40 hover:-translate-y-px transition-all cursor-pointer">
-              <Plus
-                size={12}
-                className='text-white'
-              />{" "}
-              Add
-            </button>
-          </div>
-          <div className='flex flex-col'>
-            {achievements.map((a, i) => (
-              <div
-                key={a.name}
-                className={`flex items-center gap-3 py-2.5 ${i < achievements.length - 1 ? "border-b border-slate-800/60" : ""}`}
-              >
-                <div className='text-2xl'>{a.icon}</div>
-                <div className='flex-1'>
-                  <div className='font-semibold text-sm text-text'>{a.name}</div>
-                  <div className='text-xs text-soft'>{a.desc}</div>
-                </div>
-                <Badge variant='gold'>+{a.pts} pts</Badge>
-                <button className="px-2 py-1 text-sm font-semibold text-soft border border-slate-800 rounded-md hover:bg-slate-800 hover:text-text transition-colors cursor-pointer">
-                  Edit
+                Points and achievements are on
+              </label>
+              {POINT_FIELDS.map(f => (
+                <label key={f.key} className='flex items-center justify-between gap-4 text-sm text-slate-300'>
+                  {f.label}
+                  <input
+                    type='number'
+                    min={0}
+                    max={10000}
+                    value={form[f.key]}
+                    onChange={e => setForm({ ...form, [f.key]: Math.max(0, Math.floor(Number(e.target.value) || 0)) })}
+                    className={`${inputClass} w-28 text-right`}
+                  />
+                </label>
+              ))}
+              <div className='flex justify-end'>
+                <button type='button' disabled={saving} onClick={() => void save()} className={buttonClass.primary}>
+                  <Save size={13} /> {saving ? "Saving…" : "Save"}
                 </button>
               </div>
-            ))}
+            </div>
+          )}
+        </section>
+
+        <section className={`${cardClass} p-5`}>
+          <h3 className='mb-1 font-semibold text-slate-100'>Adjust a student&apos;s points</h3>
+          <p className='mb-4 text-xs text-slate-400'>For corrections or rewards. The note is shown to the student and kept in the audit log.</p>
+          <div className='grid gap-3'>
+            <input
+              className={inputClass}
+              type='email'
+              placeholder='Student email'
+              value={adjust.email}
+              onChange={e => setAdjust({ ...adjust, email: e.target.value })}
+            />
+            <input
+              className={inputClass}
+              type='number'
+              placeholder='Points, e.g. 50 or -20'
+              value={adjust.points}
+              onChange={e => setAdjust({ ...adjust, points: e.target.value })}
+            />
+            <input
+              className={inputClass}
+              placeholder='Note'
+              maxLength={300}
+              value={adjust.note}
+              onChange={e => setAdjust({ ...adjust, note: e.target.value })}
+            />
+            <div className='flex justify-end'>
+              <button
+                type='button'
+                disabled={adjusting || !adjust.email.trim() || adjust.note.trim().length < 3 || !adjust.points}
+                onClick={() => void submitAdjust()}
+                className={buttonClass.primary}
+              >
+                {adjusting ? "Saving…" : "Apply"}
+              </button>
+            </div>
           </div>
-        </div>
+        </section>
+      </div>
+
+      <div className='grid grid-cols-1 gap-6 xl:grid-cols-2'>
+        <section className={`${cardClass} overflow-x-auto`}>
+          <h3 className='px-5 pt-5 font-semibold text-slate-100'>Top students, all time</h3>
+          {!overview && !error && <EmptyRow>Loading…</EmptyRow>}
+          {overview?.topLearners.length === 0 && <EmptyRow>No points earned yet.</EmptyRow>}
+          {overview && overview.topLearners.length > 0 && (
+            <table className='mt-3 w-full text-left text-sm'>
+              <thead className='border-b border-slate-800 font-mono text-[10px] uppercase tracking-widest text-slate-500'>
+                <tr>
+                  <th className='px-5 py-2 font-medium'>Rank</th>
+                  <th className='px-3 py-2 font-medium'>Student</th>
+                  <th className='px-5 py-2 text-right font-medium'>Points</th>
+                </tr>
+              </thead>
+              <tbody>
+                {overview.topLearners.map(l => (
+                  <tr key={l.userId} className='border-b border-slate-800/70 last:border-0'>
+                    <td className='px-5 py-2 font-mono text-slate-400'>#{l.rank}</td>
+                    <td className='px-3 py-2 text-slate-100'>{l.name}</td>
+                    <td className='px-5 py-2 text-right font-semibold tabular-nums text-orange-400'>{n(l.points)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </section>
+
+        <section className={`${cardClass} overflow-x-auto`}>
+          <h3 className='px-5 pt-5 font-semibold text-slate-100'>Achievements</h3>
+          {overview && (
+            <table className='mt-3 w-full text-left text-sm'>
+              <thead className='border-b border-slate-800 font-mono text-[10px] uppercase tracking-widest text-slate-500'>
+                <tr>
+                  <th className='px-5 py-2 font-medium'>Achievement</th>
+                  <th className='px-5 py-2 text-right font-medium'>Students</th>
+                </tr>
+              </thead>
+              <tbody>
+                {overview.achievements.map(a => (
+                  <tr key={a.code} className='border-b border-slate-800/70 last:border-0'>
+                    <td className='px-5 py-2'>
+                      <div className='text-slate-100'>{a.title}</div>
+                      <div className='text-xs text-slate-500'>{a.description}</div>
+                    </td>
+                    <td className='px-5 py-2 text-right tabular-nums text-slate-300'>{n(a.earnedBy ?? 0)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </section>
       </div>
     </div>
   );
