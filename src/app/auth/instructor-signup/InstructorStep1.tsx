@@ -7,6 +7,9 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import InstructorRegistrationFooterAction from "./InstructorRegistrationFooterAction.tsx";
 import type { FormData } from "./page.tsx";
 
+// Matches the server limit on /course/signup-file-upload.
+const MAX_SIGNUP_IMAGE_BYTES = 5 * 1024 * 1024;
+
 type Inputs = {
   displayName: string;
   profileImage: string | null;
@@ -108,6 +111,10 @@ const InstructorStep1 = ({
       return { name: "", url: "" };
     }
     try {
+      if (file.size > MAX_SIGNUP_IMAGE_BYTES) {
+        setUploadError("Image must be 5 MB or smaller.");
+        return { name: "", url: "" };
+      }
       const isValidRatio = await validateImageRatio(file);
       if (!isValidRatio.isValid) {
         setUploadError(isValidRatio.error);
@@ -117,7 +124,8 @@ const InstructorStep1 = ({
       const formData = new FormData();
       formData.append("file", file);
       const response = await apiClient.postFormData<string>(
-        `/course/instructor-file-upload?folder=${instructorData?.email}`,
+        // Public, image-only route; the server chooses the storage folder.
+        "/course/signup-file-upload",
         formData
       );
       if (!response.success || !response.data) {
