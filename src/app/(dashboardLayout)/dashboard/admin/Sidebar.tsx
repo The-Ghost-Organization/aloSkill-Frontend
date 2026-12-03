@@ -24,6 +24,8 @@ import {
   Zap,
 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { apiClient } from "@/lib/api/client";
 import { Avatar } from "./Components";
 import { NAV_ITEMS } from "./Data";
 
@@ -66,6 +68,24 @@ export default function Sidebar({
   const pathname = usePathname();
 
   const activeId = pathname === "/dashboard/admin" ? "dashboard" : pathname.split("/")[3];
+
+  // Live badge counts (pending approvals, flagged reviews, …). Refreshed on
+  // navigation so a badge drops as soon as the admin acts on it.
+  const [counts, setCounts] = useState<Record<string, number>>({});
+  useEffect(() => {
+    let active = true;
+    void apiClient.get<Record<string, number>>("/admin/nav-counts").then(response => {
+      if (active && response.success && response.data) setCounts(response.data);
+    });
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
+  const badgeFor = (id: string): string | null => {
+    const value = counts[id];
+    if (!value || value <= 0) return null;
+    return value > 99 ? "99+" : String(value);
+  };
 
   const handleNav = (id: string) => {
     router.push(id === "dashboard" ? "/dashboard/admin" : `/dashboard/admin/${id}`);
@@ -161,7 +181,8 @@ export default function Sidebar({
 
         {/* Nav */}
         <nav className='flex-1 overflow-y-auto py-2.5 px-2'>
-          {NAV_ITEMS.map((item) => {
+          {NAV_ITEMS.map((navItem) => {
+            const item = { ...navItem, badge: badgeFor(navItem.id) };
             const isActive = activeId === item.id;
             return (
               <div

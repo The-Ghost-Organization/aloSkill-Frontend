@@ -95,19 +95,20 @@ export const TRANSACTIONS = [
   { id: "TXN-8817", type: "Enrollment", desc: "Fatima Al-Hassan — Bootcamp Bundle", amount: +290, date: "Feb 17", status: "Flagged" },
 ];
 
-export const NAV_ITEMS = [
+// Badge numbers come live from GET /admin/nav-counts (see Sidebar.tsx).
+export const NAV_ITEMS: { id: string; label: string; badge: number | null }[] = [
   { id: "dashboard", label: "Dashboard", badge: null },
-  { id: "users", label: "Users", badge: 12 },
-  { id: "instructors", label: "Instructors", badge: 2 },
-  { id: "authors", label: "Authors", badge: 3 },
+  { id: "users", label: "Users", badge: null },
+  { id: "instructors", label: "Instructors", badge: null },
+  { id: "authors", label: "Authors", badge: null },
   { id: "courses", label: "Courses", badge: null },
   { id: "books", label: "Books", badge: null },
   { id: "products", label: "Products", badge: null },
   { id: "finance", label: "Financial", badge: null },
-  { id: "reviews", label: "Reviews", badge: 7 },
+  { id: "reviews", label: "Reviews", badge: null },
   { id: "badges", label: "Badges & Ranking", badge: null },
   { id: "coupons", label: "Coupons", badge: null },
-  { id: "approvals", label: "Approvals", badge: 5 },
+  { id: "approvals", label: "Approvals", badge: null },
   { id: "cms", label: "CMS / Content", badge: null },
   { id: "analytics", label: "Analytics", badge: null },
   { id: "notifications", label: "Notifications", badge: null },
