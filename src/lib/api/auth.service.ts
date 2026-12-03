@@ -10,6 +10,8 @@ export interface RegisterPayload {
   phoneNumber?: string;
   bio?: string | undefined;
   googleId?: string;
+  /** Google-signed ID token; the API verifies it before trusting googleId/email. */
+  googleIdToken?: string;
   avatarUrl?: string | null;
 }
 
@@ -17,6 +19,8 @@ export interface LoginPayload {
   email: string;
   password?: string;
   googleId?: string;
+  /** Google-signed ID token; the API verifies it before trusting googleId/email. */
+  googleIdToken?: string;
   role?: string;
 }
 

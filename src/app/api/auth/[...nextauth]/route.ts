@@ -341,6 +341,12 @@ const getRefreshedTokens = async (refreshToken: string): Promise<RefreshResolved
   }
 };
 
+// Server-only: never prefix this with NEXT_PUBLIC_, or it ships to the browser.
+const googleClientSecret = process.env["GOOGLE_CLIENT_SECRET"];
+if (!googleClientSecret) {
+  console.warn("GOOGLE_CLIENT_SECRET is not set; Google sign-in is disabled.");
+}
+
 export const authOptions: NextAuthOptions = {
   providers: [
     CredentialsProvider({
@@ -380,17 +386,21 @@ export const authOptions: NextAuthOptions = {
       },
     }),
 
-    GoogleProvider({
-      clientId: envConfig.NEXT_PUBLIC_GOOGLE_CLIENT_ID,
-      clientSecret: envConfig.NEXT_PUBLIC_GOOGLE_CLIENT_SECRET,
-      authorization: {
-        params: {
-          prompt: "consent",
-          access_type: "offline",
-          response_type: "code",
-        },
-      },
-    }),
+    ...(googleClientSecret
+      ? [
+          GoogleProvider({
+            clientId: envConfig.NEXT_PUBLIC_GOOGLE_CLIENT_ID,
+            clientSecret: googleClientSecret,
+            authorization: {
+              params: {
+                prompt: "consent",
+                access_type: "offline",
+                response_type: "code",
+              },
+            },
+          }),
+        ]
+      : []),
   ],
 
   session: {
@@ -424,10 +434,17 @@ export const authOptions: NextAuthOptions = {
     async signIn({ user, account, profile }) {
       if (account?.provider !== "google") return true;
 
+      // The API only trusts a Google sign-in it can verify with this signed token.
+      const googleIdToken = account.id_token;
+      if (!googleIdToken) {
+        return "/auth/signin?error=GoogleTokenMissing";
+      }
+
       try {
         const userFromDB = await authService.login({
           email: user.email,
           googleId: profile?.sub as string,
+          googleIdToken,
         });
 
         let result;
@@ -441,6 +458,7 @@ export const authOptions: NextAuthOptions = {
             phoneNumber: "01000000000",
             gender: "MALE",
             googleId: profile?.sub || account.providerAccountId || "",
+            googleIdToken,
             avatarUrl: user?.image ?? null,
           });
 
