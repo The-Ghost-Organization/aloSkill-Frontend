@@ -30,6 +30,8 @@ import upazilasData from "@/lib/bd-division-district/upazilas.json";
 // IDs match the Bangladesh location JSON used by this form. Tejgaon Circle is
 // treated as Dhaka city; other Dhaka-district upazilas use the suburban rate.
 const DHAKA_DISTRICT_ID = "1";
+// Bangladeshi mobile: 01XXXXXXXXX, optionally prefixed with 88 or +88 (same rule as the API).
+const BD_MOBILE_REGEX = /^(?:\+?88)?01[3-9]\d{8}$/;
 const TEJGAON_CIRCLE_UPAZILA_ID = "6";
 
 type Division = { id: string; name: string; bn_name: string };
@@ -126,6 +128,10 @@ export default function CheckoutPage() {
     districtId: "",
     upazilaId: "",
   });
+
+  // Mobile number for the payment gateway, asked only when the API says none is
+  // on file (e.g. one-tap Google users buying a course). Saved to their profile.
+  const [contactPhone, setContactPhone] = useState("");
 
   // Stock check state
   const [stockIssues, setStockIssues] = useState<StockIssue[]>([]);
@@ -526,9 +532,14 @@ export default function CheckoutPage() {
     };
   }, [quotePayload, user?.id, quoteRevision]);
 
+  const needsContactPhone = Boolean(quote?.needsContactPhone);
+  const normalizedContactPhone = contactPhone.replace(/[\s-]/g, "");
+  const contactPhoneValid = BD_MOBILE_REGEX.test(normalizedContactPhone);
+
   const canCheckout =
     Boolean(user && quote && !quote.needsShipping && !quoteLoading && !quoteError) &&
     isFormValid &&
+    (!needsContactPhone || contactPhoneValid) &&
     stockIssues.length === 0 &&
     !isCheckingStock &&
     !stockCheckError &&
@@ -579,6 +590,7 @@ export default function CheckoutPage() {
         ...JSON.parse(quotePayload),
         paymentMethod: noPaymentRequired ? "ONLINE_PAYMENT" : paymentMethod,
         expectedTotal: fresh.data.total,
+        ...(fresh.data.needsContactPhone ? { contactPhone: normalizedContactPhone } : {}),
       };
       const checkoutRequestId = checkoutRequestKey(user.id, checkoutPayload);
       const response = await apiClient.post<{
@@ -1214,6 +1226,29 @@ export default function CheckoutPage() {
                   Sign in to confirm your order
                 </Link>
               )}
+              {needsContactPhone && (
+                <div className='mt-4'>
+                  <label
+                    htmlFor='contactPhone'
+                    className='block text-sm font-semibold text-navy mb-1.5'
+                  >
+                    Mobile number *
+                  </label>
+                  <input
+                    id='contactPhone'
+                    type='tel'
+                    inputMode='tel'
+                    autoComplete='tel'
+                    value={contactPhone}
+                    onChange={e => setContactPhone(e.target.value)}
+                    placeholder='01XXXXXXXXX'
+                    className='w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500'
+                  />
+                  <p className='mt-1 text-xs text-gray-500'>
+                    Needed by the payment gateway. We&apos;ll save it to your profile.
+                  </p>
+                </div>
+              )}
               <button
                 disabled={!canCheckout || isSubmitting}
                 onClick={handleCheckout}
@@ -1249,7 +1284,9 @@ export default function CheckoutPage() {
                         ? "Verifying the current prices…"
                         : hasPhysicalBook && !isFormValid
                           ? "Delivery address details are required to buy physical items."
-                          : "Add available products and sign in to continue."}
+                          : needsContactPhone && !contactPhoneValid
+                            ? "Enter a valid mobile number (01XXXXXXXXX) to continue."
+                            : "Add available products and sign in to continue."}
                 </p>
               )}
             </div>

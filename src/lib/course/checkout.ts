@@ -122,6 +122,8 @@ export type CheckoutQuote = {
   totalWeight: number;
   paymentRequired: boolean;
   needsShipping: boolean;
+  /** True when online payment needs a mobile number and none is on file yet. */
+  needsContactPhone?: boolean;
   items: {
     courseId?: string;
     bookId?: string;
