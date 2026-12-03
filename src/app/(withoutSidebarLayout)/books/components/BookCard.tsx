@@ -29,7 +29,7 @@ function AvailabilityPill({ status }: { status: Book["stock"] }) {
   } as const;
 
   return (
-    <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${styles[status]}`}>
+    <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${styles[status]}`}>
       {labels[status]}
     </span>
   );
@@ -129,7 +129,7 @@ function GridCard({ book, index = 0, cartItems, onAddToCart }: BookCardProps) {
           {/* Badges */}
           <div className='absolute top-2.5 left-2.5 flex flex-col gap-1.5 pointer-events-none'>
             {discount !== null && (
-              <span className='text-[9px] font-black bg-red-500 text-white px-2 py-0.5 rounded-full shadow-sm'>
+              <span className='text-xs font-black bg-red-500 text-white px-2 py-0.5 rounded-full shadow-sm'>
                 -{discount}%
               </span>
             )}
@@ -139,23 +139,23 @@ function GridCard({ book, index = 0, cartItems, onAddToCart }: BookCardProps) {
         {/* ── Card Body ── */}
         <div className='p-4'>
           {/* <div className='flex items-center justify-between mb-1.5'>
-            <span className='text-[10px] font-bold uppercase tracking-[0.14em] text-amber-500'>
+            <span className='text-xs font-bold uppercase tracking-[0.14em] text-amber-500'>
               {book.author}
             </span>
 
-            <span className='text-[10px] text-gray-400'>{book.createdAt}</span>
+            <span className='text-xs text-muted'>{book.createdAt}</span>
           </div> */}
 
-          <h3 className='font-bold text-gray-900 text-sm leading-snug mb-0.5 line-clamp-2 transition-colors duration-200 group-hover:text-amber-600'>
+          <h3 className='font-bold text-navy text-sm leading-snug mb-0.5 line-clamp-2 transition-colors duration-200 group-hover:text-amber-600'>
             {book.title}
           </h3>
 
-          <p className='text-[11px] text-gray-400 mb-2.5'>by {book.author}</p>
+          <p className='text-xs text-muted mb-2.5'>by {book.author}</p>
 
           {book.formats.map((format, index) => (
             <span
               key={`${format}-${index}`}
-              className='text-[10px] text-gray-500 mr-2 last:mr-0 rounded-lg border border-gray-200 px-2 py-0.5'
+              className='text-xs text-muted mr-2 last:mr-0 rounded-lg border border-gray-200 px-2 py-0.5'
             >
               {format}
             </span>
@@ -164,10 +164,10 @@ function GridCard({ book, index = 0, cartItems, onAddToCart }: BookCardProps) {
           {/* Price & Availability */}
           <div className='flex items-center justify-between pt-3 border-t border-gray-100'>
             <div className='flex items-baseline gap-1.5'>
-              <span className='font-bold text-gray-900 text-sm'>${activeSalePrice}</span>
+              <span className='font-bold text-navy text-sm'>${activeSalePrice}</span>
 
               {activeRegularPrice !== null && (
-                <span className='text-[11px] text-gray-400 line-through'>
+                <span className='text-xs text-muted line-through'>
                   ${activeRegularPrice}
                 </span>
               )}

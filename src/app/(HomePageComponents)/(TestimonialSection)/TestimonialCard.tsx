@@ -63,22 +63,22 @@ export default function TestimonialCard({
                 <Star
                   key={i}
                   className={`w-4 h-4 md:w-5 md:h-5 ${
-                    i < rating ? "text-yellow-400 fill-yellow-400" : "text-gray-300"
+                    i < rating ? "text-yellow-400 fill-yellow-400" : "text-muted"
                   }`}
                 />
               ))}
             </div>
 
             {/* Testimonial Text */}
-            <p className='text-gray-700 text-md md:text-lg leading-relaxed mb-6 italic'>
+            <p className='text-navy text-base md:text-lg leading-relaxed mb-6 italic'>
               {testimonial}
             </p>
 
             {/* Author Info */}
             <div className='space-y-1'>
-              <h3 className='text-lg md:text-2xl font-bold text-gray-900'>{name}</h3>
+              <h3 className='text-lg md:text-2xl font-bold text-navy'>{name}</h3>
               <p className='text-blue-600 font-semibold text-sm '>{role}</p>
-              <p className='text-gray-500 text-sm '>{company}</p>
+              <p className='text-muted text-sm '>{company}</p>
             </div>
           </div>
         </div>

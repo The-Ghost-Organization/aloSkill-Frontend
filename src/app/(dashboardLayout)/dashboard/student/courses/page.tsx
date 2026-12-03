@@ -90,8 +90,8 @@ export default function CoursesPage() {
   return (
     <div className='space-y-6'>
       <div className='flex flex-col gap-4 md:flex-row md:items-end md:justify-between'>
-        <div><h1 className='text-2xl font-bold text-gray-900'>My Courses</h1><p className='mt-1 text-sm text-gray-500'>Continue learning from the courses you enrolled in.</p></div>
-        <button type='button' onClick={() => void loadCourses()} className='inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:border-orange-300'><RefreshCw className='h-4 w-4' /> Refresh</button>
+        <div><h1 className='text-2xl font-bold text-navy'>My Courses</h1><p className='mt-1 text-sm text-muted'>Continue learning from the courses you enrolled in.</p></div>
+        <button type='button' onClick={() => void loadCourses()} className='inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-navy hover:border-orange-300'><RefreshCw className='h-4 w-4' /> Refresh</button>
       </div>
 
       <div className='grid grid-cols-2 gap-3 sm:grid-cols-4'>

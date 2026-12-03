@@ -79,8 +79,8 @@ export default function VerifyEmailPage() {
               <div className='w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse'>
                 <Loader2 className='w-10 h-10 text-blue-600 animate-spin' />
               </div>
-              <h4 className='text-2xl font-bold text-gray-900 mb-3'>Verifying Your Email</h4>
-              <p className='text-gray-600'>Please wait while we verify your email address...</p>
+              <h4 className='text-2xl font-bold text-navy mb-3'>Verifying Your Email</h4>
+              <p className='text-muted'>Please wait while we verify your email address...</p>
             </>
           )}
 
@@ -90,8 +90,8 @@ export default function VerifyEmailPage() {
               <div className='w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 animate-bounce'>
                 <CheckCircle2 className='w-10 h-10 text-green-600' />
               </div>
-              <h1 className='text-2xl font-bold text-gray-900 mb-3'>Email Verified! 🎉</h1>
-              <p className='text-gray-600 mb-6'>{message}</p>
+              <h1 className='text-2xl font-bold text-navy mb-3'>Email Verified! 🎉</h1>
+              <p className='text-muted mb-6'>{message}</p>
 
               <div className='bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6'>
                 <p className='text-sm text-blue-800'>
@@ -121,8 +121,8 @@ export default function VerifyEmailPage() {
               <div className='w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6'>
                 <XCircle className='w-10 h-10 text-red-600' />
               </div>
-              <h4 className='text-2xl font-bold text-gray-900 mb-3'>Verification Failed</h4>
-              <p className='text-gray-600 mb-6'>{message}</p>
+              <h4 className='text-2xl font-bold text-navy mb-3'>Verification Failed</h4>
+              <p className='text-muted mb-6'>{message}</p>
 
               <div className='bg-yellow-50 border border-yellow-200 rounded-xl p-4 mb-6'>
                 <div className='flex items-start gap-3'>
@@ -154,7 +154,7 @@ export default function VerifyEmailPage() {
 
                 <button
                   onClick={() => router.push("/auth/signin")}
-                  className='w-full bg-gray-100 text-gray-700 py-3 rounded-xl font-semibold hover:bg-gray-200 transition-all'
+                  className='w-full bg-gray-100 text-navy py-3 rounded-xl font-semibold hover:bg-gray-200 transition-all'
                 >
                   Back to Sign In
                 </button>
@@ -166,10 +166,10 @@ export default function VerifyEmailPage() {
           {status === "invalid" && (
             <>
               <div className='w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-6'>
-                <Mail className='w-10 h-10 text-orange-600' />
+                <Mail className='w-10 h-10 text-orange-dark' />
               </div>
-              <h1 className='text-2xl font-bold text-gray-900 mb-3'>Invalid Link</h1>
-              <p className='text-gray-600 mb-6'>{message}</p>
+              <h1 className='text-2xl font-bold text-navy mb-3'>Invalid Link</h1>
+              <p className='text-muted mb-6'>{message}</p>
 
               <button
                 onClick={() => router.push("/auth/signin")}
@@ -181,11 +181,11 @@ export default function VerifyEmailPage() {
           )}
 
           {/* Footer */}
-          <p className='mt-6 text-sm text-gray-500'>
+          <p className='mt-6 text-sm text-muted'>
             Need help?{" "}
             <a
               href='/support'
-              className='text-blue-600 hover:text-blue-700 font-semibold'
+              className='text-orange-dark hover:text-orange-dark font-semibold'
             >
               Contact Support
             </a>

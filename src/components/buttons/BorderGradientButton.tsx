@@ -28,7 +28,7 @@ export default function BorderGradientButton({
       className={`${styles["button"]} ${className}`}
     >
       <span className={styles["border"]} />
-      <span className={styles["content"]}>
+      <span className={`${styles["content"]} text-sm font-semibold leading-5 text-navy`}>
         {children}
         {Icon && <Icon size={16} />}
       </span>

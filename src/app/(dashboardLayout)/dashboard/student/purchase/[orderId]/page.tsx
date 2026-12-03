@@ -157,7 +157,7 @@ export default function OrderTrackingPage() {
     <div className='space-y-5'>
       <Link
         href='/dashboard/student/purchase'
-        className='inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-orange-600'
+        className='inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-orange-dark'
       >
         <ArrowLeft className='h-4 w-4' /> Purchases & Orders
       </Link>
@@ -207,13 +207,13 @@ export default function OrderTrackingPage() {
       <section className='rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7'>
         <div className='flex flex-col gap-4 border-b border-gray-100 pb-5 sm:flex-row sm:items-start sm:justify-between'>
           <div>
-            <p className='text-sm text-gray-500'>Order</p>
-            <h1 className='mt-1 break-all text-xl font-bold text-gray-900'>#{order.id}</h1>
-            <p className='mt-2 text-sm text-gray-500'>Placed {formatDate(order.createdAt)}</p>
+            <p className='text-sm text-muted'>Order</p>
+            <h1 className='mt-1 break-all text-xl font-bold text-navy'>#{order.id}</h1>
+            <p className='mt-2 text-sm text-muted'>Placed {formatDate(order.createdAt)}</p>
           </div>
           <div className='sm:text-right'>
             <span
-              className={`inline-flex rounded-full px-3 py-1.5 text-xs font-semibold ${cancelled ? "bg-red-50 text-red-700" : "bg-orange-50 text-orange-700"}`}
+              className={`inline-flex rounded-full px-3 py-1.5 text-xs font-semibold ${cancelled ? "bg-red-50 text-red-700" : "bg-orange-50 text-orange-dark"}`}
             >
               {purchaseStatusLabel(order)}
             </span>
@@ -247,7 +247,7 @@ export default function OrderTrackingPage() {
                     {complete && <Check className='h-3.5 w-3.5' />}
                   </span>
                   <span
-                    className={`text-sm sm:mt-3 sm:block ${complete ? "font-semibold text-gray-900" : "text-gray-400"}`}
+                    className={`text-sm sm:mt-3 sm:block ${complete ? "font-semibold text-navy" : "text-muted"}`}
                   >
                     {step.label}
                   </span>
@@ -308,7 +308,7 @@ export default function OrderTrackingPage() {
 
       <div className='grid gap-5 lg:grid-cols-[1.4fr_0.8fr]'>
         <section className='rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6'>
-          <h2 className='font-bold text-gray-900'>Order items</h2>
+          <h2 className='font-bold text-navy'>Order items</h2>
           <div className='mt-4 divide-y divide-gray-100'>
             {order.orderItems.map((item) => (
               <div key={item.id} className='flex items-center justify-between gap-4 py-4'>
@@ -336,7 +336,7 @@ export default function OrderTrackingPage() {
                     </p>
                   </div>
                 </div>
-                <p className='shrink-0 font-semibold text-gray-900'>
+                <p className='shrink-0 font-semibold text-navy'>
                   ৳{Number(item.price).toFixed(2)}
                   {fulfilled && item.course?.id && (
                     <Link
@@ -367,29 +367,29 @@ export default function OrderTrackingPage() {
 
         <div className='space-y-5'>
           <section className='rounded-xl border border-gray-200 bg-white p-5 shadow-sm'>
-            <h2 className='font-bold text-gray-900'>Payment summary</h2>
+            <h2 className='font-bold text-navy'>Payment summary</h2>
             <dl className='mt-4 space-y-3 text-sm'>
-              <div className='flex justify-between text-gray-600'>
+              <div className='flex justify-between text-muted'>
                 <dt>Subtotal</dt>
                 <dd>৳{subtotal.toFixed(2)}</dd>
               </div>
-              <div className='flex justify-between text-gray-600'>
+              <div className='flex justify-between text-muted'>
                 <dt>Shipping</dt>
                 <dd>৳{Number(order.shippingCost).toFixed(2)}</dd>
               </div>
-              <div className='flex justify-between border-t border-gray-100 pt-3 text-base font-bold text-gray-900'>
+              <div className='flex justify-between border-t border-gray-100 pt-3 text-base font-bold text-navy'>
                 <dt>Total</dt>
-                <dd className='text-orange-600'>৳{Number(order.totalAmount).toFixed(2)}</dd>
+                <dd className='text-orange-dark'>৳{Number(order.totalAmount).toFixed(2)}</dd>
               </div>
             </dl>
           </section>
           {order.shippingAddress && (
             <section className='rounded-xl border border-gray-200 bg-white p-5 shadow-sm'>
-              <h2 className='flex items-center gap-2 font-bold text-gray-900'>
-                <MapPin className='h-4 w-4 text-orange-500' /> Delivery address
+              <h2 className='flex items-center gap-2 font-bold text-navy'>
+                <MapPin className='h-4 w-4 text-orange-dark' /> Delivery address
               </h2>
-              <div className='mt-4 space-y-1 text-sm text-gray-600'>
-                <p className='font-semibold text-gray-900'>{order.shippingAddress.fullName}</p>
+              <div className='mt-4 space-y-1 text-sm text-muted'>
+                <p className='font-semibold text-navy'>{order.shippingAddress.fullName}</p>
                 <p>{order.shippingAddress.addressLine}</p>
                 <p>
                   {order.shippingAddress.city} {order.shippingAddress.postalCode}
@@ -406,7 +406,7 @@ export default function OrderTrackingPage() {
       <div className='flex flex-col gap-3 sm:flex-row'>
         <Link
           href='/dashboard/student/books'
-          className='inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 hover:border-orange-300 hover:text-orange-600'
+          className='inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-navy hover:border-orange-300 hover:text-orange-dark'
         >
           <Truck className='h-4 w-4' /> View my books
         </Link>

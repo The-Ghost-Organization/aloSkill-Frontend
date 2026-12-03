@@ -45,7 +45,7 @@ const InstructorCoursePage = () => {
 
   if (isLoading) {
     return (
-      <p className='flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-4 text-sm font-semibold text-slate-600 shadow-sm'>
+      <p className='flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-4 text-sm font-semibold text-muted shadow-sm'>
         <Loader className='animate-spin' /> Loading...
       </p>
     );

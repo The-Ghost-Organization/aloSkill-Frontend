@@ -15,6 +15,9 @@ const escapeHtml = (value: unknown) =>
   );
 
 export function generateInvoiceHTML(order: StudentOrder) {
+  const fontClasses = typeof document === "undefined" ? "" : document.documentElement.className;
+  const stylesheets = typeof document === "undefined" ? "" : Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]'))
+    .map(link => `<link rel="stylesheet" href="${escapeHtml(link.href)}">`).join("");
   const subtotal = Number(order.totalAmount) - Number(order.shippingCost || 0);
   const rows = order.orderItems
     .map(
@@ -35,8 +38,10 @@ export function openInvoiceForPrint(order: StudentOrder) {
     window.alert("Your browser blocked the invoice window. Please allow popups and try again.");
     return;
   }
+  popup.addEventListener("load", () => {
+    void popup.document.fonts.ready.then(() => popup.print());
+  }, { once: true });
   popup.document.write(generateInvoiceHTML(order));
   popup.document.close();
   popup.focus();
-  setTimeout(() => popup.print(), 500);
 }

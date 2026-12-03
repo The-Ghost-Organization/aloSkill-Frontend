@@ -227,7 +227,7 @@ export const COLOR_SCHEMES: Record<ColorScheme, ColorSchemeConfig> = {
   orange: {
     gradient: "from-orange-600 to-amber-600",
     button: "from-orange-600 to-amber-600 hover:from-amber-600 hover:to-orange-600",
-    text: "text-orange-600",
+    text: "text-orange-dark",
     border: "border-orange-600",
     bg: "bg-orange-600",
   },

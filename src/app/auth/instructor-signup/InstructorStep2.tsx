@@ -66,10 +66,10 @@ const InstructorStep2 = ({
       >
         {/* ── Section header ── */}
         <div>
-          <h2 className='text-lg font-extrabold text-gray-900 sm:text-xl'>
+          <h2 className='text-lg font-extrabold text-navy sm:text-xl'>
             Professional Background
           </h2>
-          <p className='mt-0.5 text-xs text-gray-400'>
+          <p className='mt-0.5 text-xs text-muted'>
             Help students understand your credentials and experience level.
           </p>
         </div>
@@ -101,7 +101,7 @@ const InstructorStep2 = ({
 
           {/* ── Years of Experience ── */}
           <div className='min-w-0'>
-            <label className='mb-1.5 block text-xs font-semibold uppercase tracking-wide text-gray-500'>
+            <label className="mb-1.5 block text-sm font-semibold uppercase tracking-wide text-muted">
               Years of Experience
             </label>
             {/* inputMode="numeric" triggers number pad on mobile;
@@ -121,7 +121,7 @@ const InstructorStep2 = ({
 
           {/* ── Years of Teaching Experience ── */}
           <div className='min-w-0'>
-            <label className='mb-1.5 block text-xs font-semibold uppercase tracking-wide text-gray-500'>
+            <label className="mb-1.5 block text-sm font-semibold uppercase tracking-wide text-muted">
               Years of Teaching Experience
             </label>
             <input
@@ -139,8 +139,8 @@ const InstructorStep2 = ({
 
           {/* ── Area of Expertise ── */}
           <div className='min-w-0'>
-            <label className='mb-1.5 block text-xs font-semibold uppercase tracking-wide text-gray-500'>
-              Area of Expertise <span className='text-orange-500'>*</span>
+            <label className="mb-1.5 block text-sm font-semibold uppercase tracking-wide text-muted">
+              Area of Expertise <span className='text-orange-dark'>*</span>
             </label>
             <input
               {...register("expertise", {

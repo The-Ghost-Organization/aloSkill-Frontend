@@ -69,8 +69,8 @@ export default function InstructorDetailsClient({ booksTab }: { booksTab: ReactN
     return (
       <div className='min-h-screen bg-linear-to-br from-orange-50 via-purple-50 to-blue-50 flex items-center justify-center'>
         <div className='text-center'>
-          <Loader2 className='w-16 h-16 text-[#074079] animate-spin mx-auto mb-4' />
-          <p className='text-lg text-gray-600 font-semibold'>Loading instructor details...</p>
+          <Loader2 className='w-16 h-16 text-navy animate-spin mx-auto mb-4' />
+          <p className='text-lg text-muted font-semibold'>Loading instructor details...</p>
         </div>
       </div>
     );
@@ -83,7 +83,7 @@ export default function InstructorDetailsClient({ booksTab }: { booksTab: ReactN
         <div className='max-w-md mx-auto text-center p-8 bg-white rounded-lg shadow-xl'>
           <div className='text-6xl mb-4'>⚠️</div>
           <h2 className='text-2xl font-bold text-red-600 mb-2'>Instructor Not Found</h2>
-          <p className='text-gray-600 mb-6'>{error || "This instructor does not exist"}</p>
+          <p className='text-muted mb-6'>{error || "This instructor does not exist"}</p>
           <Link
             href='/instructors'
             className='inline-block px-6 py-3 bg-[#074079] text-white rounded-lg hover:bg-[#053052] transition-colors font-semibold'
@@ -103,7 +103,7 @@ export default function InstructorDetailsClient({ booksTab }: { booksTab: ReactN
           <div className='flex flex-col md:flex-row gap-6 items-start md:items-center'>
             {/* Profile Image */}
             <div className='relative'>
-              <div className='w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-[#DA7C36] shadow-lg'>
+              <div className='w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-orange shadow-lg'>
                 <Image
                   width={128}
                   height={128}
@@ -119,7 +119,7 @@ export default function InstructorDetailsClient({ booksTab }: { booksTab: ReactN
                 </div>
               )}
               {!instructor.status && (
-                <div className='absolute -bottom-2 -right-2 bg-orange-100 text-[#DA7C36] px-3 py-1 rounded-full text-xs font-bold'>
+                <div className='absolute -bottom-2 -right-2 bg-orange-100 text-orange px-3 py-1 rounded-full text-xs font-bold'>
                   Instructor
                 </div>
               )} */}
@@ -129,10 +129,10 @@ export default function InstructorDetailsClient({ booksTab }: { booksTab: ReactN
             <div className='flex-1'>
               <div className='flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4'>
                 <div>
-                  <h1 className='text-2xl sm:text-3xl font-bold text-[#074079] mb-1'>
+                  <h1 className='text-2xl sm:text-3xl font-bold text-navy mb-1'>
                     {instructor.displayName}
                   </h1>
-                  <p className='text-gray-600 mb-3'>{instructor.skills.join(", ")}</p>
+                  <p className='text-muted mb-3'>{instructor.skills.join(", ")}</p>
 
                   {instructor.authorProfile && (
                     <Link
@@ -149,20 +149,20 @@ export default function InstructorDetailsClient({ booksTab }: { booksTab: ReactN
                     {instructor.ratingAverage > 0 && (
                       <div className='flex items-center gap-1'>
                         <Star className='w-4 h-4 text-yellow-400 fill-yellow-400' />
-                        <span className='font-semibold text-gray-700'>
+                        <span className='font-semibold text-navy'>
                           {instructor.ratingAverage.toFixed(1)} Rating
                         </span>
                       </div>
                     )}
                     <div className='flex items-center gap-1'>
-                      <Users className='w-4 h-4 text-[#DA7C36]' />
-                      <span className='font-semibold text-gray-700'>
+                      <Users className='w-4 h-4 text-orange' />
+                      <span className='font-semibold text-navy'>
                         {instructor.totalStudents.toLocaleString()} Students
                       </span>
                     </div>
                     <div className='flex items-center gap-1'>
-                      <BookOpen className='w-4 h-4 text-[#074079]' />
-                      <span className='font-semibold text-gray-700'>
+                      <BookOpen className='w-4 h-4 text-navy' />
+                      <span className='font-semibold text-navy'>
                         {instructor.totalCourses.toLocaleString()} Courses
                       </span>
                     </div>
@@ -178,7 +178,7 @@ export default function InstructorDetailsClient({ booksTab }: { booksTab: ReactN
                       target='_blank'
                       rel='noopener noreferrer'
                       title={social.platform}
-                      className='w-10 h-10 flex items-center justify-center rounded-full border-2 border-gray-200 hover:border-[#DA7C36] hover:bg-[#DA7C36] hover:text-white transition-all duration-300 text-gray-600'
+                      className='w-10 h-10 flex items-center justify-center rounded-full border-2 border-gray-200 hover:border-orange hover:bg-orange hover:text-white transition-all duration-300 text-muted'
                     >
                       {social.platform === "FACEBOOK" && <Facebook className='w-4 h-4' />}
                       {social.platform === "LINKEDIN" && <Linkedin className='w-4 h-4' />}
@@ -195,7 +195,7 @@ export default function InstructorDetailsClient({ booksTab }: { booksTab: ReactN
                 {/* {instructor.email && (
                   <a
                     href={`mailto:${instructor.email}`}
-                    className='inline-flex items-center gap-2 text-[#DA7C36] hover:text-[#d15100] transition-colors duration-200'
+                    className='inline-flex items-center gap-2 text-orange hover:text-orange-dark transition-colors duration-200'
                   >
                     <Globe className='w-4 h-4' />
                     <span className='font-medium'>{instructor.email}</span>
@@ -203,14 +203,14 @@ export default function InstructorDetailsClient({ booksTab }: { booksTab: ReactN
                 )} */}
 
                 {/* {instructor.phoneNumber && (
-                  <div className='flex items-center gap-2 text-gray-600'>
+                  <div className='flex items-center gap-2 text-muted'>
                     <span>📞</span>
                     <span>{instructor.phoneNumber}</span>
                   </div>
                 )} */}
 
                 {/* {instructor.location && (
-                  <div className='flex items-center gap-2 text-gray-600'>
+                  <div className='flex items-center gap-2 text-muted'>
                     <span>📍</span>
                     <span>{instructor.location}</span>
                   </div>
@@ -230,7 +230,7 @@ export default function InstructorDetailsClient({ booksTab }: { booksTab: ReactN
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex-1 px-6 py-4 text-sm sm:text-base font-semibold transition-all duration-300 relative ${
-                    activeTab === tab.id ? "text-[#DA7C36]" : "text-gray-600 hover:text-[#074079]"
+                    activeTab === tab.id ? "text-orange" : "text-muted hover:text-navy"
                   }`}
                 >
                   {tab.label}
@@ -245,7 +245,7 @@ export default function InstructorDetailsClient({ booksTab }: { booksTab: ReactN
                     </span>
                   )}
                   {activeTab === tab.id && (
-                    <div className='absolute bottom-0 left-0 right-0 h-1 bg-[#DA7C36] animate-expand'></div>
+                    <div className='absolute bottom-0 left-0 right-0 h-1 bg-orange animate-expand'></div>
                   )}
                 </button>
               ))}

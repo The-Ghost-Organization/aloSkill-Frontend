@@ -141,7 +141,7 @@ const CourseCard = memo(function CourseCard({
   const STATUS_CONFIG: Record<CourseStatus, { label: string; className: string }> = {
     DRAFT: {
       label: "Draft",
-      className: "bg-gray-200 text-gray-700",
+      className: "bg-gray-200 text-navy",
     },
     PUBLISHED: {
       label: "Published",
@@ -290,7 +290,7 @@ const CourseCard = memo(function CourseCard({
               <span className='text-xs font-bold uppercase tracking-wider text-orange-600'>
                 Progress
               </span>
-              <span className='text-xs font-medium text-gray-600'>{overallProgress}%</span>
+              <span className='text-xs font-medium text-muted'>{overallProgress}%</span>
             </div>
             <div className='h-2 w-full rounded-full bg-gray-200'>
               <div

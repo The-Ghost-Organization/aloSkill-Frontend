@@ -31,7 +31,3 @@
     animation: float 2s ease-in-out infinite;
 }
 
-/* === Typography === */
-.tabular-nums {
-    font-variant-numeric: tabular-nums;
-}

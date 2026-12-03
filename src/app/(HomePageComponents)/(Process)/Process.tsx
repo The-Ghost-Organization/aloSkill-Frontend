@@ -60,7 +60,7 @@ export default function ProcessPerfect() {
             <div className='absolute -right-32 top-1/2 hidden h-40 w-32 md:block'>
               <BezierCurve
                 direction='right'
-                color='text-orange-700'
+                color='text-orange-dark'
               />
             </div>
             {/* Mobile Connector */}
@@ -137,8 +137,8 @@ function ProcessCard({ step }: { step: any }) {
       </div>
 
       <div className='mt-6'>
-        <h3 className='text-lg font-bold text-slate-900 '>{step.title}</h3>
-        <p className='mt-2 leading-relaxed text-slate-600 '>{step.desc}</p>
+        <h3 className='text-lg font-bold text-navy '>{step.title}</h3>
+        <p className='mt-2 leading-relaxed text-muted '>{step.desc}</p>
       </div>
     </div>
   );

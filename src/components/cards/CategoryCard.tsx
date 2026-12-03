@@ -27,10 +27,10 @@ export default function CategoryCard({ icon, title, courseCount, gradient }: Cat
         <div className='w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300'>
           {icon}
         </div>
-        <h3 className='text-xl font-bold text-gray-900 group-hover:text-orange-600 transition-colors'>
+        <h3 className='text-xl font-bold text-navy group-hover:text-orange-dark transition-colors'>
           {title}
         </h3>
-        <p className='text-sm text-gray-600'>{courseCount} courses available</p>
+        <p className='text-sm text-muted'>{courseCount} courses available</p>
       </div>
     </a>
   );

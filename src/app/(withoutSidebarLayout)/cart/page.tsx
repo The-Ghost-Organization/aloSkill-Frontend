@@ -14,12 +14,12 @@ export default function ShoppingCartPage() {
       <header className='bg-white shadow-sm'>
         <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6'>
           <div className='flex items-center gap-3'>
-            <ShoppingCart className='w-5 h-5 text-[#DA7C36]' />
-            <nav className='flex items-center gap-2 text-sm text-gray-600 overflow-x-auto'>
+            <ShoppingCart className='w-5 h-5 text-orange' />
+            <nav className='flex items-center gap-2 text-sm text-muted overflow-x-auto'>
               <Link href='/' className='hover:text-orange transition-colors whitespace-nowrap'>
                 Home
               </Link>
-              <span className='text-gray-400'>/</span>
+              <span className='text-muted'>/</span>
               <p className='text-sm text-orange font-medium'>Shopping Cart</p>
             </nav>
           </div>

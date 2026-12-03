@@ -29,7 +29,7 @@ const STAT_CARDS: Array<{
     label: "Total Spent",
     Icon: Wallet,
     bg: "bg-orange-50",
-    fg: "text-orange-600",
+    fg: "text-orange-dark",
     render: fmt,
   },
   {

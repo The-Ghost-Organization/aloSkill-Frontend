@@ -209,7 +209,7 @@ export default function BulkBookImportModal() {
       <button
         type='button'
         onClick={() => setIsOpen(true)}
-        className="inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded border border-slate-700 bg-slate-900 text-slate-200 font-['Outfit'] font-semibold text-[13px] hover:bg-slate-800 hover:border-slate-600 transition-all cursor-pointer"
+        className="inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded border border-slate-700 bg-slate-900 text-text font-sans font-semibold text-sm hover:bg-slate-800 hover:border-slate-600 transition-all cursor-pointer"
       >
         <FileSpreadsheet size={14} />
         Import Excel
@@ -430,8 +430,8 @@ function ResultCard({
 }) {
   return (
     <div className='rounded border border-slate-800 bg-slate-900 p-3 text-center'>
-      <strong className={`block font-mono text-xl ${className}`}>{value}</strong>
-      <span className='text-[10px] uppercase tracking-widest text-slate-500'>{label}</span>
+      <strong className={`block font-sans text-xl ${className}`}>{value}</strong>
+      <span className='text-xs uppercase tracking-widest text-soft'>{label}</span>
     </div>
   );
 }

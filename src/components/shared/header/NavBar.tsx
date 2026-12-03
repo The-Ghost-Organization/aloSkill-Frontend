@@ -302,7 +302,7 @@ export default function NavBar({ onMenuToggle }: HeaderProps) {
             className='lg:hidden p-2 hover:bg-gray-100 rounded-lg transition-colors shrink-0 z-50'
             aria-label='Toggle menu'
           >
-            <Menu className='w-6 h-6 text-gray-700 z-60' />
+            <Menu className='w-6 h-6 text-navy z-60' />
           </button>
 
           {/* Logo */}
@@ -313,7 +313,7 @@ export default function NavBar({ onMenuToggle }: HeaderProps) {
           {/* Search Bar */}
           <div className='flex-1 max-w-xl mx-4 hidden md:block'>
             <div className='relative'>
-              <Search className='absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400' />
+              <Search className='absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-muted' />
               <input
                 type='text'
                 placeholder='Search courses, books, or topics...'
@@ -329,7 +329,7 @@ export default function NavBar({ onMenuToggle }: HeaderProps) {
             {/* Shopping Cart */}
             <Link href='/cart'>
               <button className='relative p-2 hover:bg-gray-100 rounded-lg transition-colors group'>
-                <ShoppingCart className='w-6 h-6 text-gray-700 group-hover:text-orange-500 transition-colors' />
+                <ShoppingCart className='w-6 h-6 text-navy group-hover:text-orange-dark transition-colors' />
                 {cartCount > 0 && (
                   <span className='absolute -top-1 -right-1 w-5 h-5 bg-orange-500 text-white text-xs font-bold rounded-full flex items-center justify-center'>
                     {cartCount}
@@ -340,7 +340,7 @@ export default function NavBar({ onMenuToggle }: HeaderProps) {
 
             {/* Wishlist */}
             <button className='hidden sm:block p-2 hover:bg-gray-100 rounded-lg transition-colors group'>
-              <Heart className='w-6 h-6 text-gray-700 group-hover:text-orange-500 transition-colors' />
+              <Heart className='w-6 h-6 text-navy group-hover:text-orange-dark transition-colors' />
             </button>
 
             <NotificationCenter />
@@ -377,16 +377,16 @@ export default function NavBar({ onMenuToggle }: HeaderProps) {
 
                   {/* User Name & Role - Hidden on mobile */}
                   <div className='hidden lg:flex flex-col items-start'>
-                    <span className='text-sm font-medium text-gray-900 leading-tight'>
+                    <span className='text-sm font-medium text-navy leading-tight'>
                       {user.name}
                     </span>
-                    <span className='text-xs text-gray-500 leading-tight capitalize'>
+                    <span className='text-xs text-muted leading-tight capitalize'>
                       {getRoleLabel(activeRole)}
                     </span>
                   </div>
 
                   <ChevronDown
-                    className={`w-4 h-4 text-gray-500 transition-transform duration-200 hidden lg:block ${
+                    className={`w-4 h-4 text-muted transition-transform duration-200 hidden lg:block ${
                       isDropdownOpen ? "rotate-180" : ""
                     }`}
                   />
@@ -401,9 +401,9 @@ export default function NavBar({ onMenuToggle }: HeaderProps) {
                   >
                     {/* User Info - Mobile Only */}
                     <div className='lg:hidden px-4 py-3 border-b border-gray-100'>
-                      <p className='text-sm font-medium text-gray-900'>{user.name}</p>
-                      <p className='text-xs text-gray-500'>{user.email}</p>
-                      <p className='text-xs text-orange-600 mt-1 capitalize'>
+                      <p className='text-sm font-medium text-navy'>{user.name}</p>
+                      <p className='text-xs text-muted'>{user.email}</p>
+                      <p className='text-xs text-orange-dark mt-1 capitalize'>
                         {getRoleLabel(activeRole)}
                       </p>
                     </div>
@@ -412,7 +412,7 @@ export default function NavBar({ onMenuToggle }: HeaderProps) {
                     {hasMultipleRoles() && (
                       <>
                         <div className='px-4 py-2'>
-                          <p className='text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2'>
+                          <p className='text-xs font-semibold text-muted uppercase tracking-wider mb-2'>
                             Switch Role
                           </p>
                           <div className='space-y-1'>
@@ -422,8 +422,8 @@ export default function NavBar({ onMenuToggle }: HeaderProps) {
                                 onClick={() => handleRoleSwitch(role)}
                                 className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-sm transition-colors ${
                                   activeRole === role
-                                    ? "bg-orange-50 text-orange-700 font-medium"
-                                    : "text-gray-700 hover:bg-gray-50"
+                                    ? "bg-orange-50 text-orange-dark font-medium"
+                                    : "text-navy hover:bg-gray-50"
                                 }`}
                               >
                                 <span>{getRoleLabel(role)}</span>
@@ -494,7 +494,7 @@ export default function NavBar({ onMenuToggle }: HeaderProps) {
         {/* Mobile Search Bar */}
         <div className='md:hidden px-4 pb-3'>
           <div className='relative'>
-            <Search className='absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400' />
+            <Search className='absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted' />
             <input
               type='text'
               placeholder='Search...'

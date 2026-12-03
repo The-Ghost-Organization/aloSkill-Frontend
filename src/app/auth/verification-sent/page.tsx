@@ -16,9 +16,9 @@ export default function VerificationSentPage() {
           </div>
 
           {/* Title */}
-          <h5 className='text-3xl font-bold text-gray-900 mb-2'>Check Your Email! 📧</h5>
+          <h5 className='text-3xl font-bold text-navy mb-2'>Check Your Email! 📧</h5>
 
-          <p className='text-gray-600 mb-4 text-sm'>
+          <p className='text-muted mb-4 text-sm'>
             We have sent a verification link to your email address. Please check your inbox and
             click the link to verify your account.
           </p>
@@ -56,18 +56,18 @@ export default function VerificationSentPage() {
 
             <button
               onClick={() => router.push("/auth/signin")}
-              className='w-full bg-gray-100 text-gray-700 py-3 rounded-xl font-semibold hover:bg-gray-200 transition-all'
+              className='w-full bg-gray-100 text-navy py-3 rounded-xl font-semibold hover:bg-gray-200 transition-all'
             >
               Back to Sign In
             </button>
           </div>
 
           {/* Footer */}
-          <p className='mt-6 text-sm text-gray-500'>
+          <p className='mt-6 text-sm text-muted'>
             Need help?{" "}
             <a
               href='/support'
-              className='text-blue-600 hover:text-blue-700 font-semibold'
+              className='text-orange-dark hover:text-orange-dark font-semibold'
             >
               Contact Support
             </a>

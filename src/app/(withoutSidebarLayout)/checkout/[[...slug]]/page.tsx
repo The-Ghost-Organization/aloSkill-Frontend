@@ -662,8 +662,8 @@ export default function CheckoutPage() {
       </header>
 
       <main className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8'>
-        <h2 className='text-xl font-semibold text-[#074079] mb-2'>Checkout</h2>
-        <hr className='text-gray-300 py-4' />
+        <h2 className='text-xl font-semibold text-navy mb-2'>Checkout</h2>
+        <hr className='text-muted py-4' />
         <div className='grid grid-cols-1 lg:grid-cols-3 gap-8'>
           {/* Left Section - Billing & Payment */}
           <div className='lg:col-span-2 space-y-6'>
@@ -671,7 +671,7 @@ export default function CheckoutPage() {
               className='bg-white rounded-lg shadow-md p-6 sm:p-8 animate-fade-in'
               style={{ animationDelay: "50ms" }}
             >
-              <h2 className='text-lg font-bold text-[#074079] mb-4'>Review Your Order</h2>
+              <h2 className='text-lg font-bold text-navy mb-4'>Review Your Order</h2>
               <div className='divide-y divide-gray-100 max-h-100 overflow-y-auto pr-2'>
                 {orderSummary.items.products.map(product => {
                   const quantity =
@@ -718,22 +718,22 @@ export default function CheckoutPage() {
                       </div>
                       <div className='flex-1 min-w-0'>
                         <div className='flex gap-2 items-center mb-1'>
-                          <span className='inline-block text-[10px] bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full font-medium uppercase tracking-wider'>
+                          <span className='inline-block text-xs bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full font-medium uppercase tracking-wider'>
                             Course
                           </span>
                         </div>
-                        <h3 className='text-sm font-medium text-gray-900 line-clamp-1'>
+                        <h3 className='text-sm font-medium text-navy line-clamp-1'>
                           {item.title}
                         </h3>
-                        <p className='text-xs text-gray-500 mt-0.5'>{item.category || "General"}</p>
+                        <p className='text-xs text-muted mt-0.5'>{item.category || "General"}</p>
                       </div>
                     </div>
 
                     <div className='text-center px-4 w-16 shrink-0'>
-                      <span className='text-[10px] text-gray-400 block uppercase font-medium'>
+                      <span className='text-xs text-muted block uppercase font-medium'>
                         Qty
                       </span>
-                      <span className='text-sm font-semibold text-gray-700'>1</span>
+                      <span className='text-sm font-semibold text-navy'>1</span>
                     </div>
 
                     <div className='text-right shrink-0 w-24'>
@@ -746,7 +746,7 @@ export default function CheckoutPage() {
                         ).toFixed(2)}
                       </p>
                       {item.discountPrice && (
-                        <p className='text-xs text-gray-400 line-through'>৳{item.originalPrice}</p>
+                        <p className='text-xs text-muted line-through'>৳{item.originalPrice}</p>
                       )}
                     </div>
                   </div>
@@ -801,22 +801,22 @@ export default function CheckoutPage() {
                         </div>
                         <div className='flex-1 min-w-0'>
                           <div className='flex gap-1.5 items-center mb-1 flex-wrap'>
-                            <span className='inline-block text-[10px] bg-orange-50 text-[#DA7C36] px-2 py-0.5 rounded-full font-medium uppercase tracking-wider'>
+                            <span className='inline-block text-xs bg-orange-50 text-orange px-2 py-0.5 rounded-full font-medium uppercase tracking-wider'>
                               Book
                             </span>
 
                             {isPhysical ? (
                               <>
-                                <span className='inline-block text-[10px] bg-purple-50 text-purple-600 px-2 py-0.5 rounded-full font-medium uppercase tracking-wider border border-purple-100'>
+                                <span className='inline-block text-xs bg-purple-50 text-purple-600 px-2 py-0.5 rounded-full font-medium uppercase tracking-wider border border-purple-100'>
                                   Physical Book
                                 </span>
                                 {showFreeEBook && (
-                                  <span className='inline-block text-[10px] bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-full font-medium uppercase tracking-wider border border-emerald-100'>
+                                  <span className='inline-block text-xs bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-full font-medium uppercase tracking-wider border border-emerald-100'>
                                     E-Book (Free)
                                   </span>
                                 )}
                                 {stockIssue && (
-                                  <span className='inline-block text-[10px] bg-red-50 text-red-600 px-2 py-0.5 rounded-full font-medium uppercase tracking-wider border border-red-200'>
+                                  <span className='inline-block text-xs bg-red-50 text-red-600 px-2 py-0.5 rounded-full font-medium uppercase tracking-wider border border-red-200'>
                                     {stockIssue.available <= 0
                                       ? "Out of stock"
                                       : `Only ${stockIssue.available} left`}
@@ -824,31 +824,31 @@ export default function CheckoutPage() {
                                 )}
                               </>
                             ) : (
-                              <span className='inline-block text-[10px] bg-teal-50 text-teal-600 px-2 py-0.5 rounded-full font-medium uppercase tracking-wider border border-teal-100'>
+                              <span className='inline-block text-xs bg-teal-50 text-teal-600 px-2 py-0.5 rounded-full font-medium uppercase tracking-wider border border-teal-100'>
                                 E-Book
                               </span>
                             )}
                           </div>
-                          <h3 className='text-sm font-medium text-gray-900 line-clamp-1'>
+                          <h3 className='text-sm font-medium text-navy line-clamp-1'>
                             {item.title}
                           </h3>
-                          <p className='text-xs text-gray-500 mt-0.5'>
+                          <p className='text-xs text-muted mt-0.5'>
                             {item.category || "Reading"}
                           </p>
                         </div>
                       </div>
 
                       <div className='text-center px-4 w-16 shrink-0'>
-                        <span className='text-[10px] text-gray-400 block uppercase font-medium'>
+                        <span className='text-xs text-muted block uppercase font-medium'>
                           Qty
                         </span>
-                        <span className='text-sm font-bold text-[#074079]'>{primaryQuantity}</span>
+                        <span className='text-sm font-bold text-navy'>{primaryQuantity}</span>
                       </div>
 
                       <div className='text-right shrink-0 w-28'>
                         {isPhysical ? (
                           <>
-                            <p className='text-sm font-semibold text-[#DA7C36]'>
+                            <p className='text-sm font-semibold text-orange'>
                               ৳
                               {Number(
                                 quote?.items.find(
@@ -866,20 +866,20 @@ export default function CheckoutPage() {
 
                             {/* RENDER ORIGINAL PRICE WITH STRIKETHROUGH FOR PHYSICAL BOOKS */}
                             {item.physicalSalePrice && item.physicalRegularPrice && (
-                              <p className='text-xs text-gray-400 line-through'>
+                              <p className='text-xs text-muted line-through'>
                                 ৳{item.physicalRegularPrice}
                               </p>
                             )}
 
                             {showFreeEBook && (
-                              <p className='text-[10px] text-emerald-600 font-medium'>
+                              <p className='text-xs text-emerald-600 font-medium'>
                                 Digital: ৳0 (Free)
                               </p>
                             )}
                           </>
                         ) : (
                           <>
-                            <p className='text-sm font-semibold text-[#DA7C36]'>
+                            <p className='text-sm font-semibold text-orange'>
                               ৳
                               {Number(
                                 quote?.items.find(
@@ -895,7 +895,7 @@ export default function CheckoutPage() {
                               ).toFixed(2)}
                             </p>
                             {item.digitalSalePrice && item.digitalRegularPrice && (
-                              <p className='text-xs text-gray-400 line-through'>
+                              <p className='text-xs text-muted line-through'>
                                 ৳{item.digitalRegularPrice}
                               </p>
                             )}
@@ -945,18 +945,18 @@ export default function CheckoutPage() {
                 className='bg-white rounded-lg shadow-md p-6 sm:p-8 border border-orange-100 animate-fade-in'
                 style={{ animationDelay: "100ms" }}
               >
-                <div className='flex items-center gap-2 mb-4 text-[#074079]'>
-                  <Truck className='w-5 h-5 text-[#DA7C36]' />
+                <div className='flex items-center gap-2 mb-4 text-navy'>
+                  <Truck className='w-5 h-5 text-orange' />
                   <h2 className='text-lg font-bold'>Delivery Address</h2>
                 </div>
-                <p className='text-xs text-gray-500 mb-4 -mt-2'>
+                <p className='text-xs text-muted mb-4 -mt-2'>
                   You have physical items in your order. Select your division, district and upazila
                   — we&apos;ll work out the delivery zone and cost automatically.
                 </p>
 
                 {deliveryArea && (
-                  <div className='mb-4 flex items-center gap-2 p-3 bg-blue-50 border border-blue-100 text-[#074079] rounded-md text-xs font-medium'>
-                    <MapPin className='w-4 h-4 text-[#DA7C36] shrink-0' />
+                  <div className='mb-4 flex items-center gap-2 p-3 bg-blue-50 border border-blue-100 text-navy rounded-md text-xs font-medium'>
+                    <MapPin className='w-4 h-4 text-orange shrink-0' />
                     Detected:{" "}
                     {deliveryArea === "INSIDE_DHAKA"
                       ? "Inside Dhaka"
@@ -972,7 +972,7 @@ export default function CheckoutPage() {
 
                 <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
                   <div>
-                    <label className='block text-xs font-semibold text-gray-700 mb-1'>
+                    <label className="block text-sm font-semibold text-navy mb-1">
                       Division *
                     </label>
                     <select
@@ -980,7 +980,7 @@ export default function CheckoutPage() {
                       required
                       value={shippingDetails.divisionId}
                       onChange={handleInputChange}
-                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md bg-white focus:outline-hidden focus:border-[#DA7C36] transition-colors'
+                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md bg-white focus:outline-hidden focus:border-orange transition-colors'
                     >
                       <option value=''>Select division</option>
                       {divisions.map(division => (
@@ -992,7 +992,7 @@ export default function CheckoutPage() {
                   </div>
 
                   <div>
-                    <label className='block text-xs font-semibold text-gray-700 mb-1'>
+                    <label className="block text-sm font-semibold text-navy mb-1">
                       District *
                     </label>
                     <select
@@ -1001,7 +1001,7 @@ export default function CheckoutPage() {
                       disabled={!shippingDetails.divisionId}
                       value={shippingDetails.districtId}
                       onChange={handleInputChange}
-                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md bg-white focus:outline-hidden focus:border-[#DA7C36] transition-colors disabled:bg-gray-50 disabled:text-gray-400'
+                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md bg-white focus:outline-hidden focus:border-orange transition-colors disabled:bg-gray-50 disabled:text-muted'
                     >
                       <option value=''>Select district</option>
                       {filteredDistricts.map(district => (
@@ -1013,7 +1013,7 @@ export default function CheckoutPage() {
                   </div>
 
                   <div className='sm:col-span-2'>
-                    <label className='block text-xs font-semibold text-gray-700 mb-1'>
+                    <label className="block text-sm font-semibold text-navy mb-1">
                       Upazila *
                     </label>
                     <select
@@ -1022,7 +1022,7 @@ export default function CheckoutPage() {
                       disabled={!shippingDetails.districtId}
                       value={shippingDetails.upazilaId}
                       onChange={handleInputChange}
-                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md bg-white focus:outline-hidden focus:border-[#DA7C36] transition-colors disabled:bg-gray-50 disabled:text-gray-400'
+                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md bg-white focus:outline-hidden focus:border-orange transition-colors disabled:bg-gray-50 disabled:text-muted'
                     >
                       <option value=''>Select upazila</option>
                       {filteredUpazilas.map(upazila => (
@@ -1034,7 +1034,7 @@ export default function CheckoutPage() {
                   </div>
 
                   <div className='sm:col-span-2'>
-                    <label className='block text-xs font-semibold text-gray-700 mb-1'>
+                    <label className="block text-sm font-semibold text-navy mb-1">
                       Full Name *
                     </label>
                     <input
@@ -1044,11 +1044,11 @@ export default function CheckoutPage() {
                       value={shippingDetails.fullName}
                       onChange={handleInputChange}
                       placeholder='John Doe'
-                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md focus:outline-hidden focus:border-[#DA7C36] transition-colors'
+                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md focus:outline-hidden focus:border-orange transition-colors'
                     />
                   </div>
                   <div>
-                    <label className='block text-xs font-semibold text-gray-700 mb-1'>
+                    <label className="block text-sm font-semibold text-navy mb-1">
                       Phone Number *
                     </label>
                     <input
@@ -1058,11 +1058,11 @@ export default function CheckoutPage() {
                       value={shippingDetails.phoneNumber}
                       onChange={handleInputChange}
                       placeholder='+880 1234...'
-                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md focus:outline-hidden focus:border-[#DA7C36] transition-colors'
+                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md focus:outline-hidden focus:border-orange transition-colors'
                     />
                   </div>
                   <div>
-                    <label className='block text-xs font-semibold text-gray-700 mb-1'>
+                    <label className="block text-sm font-semibold text-navy mb-1">
                       Postal Code *
                     </label>
                     <input
@@ -1072,11 +1072,11 @@ export default function CheckoutPage() {
                       value={shippingDetails.postalCode}
                       onChange={handleInputChange}
                       placeholder='1230'
-                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md focus:outline-hidden focus:border-[#DA7C36] transition-colors'
+                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md focus:outline-hidden focus:border-orange transition-colors'
                     />
                   </div>
                   <div className='sm:col-span-2'>
-                    <label className='block text-xs font-semibold text-gray-700 mb-1'>
+                    <label className="block text-sm font-semibold text-navy mb-1">
                       Street Address *
                     </label>
                     <input
@@ -1086,7 +1086,7 @@ export default function CheckoutPage() {
                       value={shippingDetails.addressLine}
                       onChange={handleInputChange}
                       placeholder='House 12, Road 4, Sector 3'
-                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md focus:outline-hidden focus:border-[#DA7C36] transition-colors'
+                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md focus:outline-hidden focus:border-orange transition-colors'
                     />
                   </div>
                 </div>
@@ -1098,7 +1098,7 @@ export default function CheckoutPage() {
               className='bg-white rounded-lg shadow-md p-6 sm:p-8 animate-fade-in'
               style={{ animationDelay: "150ms" }}
             >
-              <h2 className='text-lg font-bold text-[#074079] mb-6'>Payment Option</h2>
+              <h2 className='text-lg font-bold text-navy mb-6'>Payment Option</h2>
               <div className='grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4'>
                 {quoteLoading ? (
                   <p role='status' className='text-sm text-gray-600'>
@@ -1151,16 +1151,16 @@ export default function CheckoutPage() {
               className='bg-white rounded-lg shadow-lg p-6 sticky top-36 animate-fade-in'
               style={{ animationDelay: "300ms" }}
             >
-              <h2 className='text-xl font-bold text-[#074079] mb-6'>Order Summary</h2>
+              <h2 className='text-xl font-bold text-navy mb-6'>Order Summary</h2>
 
               <div className='space-y-3 border-t border-gray-200 pt-4'>
-                <div className='flex justify-between text-gray-700'>
+                <div className='flex justify-between text-navy'>
                   <span>Sub-total</span>
                   <span className='font-semibold'>
                     ৳{Number(quote?.subtotal ?? orderSummary.subtotal ?? 0).toFixed(2)}
                   </span>
                 </div>
-                <div className='flex justify-between text-gray-700'>
+                <div className='flex justify-between text-navy'>
                   <span>Shipping</span>
                   <span className='font-semibold'>
                     {isLoadingShippingQuote
@@ -1171,20 +1171,20 @@ export default function CheckoutPage() {
                   </span>
                 </div>
                 {hasPhysicalBook && totalPhysicalWeight > 0 && (
-                  <div className='flex justify-between text-xs text-gray-500'>
+                  <div className='flex justify-between text-xs text-muted'>
                     <span>Physical weight</span>
                     <span>{totalPhysicalWeight.toFixed(2)} kg</span>
                   </div>
                 )}
                 {extraWeightCharge > 0 && (
-                  <div className='flex justify-between text-xs text-gray-500'>
+                  <div className='flex justify-between text-xs text-muted'>
                     <span>Extra weight charge</span>
                     <span>৳{extraWeightCharge.toFixed(2)}</span>
                   </div>
                 )}
-                <div className='flex justify-between text-lg font-bold text-[#074079] pt-3 border-t border-gray-200'>
+                <div className='flex justify-between text-lg font-bold text-navy pt-3 border-t border-gray-200'>
                   <span>Total</span>
-                  <span className='text-[#DA7C36]'>৳{grandTotal.toFixed(2)} BDT</span>
+                  <span className='text-orange'>৳{grandTotal.toFixed(2)} BDT</span>
                 </div>
               </div>
 
@@ -1217,7 +1217,7 @@ export default function CheckoutPage() {
               <button
                 disabled={!canCheckout || isSubmitting}
                 onClick={handleCheckout}
-                className='w-full mt-6 py-3 bg-linear-to-r from-[#DA7C36] to-orange-dark text-white rounded-lg font-bold text-base hover:shadow-lg hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100'
+                className='w-full mt-6 py-3 bg-linear-to-r from-orange to-orange-dark text-white rounded-lg font-bold text-base hover:shadow-lg hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100'
               >
                 {isSubmitting ? (
                   <span className='animate-pulse'>PROCESSING...</span>
@@ -1240,7 +1240,7 @@ export default function CheckoutPage() {
               </button>
 
               {!canCheckout && !isCheckingStock && (
-                <p className='text-[11px] text-red-500 text-center mt-2 font-medium'>
+                <p className='text-xs text-red-500 text-center mt-2 font-medium'>
                   {stockIssues.length > 0
                     ? "Please resolve the out-of-stock item(s) above to continue."
                     : quoteError

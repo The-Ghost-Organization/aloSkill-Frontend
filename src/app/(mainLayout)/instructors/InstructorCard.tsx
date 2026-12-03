@@ -54,7 +54,7 @@ function InstructorCard({
       >
         {/* Share Button */}
         <button
-          className='absolute top-4 right-4 z-10 p-2.5 bg-[#DA7C36] text-white rounded-full hover:bg-[#d15100] transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-110'
+          className='absolute top-4 right-4 z-10 p-2.5 bg-orange text-white rounded-full hover:bg-orange-dark transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-110'
           onClick={e => {
             e.preventDefault();
             // Share functionality
@@ -139,10 +139,10 @@ function InstructorCard({
         <div className='absolute bottom-4 left-4 right-4 bg-white rounded-lg p-2 shadow-lg'>
           <div className='flex items-center justify-between'>
             <div className='flex-1 min-w-0'>
-              <h3 className='text-md font-bold text-gray-900 mb-1 truncate'>
+              <h3 className='text-base font-bold text-navy mb-1 truncate'>
                 {instructor.displayName}
               </h3>
-              <p className='text-sm text-gray-600  truncate mb-1'>
+              <p className='text-sm text-muted  truncate mb-1'>
                 {instructor?.skills && instructor?.skills.join(", ")}
               </p>
 
@@ -161,14 +161,14 @@ function InstructorCard({
                 )}
 
                 {instructor.category && (
-                  <span className='inline-block px-2 py-0.5 bg-blue-50 text-[#074079] text-xs font-semibold rounded'>
+                  <span className='inline-block px-2 py-0.5 bg-blue-50 text-navy text-xs font-semibold rounded'>
                     cat {instructor.category}
                   </span>
                 )}
               </div> */}
             </div>
 
-            <div className='flex items-center justify-center w-8 h-8 bg-purple-50 rounded-lg hover:bg-[#DA7C36] transition-colors duration-300 shrink-0 ml-2'>
+            <div className='flex items-center justify-center w-8 h-8 bg-purple-50 rounded-lg hover:bg-orange transition-colors duration-300 shrink-0 ml-2'>
               <ArrowRight className='w-4 h-4' />
             </div>
           </div>

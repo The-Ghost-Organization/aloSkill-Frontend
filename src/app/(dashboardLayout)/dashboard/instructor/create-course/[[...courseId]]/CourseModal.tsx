@@ -131,7 +131,7 @@ const CourseModal = ({
         <div className='bg-white rounded w-full max-w-md'>
           {/* Modal Header */}
           <div className='flex items-center justify-between px-4 py-2 border-b border-gray-200'>
-            <h4 className='font-semibold text-gray-900'>
+            <h4 className='font-semibold text-navy'>
               {(() => {
                 switch (modalType) {
                   case "sectionName":
@@ -147,7 +147,7 @@ const CourseModal = ({
               onClick={() => setOpeModal({ type: "" })}
               className='p-1 hover:bg-gray-100 rounded-lg transition-colors'
             >
-              <X className='w-5 h-5 text-gray-500' />
+              <X className='w-5 h-5 text-muted' />
             </button>
           </div>
 
@@ -158,7 +158,7 @@ const CourseModal = ({
                 case "sectionName":
                   return (
                     <div>
-                      <label className='block text-xs font-medium text-gray-700 mb-1'>
+                      <label className="block text-sm font-medium text-navy mb-1">
                         Section Name
                       </label>
                       <input
@@ -167,14 +167,14 @@ const CourseModal = ({
                         defaultValue={courseData.modules.find(m => m.position === sectionId)?.title || ""}
                         onChange={e => updateModuleNamefield(sectionId, e.target.value)}
                         placeholder='Enter section name here...'
-                        className='w-full px-3 py-1.5 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-orange-light focus:border-transparent placeholder:text-gray-400 placeholder:text-sm'
+                        className='w-full px-3 py-1.5 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-orange-light focus:border-transparent placeholder:text-muted placeholder:text-sm'
                       />
                     </div>
                   );
                 case "lectureName":
                   return (
                     <div>
-                      <label className='block text-xs font-medium text-gray-700 mb-1'>
+                      <label className="block text-sm font-medium text-navy mb-1">
                         Lecture Name
                       </label>
                       <input
@@ -183,7 +183,7 @@ const CourseModal = ({
                         defaultValue={courseData.modules.find(m => m.position === sectionId)?.lessons.find(l => l.position === lectureId)?.title || ""}
                         onChange={e => updateLectureNameField(sectionId, lectureId, e.target.value)}
                         placeholder='Enter section name here...'
-                        className='w-full px-3 py-1.5 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-orange-light focus:border-transparent placeholder:text-gray-400 placeholder:text-sm'
+                        className='w-full px-3 py-1.5 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-orange-light focus:border-transparent placeholder:text-muted placeholder:text-sm'
                       />
                     </div>
                   );
@@ -196,7 +196,7 @@ const CourseModal = ({
             <div className='flex items-center justify-between pt-2'>
               <button
                 onClick={() => setOpeModal({ type: "" })}
-                className='px-4 py-1.5 text-gray-700 font-medium hover:bg-gray-100 rounded transition-colors'
+                className='px-4 py-1.5 text-navy font-medium hover:bg-gray-100 rounded transition-colors'
               >
                 Cancel
               </button>

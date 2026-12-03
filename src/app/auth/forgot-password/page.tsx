@@ -1,4 +1,3 @@
-
 "use client";
 
 import { authService } from "@/lib/api/auth.service";
@@ -52,7 +51,7 @@ export default function ForgotPasswordPage() {
             <Mail className='w-6 h-6 text-white' />
           </div>
           <h4 className=' font-bold'>Forgot Password</h4>
-          <p className='text-sm text-gray-600'>Enter your email and we will send a reset link.</p>
+          <p className='text-sm text-muted'>Enter your email and we will send a reset link.</p>
         </div>
 
         {apiError && (
@@ -68,10 +67,10 @@ export default function ForgotPasswordPage() {
               <CheckCircle2 className='w-5 h-5 text-green-600' />
             </div>
             <div>
-              <p className='font-semibold text-gray-900'>
+              <p className='font-semibold text-navy'>
                 If an account exists, we sent a reset link.
               </p>
-              <p className='text-sm text-gray-600'>
+              <p className='text-sm text-muted'>
                 Check your inbox (or spam). The link will expire in 1 hour.
               </p>
             </div>
@@ -82,9 +81,9 @@ export default function ForgotPasswordPage() {
             className='space-y-4'
           >
             <div>
-              <label className='block text-sm font-medium text-gray-700 mb-2'>Email</label>
+              <label className='block text-sm font-medium text-navy mb-2'>Email</label>
               <div className='relative'>
-                <Mail className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400' />
+                <Mail className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted' />
                 <input
                   type='email'
                   {...register("email")}
@@ -128,10 +127,10 @@ export default function ForgotPasswordPage() {
           </form>
         )}
 
-        <p className='text-center text-sm text-gray-600 mt-4'>
+        <p className='text-center text-sm text-muted mt-4'>
           Remembered password?{" "}
           <a
-            className='text-blue-600 font-semibold'
+            className='text-orange-dark font-semibold'
             href='/auth/signin'
           >
             Sign in

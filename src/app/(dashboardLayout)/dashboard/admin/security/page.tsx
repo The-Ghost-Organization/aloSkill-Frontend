@@ -46,14 +46,14 @@ export default function SecurityPage() {
       <div className='grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5'>
         {/* Admin Roles Section */}
         <div className='bg-slate-900 border border-slate-800 rounded-2xl p-6 relative overflow-hidden before:absolute before:inset-0 before:bg-linear-to-br before:from-white/5 before:to-transparent before:pointer-events-none'>
-          <div className="font-['Syne'] font-bold text-[15px] text-slate-100 mb-5">Admin Roles</div>
+          <div className="font-sans font-bold text-base text-text mb-5">Admin Roles</div>
           <div className='space-y-2.5'>
             {[
               { role: "Super Admin", perms: "Full Access", text: "text-red-500", admins: 1 },
               {
                 role: "Finance Admin",
                 perms: "Financial Only",
-                text: "text-orange-500",
+                text: "text-orange",
                 admins: 2,
               },
               {
@@ -69,27 +69,27 @@ export default function SecurityPage() {
               >
                 <div>
                   <div className={`font-bold text-sm ${r.text}`}>{r.role}</div>
-                  <div className='font-mono text-[11px] text-slate-500 mt-0.5'>{r.perms}</div>
+                  <div className='font-sans text-xs text-soft mt-0.5'>{r.perms}</div>
                 </div>
                 <div className='flex gap-2 items-center'>
                   <Badge variant='gray'>
                     {r.admins} admin{r.admins > 1 ? "s" : ""}
                   </Badge>
-                  <button className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-['Outfit'] font-semibold text-[11px] transition-all cursor-pointer bg-transparent text-slate-400 border border-slate-800 hover:bg-slate-800 hover:text-slate-100">
+                  <button className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-sans font-semibold text-sm transition-all cursor-pointer bg-transparent text-soft border border-slate-800 hover:bg-slate-800 hover:text-text">
                     Manage
                   </button>
                 </div>
               </div>
             ))}
           </div>
-          <button className="w-full mt-2 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-linear-to-br from-orange-500 to-orange-700 text-white font-['Outfit'] font-semibold text-[13px] shadow-lg shadow-orange-500/25 hover:shadow-orange-500/45 hover:-translate-y-px transition-all cursor-pointer">
+          <button className="w-full mt-2 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-linear-to-br from-orange-500 to-orange-700 text-white font-sans font-semibold text-sm shadow-lg shadow-orange-500/25 hover:shadow-orange-500/45 hover:-translate-y-px transition-all cursor-pointer">
             + Add Admin
           </button>
         </div>
 
         {/* Security Controls Section */}
         <div className='bg-slate-900 border border-slate-800 rounded-2xl p-6 relative overflow-hidden before:absolute before:inset-0 before:bg-linear-to-br before:from-white/5 before:to-transparent before:pointer-events-none'>
-          <div className="font-['Syne'] font-bold text-[15px] text-slate-100 mb-5">
+          <div className="font-sans font-bold text-base text-text mb-5">
             Security Controls
           </div>
           <div className='divide-y divide-slate-800'>
@@ -105,8 +105,8 @@ export default function SecurityPage() {
                 className='flex justify-between items-center py-3'
               >
                 <div>
-                  <div className='font-semibold text-[13px] text-slate-100'>{l}</div>
-                  <div className='text-[11px] text-slate-500 mt-0.5'>{s}</div>
+                  <div className='font-semibold text-sm text-text'>{l}</div>
+                  <div className='text-xs text-soft mt-0.5'>{s}</div>
                 </div>
                 <Toggle on={Boolean(on)} />
               </div>
@@ -117,7 +117,7 @@ export default function SecurityPage() {
 
       {/* Activity Log Section */}
       <div className='bg-slate-900 border border-slate-800 rounded-2xl p-6 relative overflow-hidden before:absolute before:inset-0 before:bg-linear-to-br before:from-white/5 before:to-transparent before:pointer-events-none'>
-        <div className="font-['Syne'] font-bold text-[15px] text-slate-100 mb-5">
+        <div className="font-sans font-bold text-base text-text mb-5">
           Activity Audit Log
         </div>
         <div className='divide-y divide-slate-800'>
@@ -128,10 +128,10 @@ export default function SecurityPage() {
             >
               <div className='w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0 mt-1.5 shadow-[0_0_6px_rgba(249,115,22,0.5)]' />
               <div className='flex-1'>
-                <div className='text-[13px] text-slate-100'>
-                  <span className='font-bold text-orange-400'>{l.admin}</span> — {l.action}
+                <div className='text-sm text-text'>
+                  <span className='font-bold text-orange-light'>{l.admin}</span> — {l.action}
                 </div>
-                <div className='font-mono text-[11px] text-slate-500 mt-0.5'>
+                <div className='font-sans text-xs text-soft mt-0.5'>
                   {l.time} · IP: {l.ip}
                 </div>
               </div>

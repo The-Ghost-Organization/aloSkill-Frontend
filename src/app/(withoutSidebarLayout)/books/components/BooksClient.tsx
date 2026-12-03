@@ -24,13 +24,13 @@ function Chip({
   const cls =
     variant === "amber"
       ? `${base} bg-amber-50 text-amber-600 border-amber-200`
-      : `${base} bg-gray-100 text-gray-700 border-gray-200`;
+      : `${base} bg-gray-100 text-navy border-gray-200`;
   return (
     <span className={cls}>
       {label}
       <button
         onClick={onRemove}
-        className='hover:text-gray-900 transition-colors'
+        className='hover:text-navy transition-colors'
         aria-label={`Remove ${label} filter`}
       >
         <X className='w-2.5 h-2.5' />
@@ -58,7 +58,7 @@ function ActiveFilterChips({
   return (
     <div className='border-b border-gray-100'>
       <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-2 flex-wrap'>
-        <span className='text-[10px] uppercase tracking-widest text-gray-400 font-bold'>
+        <span className='text-xs uppercase tracking-widest text-muted font-bold'>
           Active:
         </span>
 
@@ -101,7 +101,7 @@ function ActiveFilterChips({
 
         <button
           onClick={() => onChange({ ...initialFilters, sort: filters.sort })}
-          className='text-xs text-gray-400 hover:text-amber-500 transition-colors underline underline-offset-2 ml-1'
+          className="text-sm text-muted hover:text-amber-500 transition-colors underline underline-offset-2 ml-1"
         >
           Clear all
         </button>
@@ -117,7 +117,7 @@ function EmptyState({ onReset }: { onReset: () => void }) {
     <div className='flex flex-col items-center justify-center py-24 text-center'>
       <div className='w-20 h-20 rounded-2xl bg-gray-50 border border-gray-100 flex items-center justify-center mb-5'>
         <svg
-          className='w-9 h-9 text-gray-300'
+          className='w-9 h-9 text-muted'
           fill='none'
           viewBox='0 0 24 24'
           stroke='currentColor'
@@ -130,8 +130,8 @@ function EmptyState({ onReset }: { onReset: () => void }) {
           />
         </svg>
       </div>
-      <h3 className='text-xl font-bold text-gray-900 mb-2'>No books found</h3>
-      <p className='text-sm text-gray-500 mb-5 max-w-xs'>
+      <h3 className='text-xl font-bold text-navy mb-2'>No books found</h3>
+      <p className='text-sm text-muted mb-5 max-w-xs'>
         Your filters returned no results. Try broadening your search or removing some filters.
       </p>
       <button
@@ -287,8 +287,8 @@ export default function BooksClient({
       {/* ── Toolbar ── */}
       <div className='border-b border-gray-100 bg-white'>
         <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4'>
-          <p className='text-xs text-gray-500'>
-            <span className='text-gray-900 font-semibold'>{filteredBooks.length}</span>{" "}
+          <p className='text-xs text-muted'>
+            <span className='text-navy font-semibold'>{filteredBooks.length}</span>{" "}
             {filteredBooks.length === 1 ? "book" : "books"} found
             {filters.sort !== "popular" && (
               <>
@@ -303,7 +303,7 @@ export default function BooksClient({
           <div className='flex items-center gap-2 shrink-0'>
             <button
               onClick={() => setMobileFilterOpen(v => !v)}
-              className='lg:hidden flex items-center gap-1.5 bg-white border border-gray-200 text-gray-700 text-xs font-medium px-3 py-2 rounded-xl hover:border-amber-300 transition-colors duration-200'
+              className="lg:hidden flex items-center gap-1.5 bg-white border border-gray-200 text-navy text-sm font-medium px-3 py-2 rounded-xl hover:border-amber-300 transition-colors duration-200"
             >
               <SlidersHorizontal className='w-3.5 h-3.5 text-amber-500' />
               Filters

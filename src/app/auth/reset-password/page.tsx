@@ -1,4 +1,3 @@
-
 "use client";
 
 import { authService } from "@/lib/api/auth.service";
@@ -82,7 +81,7 @@ export default function ResetPasswordPage() {
             <Lock className='w-6 h-6 text-white' />
           </div>
           <h4 className='text-2xl font-bold'>Reset Password</h4>
-          <p className='text-sm text-gray-600'>Set a new password for your account.</p>
+          <p className='text-sm text-muted'>Set a new password for your account.</p>
         </div>
 
         {apiError && (
@@ -98,8 +97,8 @@ export default function ResetPasswordPage() {
               <CheckCircle2 className='w-5 h-5 text-green-600' />
             </div>
             <div>
-              <p className='font-semibold text-gray-900'>Password reset successful!</p>
-              <p className='text-sm text-gray-600'>Redirecting to sign in...</p>
+              <p className='font-semibold text-navy'>Password reset successful!</p>
+              <p className='text-sm text-muted'>Redirecting to sign in...</p>
             </div>
           </div>
         ) : (
@@ -108,9 +107,9 @@ export default function ResetPasswordPage() {
             className='space-y-4'
           >
             <div>
-              <label className='block text-sm font-medium text-gray-700 mb-2'>New Password</label>
+              <label className='block text-sm font-medium text-navy mb-2'>New Password</label>
               <div className='relative'>
-                <Lock className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400' />
+                <Lock className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted' />
                 <input
                   type={showPassword ? "text" : "password"}
                   {...register("password")}
@@ -120,7 +119,7 @@ export default function ResetPasswordPage() {
                 <button
                   type='button'
                   onClick={() => setShowPassword(v => !v)}
-                  className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-400'
+                  className='absolute right-3 top-1/2 -translate-y-1/2 text-muted'
                 >
                   {showPassword ? <EyeOff className='w-5 h-5' /> : <Eye className='w-5 h-5' />}
                 </button>
@@ -131,11 +130,11 @@ export default function ResetPasswordPage() {
             </div>
 
             <div>
-              <label className='block text-sm font-medium text-gray-700 mb-2'>
+              <label className='block text-sm font-medium text-navy mb-2'>
                 Confirm Password
               </label>
               <div className='relative'>
-                <Lock className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400' />
+                <Lock className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted' />
                 <input
                   type={showConfirm ? "text" : "password"}
                   {...register("confirmPassword")}
@@ -145,7 +144,7 @@ export default function ResetPasswordPage() {
                 <button
                   type='button'
                   onClick={() => setShowConfirm(v => !v)}
-                  className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-400'
+                  className='absolute right-3 top-1/2 -translate-y-1/2 text-muted'
                 >
                   {showConfirm ? <EyeOff className='w-5 h-5' /> : <Eye className='w-5 h-5' />}
                 </button>
@@ -171,9 +170,9 @@ export default function ResetPasswordPage() {
           </form>
         )}
 
-        <p className='text-center text-sm text-gray-600 mt-4'>
+        <p className='text-center text-sm text-muted mt-4'>
           <a
-            className='text-blue-600 font-semibold'
+            className='text-orange-dark font-semibold'
             href='/auth/signin'
           >
             Back to sign in

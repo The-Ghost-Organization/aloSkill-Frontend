@@ -51,13 +51,13 @@ const navItems: NavItem[] = [
     icon: Home,
     label: "Home",
     href: "/",
-    color: "text-orange-700",
+    color: "text-orange-dark",
   },
   {
     icon: BookOpen,
     label: "Courses",
     href: "/courses",
-    color: "text-orange-500",
+    color: "text-orange-dark",
   },
   {
     icon: GraduationCap,
@@ -273,7 +273,7 @@ export default function LeftSidebar({ isOpen = false, onClose }: LeftSidebarProp
             className='p-2 hover:bg-gray-100 rounded-lg transition-colors'
             aria-label='Close sidebar'
           >
-            <X className='w-5 h-5 text-gray-700' />
+            <X className='w-5 h-5 text-navy' />
           </button>
         </div>
 
@@ -304,7 +304,7 @@ export default function LeftSidebar({ isOpen = false, onClose }: LeftSidebarProp
                 aria-current={isActive ? "page" : undefined}
                 className={`${linkBase} ${isActive ? linkActive : linkIdle}`}
               >
-                <Icon className={`w-5 h-5 shrink-0 ${isActive ? "text-orange-500" : item.color}`} />
+                <Icon className={`w-5 h-5 shrink-0 ${isActive ? "text-orange-dark" : item.color}`} />
                 <span className='text-sm truncate'>{item.label}</span>
               </Link>
             );
@@ -313,7 +313,7 @@ export default function LeftSidebar({ isOpen = false, onClose }: LeftSidebarProp
 
         {/* Social Footer - Sticky at bottom */}
         <div className='border-t border-gray-200 bg-white px-4 py-4'>
-          <p className='text-xs text-gray-500 mb-3 font-medium'>Follow Us</p>
+          <p className='text-xs text-muted mb-3 font-medium'>Follow Us</p>
           <div className='flex gap-3'>
             <a
               href='https://twitter.com'

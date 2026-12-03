@@ -25,7 +25,7 @@ const STATUS_CONFIG: Record<
   out_for_delivery: {
     label: "Out for delivery",
     dot: "bg-orange-500",
-    text: "text-orange-700",
+    text: "text-orange-dark",
     bg: "bg-orange-50",
   },
   delivered: {
@@ -43,7 +43,7 @@ const STATUS_CONFIG: Record<
   returned: {
     label: "Returned",
     dot: "bg-gray-500",
-    text: "text-gray-700",
+    text: "text-navy",
     bg: "bg-gray-100",
   },
 };

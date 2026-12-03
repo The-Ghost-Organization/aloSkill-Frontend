@@ -69,8 +69,8 @@ function LessonModal({
               {LESSON_ICON[lesson.type]}
             </div>
             <div className="min-w-0">
-              <div className="text-[13px] font-bold text-slate-100 truncate">{lesson.title}</div>
-              <div className="font-mono text-[10px] text-slate-500 uppercase tracking-wider">
+              <div className="text-sm font-bold text-text truncate">{lesson.title}</div>
+              <div className="font-sans text-xs text-soft uppercase tracking-wider">
                 {sectionTitle} · {lesson.duration}
               </div>
             </div>
@@ -78,15 +78,15 @@ function LessonModal({
           <div className="flex items-center gap-2 shrink-0 ml-3">
             {lesson.isFree && (
               <span
-                className="font-mono text-[10px] px-2 py-0.5 rounded-md uppercase tracking-wider hidden sm:inline"
-                style={{ background: "rgba(0,229,160,0.1)", color: "#00e5a0", border: "1px solid rgba(0,229,160,0.2)" }}
+                className="font-sans text-xs px-2 py-0.5 rounded-md uppercase tracking-wider hidden sm:inline text-green"
+                style={{ background: "rgba(0,229,160,0.1)", border: "1px solid rgba(0,229,160,0.2)" }}
               >
                 Free Preview
               </span>
             )}
             <button
               onClick={onClose}
-              className="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-800 text-slate-500 hover:text-slate-300 transition-all"
+              className="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-800 text-soft hover:text-text transition-all"
             >
               <X size={15} />
             </button>
@@ -109,24 +109,24 @@ function LessonModal({
             <div className="p-6">
               {lesson.description && (
                 <p
-                  className="text-[13px] text-slate-400 leading-relaxed mb-5"
+                  className="text-sm text-soft leading-relaxed mb-5"
                   style={{ borderLeft: `3px solid ${color}`, paddingLeft: 12 }}
                 >
                   {lesson.description}
                 </p>
               )}
               {lesson.content && (
-                <div className="space-y-1 text-[13px] text-slate-300 leading-relaxed">
+                <div className="space-y-1 text-sm text-text leading-relaxed">
                   {lesson.content.split("\n").map((line, i) => {
                     if (line.startsWith("## "))
                       return (
-                        <h2 key={i} className="text-[15px] font-bold text-slate-100 mt-5 mb-2" style={{ fontFamily: "'Syne', sans-serif" }}>
+                        <h2 key={i} className="text-base font-bold text-text mt-5 mb-2" >
                           {line.replace("## ", "")}
                         </h2>
                       );
                     if (line.startsWith("### "))
                       return (
-                        <h3 key={i} className="text-[13px] font-bold text-slate-200 mt-4 mb-1">
+                        <h3 key={i} className="text-sm font-bold text-text mt-4 mb-1">
                           {line.replace("### ", "")}
                         </h3>
                       );
@@ -136,7 +136,7 @@ function LessonModal({
                       );
                     if (line.startsWith("    ") || line.includes("```"))
                       return (
-                        <pre key={i} className="font-mono text-[12px] text-slate-300 bg-slate-950/70 px-3 py-0.5 rounded-md border border-slate-800/50">
+                        <pre key={i} className="font-mono text-xs text-text bg-slate-950/70 px-3 py-0.5 rounded-md border border-slate-800/50">
                           {line.trim()}
                         </pre>
                       );
@@ -149,19 +149,19 @@ function LessonModal({
                       );
                     if (line.startsWith("|"))
                       return (
-                        <div key={i} className="font-mono text-[11px] text-slate-400 py-0.5 border-b border-slate-800/40">
+                        <div key={i} className="font-sans text-xs text-soft py-0.5 border-b border-slate-800/40">
                           {line}
                         </div>
                       );
                     if (/^\*\*Q\d+/.test(line))
                       return (
-                        <div key={i} className="text-[13px] font-semibold text-slate-100 mt-4 mb-1">
+                        <div key={i} className="text-sm font-semibold text-text mt-4 mb-1">
                           {line.replace(/\*\*/g, "")}
                         </div>
                       );
                     if (line.includes("✓"))
                       return (
-                        <div key={i} className="text-[13px] font-semibold mb-0.5" style={{ color: "#00e5a0" }}>
+                        <div key={i} className="text-sm font-semibold mb-0.5 text-green" >
                           {line}
                         </div>
                       );
@@ -177,7 +177,7 @@ function LessonModal({
           {/* Video-only: just description below video */}
           {isVideo && !lesson.content && lesson.description && (
             <div className="px-6 pb-6 pt-4">
-              <p className="text-[13px] text-slate-400 leading-relaxed" style={{ borderLeft: `3px solid ${color}`, paddingLeft: 12 }}>
+              <p className="text-sm text-soft leading-relaxed" style={{ borderLeft: `3px solid ${color}`, paddingLeft: 12 }}>
                 {lesson.description}
               </p>
             </div>
@@ -189,10 +189,10 @@ function LessonModal({
           className="px-5 py-3 border-t border-slate-800 flex items-center justify-between shrink-0"
           style={{ background: "rgba(255,255,255,0.01)" }}
         >
-          <span className="font-mono text-[11px] text-slate-600 uppercase tracking-wider">Admin Preview Mode</span>
+          <span className="font-sans text-xs text-soft uppercase tracking-wider">Admin Preview Mode</span>
           <button
             onClick={onClose}
-            className="px-4 py-1.5 rounded-lg text-[12px] font-semibold border border-slate-800 text-slate-400 hover:bg-slate-800 hover:text-slate-100 transition-all"
+            className="px-4 py-1.5 rounded-lg text-sm font-semibold border border-slate-800 text-soft hover:bg-slate-800 hover:text-text transition-all"
           >
             Close
           </button>
@@ -229,29 +229,26 @@ function SectionRow({
         className="w-full flex items-center gap-3 px-4 py-3.5 text-left hover:bg-white/3 transition-all cursor-pointer"
       >
         <div
-          className="w-7 h-7 rounded-lg flex items-center justify-center font-mono text-[11px] font-bold shrink-0 transition-all"
-          style={{
-            background: open ? "rgba(218,124,54,0.2)" : "rgba(255,255,255,0.06)",
-            color: open ? "#da7c36" : "#7a9cc4",
-          }}
+          className={`w-7 h-7 rounded-lg flex items-center justify-center font-sans text-xs font-bold shrink-0 transition-all ${open ? "text-orange" : "text-soft"}`}
+          style={{ background: open ? "rgba(218,124,54,0.2)" : "rgba(255,255,255,0.06)" }}
         >
           {index + 1}
         </div>
         <div className="flex-1 min-w-0">
           <div
-            className="text-[13px] font-bold truncate transition-colors"
-            style={{ color: open ? "#e8f0fe" : "#94a3b8" }}
+            className={`text-sm font-bold truncate transition-colors ${open ? "text-text" : "text-soft"}`}
+            
           >
             {section.title}
           </div>
           <div className="flex items-center gap-2 mt-0.5 flex-wrap">
-            <span className="font-mono text-[10px] text-slate-500">{section.lessons.length} lessons</span>
-            <span className="text-slate-700">·</span>
-            <span className="font-mono text-[10px] text-slate-500">{section.duration}</span>
+            <span className="font-sans text-xs text-soft">{section.lessons.length} lessons</span>
+            <span className="text-soft">·</span>
+            <span className="font-sans text-xs text-soft">{section.duration}</span>
             {freeCount > 0 && (
               <>
-                <span className="text-slate-700">·</span>
-                <span className="font-mono text-[10px] px-1.5 py-0.5 rounded-md" style={{ background: "rgba(0,229,160,0.08)", color: "#00e5a0" }}>
+                <span className="text-soft">·</span>
+                <span className="font-sans text-xs px-1.5 py-0.5 rounded-md text-green" style={{ background: "rgba(0,229,160,0.08)" }}>
                   {freeCount} free
                 </span>
               </>
@@ -259,8 +256,8 @@ function SectionRow({
           </div>
         </div>
         <div
-          className="shrink-0 transition-transform duration-200"
-          style={{ transform: open ? "rotate(0deg)" : "rotate(-90deg)", color: open ? "#da7c36" : "#3d5a80" }}
+          className={`shrink-0 transition-transform duration-200 ${open ? "text-orange" : "text-soft"}`}
+          style={{ transform: open ? "rotate(0deg)" : "rotate(-90deg)" }}
         >
           <ChevronDown size={16} />
         </div>
@@ -285,7 +282,7 @@ function SectionRow({
                   (e.currentTarget as HTMLElement).style.background = "transparent";
                 }}
               >
-                <span className="font-mono text-[10px] text-slate-700 w-5 text-right shrink-0">{li + 1}</span>
+                <span className="font-sans text-xs text-soft w-5 text-right shrink-0">{li + 1}</span>
                 <div
                   className="w-6 h-6 rounded-md flex items-center justify-center shrink-0"
                   style={{ background: `${color}15`, color }}
@@ -294,23 +291,23 @@ function SectionRow({
                 </div>
                 <div className="flex-1 min-w-0">
                   <div
-                    className="text-[13px] font-semibold truncate"
-                    style={{ color: isClickable ? "#e8f0fe" : "#475569" }}
+                    className={`text-sm font-semibold truncate ${isClickable ? "text-text" : "text-soft"}`}
+                    
                   >
                     {lesson.title}
                   </div>
                   {lesson.description && (
-                    <div className="text-[11px] text-slate-600 truncate mt-0.5">{lesson.description}</div>
+                    <div className="text-xs text-soft truncate mt-0.5">{lesson.description}</div>
                   )}
                 </div>
                 <div className="flex items-center gap-2 shrink-0 ml-2">
-                  <span className="font-mono text-[11px] text-slate-600">{lesson.duration}</span>
+                  <span className="font-sans text-xs text-soft">{lesson.duration}</span>
                   {lesson.isFree
-                    ? <span className="font-mono text-[9px] px-1.5 py-0.5 rounded-md uppercase tracking-wider hidden sm:block" style={{ background: "rgba(0,229,160,0.08)", color: "#00e5a0", border: "1px solid rgba(0,229,160,0.15)" }}>Free</span>
+                    ? <span className="font-sans text-xs px-1.5 py-0.5 rounded-md uppercase tracking-wider hidden sm:block text-green" style={{ background: "rgba(0,229,160,0.08)", border: "1px solid rgba(0,229,160,0.15)" }}>Free</span>
                     : <Lock size={11} color="#3d5a80" />
                   }
                   {isClickable && (
-                    <div className="opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: "#da7c36" }}>
+                    <div className="opacity-0 group-hover:opacity-100 transition-opacity text-orange" >
                       <Maximize2 size={12} />
                     </div>
                   )}
@@ -329,7 +326,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   return (
     <div className="rounded-2xl border border-slate-800 overflow-hidden" style={{ background: "#0d1f3c" }}>
       <div className="px-5 py-3.5 border-b border-slate-800" style={{ background: "rgba(255,255,255,0.02)" }}>
-        <span className="font-mono text-[11px] uppercase tracking-widest text-slate-500">{title}</span>
+        <span className="font-sans text-xs uppercase tracking-widest text-soft">{title}</span>
       </div>
       <div className="p-5">{children}</div>
     </div>
@@ -339,8 +336,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function InfoRow({ label, value, accent }: { label: string; value: string | number; accent?: boolean }) {
   return (
     <div className="flex justify-between items-center py-2 border-b border-slate-800/60 last:border-0">
-      <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500">{label}</span>
-      <span className="text-[13px] font-semibold" style={{ color: accent ? "#da7c36" : "#e8f0fe" }}>{value}</span>
+      <span className="font-sans text-xs uppercase tracking-wider text-soft">{label}</span>
+      <span className={`text-sm font-semibold ${accent ? "text-orange" : "text-text"}`} >{value}</span>
     </div>
   );
 }
@@ -361,16 +358,16 @@ export default function CourseReviewDetail({ course }: { course: CourseDetail })
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-3 flex-wrap">
-                <span className="inline-flex items-center px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold" style={{ background: "rgba(74,158,255,0.1)", border: "1px solid rgba(74,158,255,0.2)", color: "#4a9eff" }}>{course.category}</span>
-                <span className="inline-flex items-center px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold" style={{ background: "rgba(255,193,7,0.1)", border: "1px solid rgba(255,193,7,0.2)", color: "#ffc107" }}>{course.level}</span>
-                <span className="inline-flex items-center px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold" style={{ background: "rgba(122,156,196,0.08)", border: "1px solid rgba(122,156,196,0.15)", color: "#7a9cc4" }}>{course.language}</span>
+                <span className="inline-flex items-center px-2.5 py-1 rounded-lg font-sans text-xs font-semibold text-blue" style={{ background: "rgba(74,158,255,0.1)", border: "1px solid rgba(74,158,255,0.2)" }}>{course.category}</span>
+                <span className="inline-flex items-center px-2.5 py-1 rounded-lg font-sans text-xs font-semibold text-gold" style={{ background: "rgba(255,193,7,0.1)", border: "1px solid rgba(255,193,7,0.2)" }}>{course.level}</span>
+                <span className="inline-flex items-center px-2.5 py-1 rounded-lg font-sans text-xs font-semibold text-soft" style={{ background: "rgba(122,156,196,0.08)", border: "1px solid rgba(122,156,196,0.15)" }}>{course.language}</span>
               </div>
-              <h2 className="text-xl font-extrabold text-slate-100 mb-2 leading-tight" style={{ fontFamily: "'Syne', sans-serif" }}>{course.title}</h2>
-              <p className="text-[13px] text-slate-400 leading-relaxed">{course.description}</p>
+              <h2 className="text-xl font-extrabold text-text mb-2 leading-tight" >{course.title}</h2>
+              <p className="text-sm text-soft leading-relaxed">{course.description}</p>
             </div>
             <div className="rounded-xl p-4 text-center min-w-25 shrink-0" style={{ background: "rgba(218,124,54,0.08)", border: "1px solid rgba(218,124,54,0.2)" }}>
-              <div className="text-2xl font-extrabold" style={{ fontFamily: "'Syne', sans-serif", color: "#da7c36" }}>${course.price}</div>
-              <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500 mt-1">Price</div>
+              <div className="text-2xl font-extrabold text-orange" >${course.price}</div>
+              <div className="font-sans text-xs uppercase tracking-wider text-soft mt-1">Price</div>
             </div>
           </div>
           <div className="grid grid-cols-4 gap-3 mt-5">
@@ -381,8 +378,8 @@ export default function CourseReviewDetail({ course }: { course: CourseDetail })
               { l: "Files", v: course.sections.length },
             ].map(s => (
               <div key={s.l} className="rounded-xl p-3 text-center" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" }}>
-                <div className="text-lg font-bold text-slate-100" style={{ fontFamily: "'Syne', sans-serif" }}>{s.v}</div>
-                <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500 mt-0.5">{s.l}</div>
+                <div className="text-lg font-bold text-text" >{s.v}</div>
+                <div className="font-sans text-xs uppercase tracking-wider text-soft mt-0.5">{s.l}</div>
               </div>
             ))}
           </div>
@@ -402,12 +399,12 @@ export default function CourseReviewDetail({ course }: { course: CourseDetail })
         {/* Curriculum */}
         <div className="rounded-2xl border border-slate-800 overflow-hidden" style={{ background: "#0d1f3c" }}>
           <div className="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between flex-wrap gap-2" style={{ background: "rgba(255,255,255,0.02)" }}>
-            <span className="font-mono text-[11px] uppercase tracking-widest text-slate-500">Curriculum</span>
+            <span className="font-sans text-xs uppercase tracking-widest text-soft">Curriculum</span>
             <div className="flex items-center gap-4 flex-wrap">
-              <span className="font-mono text-[10px] text-slate-600">{totalLessons} lessons · {course.sections.length} sections</span>
+              <span className="font-sans text-xs text-soft">{totalLessons} lessons · {course.sections.length} sections</span>
               <div className="flex items-center gap-1.5">
                 <div className="w-2 h-2 rounded-full" style={{ background: "#da7c36", boxShadow: "0 0 6px rgba(218,124,54,0.5)" }} />
-                <span className="font-mono text-[10px]" style={{ color: "#da7c36" }}>Click lesson to preview</span>
+                <span className="font-sans text-xs text-orange" >Click lesson to preview</span>
               </div>
             </div>
           </div>
@@ -419,7 +416,7 @@ export default function CourseReviewDetail({ course }: { course: CourseDetail })
                 <div className="w-4 h-4 rounded-md flex items-center justify-center" style={{ background: `${color}18`, color }}>
                   {LESSON_ICON[type]}
                 </div>
-                <span className="font-mono text-[10px] capitalize text-slate-600">{type}</span>
+                <span className="font-sans text-xs capitalize text-soft">{type}</span>
               </div>
             ))}
           </div>
@@ -444,7 +441,7 @@ export default function CourseReviewDetail({ course }: { course: CourseDetail })
                 <div className="w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5" style={{ background: "rgba(0,229,160,0.12)", border: "1px solid rgba(0,229,160,0.25)" }}>
                   <svg viewBox="0 0 24 24" width={9} height={9} fill="#00e5a0"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" /></svg>
                 </div>
-                <span className="text-[13px] text-slate-300">{obj}</span>
+                <span className="text-sm text-text">{obj}</span>
               </li>
             ))}
           </ul>
@@ -458,7 +455,7 @@ export default function CourseReviewDetail({ course }: { course: CourseDetail })
                 <div className="w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5" style={{ background: "rgba(255,193,7,0.1)", border: "1px solid rgba(255,193,7,0.2)" }}>
                   <div className="w-1.5 h-1.5 rounded-full" style={{ background: "#ffc107" }} />
                 </div>
-                <span className="text-[13px] text-slate-300">{req}</span>
+                <span className="text-sm text-text">{req}</span>
               </li>
             ))}
           </ul>
@@ -480,8 +477,8 @@ export default function CourseReviewDetail({ course }: { course: CourseDetail })
               <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
             </svg>
             <div>
-              <div className="font-mono text-[10px] uppercase tracking-wider text-yellow-600 mb-1">Previous Admin Note</div>
-              <div className="text-[12px] text-yellow-200/70 leading-relaxed">{course.previousNotes}</div>
+              <div className="font-sans text-xs uppercase tracking-wider text-yellow-600 mb-1">Previous Admin Note</div>
+              <div className="text-xs text-yellow-200/70 leading-relaxed">{course.previousNotes}</div>
             </div>
           </div>
         )}

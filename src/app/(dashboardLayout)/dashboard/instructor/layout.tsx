@@ -179,7 +179,7 @@ const InstructorsLayout = ({ children }: { children: React.ReactNode }) => {
   );
 
   return (
-    <div className='min-h-screen w-full bg-[#F7F8FC] text-slate-900 lg:flex'>
+    <div className='min-h-screen w-full bg-[#F7F8FC] text-navy lg:flex'>
       {/* Desktop Sidebar */}
       <aside className='hidden min-h-0 overflow-hidden border-r border-white/10 bg-[#111827] text-white lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-72 lg:flex-col'>
         <div className='shrink-0 px-5 pb-5 pt-6'>
