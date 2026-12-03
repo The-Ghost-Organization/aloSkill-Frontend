@@ -68,13 +68,6 @@ export const APPROVALS = [
   { id: "APR-005", type: "Course Update", title: "Full-Stack Bootcamp v2.0", by: "James Carter", date: "Feb 15, 2025", priority: "Normal" },
 ];
 
-export const REVIEWS = [
-  { id: 1, student: "Priya Sharma", course: "Full-Stack Bootcamp", rating: 5, comment: "Absolutely life-changing course. Best investment I've made in my education.", date: "Feb 18", reported: false },
-  { id: 2, student: "Carlos Mendez", course: "UI/UX Design Masterclass", rating: 4, comment: "Great content, some sections could use more depth but overall excellent.", date: "Feb 17", reported: false },
-  { id: 3, student: "spammer_bot", course: "Python for Data Science", rating: 1, comment: "SPAM! CLICK HERE!! BUY DISCOUNT AT XYZ.COM!!", date: "Feb 16", reported: true },
-  { id: 4, student: "Yuki Tanaka", course: "Digital Marketing Pro", rating: 5, comment: "Comprehensive and well-structured. Highly recommended for anyone starting out.", date: "Feb 15", reported: false },
-];
-
 export const PAYOUTS = [
   { id: "PAY-001", instructor: "James Carter", amount: 2400, method: "Bank Transfer", date: "Feb 18, 2025", status: "Pending" },
   { id: "PAY-002", instructor: "Sofia Lin", amount: 1100, method: "PayPal", date: "Feb 16, 2025", status: "Pending" },
@@ -104,6 +97,7 @@ export const NAV_ITEMS: { id: string; label: string; badge: number | null }[] = 
   { id: "courses", label: "Courses", badge: null },
   { id: "books", label: "Books", badge: null },
   { id: "products", label: "Products", badge: null },
+  { id: "orders", label: "Orders", badge: null },
   { id: "finance", label: "Financial", badge: null },
   { id: "reviews", label: "Reviews", badge: null },
   { id: "badges", label: "Badges & Ranking", badge: null },
