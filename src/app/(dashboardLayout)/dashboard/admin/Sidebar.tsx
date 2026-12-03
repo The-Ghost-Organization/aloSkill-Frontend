@@ -45,6 +45,7 @@ const NAV_ICONS: Record<string, React.ReactNode> = {
   badges: <Award size={17} />,
   coupons: <Tag size={17} />,
   bundles: <Layers size={17} />,
+  certificates: <Award size={17} />,
   approvals: <CheckCircle size={17} />,
   cms: <Globe size={17} />,
   analytics: <BarChart2 size={17} />,

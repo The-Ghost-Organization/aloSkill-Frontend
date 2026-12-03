@@ -46,6 +46,7 @@ export default withAuth(
       pathname.startsWith("/about") ||
       pathname.startsWith("/books") ||
       pathname.startsWith("/bundles") ||
+      pathname.startsWith("/certificates") ||
       pathname.startsWith("/alo")
     ) {
       return NextResponse.next();
@@ -109,6 +110,7 @@ export default withAuth(
           path.startsWith("/about") ||
           path.startsWith("/products") ||
           path.startsWith("/bundles") ||
+          path.startsWith("/certificates") ||
           path.startsWith("/alo");
 
         if (isPublicRoute) {
