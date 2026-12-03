@@ -20,6 +20,7 @@ import {
   LifeBuoy,
   type LucideIcon,
   MessageCircle,
+  Package,
   Route,
   ShoppingBag,
   Star,
@@ -58,6 +59,12 @@ const navItems: NavItem[] = [
     label: "Courses",
     href: "/courses",
     color: "text-orange-dark",
+  },
+  {
+    icon: Package,
+    label: "Bundles",
+    href: "/bundles",
+    color: "text-orange-500",
   },
   {
     icon: GraduationCap,

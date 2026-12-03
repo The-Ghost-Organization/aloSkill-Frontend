@@ -104,6 +104,9 @@ export default function CheckoutPage() {
   const bookId = searchParams.get("bookId");
   const format = searchParams.get("format");
   const courseId = searchParams.get("courseId");
+  const bundleIdParam = searchParams.get("bundleId");
+  // Instructor bundles in this checkout. The server re-prices their items.
+  const [bundleIds, setBundleIds] = useState<string[]>([]);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const submitting = useRef(false);
@@ -217,7 +220,33 @@ export default function CheckoutPage() {
         return;
       }
 
-      // 2. Direct Book Purchase
+      // 2. Bundle purchase: all of the bundle's courses and e-books at the bundle price.
+      if (bundleIdParam) {
+        const response = await apiClient.get<{
+          bundle: { id: string; title: string; price: number };
+          courses: OrderSummary["items"]["courses"];
+          books: OrderSummary["items"]["books"];
+        }>(`/bundle/checkout/${encodeURIComponent(bundleIdParam)}`);
+        if (response.success && response.data) {
+          const { bundle, courses, books } = response.data;
+          setBundleIds([bundle.id]);
+          setOrderSummary(prev => ({
+            ...prev,
+            items: { products: [], courses, books },
+            quantities: {
+              products: [],
+              courses: courses.map(course => ({ courseId: course.id, quantity: 1 })),
+              books: books.map(book => ({ bookId: book.id, quantity: 1, format: "EBOOK" })),
+            },
+            subtotal: Number(bundle.price),
+          }));
+        } else {
+          setCheckoutError(response.message ?? "This bundle is not available.");
+        }
+        return;
+      }
+
+      // 3. Direct Book Purchase
       if (bookId && format) {
         try {
           const response = await apiClient.get<OrderSummary["items"]["books"][0]>(
@@ -286,7 +315,7 @@ export default function CheckoutPage() {
         return;
       }
 
-      // 3. Direct Course Purchase
+      // 4. Direct Course Purchase
       if (courseId) {
         try {
           const response = await apiClient.get<{
@@ -335,7 +364,7 @@ export default function CheckoutPage() {
     }
 
     fetchOrderSummary();
-  }, [isCart, bookId, format, courseId]);
+  }, [isCart, bookId, format, courseId, bundleIdParam]);
 
   const targetBooks = orderSummary?.quantities?.books || [];
   const hasPhysicalBook =
@@ -511,6 +540,7 @@ export default function CheckoutPage() {
     shippingDetails: requestShipping,
     orderSummary,
     ...(couponCode ? { couponCode } : {}),
+    ...(bundleIds.length ? { bundleIds } : {}),
   });
   useEffect(() => {
     let stale = false;
@@ -1228,6 +1258,13 @@ export default function CheckoutPage() {
                     ৳{Number(quote?.subtotal ?? orderSummary.subtotal ?? 0).toFixed(2)}
                   </span>
                 </div>
+                {quote?.bundles?.map(bundle =>
+                  bundle.savings > 0 ? (
+                    <p key={bundle.id} className='text-sm text-emerald-700'>
+                      Bundle price for {bundle.title} applied. You save ৳{bundle.savings.toFixed(2)}.
+                    </p>
+                  ) : null,
+                )}
                 {Number(quote?.discount ?? 0) > 0 && (
                   <div className='flex justify-between text-emerald-700'>
                     <span>Coupon {quote?.coupon?.code}</span>
