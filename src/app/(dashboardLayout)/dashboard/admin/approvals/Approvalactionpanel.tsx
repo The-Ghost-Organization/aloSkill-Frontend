@@ -119,18 +119,17 @@ export default function ApprovalActionPanel({ approval }: Props) {
         <div>
           <div
             className='text-lg font-extrabold text-slate-100 mb-1'
-            style={{ fontFamily: "'Syne', sans-serif" }}
           >
             Approved Successfully
           </div>
-          <div className='text-[13px] text-slate-400'>
+          <div className='text-sm text-soft'>
             <span className='text-emerald-400 font-semibold'>{approval.title}</span> has been
             approved and is now live.
           </div>
         </div>
         <button
           onClick={handleBack}
-          className='mt-2 px-6 py-2.5 rounded-xl text-[13px] font-semibold border border-slate-800 text-slate-400 hover:bg-slate-800 hover:text-slate-100 transition-all'
+          className='mt-2 px-6 py-2.5 rounded-xl text-sm font-semibold border border-slate-800 text-soft hover:bg-slate-800 hover:text-text transition-all'
         >
           ← Back to Approvals
         </button>
@@ -157,11 +156,10 @@ export default function ApprovalActionPanel({ approval }: Props) {
         <div>
           <div
             className='text-lg font-extrabold text-slate-100 mb-1'
-            style={{ fontFamily: "'Syne', sans-serif" }}
           >
             Message Sent
           </div>
-          <div className='text-[13px] text-slate-400'>
+          <div className='text-sm text-soft'>
             {notifyUser
               ? `${approval.by} has been notified with your feedback.`
               : "Note saved internally. No email was sent."}
@@ -169,7 +167,7 @@ export default function ApprovalActionPanel({ approval }: Props) {
         </div>
         <button
           onClick={handleBack}
-          className='mt-2 px-6 py-2.5 rounded-xl text-[13px] font-semibold border border-slate-800 text-slate-400 hover:bg-slate-800 hover:text-slate-100 transition-all'
+          className='mt-2 px-6 py-2.5 rounded-xl text-sm font-semibold border border-slate-800 text-soft hover:bg-slate-800 hover:text-text transition-all'
         >
           ← Back to Approvals
         </button>
@@ -187,16 +185,15 @@ export default function ApprovalActionPanel({ approval }: Props) {
         className='px-5 py-4 border-b border-slate-800'
         style={{ background: "rgba(255,255,255,0.02)" }}
       >
-        <div className='font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-0.5'>
+        <div className='font-sans text-xs uppercase tracking-widest text-soft mb-0.5'>
           Admin Decision
         </div>
         <div
           className='text-[14px] font-bold text-slate-100'
-          style={{ fontFamily: "'Syne', sans-serif" }}
         >
           {approval.title}
         </div>
-        <div className='text-[11px] text-slate-500 mt-1'>
+        <div className='text-xs text-soft mt-1'>
           {approval.type} · {approval.date} · {approval.id}
         </div>
       </div>
@@ -208,7 +205,7 @@ export default function ApprovalActionPanel({ approval }: Props) {
             <button
               onClick={handleApprove}
               disabled={loading}
-              className='w-full flex items-center justify-center gap-2 py-3 rounded-xl text-white text-[13px] font-semibold transition-all disabled:opacity-50'
+              className='w-full flex items-center justify-center gap-2 py-3 rounded-xl text-white text-sm font-semibold transition-all disabled:opacity-50'
               style={{
                 background: "linear-gradient(135deg, #00e5a0, #00b87a)",
                 boxShadow: "0 4px 16px rgba(0,229,160,0.2)",
@@ -246,31 +243,23 @@ export default function ApprovalActionPanel({ approval }: Props) {
             <div className='grid grid-cols-2 gap-2'>
               <button
                 onClick={() => setView("note")}
-                className='flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-[13px] font-semibold transition-all'
-                style={{
-                  background: "rgba(74,158,255,0.1)",
-                  border: "1px solid rgba(74,158,255,0.2)",
-                  color: "#4a9eff",
-                }}
+                className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-sm font-semibold transition-all text-blue"
+                style={{ background: "rgba(74,158,255,0.1)", border: "1px solid rgba(74,158,255,0.2)" }}
               >
                 <Send size={13} />
                 Send Note
               </button>
               <button
                 onClick={() => setView("reject-confirm")}
-                className='flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-[13px] font-semibold transition-all'
-                style={{
-                  background: "rgba(255,71,87,0.1)",
-                  border: "1px solid rgba(255,71,87,0.2)",
-                  color: "#ff4757",
-                }}
+                className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-sm font-semibold transition-all text-red"
+                style={{ background: "rgba(255,71,87,0.1)", border: "1px solid rgba(255,71,87,0.2)" }}
               >
                 <X size={13} />
                 Reject
               </button>
             </div>
 
-            <p className='text-[11px] text-slate-600 text-center leading-relaxed'>
+            <p className='text-xs text-soft text-center leading-relaxed'>
               Use <span className='text-blue-400'>Send Note</span> to ask for changes without
               rejecting. Use <span className='text-red-400'>Reject</span> to decline with a reason
               sent to the submitter.
@@ -282,11 +271,11 @@ export default function ApprovalActionPanel({ approval }: Props) {
         {view === "note" && (
           <>
             <div>
-              <label className='font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-2 block'>
+              <label className="font-sans text-sm uppercase tracking-widest text-soft mb-2 block">
                 Feedback / Change Request
               </label>
               <textarea
-                className='w-full rounded-xl p-3.5 text-[13px] text-slate-100 outline-none transition-all resize-none placeholder:text-slate-600'
+                className='w-full rounded-xl p-3.5 text-sm text-text outline-none transition-all resize-none placeholder:text-soft'
                 style={{
                   background: "#070f1e",
                   border: "1px solid #1a3158",
@@ -300,7 +289,7 @@ export default function ApprovalActionPanel({ approval }: Props) {
                 onBlur={e => (e.target.style.borderColor = "#1a3158")}
               />
               <div className='flex justify-end mt-1'>
-                <span className='font-mono text-[10px] text-slate-600'>
+                <span className='font-sans text-xs text-soft'>
                   {noteText.length} chars
                 </span>
               </div>
@@ -315,8 +304,8 @@ export default function ApprovalActionPanel({ approval }: Props) {
               }}
             >
               <div>
-                <div className='text-[13px] font-semibold text-slate-200'>Notify {approval.by}</div>
-                <div className='text-[11px] text-slate-500 mt-0.5'>Send feedback by email</div>
+                <div className='text-sm font-semibold text-text'>Notify {approval.by}</div>
+                <div className='text-xs text-soft mt-0.5'>Send feedback by email</div>
               </div>
               <button
                 onClick={() => setNotifyUser(!notifyUser)}
@@ -333,14 +322,14 @@ export default function ApprovalActionPanel({ approval }: Props) {
             <div className='flex gap-2'>
               <button
                 onClick={() => setView("idle")}
-                className='flex-1 py-2.5 rounded-xl border border-slate-800 text-slate-400 text-[13px] font-semibold hover:bg-slate-800 transition-all'
+                className='flex-1 py-2.5 rounded-xl border border-slate-800 text-soft text-sm font-semibold hover:bg-slate-800 transition-all'
               >
                 Cancel
               </button>
               <button
                 onClick={handleSendNote}
                 disabled={!noteText.trim() || loading}
-                className='flex-1 py-2.5 rounded-xl text-white text-[13px] font-semibold transition-all disabled:opacity-40 flex items-center justify-center gap-2'
+                className='flex-1 py-2.5 rounded-xl text-white text-sm font-semibold transition-all disabled:opacity-40 flex items-center justify-center gap-2'
                 style={{
                   background: "linear-gradient(135deg, #4a9eff, #1a6fd4)",
                   boxShadow: noteText.trim() ? "0 4px 14px rgba(74,158,255,0.2)" : "none",
@@ -393,7 +382,7 @@ export default function ApprovalActionPanel({ approval }: Props) {
                 color='#ff4757'
                 className='shrink-0 mt-0.5'
               />
-              <div className='text-[11px] text-red-300/80 leading-relaxed'>
+              <div className='text-xs text-red-300/80 leading-relaxed'>
                 Rejection will notify the submitter and move this item to the rejected queue. This
                 action can be reversed by an admin.
               </div>
@@ -401,7 +390,7 @@ export default function ApprovalActionPanel({ approval }: Props) {
 
             {/* Reason selection */}
             <div>
-              <label className='font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-2 block'>
+              <label className="font-sans text-sm uppercase tracking-widest text-soft mb-2 block">
                 Reason for Rejection <span className='text-red-500'>*</span>
               </label>
               <div className='space-y-1.5'>
@@ -409,8 +398,8 @@ export default function ApprovalActionPanel({ approval }: Props) {
                   <button
                     key={r}
                     onClick={() => setSelectedReason(r)}
-                    className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-[12px] font-medium transition-all cursor-pointer ${
-                      selectedReason === r ? "text-red-400" : "text-slate-400 hover:text-slate-200"
+                    className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-sm font-medium transition-all cursor-pointer ${
+                      selectedReason === r ? "text-red-400" : "text-soft hover:text-text"
                     }`}
                     style={{
                       background:
@@ -431,7 +420,7 @@ export default function ApprovalActionPanel({ approval }: Props) {
 
               {selectedReason === "Other" && (
                 <textarea
-                  className='mt-2 w-full rounded-xl p-3.5 text-[13px] text-slate-100 outline-none transition-all resize-none placeholder:text-slate-600'
+                  className='mt-2 w-full rounded-xl p-3.5 text-sm text-text outline-none transition-all resize-none placeholder:text-soft'
                   style={{ background: "#070f1e", border: "1px solid #1a3158" }}
                   rows={3}
                   placeholder='Describe the reason...'
@@ -453,8 +442,8 @@ export default function ApprovalActionPanel({ approval }: Props) {
               }}
             >
               <div>
-                <div className='text-[13px] font-semibold text-slate-200'>Notify {approval.by}</div>
-                <div className='text-[11px] text-slate-500 mt-0.5'>
+                <div className='text-sm font-semibold text-text'>Notify {approval.by}</div>
+                <div className='text-xs text-soft mt-0.5'>
                   Send rejection reason by email
                 </div>
               </div>
@@ -473,14 +462,14 @@ export default function ApprovalActionPanel({ approval }: Props) {
             <div className='flex gap-2'>
               <button
                 onClick={() => setView("idle")}
-                className='flex-1 py-2.5 rounded-xl border border-slate-800 text-slate-400 text-[13px] font-semibold hover:bg-slate-800 transition-all'
+                className='flex-1 py-2.5 rounded-xl border border-slate-800 text-soft text-sm font-semibold hover:bg-slate-800 transition-all'
               >
                 Cancel
               </button>
               <button
                 onClick={handleReject}
                 disabled={!finalRejectNote || loading}
-                className='flex-1 py-2.5 rounded-xl text-white text-[13px] font-semibold transition-all disabled:opacity-40 flex items-center justify-center gap-2'
+                className='flex-1 py-2.5 rounded-xl text-white text-sm font-semibold transition-all disabled:opacity-40 flex items-center justify-center gap-2'
                 style={{
                   background: "linear-gradient(135deg, #ff4757, #c0392b)",
                   boxShadow: finalRejectNote ? "0 4px 14px rgba(255,71,87,0.25)" : "none",

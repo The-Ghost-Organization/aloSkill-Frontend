@@ -97,12 +97,10 @@ export const TRANSACTIONS = [
 
 export const NAV_ITEMS = [
   { id: "dashboard", label: "Dashboard", badge: null },
-  { id: "users", label: "Users", badge: 12 },
+  { id: "students", label: "Students", badge: 12 },
   { id: "instructors", label: "Instructors", badge: 2 },
-  { id: "authors", label: "Authors", badge: 3 },
   { id: "courses", label: "Courses", badge: null },
-  { id: "books", label: "Books", badge: null },
-  { id: "products", label: "Products", badge: null },
+  { id: "books", label: "Books & Products", badge: null },
   { id: "finance", label: "Financial", badge: null },
   { id: "reviews", label: "Reviews", badge: 7 },
   { id: "badges", label: "Badges & Ranking", badge: null },
@@ -111,7 +109,6 @@ export const NAV_ITEMS = [
   { id: "cms", label: "CMS / Content", badge: null },
   { id: "analytics", label: "Analytics", badge: null },
   { id: "notifications", label: "Notifications", badge: null },
-  { id: "messages", label: "Message Search", badge: null },
   { id: "security", label: "Security", badge: null },
   { id: "settings", label: "Settings", badge: null },
   { id: "gamification", label: "Gamification", badge: null },

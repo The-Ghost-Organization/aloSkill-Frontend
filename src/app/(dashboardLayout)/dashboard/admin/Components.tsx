@@ -8,7 +8,7 @@ import React from "react";
 export function Avatar({
   name,
   size = 36,
-  gradient = "to-br from-[#074079] to-[#da7c36]",
+  gradient = "to-br from-[#074079] to-orange",
 }: {
   name: string;
   size?: number;
@@ -25,7 +25,7 @@ export function Avatar({
     <div
       className={`
         rounded-[10px] flex items-center justify-center font-bold text-white shrink-0
-        font-(family-name:--font-syne) bg-linear-${gradient}
+        font-sans bg-linear-${gradient}
       `}
       style={{
         width: size,
@@ -44,17 +44,17 @@ export function Avatar({
 const badgeVariants: Record<string, string> = {
   green: "bg-green-500/10 text-green-500 border-green-500/20",
   red: "bg-red-500/10 text-red-500 border-red-500/20",
-  orange: "bg-orange-500/12 text-orange-400 border-orange-500/25",
+  orange: "bg-orange-500/12 text-orange-light border-orange-500/25",
   blue: "bg-blue-500/10 text-blue-500 border-blue-500/20",
   gold: "bg-amber-500/10 text-amber-500 border-amber-500/20",
   purple: "bg-purple-500/10 text-purple-500 border-purple-500/20",
-  gray: "bg-slate-500/8 text-slate-400 border-slate-500/15",
+  gray: "bg-slate-500/8 text-soft border-slate-500/15",
 };
 
 export function Badge({
   children,
   variant = "gray",
-  fontSize = "11.5",
+  fontSize = "12",
 }: {
   children: React.ReactNode;
   variant?: string;
@@ -63,10 +63,11 @@ export function Badge({
   return (
     <span
       className={`
-        inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[${fontSize}px]
-        font-semibold font-mono border
+        inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs
+        font-semibold font-sans border
         ${badgeVariants[variant] ?? badgeVariants["gray"]}
       `}
+      style={{ fontSize: `${fontSize}px` }}
     >
       {children}
     </span>
@@ -81,7 +82,7 @@ export function Toggle({ on }: { on: boolean }) {
     <div
       className={`
         w-10.5 h-5.75 rounded-full cursor-pointer relative transition-colors duration-200 shrink-0
-        ${on ? "bg-(--color-accent)" : "bg-bg-navy-border"}
+        ${on ? "bg-orange" : "bg-navy-border"}
       `}
     >
       <div
@@ -100,11 +101,11 @@ export function Toggle({ on }: { on: boolean }) {
 // ═══════════════════════════════════════════════════════
 export function ProgressBar({ value, color }: { value: number; color?: string }) {
   return (
-    <div className='h-[5px] rounded-full overflow-hidden flex-1 bg-bg-navy-border'>
+    <div className='h-[5px] rounded-full overflow-hidden flex-1 bg-navy-border'>
       <div
         className={`
           h-full rounded-full transition-all duration-600 ease-in-out
-          ${!color ? "bg-linear-to-r from-[#074079] to-(--color-accent)" : ""}
+          ${!color ? "bg-linear-to-r from-[#074079] to-orange" : ""}
         `}
         style={{
           width: `${value}%`,
@@ -123,7 +124,7 @@ export function KpiCard({
   value,
   sub,
   icon,
-  accentColor = "var(--color-accent)",
+  accentColor = "var(--color-orange)",
   trend,
   trendUp,
 }: {
@@ -159,8 +160,8 @@ export function KpiCard({
         {trend && (
           <span
             className={`
-            inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11.5px]
-            font-semibold font-(family-name:--font-mono) border
+            inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs
+            font-semibold font-sans border
             ${
               trendUp
                 ? "bg-green-500/10 text-(--color-green) border-green-500/20"
@@ -173,11 +174,11 @@ export function KpiCard({
         )}
       </div>
 
-      <div className='text-[26px] font-bold mb-0.5 text-(--color-text)'>{value}</div>
-      <div className='text-[11px] uppercase tracking-wider text-(--color-muted) font-(family-name:--font-mono)'>
+      <div className='text-3xl font-bold mb-0.5 text-text'>{value}</div>
+      <div className='text-xs uppercase tracking-wider text-soft font-sans'>
         {label}
       </div>
-      {sub && <div className='text-xs mt-1.5 text-(--color-muted)'>{sub}</div>}
+      {sub && <div className='text-xs mt-1.5 text-soft'>{sub}</div>}
     </div>
   );
 }
@@ -197,8 +198,8 @@ export function SectionHeader({
   return (
     <div className='flex justify-between items-start mb-6'>
       <div>
-        <h1 className='text-[22px] font-extrabold tracking-tight text-slate-100'>{title}</h1>
-        {sub && <div className='text-[13px] mt-1 text-(--color-muted)'>{sub}</div>}
+        <h1 className='text-2xl font-extrabold tracking-tight text-text'>{title}</h1>
+        {sub && <div className='text-sm mt-1 text-soft'>{sub}</div>}
       </div>
       {action}
     </div>
@@ -221,13 +222,13 @@ export function CustomTooltip({
 
   return (
     <div className='bg-navy border border-navy-border rounded-xl px-3.5 py-2.5 shadow-xl'>
-      <div className='text-[11px] uppercase tracking-wider mb-1.5 text-slate-500 font-(family-name:--font-mono)'>
+      <div className='text-xs uppercase tracking-wider mb-1.5 text-soft font-sans'>
         {label}
       </div>
       {payload.map((p, i) => (
         <div
           key={i}
-          className='text-[13px] font-semibold'
+          className='text-sm font-semibold'
           style={{ color: p.color }}
         >
           {p.name}:{" "}

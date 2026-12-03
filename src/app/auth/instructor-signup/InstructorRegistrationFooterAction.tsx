@@ -18,14 +18,14 @@ const InstructorRegistrationFooterAction = ({
       {currentStep > 0 ? (
         <button
           onClick={handlePrevious}
-          className='px-4 py-1.5 text-gray-700 rounded bg-gray-100 font-medium hover:text-gray-900 hover:bg-gray-200 transition-colors cursor-pointer'
+          className='px-4 py-1.5 text-navy rounded bg-gray-100 font-medium hover:text-navy hover:bg-gray-200 transition-colors cursor-pointer'
         >
           Previous
         </button>
       ) : (
         <button
           onClick={handleCancel}
-          className='px-4 py-1.5 text-gray-700 rounded bg-gray-100 font-medium hover:text-gray-900 hover:bg-gray-200 transition-colors cursor-pointer'
+          className='px-4 py-1.5 text-navy rounded bg-gray-100 font-medium hover:text-navy hover:bg-gray-200 transition-colors cursor-pointer'
         >
           Cancel
         </button>

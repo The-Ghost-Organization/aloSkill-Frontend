@@ -145,12 +145,12 @@ export default function BookDetailsActions({
       {/* Format Selection */}
       <div>
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-gray-900">
+          <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-navy">
             Choose Format
           </h2>
 
           {selectedPrice !== null && (
-            <span className="text-lg font-black text-gray-900">
+            <span className="text-lg font-black text-navy">
               {formatPrice(selectedPrice)}
             </span>
           )}
@@ -197,7 +197,7 @@ export default function BookDetailsActions({
                     className={`flex h-10 w-10 items-center justify-center rounded-lg ${
                       isSelected
                         ? "bg-amber-100 text-amber-600"
-                        : "bg-gray-100 text-gray-500"
+                        : "bg-gray-100 text-muted"
                     }`}
                   >
                     {format === "PHYSICAL" ? (
@@ -208,13 +208,13 @@ export default function BookDetailsActions({
                   </div>
 
                   <div>
-                    <p className="font-bold text-gray-900">
+                    <p className="font-bold text-navy">
                       {format === "PHYSICAL"
                         ? "Hardcover"
                         : "E-Book"}
                     </p>
 
-                    <p className="mt-0.5 text-xs text-gray-500">
+                    <p className="mt-0.5 text-xs text-muted">
                       {format === "PHYSICAL"
                         ? "Physical copy"
                         : "Digital version"}
@@ -223,19 +223,19 @@ export default function BookDetailsActions({
                 </div>
 
                 <div className="mt-4">
-                  <span className="font-bold text-gray-900">
+                  <span className="font-bold text-navy">
                     {formatPrice(price)}
                   </span>
                 </div>
 
                 {format === "PHYSICAL" && (
-                  <p className="mt-2 text-[11px] font-medium text-emerald-600">
+                  <p className="mt-2 text-xs font-medium text-emerald-600">
                     Includes FREE eBook
                   </p>
                 )}
 
                 {isOutOfStock && (
-                  <p className="mt-2 text-[11px] font-semibold text-red-500">
+                  <p className="mt-2 text-xs font-semibold text-red-500">
                     Out of stock
                   </p>
                 )}
@@ -251,7 +251,7 @@ export default function BookDetailsActions({
           type="button"
           onClick={handleAddToCart}
           disabled={isDisabled}
-          className="flex h-12 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-5 text-sm font-bold text-gray-900 transition hover:border-gray-300 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex h-12 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-5 text-sm font-bold text-navy transition hover:border-gray-300 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <ShoppingCart className="h-4 w-4" />
           Add to Cart
@@ -270,9 +270,9 @@ export default function BookDetailsActions({
 
       {/* Selected format information */}
       {selectedFormat && (
-        <p className="mt-3 text-center text-xs text-gray-400">
+        <p className="mt-3 text-center text-xs text-muted">
           Selected:{" "}
-          <span className="font-semibold text-gray-600">
+          <span className="font-semibold text-muted">
             {selectedFormat === "PHYSICAL"
               ? "Hardcover"
               : "E-Book"}
@@ -281,7 +281,7 @@ export default function BookDetailsActions({
       )}
 
       {/* Accessibility / unavailable message */}
-      <p className="mt-4 text-center text-xs text-gray-400">
+      <p className="mt-4 text-center text-xs text-muted">
         {isDisabled
           ? "Please select an available format to continue."
           : `Ready to purchase "${bookTitle}".`}

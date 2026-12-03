@@ -41,8 +41,8 @@ export default function TabletDrawer() {
                     className='flex items-center gap-3 px-4 py-3 hover:bg-gray-50 rounded-xl transition-colors'
                     onClick={() => setIsOpen(false)}
                   >
-                    <Icon className='w-5 h-5 text-orange-500' />
-                    <span className='font-medium text-gray-700'>{link.label}</span>
+                    <Icon className='w-5 h-5 text-orange-dark' />
+                    <span className='font-medium text-navy'>{link.label}</span>
                   </a>
                 );
               })}

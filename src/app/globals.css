@@ -1,8 +1,27 @@
 @import "tailwindcss";
 
+/*
+ * Font tokens. The --font-* variables come from next/font (src/styles/fonts.ts)
+ * and are set on <html> in app/layout.tsx. --site-font-body / --site-font-heading
+ * are written by the root layout from the admin Appearance settings
+ * (src/lib/appearance); the fallbacks here are the defaults when they are unset.
+ * `inline` makes utilities use these values directly, so they resolve on the
+ * element that uses them.
+ */
+@theme inline {
+  --font-sans: var(--site-font-body, var(--font-inter), var(--font-hind), ui-sans-serif, system-ui, sans-serif);
+  --font-heading: var(--site-font-heading, var(--font-playfair), var(--font-hind), ui-serif, Georgia, serif);
+  --font-bangla: var(--font-hind), var(--site-font-body, var(--font-inter)), ui-sans-serif, sans-serif;
+}
+
+/*
+ * Brand colors below are defaults. The admin Appearance settings override
+ * --color-orange, --color-orange-light, --color-orange-dark, --color-navy and
+ * --color-navy-deep on :root, so use these tokens (bg-orange, text-navy, …)
+ * rather than hard-coded hex values for anything that should follow the theme.
+ */
 @theme {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
   --color-navy-deep: #070f1e;
   --color-navy: #0d1f3c;
@@ -33,18 +52,13 @@
 
 @layer base {
   html {
-    font-family: var(--font-body);
-    color: var(--color-text-dark);
-    background-color: var(--color-bg-light);
+    @apply font-sans;
     scroll-behavior: smooth;
   }
 
   body {
     @apply font-sans antialiased;
-    font-size: var(--font-size-base);
     line-height: 1.6;
-    color: var(--color-text-dark);
-    background-color: var(--color-bg-light);
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 
@@ -54,38 +68,13 @@
   h4,
   h5,
   h6 {
-    font-family: var(--font-heading);
-    color: var(--color-text-dark);
+    @apply font-heading;
     line-height: 1.2;
   }
 }
 
 @layer utilities {
 
-  /* === Fluid Font Size Overrides === */
-  /* .text-xs {
-    font-size: var(--font-size-xs);
-  }
-
-  .text-sm {
-    font-size: var(--font-size-sm);
-  }
-
-  .text-md {
-    font-size: var(--font-size-md);
-  }
-
-  .text-lg {
-    font-size: var(--font-size-lg);
-  }
-
-  .text-xl {
-    font-size: var(--font-size-xl);
-  }
-
-  .text-2xl {
-    font-size: var(--font-size-2xl);
-  } */
 
   @keyframes pageEnter {
     from {
@@ -324,6 +313,6 @@
   :lang(bn),
   [lang="bn"],
   .bangla {
-    font-family: var(--font-bangla) !important;
+    font-family: var(--font-hind), var(--font-inter), ui-sans-serif, sans-serif !important;
   }
 }

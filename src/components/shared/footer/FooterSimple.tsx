@@ -80,23 +80,23 @@ export default function ModernFooter() {
             <div className='col-span-2 lg:col-span-4'>
               <Logo />
 
-              <p className='text-gray-600 leading-relaxed my-6 sm:mb-8 text-sm sm:text-base'>
+              <p className='text-muted leading-relaxed my-6 sm:mb-8 text-sm sm:text-base'>
                 Empowering learners with expert-led courses in Bangla. Transform your skills with
                 cutting-edge technology.
               </p>
 
               {/* Newsletter Section */}
               <div className='mb-6 sm:mb-8'>
-                <h4 className='text-xs sm:text-sm font-semibold text-gray-900 mb-3 uppercase tracking-wider'>
+                <h4 className='text-xs sm:text-sm font-semibold text-navy mb-3 uppercase tracking-wider'>
                   Stay Updated
                 </h4>
                 <div className='flex gap-2'>
                   <input
                     type='email'
                     placeholder='Your email'
-                    className='flex-1 px-3 py-2 sm:px-4 sm:py-3 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#DA7C36]/20 focus:border-[#DA7C36] transition-all'
+                    className='flex-1 px-3 py-2 sm:px-4 sm:py-3 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange/20 focus:border-orange transition-all'
                   />
-                  <button className='px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-[#DA7C36] to-[#E88A4A] text-white rounded-xl hover:shadow-lg hover:shadow-orange-500/30 transition-all duration-300 flex items-center justify-center'>
+                  <button className='px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-orange to-[#E88A4A] text-white rounded-xl hover:shadow-lg hover:shadow-orange-500/30 transition-all duration-300 flex items-center justify-center'>
                     <ArrowRight className='w-4 h-4 sm:w-5 sm:h-5' />
                   </button>
                 </div>
@@ -104,7 +104,7 @@ export default function ModernFooter() {
 
               {/* Social Icons */}
               <div>
-                <h4 className='text-xs sm:text-sm font-semibold text-gray-900 mb-3 sm:mb-4 uppercase tracking-wider'>
+                <h4 className='text-xs sm:text-sm font-semibold text-navy mb-3 sm:mb-4 uppercase tracking-wider'>
                   Follow Us
                 </h4>
                 <div className='flex gap-2 sm:gap-3'>
@@ -117,7 +117,7 @@ export default function ModernFooter() {
                     <a
                       key={social.label}
                       href='#'
-                      className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-gray-600 hover:text-white hover:border-transparent transition-all duration-300 hover:scale-110 hover:-translate-y-1 shadow-sm hover:shadow-lg ${social.color}`}
+                      className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-muted hover:text-white hover:border-transparent transition-all duration-300 hover:scale-110 hover:-translate-y-1 shadow-sm hover:shadow-lg ${social.color}`}
                       aria-label={social.label}
                     >
                       <social.icon className='w-4 h-4 sm:w-5 sm:h-5' />
@@ -129,18 +129,18 @@ export default function ModernFooter() {
 
             {/* Useful Links - 1st column on mobile */}
             <div className='col-span-1 lg:col-span-2'>
-              <h3 className='text-sm md:text-md font-bold text-gray-900 mb-4 sm:mb-5 uppercase tracking-wider relative inline-block'>
+              <h3 className='text-sm md:text-base font-bold text-navy mb-4 sm:mb-5 uppercase tracking-wider relative inline-block'>
                 Useful Links
-                <span className='absolute -bottom-2 left-0 w-6 sm:w-8 h-0.5 bg-gradient-to-r from-[#DA7C36] to-transparent rounded-full'></span>
+                <span className='absolute -bottom-2 left-0 w-6 sm:w-8 h-0.5 bg-gradient-to-r from-orange to-transparent rounded-full'></span>
               </h3>
               <ul className='space-y-2 sm:space-y-3'>
                 {footerLinks.usefulLinks.map(link => (
                   <li key={link.href}>
                     <a
                       href={link.href}
-                      className='text-gray-600 hover:text-[#DA7C36] transition-colors duration-200 text-sm flex items-center gap-2 group'
+                      className='text-muted hover:text-orange transition-colors duration-200 text-sm flex items-center gap-2 group'
                     >
-                      <span className='w-0 group-hover:w-2 h-0.5 bg-[#DA7C36] transition-all duration-200'></span>
+                      <span className='w-0 group-hover:w-2 h-0.5 bg-orange transition-all duration-200'></span>
                       {link.label}
                     </a>
                   </li>
@@ -150,18 +150,18 @@ export default function ModernFooter() {
 
             {/* Learning - 2nd column on mobile */}
             <div className='col-span-1 lg:col-span-2'>
-              <h3 className='text-sm md:text-md font-bold text-gray-900 mb-4 sm:mb-5 uppercase tracking-wider relative inline-block'>
+              <h3 className='text-sm md:text-base font-bold text-navy mb-4 sm:mb-5 uppercase tracking-wider relative inline-block'>
                 Learning
-                <span className='absolute -bottom-2 left-0 w-6 sm:w-8 h-0.5 bg-gradient-to-r from-[#DA7C36] to-transparent rounded-full'></span>
+                <span className='absolute -bottom-2 left-0 w-6 sm:w-8 h-0.5 bg-gradient-to-r from-orange to-transparent rounded-full'></span>
               </h3>
               <ul className='space-y-2 sm:space-y-3'>
                 {footerLinks.learning.map(link => (
                   <li key={link.href}>
                     <a
                       href={link.href}
-                      className='text-gray-600 hover:text-[#DA7C36] transition-colors duration-200 text-sm flex items-center gap-2 group'
+                      className='text-muted hover:text-orange transition-colors duration-200 text-sm flex items-center gap-2 group'
                     >
-                      <span className='w-0 group-hover:w-2 h-0.5 bg-[#DA7C36] transition-all duration-200'></span>
+                      <span className='w-0 group-hover:w-2 h-0.5 bg-orange transition-all duration-200'></span>
                       {link.label}
                     </a>
                   </li>
@@ -171,18 +171,18 @@ export default function ModernFooter() {
 
             {/* Resources - 1st column on mobile (2nd row) */}
             <div className='col-span-1 lg:col-span-2'>
-              <h3 className='text-sm md:text-md font-bold text-gray-900 mb-4 sm:mb-5 uppercase tracking-wider relative inline-block'>
+              <h3 className='text-sm md:text-base font-bold text-navy mb-4 sm:mb-5 uppercase tracking-wider relative inline-block'>
                 Resources
-                <span className='absolute -bottom-2 left-0 w-6 sm:w-8 h-0.5 bg-gradient-to-r from-[#DA7C36] to-transparent rounded-full'></span>
+                <span className='absolute -bottom-2 left-0 w-6 sm:w-8 h-0.5 bg-gradient-to-r from-orange to-transparent rounded-full'></span>
               </h3>
               <ul className='space-y-2 sm:space-y-3'>
                 {footerLinks.resources.map(link => (
                   <li key={link.href}>
                     <a
                       href={link.href}
-                      className='text-gray-600 hover:text-[#DA7C36] transition-colors duration-200 text-sm flex items-center gap-2 group'
+                      className='text-muted hover:text-orange transition-colors duration-200 text-sm flex items-center gap-2 group'
                     >
-                      <span className='w-0 group-hover:w-2 h-0.5 bg-[#DA7C36] transition-all duration-200'></span>
+                      <span className='w-0 group-hover:w-2 h-0.5 bg-orange transition-all duration-200'></span>
                       {link.label}
                     </a>
                   </li>
@@ -192,19 +192,19 @@ export default function ModernFooter() {
 
             {/* Contact Section - 2nd column on mobile (2nd row) */}
             <div className='col-span-1 lg:col-span-2'>
-              <h3 className='text-sm md:text-md font-bold text-gray-900 mb-4 sm:mb-5 uppercase tracking-wider relative inline-block'>
+              <h3 className='text-sm md:text-base font-bold text-navy mb-4 sm:mb-5 uppercase tracking-wider relative inline-block'>
                 Contact
-                <span className='absolute -bottom-2 left-0 w-6 sm:w-8 h-0.5 bg-gradient-to-r from-[#DA7C36] to-transparent rounded-full'></span>
+                <span className='absolute -bottom-2 left-0 w-6 sm:w-8 h-0.5 bg-gradient-to-r from-orange to-transparent rounded-full'></span>
               </h3>
               <ul className='space-y-3 '>
                 {footerLinks.contact.map((item, index) => (
                   <li key={index}>
                     <a
                       href={item.href}
-                      className='flex items-start gap-2 text-gray-700 hover:text-[#DA7C36] transition-colors group'
+                      className='flex items-start gap-2 text-navy hover:text-orange transition-colors group'
                     >
-                      <div className='w-8 h-8  rounded-lg sm:rounded-xl bg-gradient-to-br from-orange-50 to-orange-100/50 flex items-center justify-center group-hover:from-[#DA7C36] group-hover:to-[#E88A4A] transition-all duration-300 shrink-0 border border-orange-100 group-hover:border-transparent'>
-                        <item.icon className='w-4 h-4  text-[#DA7C36] group-hover:text-white transition-colors' />
+                      <div className='w-8 h-8  rounded-lg sm:rounded-xl bg-gradient-to-br from-orange-50 to-orange-100/50 flex items-center justify-center group-hover:from-orange group-hover:to-[#E88A4A] transition-all duration-300 shrink-0 border border-orange-100 group-hover:border-transparent'>
+                        <item.icon className='w-4 h-4  text-orange group-hover:text-white transition-colors' />
                       </div>
                       <span className='text-sm leading-relaxed pt-1 sm:pt-2'>{item.label}</span>
                     </a>
@@ -237,26 +237,26 @@ export default function ModernFooter() {
             <div className='flex flex-wrap justify-center sm:justify-start gap-3 sm:gap-6 text-xs sm:text-sm'>
               <a
                 href='/privacy'
-                className='text-gray-600 hover:text-[#DA7C36] transition-colors font-medium'
+                className='text-muted hover:text-orange transition-colors font-medium'
               >
                 Privacy Policy
               </a>
-              <span className='text-gray-300 hidden sm:inline'>•</span>
+              <span className='text-muted hidden sm:inline'>•</span>
               <a
                 href='/legal'
-                className='text-gray-600 hover:text-[#DA7C36] transition-colors font-medium'
+                className='text-muted hover:text-orange transition-colors font-medium'
               >
                 Legal Notice
               </a>
-              <span className='text-gray-300 hidden sm:inline'>•</span>
+              <span className='text-muted hidden sm:inline'>•</span>
               <a
                 href='/terms'
-                className='text-gray-600 hover:text-[#DA7C36] transition-colors font-medium'
+                className='text-muted hover:text-orange transition-colors font-medium'
               >
                 Terms of Service
               </a>
             </div>
-            <p className='text-xs sm:text-sm text-gray-500 font-medium text-center sm:text-right'>
+            <p className='text-xs sm:text-sm text-muted font-medium text-center sm:text-right'>
               © {currentYear} আলো স্কিল. All rights reserved.
             </p>
           </div>

@@ -10,7 +10,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
         className='px-5 py-3.5 border-b border-slate-800'
         style={{ background: "rgba(255,255,255,0.02)" }}
       >
-        <span className='font-mono text-[11px] uppercase tracking-widest text-slate-500'>
+        <span className='font-sans text-xs uppercase tracking-widest text-soft'>
           {title}
         </span>
       </div>
@@ -30,10 +30,10 @@ function InfoRow({
 }) {
   return (
     <div className='flex justify-between items-center py-2 border-b border-slate-800/60 last:border-0'>
-      <span className='font-mono text-[11px] uppercase tracking-wider text-slate-500'>{label}</span>
+      <span className='font-sans text-xs uppercase tracking-wider text-soft'>{label}</span>
       <span
-        className='text-[13px] font-semibold'
-        style={{ color: accent ? "#da7c36" : "#e8f0fe" }}
+        className={`text-sm font-semibold ${accent ? "text-orange" : "text-text"}`}
+        
       >
         {value}
       </span>
@@ -46,16 +46,12 @@ function DocStatusBadge({ status }: { status: string }) {
   const isSubmitted = status === "Submitted";
   return (
     <span
-      className='inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold'
-      style={{
-        background: isVerified
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-sans text-xs font-semibold ${isVerified ? "text-green" : isSubmitted ? "text-gold" : "text-red"}`}
+      style={{ background: isVerified
           ? "rgba(0,229,160,0.1)"
           : isSubmitted
             ? "rgba(255,193,7,0.1)"
-            : "rgba(255,71,87,0.1)",
-        border: `1px solid ${isVerified ? "rgba(0,229,160,0.2)" : isSubmitted ? "rgba(255,193,7,0.2)" : "rgba(255,71,87,0.2)"}`,
-        color: isVerified ? "#00e5a0" : isSubmitted ? "#ffc107" : "#ff4757",
-      }}
+            : "rgba(255,71,87,0.1)", border: `1px solid ${isVerified ? "rgba(0,229,160,0.2)" : isSubmitted ? "rgba(255,193,7,0.2)" : "rgba(255,71,87,0.2)"}` }}
     >
       {isVerified ? "✓" : isSubmitted ? "⏳" : "✗"} {status}
     </span>
@@ -84,7 +80,6 @@ export default function InstructorReviewDetail({ instructor }: { instructor: Ins
             className='w-16 h-16 rounded-2xl flex items-center justify-center text-xl font-extrabold text-white shrink-0'
             style={{
               background: "linear-gradient(135deg, #074079, #da7c36)",
-              fontFamily: "'Syne', sans-serif",
             }}
           >
             {initials}
@@ -92,20 +87,15 @@ export default function InstructorReviewDetail({ instructor }: { instructor: Ins
           <div className='flex-1 min-w-0'>
             <h2
               className='text-xl font-extrabold text-slate-100 mb-1'
-              style={{ fontFamily: "'Syne', sans-serif" }}
             >
               {instructor.name}
             </h2>
 
-            <div className='text-[13px] text-slate-400 mb-3'>{instructor.email}</div>
+            <div className='text-sm text-soft mb-3'>{instructor.email}</div>
             <div className='flex items-center gap-2 flex-wrap'>
               <span
-                className='inline-flex items-center px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold'
-                style={{
-                  background: "rgba(74,158,255,0.1)",
-                  border: "1px solid rgba(74,158,255,0.2)",
-                  color: "#4a9eff",
-                }}
+                className="inline-flex items-center px-2.5 py-1 rounded-lg font-sans text-xs font-semibold text-blue"
+                style={{ background: "rgba(74,158,255,0.1)", border: "1px solid rgba(74,158,255,0.2)" }}
               >
                 🌍 {instructor.country}
               </span>
@@ -114,7 +104,7 @@ export default function InstructorReviewDetail({ instructor }: { instructor: Ins
         </div>
 
         {/* Bio */}
-        <p className='text-[13px] text-slate-400 leading-relaxed mt-5 pt-5 border-t border-slate-800/60'>
+        <p className='text-sm text-soft leading-relaxed mt-5 pt-5 border-t border-slate-800/60'>
           {instructor.bio}
         </p>
 
@@ -123,12 +113,8 @@ export default function InstructorReviewDetail({ instructor }: { instructor: Ins
           {instructor.expertise.map(e => (
             <span
               key={e}
-              className='inline-flex items-center px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold'
-              style={{
-                background: "rgba(218,124,54,0.1)",
-                border: "1px solid rgba(218,124,54,0.2)",
-                color: "#fc9759",
-              }}
+              className="inline-flex items-center px-2.5 py-1 rounded-lg font-sans text-xs font-semibold text-orange-light"
+              style={{ background: "rgba(218,124,54,0.1)", border: "1px solid rgba(218,124,54,0.2)" }}
             >
               {e}
             </span>
@@ -153,11 +139,10 @@ export default function InstructorReviewDetail({ instructor }: { instructor: Ins
               >
                 <div
                   className='text-lg font-bold text-slate-100'
-                  style={{ fontFamily: "'Syne', sans-serif" }}
                 >
                   {s.v}
                 </div>
-                <div className='font-mono text-[10px] uppercase tracking-wider text-slate-500 mt-0.5'>
+                <div className='font-sans text-xs uppercase tracking-wider text-soft mt-0.5'>
                   {s.l}
                 </div>
               </div>
@@ -214,16 +199,16 @@ export default function InstructorReviewDetail({ instructor }: { instructor: Ins
       {/* Education & experience */}
       <Section title='Education & Experience'>
         <div className='mb-4'>
-          <div className='font-mono text-[10px] uppercase tracking-wider text-slate-500 mb-1.5'>
+          <div className='font-sans text-xs uppercase tracking-wider text-soft mb-1.5'>
             Education
           </div>
-          <div className='text-[13px] text-slate-200 font-medium'>{instructor.education}</div>
+          <div className='text-sm text-text font-medium'>{instructor.education}</div>
         </div>
         <div>
-          <div className='font-mono text-[10px] uppercase tracking-wider text-slate-500 mb-1.5'>
+          <div className='font-sans text-xs uppercase tracking-wider text-soft mb-1.5'>
             Experience
           </div>
-          <div className='text-[13px] text-slate-200 font-medium'>{instructor.experience}</div>
+          <div className='text-sm text-text font-medium'>{instructor.experience}</div>
         </div>
       </Section>
 
@@ -274,10 +259,10 @@ export default function InstructorReviewDetail({ instructor }: { instructor: Ins
                 border: "1px solid rgba(255,255,255,0.06)",
               }}
             >
-              <span className='text-[13px] font-semibold text-slate-300 group-hover:text-slate-100'>
+              <span className='text-sm font-semibold text-text group-hover:text-text'>
                 {link.platform}
               </span>
-              <span className='text-[12px] text-blue-400 truncate ml-3 max-w-50'>{link.url}</span>
+              <span className='text-xs text-blue-400 truncate ml-3 max-w-50'>{link.url}</span>
             </a>
           ))}
         </div>
@@ -299,10 +284,10 @@ export default function InstructorReviewDetail({ instructor }: { instructor: Ins
             <path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z' />
           </svg>
           <div>
-            <div className='font-mono text-[10px] uppercase tracking-wider text-yellow-600 mb-1'>
+            <div className='font-sans text-xs uppercase tracking-wider text-yellow-600 mb-1'>
               Previous Admin Note
             </div>
-            <div className='text-[12px] text-yellow-200/70 leading-relaxed'>
+            <div className='text-xs text-yellow-200/70 leading-relaxed'>
               {instructor.previousNotes}
             </div>
           </div>

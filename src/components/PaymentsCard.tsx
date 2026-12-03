@@ -72,13 +72,13 @@ const PaymentCard = ({ type, provider, accountName, accountNumber, expiry }: Car
       {/* Bottom Row: Info */}
       <div className='mt-auto pt-8 flex justify-between items-end'>
         <div>
-          <p className='text-[10px] uppercase opacity-80 font-semibold tracking-wider'>
+          <p className='text-xs uppercase opacity-80 font-semibold tracking-wider'>
             Valid Thru
           </p>
           <p className='text-sm font-medium'>{expiry || "N/A"}</p>
         </div>
         <div className='text-right'>
-          <p className='text-[10px] uppercase opacity-80 font-semibold tracking-wider'>
+          <p className='text-xs uppercase opacity-80 font-semibold tracking-wider'>
             Card Holder
           </p>
           <p className='text-sm font-medium'>{accountName}</p>

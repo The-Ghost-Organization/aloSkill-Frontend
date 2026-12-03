@@ -47,7 +47,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
         <div className='relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl animate-slide-up'>
           {/* Search Input */}
           <div className='flex items-center gap-3 p-6 border-b border-gray-200'>
-            <Search className='w-6 h-6 text-gray-400' />
+            <Search className='w-6 h-6 text-muted' />
             <input
               type='text'
               placeholder='Search for anything...'
@@ -60,7 +60,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               onClick={onClose}
               className='p-2 hover:bg-gray-100 rounded-lg transition-colors'
             >
-              <X className='w-5 h-5 text-gray-500' />
+              <X className='w-5 h-5 text-muted' />
             </button>
           </div>
 
@@ -69,14 +69,14 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             {/* Trending Searches */}
             <div>
               <div className='flex items-center gap-2 mb-3'>
-                <TrendingUp className='w-4 h-4 text-orange-500' />
-                <h3 className='text-sm font-semibold text-gray-900'>Trending</h3>
+                <TrendingUp className='w-4 h-4 text-orange-dark' />
+                <h3 className='text-sm font-semibold text-navy'>Trending</h3>
               </div>
               <div className='flex flex-wrap gap-2'>
                 {trendingSearches.map(term => (
                   <button
                     key={term}
-                    className='px-4 py-2 bg-gray-100 hover:bg-orange-50 hover:text-orange-600 rounded-full text-sm transition-colors'
+                    className='px-4 py-2 bg-gray-100 hover:bg-orange-50 hover:text-orange-dark rounded-full text-sm transition-colors'
                     onClick={() => setSearchQuery(term)}
                   >
                     {term}
@@ -88,8 +88,8 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             {/* Recent Searches */}
             <div>
               <div className='flex items-center gap-2 mb-3'>
-                <Clock className='w-4 h-4 text-gray-500' />
-                <h3 className='text-sm font-semibold text-gray-900'>Recent</h3>
+                <Clock className='w-4 h-4 text-muted' />
+                <h3 className='text-sm font-semibold text-navy'>Recent</h3>
               </div>
               <div className='space-y-2'>
                 {recentSearches.map(term => (
@@ -98,8 +98,8 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                     className='flex items-center gap-3 w-full px-4 py-2 hover:bg-gray-50 rounded-lg text-left transition-colors'
                     onClick={() => setSearchQuery(term)}
                   >
-                    <Search className='w-4 h-4 text-gray-400' />
-                    <span className='text-gray-700'>{term}</span>
+                    <Search className='w-4 h-4 text-muted' />
+                    <span className='text-navy'>{term}</span>
                   </button>
                 ))}
               </div>

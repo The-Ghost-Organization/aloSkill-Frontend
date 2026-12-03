@@ -1,4 +1,6 @@
-import { hindSiliguri, inter, playfair } from "@/styles/fonts.ts";
+import { APPEARANCE_STYLE_ID, appearanceToCss } from "@/lib/appearance/appearance";
+import { getSiteAppearance } from "@/lib/appearance/getSiteAppearance";
+import { fontVariables } from "@/styles/fonts.ts";
 import type { Metadata } from "next";
 import "./globals.css";
 import { SessionProvider } from "./contexts/SessionContext.tsx";
@@ -56,23 +58,24 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const appearance = await getSiteAppearance();
+
   return (
-    <html lang='en'>
-      <body
-        className={`antialiased ${inter.variable} ${playfair.variable} ${hindSiliguri.variable}`}
-        style={
-          {
-            "--font-body": "var(--font-inter)",
-            "--font-heading": "var(--font-playfair)",
-            "--font-bangla": "var(--font-hind)",
-          } as React.CSSProperties
-        }
-      >
+    <html lang='en' className={fontVariables}>
+      <head>
+        {/* Admin-managed theme (Admin → Settings → Appearance). The CSS is built
+            only from sanitized values: allowlisted font keys and hex colors. */}
+        <style
+          id={APPEARANCE_STYLE_ID}
+          dangerouslySetInnerHTML={{ __html: appearanceToCss(appearance) }}
+        />
+      </head>
+      <body className='antialiased'>
         <SessionProvider>
           <main>{children}</main>
         </SessionProvider>

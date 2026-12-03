@@ -55,7 +55,7 @@ export default function TestErrorPage() {
         </select>
       </div>
 
-      <p className='mt-4 text-gray-700'>
+      <p className='mt-4 text-navy'>
         এখন select থেকে একটি error টাইপ নিয়ো — তারপর পেজ রেন্ডার হবে এবং error throw হবে।
       </p>
     </div>

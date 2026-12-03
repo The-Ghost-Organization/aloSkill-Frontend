@@ -301,24 +301,11 @@ export default function BunnyVideoPlayer({
             </div>
 
             <h2
-              style={{
-                margin: "0 0 10px",
-                fontSize: "18px",
-                fontWeight: 600,
-                color: "#f9fafb",
-                letterSpacing: "-0.01em",
-              }}
-            >
+              style={{ margin: "0 0 10px", letterSpacing: "-0.01em" }} className="text-lg font-semibold text-text">
               Content Protected
             </h2>
             <p
-              style={{
-                margin: "0 0 24px",
-                fontSize: "13px",
-                lineHeight: 1.65,
-                color: "#9ca3af",
-              }}
-            >
+              style={{ margin: "0 0 24px" }} className="text-sm leading-relaxed text-muted">
               Developer tools detected. Close them to resume the lesson — your progress has been
               saved.
             </p>
@@ -345,7 +332,7 @@ export default function BunnyVideoPlayer({
                   animation: "_dt_pulse 1.4s ease-in-out infinite",
                 }}
               />
-              <span style={{ fontSize: "12px", color: "#fca5a5", fontWeight: 500 }}>
+              <span className="text-xs text-red-300 font-medium">
                 Monitoring active
               </span>
             </div>
@@ -373,25 +360,7 @@ export default function BunnyVideoPlayer({
           }}
         >
           <div
-            style={{
-              position: "absolute",
-              left: `${wmLeft}%`,
-              top: `${wmTop}%`,
-              transition: "left 1.2s ease-in-out, top 1.2s ease-in-out",
-              display: "flex",
-              alignItems: "center",
-              gap: "6px",
-              color: "rgba(255,255,255,0.35)",
-              textShadow: "0 1px 3px rgba(0,0,0,0.6),0 0 8px rgba(0,0,0,0.3)",
-              fontFamily: "monospace",
-              fontSize: "13px",
-              fontWeight: 500,
-              letterSpacing: "0.04em",
-              whiteSpace: "nowrap",
-              userSelect: "none",
-              WebkitUserSelect: "none",
-            }}
-          >
+            style={{ position: "absolute", left: `${wmLeft}%`, top: `${wmTop}%`, transition: "left 1.2s ease-in-out, top 1.2s ease-in-out", display: "flex", alignItems: "center", gap: "6px", color: "rgba(255,255,255,0.35)", textShadow: "0 1px 3px rgba(0,0,0,0.6),0 0 8px rgba(0,0,0,0.3)", letterSpacing: "0.04em", whiteSpace: "nowrap", userSelect: "none", WebkitUserSelect: "none" }} className="text-sm font-medium">
             <svg
               width='12'
               height='12'

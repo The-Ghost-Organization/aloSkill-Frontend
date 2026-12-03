@@ -394,10 +394,10 @@ export function DiscoverBooksSectionCarousel() {
                 className='w-full rounded-xl border border-gray-100 bg-gray-50 py-16 text-center'
                 role='status'
               >
-                <p className='text-sm font-medium text-gray-600'>
+                <p className='text-sm font-medium text-muted'>
                   No books available at the moment.
                 </p>
-                <p className='mt-1 text-xs text-gray-400'>Please check again later.</p>
+                <p className='mt-1 text-xs text-muted'>Please check again later.</p>
               </div>
             )}
           </div>
@@ -477,7 +477,7 @@ function CarouselButton({
       `}
     >
       <Icon
-        className='h-5 w-5 text-gray-800'
+        className='h-5 w-5 text-navy'
         aria-hidden='true'
       />
     </button>

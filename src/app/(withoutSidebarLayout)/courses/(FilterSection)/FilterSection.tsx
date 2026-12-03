@@ -10,24 +10,26 @@ interface FilterSectionProps {
 
 function FilterSection({ title, isExpanded, onToggle, children }: FilterSectionProps) {
   return (
-    <div className='border-b border-slate-100 py-2 last:border-b-0'>
+    <div className='border-b border-gray-100 pb-2 last:border-b-0'>
       <button
-        type='button'
         onClick={onToggle}
-        className='group flex w-full items-center justify-between rounded-xl px-2 py-2.5 text-left transition hover:bg-slate-50'
+        className='w-full flex items-center justify-between  p-2  hover:bg-gray-50 rounded-xl transition-all group'
       >
-        <h3 className='text-sm font-bold text-slate-800'>{title}</h3>
-        <span
-          className={`grid h-7 w-7 place-items-center rounded-lg bg-slate-100 text-slate-500 transition group-hover:bg-orange-50 group-hover:text-orange-600 ${
-            isExpanded ? "rotate-90" : ""
-          }`}
+        <h3 className='text-sm font-bold text-muted tracking-wider uppercase group-hover:text-navy transition-colors'>
+          {title}
+        </h3>
+        <div
+          className={`p-1.5 bg-gray-100 rounded-lg group-hover:bg-orange-100 transition-all ${isExpanded ? "rotate-90" : ""}`}
         >
-          <ChevronRight className='h-4 w-4' />
-        </span>
+          <ChevronRight
+            className={`w-3.5 h-3.5 text-muted group-hover:text-orange-dark transition-all`}
+          />
+        </div>
       </button>
-      {isExpanded && <div className='animate-in fade-in slide-in-from-top-1 duration-200'>{children}</div>}
+      {isExpanded && (
+        <div className='animate-in fade-in slide-in-from-top-2 duration-200'>{children}</div>
+      )}
     </div>
   );
 }
-
 export default FilterSection;

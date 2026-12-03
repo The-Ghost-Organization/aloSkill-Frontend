@@ -12,13 +12,8 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { apiClient } from "../../../../lib/api/client";
-import {
-  rememberCheckoutOrder,
-  checkoutRequestKey,
-  type CheckoutQuote,
-} from "@/lib/course/checkout";
 import { checkoutDataStorage } from "../../../../lib/storage/courseDraftStorage";
 import { useSessionContext } from "../../../contexts/SessionContext";
 
@@ -43,15 +38,6 @@ const upazilas = upazilasData as Upazila[];
 
 type OrderSummary = {
   items: {
-    products: {
-      id: string;
-      title: string;
-      thumbnailUrl: string;
-      category?: string;
-      weight: number;
-      stock?: number;
-      approvedPrice: number;
-    }[];
     books: {
       id: string;
       title: string;
@@ -75,7 +61,6 @@ type OrderSummary = {
     }[];
   };
   quantities: {
-    products: { productId: string; quantity: number }[];
     courses: { courseId: string; quantity: number }[];
     books: { bookId: string; quantity: number; format: string }[];
   };
@@ -91,7 +76,7 @@ type StockIssue = {
 
 export default function CheckoutPage() {
   const [paymentMethod, setPaymentMethod] = useState<"CASH_ON_DELIVERY" | "ONLINE_PAYMENT">(
-    "ONLINE_PAYMENT",
+    "ONLINE_PAYMENT"
   );
   const router = useRouter();
   const { user } = useSessionContext();
@@ -103,15 +88,9 @@ export default function CheckoutPage() {
   const courseId = searchParams.get("courseId");
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const submitting = useRef(false);
-  const [quote, setQuote] = useState<CheckoutQuote | null>(null);
-  const [quoteLoading, setQuoteLoading] = useState(true);
-  const [quoteError, setQuoteError] = useState("");
-  const [checkoutError, setCheckoutError] = useState("");
-  const [quoteRevision, setQuoteRevision] = useState(0);
   const [orderSummary, setOrderSummary] = useState<OrderSummary>({
-    items: { books: [], courses: [], products: [] },
-    quantities: { courses: [], books: [], products: [] },
+    items: { books: [], courses: [] },
+    quantities: { courses: [], books: [] },
     subtotal: 0,
   });
 
@@ -159,7 +138,7 @@ export default function CheckoutPage() {
               ...course,
               originalPrice: Number(course.originalPrice),
               discountPrice:
-                course.discountPrice == null ? undefined : Number(course.discountPrice),
+                course.discountPrice === undefined ? undefined : Number(course.discountPrice),
             }));
 
             const normalizedBookQuantities = storedCheckoutData.quantities.books.map(item => ({
@@ -176,17 +155,11 @@ export default function CheckoutPage() {
               ...prev,
               items: {
                 ...prev.items,
-                products: (storedCheckoutData.items.products || []).map(product => ({
-                  ...product,
-                  weight: Number(product.weight),
-                  approvedPrice: Number(product.approvedPrice),
-                })),
                 books: normalizedBooks,
                 courses: normalizedCourses,
               },
               quantities: {
                 ...prev.quantities,
-                products: storedCheckoutData.quantities.products || [],
                 books: normalizedBookQuantities,
                 courses: normalizedCourseQuantities,
               },
@@ -203,7 +176,7 @@ export default function CheckoutPage() {
       if (bookId && format) {
         try {
           const response = await apiClient.get<OrderSummary["items"]["books"][0]>(
-            `/book/user/checkout/${bookId}?format=${format}`,
+            `/book/user/checkout/${bookId}?format=${format}`
           );
 
           if (response.success && response.data) {
@@ -236,8 +209,6 @@ export default function CheckoutPage() {
               ...prev,
               items: {
                 ...prev.items,
-                products: [],
-                courses: [],
                 books: [
                   {
                     ...book,
@@ -253,8 +224,6 @@ export default function CheckoutPage() {
               },
               quantities: {
                 ...prev.quantities,
-                products: [],
-                courses: [],
                 books: bookQuantities,
               },
               subtotal: Number(itemPrice),
@@ -271,42 +240,10 @@ export default function CheckoutPage() {
       // 3. Direct Course Purchase
       if (courseId) {
         try {
-          const response = await apiClient.get<{
-            id: string;
-            title: string;
-            category?: string;
-            discountPrice?: number;
-            originalPrice: number;
-            thumbnailUrl?: string;
-          }>(`/course/user/checkout/${courseId}`);
+          const response = await apiClient.get<OrderSummary>(`/course/user/checkout/${courseId}`);
 
           if (response.success && response.data) {
-            const course = response.data;
-            const coursePrice = Number(course.discountPrice ?? course.originalPrice ?? 0);
-
-            setOrderSummary(prev => ({
-              ...prev,
-              items: {
-                ...prev.items,
-                products: [],
-                books: [],
-                courses: [
-                  {
-                    ...course,
-                    originalPrice: Number(course.originalPrice),
-                    discountPrice:
-                      course.discountPrice == null ? undefined : Number(course.discountPrice),
-                  },
-                ],
-              },
-              quantities: {
-                ...prev.quantities,
-                products: [],
-                courses: [{ courseId: course.id, quantity: 1 }],
-                books: [],
-              },
-              subtotal: coursePrice,
-            }));
+            setOrderSummary(response.data);
           } else {
             console.error("Failed to fetch course order summary:", response.errors);
           }
@@ -320,9 +257,7 @@ export default function CheckoutPage() {
   }, [isCart, bookId, format, courseId]);
 
   const targetBooks = orderSummary?.quantities?.books || [];
-  const hasPhysicalBook =
-    targetBooks.some((book: any) => book.format === "PHYSICAL") ||
-    orderSummary.quantities.products.length > 0;
+  const hasPhysicalBook = targetBooks.some((book: any) => book.format === "PHYSICAL");
 
   const extraWeightCharge =
     hasPhysicalBook && shippingQuote > 0 ? Math.max(0, shippingQuote - 100) : 0;
@@ -332,10 +267,7 @@ export default function CheckoutPage() {
   // book that sold out between page-load and checkout click still gets caught.
   async function verifyPhysicalStock(): Promise<StockIssue[]> {
     const physicalEntries = targetBooks.filter(b => b.format === "PHYSICAL");
-    if (physicalEntries.length === 0) {
-      setStockIssues([]);
-      return [];
-    }
+    if (physicalEntries.length === 0) return [];
 
     setIsCheckingStock(true);
     setStockCheckError(null);
@@ -345,18 +277,14 @@ export default function CheckoutPage() {
           const bookMeta = orderSummary.items.books.find(b => b.id === entry.bookId);
           try {
             const res = await apiClient.get<{ stock?: number | null }>(
-              `/book/user/checkout/${entry.bookId}?format=PHYSICAL`,
+              `/book/user/checkout/${entry.bookId}?format=PHYSICAL`
             );
-
             const available =
               res.success && res.data && res.data.stock !== undefined
                 ? Number(res.data.stock ?? 0)
                 : null;
 
-            if (available === null)
-              setStockCheckError(
-                `${res.message ?? "Stock quantity was not returned"} (Book ID: ${orderSummary.items.books.find(b => b.id === entry.bookId)?.title ?? entry.bookId})`,
-              );
+            if (available === null) throw new Error("Stock quantity was not returned");
 
             if (available !== null && available < entry.quantity) {
               return {
@@ -371,7 +299,7 @@ export default function CheckoutPage() {
             console.error(`Failed to verify stock for book ${entry.bookId}:`, err);
             throw err;
           }
-        }),
+        })
       );
 
       const issues = results.filter((r): r is StockIssue => r !== null);
@@ -399,17 +327,17 @@ export default function CheckoutPage() {
   // ---- Location cascading ----
   const filteredDistricts = useMemo(
     () => districts.filter(d => d.division_id === shippingDetails.divisionId),
-    [shippingDetails.divisionId],
+    [shippingDetails.divisionId]
   );
 
   const filteredUpazilas = useMemo(
     () => upazilas.filter(u => u.district_id === shippingDetails.districtId),
-    [shippingDetails.districtId],
+    [shippingDetails.districtId]
   );
 
   const selectedDistrict = useMemo(
     () => districts.find(d => d.id === shippingDetails.districtId) || null,
-    [shippingDetails.districtId],
+    [shippingDetails.districtId]
   );
 
   // Auto-derived delivery area — no manual toggle needed.
@@ -422,20 +350,11 @@ export default function CheckoutPage() {
           ? "INSIDE_DHAKA"
           : "DHAKA_SUBURBAN";
 
-  const totalPhysicalWeight =
-    orderSummary.items.books.reduce((total, book) => {
-      const quantityMeta = targetBooks.find(item => item.bookId === book.id);
-      if (quantityMeta?.format !== "PHYSICAL") return total;
-      return total + Number(book.weight || 0) * (quantityMeta.quantity || 1);
-    }, 0) +
-    orderSummary.items.products.reduce(
-      (total, product) =>
-        total +
-        (Number(product.weight) / 1000) *
-          (orderSummary.quantities.products.find(row => row.productId === product.id)?.quantity ||
-            0),
-      0,
-    );
+  const totalPhysicalWeight = orderSummary.items.books.reduce((total, book) => {
+    const quantityMeta = targetBooks.find(item => item.bookId === book.id);
+    if (quantityMeta?.format !== "PHYSICAL") return total;
+    return total + Number(book.weight || 0) * (quantityMeta.quantity || 1);
+  }, 0);
 
   useEffect(() => {
     if (!hasPhysicalBook || !shippingDetails.districtId || !shippingDetails.upazilaId) {
@@ -446,7 +365,7 @@ export default function CheckoutPage() {
     setIsLoadingShippingQuote(true);
     void apiClient
       .get<{ shippingCost: number }>(
-        `/order/shipping-quote?districtId=${encodeURIComponent(shippingDetails.districtId)}&upazilaId=${encodeURIComponent(shippingDetails.upazilaId)}&weight=${totalPhysicalWeight}`,
+        `/order/shipping-quote?districtId=${encodeURIComponent(shippingDetails.districtId)}&upazilaId=${encodeURIComponent(shippingDetails.upazilaId)}&weight=${totalPhysicalWeight}`
       )
       .then(response => {
         if (!cancelled && response.success && response.data) {
@@ -461,9 +380,8 @@ export default function CheckoutPage() {
     };
   }, [hasPhysicalBook, shippingDetails.districtId, shippingDetails.upazilaId, totalPhysicalWeight]);
 
-  const shippingCost = quote?.shippingCost ?? shippingQuote;
-  const grandTotal = quote?.total ?? Number(orderSummary.subtotal || 0) + shippingCost;
-  const noPaymentRequired = Boolean(quote && !quote.needsShipping && quote.total === 0);
+  const shippingCost = shippingQuote;
+  const grandTotal = Number(orderSummary.subtotal || 0) + shippingCost;
 
   // Validate form requirements
   const isFormValid =
@@ -476,58 +394,7 @@ export default function CheckoutPage() {
       shippingDetails.districtId !== "" &&
       shippingDetails.upazilaId !== "");
 
-  const requestShipping =
-    hasPhysicalBook && isFormValid
-      ? {
-          fullName: shippingDetails.fullName,
-          phoneNumber: shippingDetails.phoneNumber,
-          addressLine: shippingDetails.addressLine,
-          postalCode: shippingDetails.postalCode,
-          division: divisions.find(item => item.id === shippingDetails.divisionId),
-          district: selectedDistrict,
-          upazila: upazilas.find(item => item.id === shippingDetails.upazilaId),
-        }
-      : null;
-  const quotePayload = JSON.stringify({
-    paymentMethod: "ONLINE_PAYMENT",
-    shippingDetails: requestShipping,
-    orderSummary,
-  });
-  useEffect(() => {
-    let stale = false;
-    setQuote(null);
-    setQuoteError("");
-    setQuoteLoading(true);
-    if (
-      !user ||
-      (!orderSummary.items.courses.length &&
-        !orderSummary.items.books.length &&
-        !orderSummary.items.products.length)
-    ) {
-      setQuoteLoading(false);
-      return;
-    }
-    const timer = setTimeout(() => {
-      void apiClient
-        .post<CheckoutQuote>("/order/checkout-quote", JSON.parse(quotePayload))
-        .then(response => {
-          if (stale) return;
-          setQuoteLoading(false);
-          if (response.success && response.data) setQuote(response.data);
-          else
-            setQuoteError(
-              response.message ?? "The checkout total could not be verified. Please retry.",
-            );
-        });
-    }, 350);
-    return () => {
-      stale = true;
-      clearTimeout(timer);
-    };
-  }, [quotePayload, user?.id, quoteRevision]);
-
   const canCheckout =
-    Boolean(user && quote && !quote.needsShipping && !quoteLoading && !quoteError) &&
     isFormValid &&
     stockIssues.length === 0 &&
     !isCheckingStock &&
@@ -554,61 +421,69 @@ export default function CheckoutPage() {
       router.push("/login");
       return;
     }
-    if (!canCheckout || !quote || submitting.current) return;
-    submitting.current = true;
-    setIsSubmitting(true);
-    setCheckoutError("");
+
+    if (!isFormValid) return;
+
+    // Final stock guard right before placing the order — closes the race
+    // condition where stock changed after the page loaded.
+    if (hasPhysicalBook) {
+      try {
+        const issues = await verifyPhysicalStock();
+        if (issues.length > 0) return;
+      } catch {
+        return;
+      }
+    }
+
     try {
-      if (hasPhysicalBook && (await verifyPhysicalStock()).length) return;
-      const fresh = await apiClient.post<CheckoutQuote>(
-        "/order/checkout-quote",
-        JSON.parse(quotePayload),
-      );
-      if (!fresh.success || !fresh.data) {
-        setQuoteError(fresh.message ?? "Refresh checkout before ordering.");
-        return;
-      }
-      setQuote(fresh.data);
-      if (fresh.data.total !== quote.total) {
-        setCheckoutError(
-          "Your order total has changed. Review the updated total, then confirm again.",
-        );
-        return;
-      }
+      setIsSubmitting(true);
+
+      const division = divisions.find(d => d.id === shippingDetails.divisionId);
+      const district = selectedDistrict;
+      const upazila = upazilas.find(u => u.id === shippingDetails.upazilaId);
+
       const checkoutPayload = {
-        ...JSON.parse(quotePayload),
-        paymentMethod: noPaymentRequired ? "ONLINE_PAYMENT" : paymentMethod,
-        expectedTotal: fresh.data.total,
+        paymentMethod: paymentMethod,
+        shippingDetails: hasPhysicalBook
+          ? {
+              fullName: shippingDetails.fullName,
+              phoneNumber: shippingDetails.phoneNumber,
+              addressLine: shippingDetails.addressLine,
+              postalCode: shippingDetails.postalCode,
+              division: division ? { id: division.id, name: division.name } : null,
+              district: district ? { id: district.id, name: district.name } : null,
+              upazila: upazila ? { id: upazila.id, name: upazila.name } : null,
+            }
+          : null,
+        orderSummary: orderSummary,
       };
-      const checkoutRequestId = checkoutRequestKey(user.id, checkoutPayload);
+
       const response = await apiClient.post<{
         gatewayUrl?: string;
         orderId: string;
-        paymentType:
-          | "NO_PAYMENT_REQUIRED"
-          | "CASH_ON_DELIVERY"
-          | "ONLINE_PAYMENT"
-          | "ORDER_COMPLETED"
-          | "PROCESSING";
-        confirmationUrl?: string;
-        message?: string;
-      }>("/order/checkout", { ...checkoutPayload, checkoutRequestId });
-      if (!response.success || !response.data) {
-        setCheckoutError(
-          response.message ?? "Checkout could not complete. Your cart is kept. Please retry.",
-        );
-        return;
-      }
-      rememberCheckoutOrder(response.data.orderId);
-      if (response.data.gatewayUrl && response.data.paymentType === "ONLINE_PAYMENT") {
-        window.location.assign(response.data.gatewayUrl);
+        paymentType: "CASH_ON_DELIVERY" | "ONLINE_PAYMENT";
+      }>("/order/create-order-with-UDDOKTAPAY", checkoutPayload);
+      console.log("responce :::", response);
+      if (response.success) {
+        if (response.data?.paymentType === "CASH_ON_DELIVERY") {
+          router.replace(`/dashboard/student/orders/${response.data.orderId}?placed=true`);
+        } else if (response.data?.gatewayUrl) {
+          window.location.href = response.data.gatewayUrl;
+        } else {
+          router.push("/checkout");
+        }
       } else {
-        router.replace(`/checkout/complete/${encodeURIComponent(response.data.orderId)}`);
+        // Surface a backend-side stock rejection (final source of truth) if present.
+        console.error("Checkout failed:", response.errors);
+        setStockCheckError(
+          typeof response.errors === "string"
+            ? response.errors
+            : "Checkout failed. Please review your order and try again."
+        );
       }
-    } catch {
-      setCheckoutError("Checkout could not complete. Check your connection and try again.");
+    } catch (error) {
+      console.error("Error during checkout process:", error);
     } finally {
-      submitting.current = false;
       setIsSubmitting(false);
     }
   };
@@ -618,12 +493,8 @@ export default function CheckoutPage() {
       id: "CASH_ON_DELIVERY" as const,
       icon: Banknote,
       label: "Cash on Delivery",
-      description: orderSummary.items.courses.length
-        ? "Use online payment when courses are included"
-        : hasPhysicalBook
-          ? "Pay when your order arrives"
-          : "Available for physical items",
-      disabled: !hasPhysicalBook || orderSummary.items.courses.length > 0,
+      description: hasPhysicalBook ? "Pay when your order arrives" : "Available for physical books",
+      disabled: !hasPhysicalBook,
     },
     {
       id: "ONLINE_PAYMENT" as const,
@@ -633,10 +504,6 @@ export default function CheckoutPage() {
       disabled: false,
     },
   ];
-
-  useEffect(() => {
-    if (orderSummary.items.courses.length || !hasPhysicalBook) setPaymentMethod("ONLINE_PAYMENT");
-  }, [hasPhysicalBook, orderSummary.items.courses.length]);
 
   if (!orderSummary) {
     return <p className='text-center py-12'>Loading checkout information...</p>;
@@ -649,8 +516,11 @@ export default function CheckoutPage() {
           <div className='flex gap-3'>
             <BaggageClaim className='w-5 h-5 text-orange' />
             <FadeIn>
-              <nav className='flex items-center gap-2 text-sm text-gray-600 overflow-x-auto'>
-                <Link href='/' className='hover:text-orange transition-colors whitespace-nowrap'>
+              <nav className='flex items-center gap-2 text-sm text-muted overflow-x-auto'>
+                <Link
+                  href='/'
+                  className='hover:text-orange transition-colors whitespace-nowrap'
+                >
                   Home
                 </Link>
                 <ChevronRight className='w-3 h-3 sm:w-4 sm:h-4 shrink-0' />
@@ -662,8 +532,8 @@ export default function CheckoutPage() {
       </header>
 
       <main className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8'>
-        <h2 className='text-xl font-semibold text-[#074079] mb-2'>Checkout</h2>
-        <hr className='text-gray-300 py-4' />
+        <h2 className='text-xl font-semibold text-navy mb-2'>Checkout</h2>
+        <hr className='text-muted py-4' />
         <div className='grid grid-cols-1 lg:grid-cols-3 gap-8'>
           {/* Left Section - Billing & Payment */}
           <div className='lg:col-span-2 space-y-6'>
@@ -671,37 +541,14 @@ export default function CheckoutPage() {
               className='bg-white rounded-lg shadow-md p-6 sm:p-8 animate-fade-in'
               style={{ animationDelay: "50ms" }}
             >
-              <h2 className='text-lg font-bold text-[#074079] mb-4'>Review Your Order</h2>
+              <h2 className='text-lg font-bold text-navy mb-4'>Review Your Order</h2>
               <div className='divide-y divide-gray-100 max-h-100 overflow-y-auto pr-2'>
-                {orderSummary.items.products.map(product => {
-                  const quantity =
-                    orderSummary.quantities.products.find(row => row.productId === product.id)
-                      ?.quantity || 1;
-                  const line = quote?.items.find(row => row.productId === product.id);
-                  return (
-                    <div key={product.id} className='flex items-center gap-4 py-4'>
-                      {product.thumbnailUrl && (
-                        <img
-                          src={product.thumbnailUrl}
-                          alt={product.title}
-                          className='h-16 w-16 shrink-0 rounded object-cover'
-                        />
-                      )}
-                      <div className='min-w-0 flex-1'>
-                        <p className='text-xs text-orange-700'>Physical product</p>
-                        <h3 className='text-sm font-semibold text-slate-900'>{product.title}</h3>
-                        <p className='text-xs text-slate-500'>Sold and shipped by Aloskill</p>
-                      </div>
-                      <span className='text-sm text-slate-600'>Qty {quantity}</span>
-                      <span className='text-sm font-semibold text-orange-700'>
-                        ৳{Number(line?.price ?? product.approvedPrice * quantity).toFixed(2)}
-                      </span>
-                    </div>
-                  );
-                })}
                 {/* Loop Through Courses */}
                 {orderSummary?.items.courses?.map((item: any) => (
-                  <div key={item.id} className='flex gap-4 py-4 items-center justify-between group'>
+                  <div
+                    key={item.id}
+                    className='flex gap-4 py-4 items-center justify-between group'
+                  >
                     <div className='flex gap-4 items-center flex-1 min-w-0'>
                       <div className='relative w-16 h-16 shrink-0 bg-gray-100 rounded-lg overflow-hidden'>
                         <Image
@@ -718,35 +565,30 @@ export default function CheckoutPage() {
                       </div>
                       <div className='flex-1 min-w-0'>
                         <div className='flex gap-2 items-center mb-1'>
-                          <span className='inline-block text-[10px] bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full font-medium uppercase tracking-wider'>
+                          <span className='inline-block text-xs bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full font-medium uppercase tracking-wider'>
                             Course
                           </span>
                         </div>
-                        <h3 className='text-sm font-medium text-gray-900 line-clamp-1'>
+                        <h3 className='text-sm font-medium text-navy line-clamp-1'>
                           {item.title}
                         </h3>
-                        <p className='text-xs text-gray-500 mt-0.5'>{item.category || "General"}</p>
+                        <p className='text-xs text-muted mt-0.5'>{item.category || "General"}</p>
                       </div>
                     </div>
 
                     <div className='text-center px-4 w-16 shrink-0'>
-                      <span className='text-[10px] text-gray-400 block uppercase font-medium'>
+                      <span className='text-xs text-muted block uppercase font-medium'>
                         Qty
                       </span>
-                      <span className='text-sm font-semibold text-gray-700'>1</span>
+                      <span className='text-sm font-semibold text-navy'>1</span>
                     </div>
 
                     <div className='text-right shrink-0 w-24'>
-                      <p className='text-sm font-semibold text-[#DA7C36]'>
-                        ৳
-                        {Number(
-                          quote?.items.find(line => line.courseId === item.id)?.price ??
-                            item.discountPrice ??
-                            item.originalPrice,
-                        ).toFixed(2)}
+                      <p className='text-sm font-semibold text-orange'>
+                        ৳{item.discountPrice ?? item.originalPrice}
                       </p>
                       {item.discountPrice && (
-                        <p className='text-xs text-gray-400 line-through'>৳{item.originalPrice}</p>
+                        <p className='text-xs text-muted line-through'>৳{item.originalPrice}</p>
                       )}
                     </div>
                   </div>
@@ -801,22 +643,22 @@ export default function CheckoutPage() {
                         </div>
                         <div className='flex-1 min-w-0'>
                           <div className='flex gap-1.5 items-center mb-1 flex-wrap'>
-                            <span className='inline-block text-[10px] bg-orange-50 text-[#DA7C36] px-2 py-0.5 rounded-full font-medium uppercase tracking-wider'>
+                            <span className='inline-block text-xs bg-orange-50 text-orange px-2 py-0.5 rounded-full font-medium uppercase tracking-wider'>
                               Book
                             </span>
 
                             {isPhysical ? (
                               <>
-                                <span className='inline-block text-[10px] bg-purple-50 text-purple-600 px-2 py-0.5 rounded-full font-medium uppercase tracking-wider border border-purple-100'>
+                                <span className='inline-block text-xs bg-purple-50 text-purple-600 px-2 py-0.5 rounded-full font-medium uppercase tracking-wider border border-purple-100'>
                                   Physical Book
                                 </span>
                                 {showFreeEBook && (
-                                  <span className='inline-block text-[10px] bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-full font-medium uppercase tracking-wider border border-emerald-100'>
+                                  <span className='inline-block text-xs bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-full font-medium uppercase tracking-wider border border-emerald-100'>
                                     E-Book (Free)
                                   </span>
                                 )}
                                 {stockIssue && (
-                                  <span className='inline-block text-[10px] bg-red-50 text-red-600 px-2 py-0.5 rounded-full font-medium uppercase tracking-wider border border-red-200'>
+                                  <span className='inline-block text-xs bg-red-50 text-red-600 px-2 py-0.5 rounded-full font-medium uppercase tracking-wider border border-red-200'>
                                     {stockIssue.available <= 0
                                       ? "Out of stock"
                                       : `Only ${stockIssue.available} left`}
@@ -824,78 +666,62 @@ export default function CheckoutPage() {
                                 )}
                               </>
                             ) : (
-                              <span className='inline-block text-[10px] bg-teal-50 text-teal-600 px-2 py-0.5 rounded-full font-medium uppercase tracking-wider border border-teal-100'>
+                              <span className='inline-block text-xs bg-teal-50 text-teal-600 px-2 py-0.5 rounded-full font-medium uppercase tracking-wider border border-teal-100'>
                                 E-Book
                               </span>
                             )}
                           </div>
-                          <h3 className='text-sm font-medium text-gray-900 line-clamp-1'>
+                          <h3 className='text-sm font-medium text-navy line-clamp-1'>
                             {item.title}
                           </h3>
-                          <p className='text-xs text-gray-500 mt-0.5'>
+                          <p className='text-xs text-muted mt-0.5'>
                             {item.category || "Reading"}
                           </p>
                         </div>
                       </div>
 
                       <div className='text-center px-4 w-16 shrink-0'>
-                        <span className='text-[10px] text-gray-400 block uppercase font-medium'>
+                        <span className='text-xs text-muted block uppercase font-medium'>
                           Qty
                         </span>
-                        <span className='text-sm font-bold text-[#074079]'>{primaryQuantity}</span>
+                        <span className='text-sm font-bold text-navy'>{primaryQuantity}</span>
                       </div>
 
                       <div className='text-right shrink-0 w-28'>
                         {isPhysical ? (
                           <>
-                            <p className='text-sm font-semibold text-[#DA7C36]'>
+                            <p className='text-sm font-semibold text-orange'>
                               ৳
-                              {Number(
-                                quote?.items.find(
-                                  line => line.bookId === item.id && line.format === "PHYSICAL",
-                                )?.price ??
-                                  Number(
-                                    item.physicalSalePrice ??
-                                      item.physicalRegularPrice ??
-                                      item.discountPrice ??
-                                      item.originalPrice ??
-                                      0,
-                                  ) * primaryQuantity,
-                              ).toFixed(2)}
+                              {item.physicalSalePrice ??
+                                item.physicalRegularPrice ??
+                                item.discountPrice ??
+                                item.originalPrice}
                             </p>
 
                             {/* RENDER ORIGINAL PRICE WITH STRIKETHROUGH FOR PHYSICAL BOOKS */}
                             {item.physicalSalePrice && item.physicalRegularPrice && (
-                              <p className='text-xs text-gray-400 line-through'>
+                              <p className='text-xs text-muted line-through'>
                                 ৳{item.physicalRegularPrice}
                               </p>
                             )}
 
                             {showFreeEBook && (
-                              <p className='text-[10px] text-emerald-600 font-medium'>
+                              <p className='text-xs text-emerald-600 font-medium'>
                                 Digital: ৳0 (Free)
                               </p>
                             )}
                           </>
                         ) : (
                           <>
-                            <p className='text-sm font-semibold text-[#DA7C36]'>
+                            <p className='text-sm font-semibold text-orange'>
                               ৳
-                              {Number(
-                                quote?.items.find(
-                                  line => line.bookId === item.id && line.format === "DIGITAL",
-                                )?.price ??
-                                  Number(
-                                    item.digitalSalePrice ??
-                                      item.digitalRegularPrice ??
-                                      item.discountPrice ??
-                                      item.originalPrice ??
-                                      0,
-                                  ) * primaryQuantity,
-                              ).toFixed(2)}
+                              {item.digitalSalePrice ??
+                                item.digitalRegularPrice ??
+                                item.discountPrice ??
+                                item.originalPrice}
                             </p>
                             {item.digitalSalePrice && item.digitalRegularPrice && (
-                              <p className='text-xs text-gray-400 line-through'>
+                              <p className='text-xs text-muted line-through'>
                                 ৳{item.digitalRegularPrice}
                               </p>
                             )}
@@ -907,13 +733,11 @@ export default function CheckoutPage() {
                 })}
 
                 {/* Empty State Fallback */}
-                {!orderSummary?.items.courses?.length &&
-                  !orderSummary?.items.books?.length &&
-                  !orderSummary.items.products.length && (
-                    <p className='text-sm text-gray-500 text-center py-6'>
-                      No items found in your checkout selection.
-                    </p>
-                  )}
+                {!orderSummary?.items.courses?.length && !orderSummary?.items.books?.length && (
+                  <p className='text-sm text-muted text-center py-6'>
+                    No items found in your checkout selection.
+                  </p>
+                )}
               </div>
             </div>
 
@@ -934,7 +758,7 @@ export default function CheckoutPage() {
               </div>
             )}
             {stockCheckError && (
-              <div className='bg-red-50 border border-red-200 rounded p-3 text-xs text-red-600'>
+              <div className='bg-red-50 border border-red-200 rounded-lg p-3 text-xs text-red-600'>
                 {stockCheckError}
               </div>
             )}
@@ -945,18 +769,18 @@ export default function CheckoutPage() {
                 className='bg-white rounded-lg shadow-md p-6 sm:p-8 border border-orange-100 animate-fade-in'
                 style={{ animationDelay: "100ms" }}
               >
-                <div className='flex items-center gap-2 mb-4 text-[#074079]'>
-                  <Truck className='w-5 h-5 text-[#DA7C36]' />
+                <div className='flex items-center gap-2 mb-4 text-navy'>
+                  <Truck className='w-5 h-5 text-orange' />
                   <h2 className='text-lg font-bold'>Delivery Address</h2>
                 </div>
-                <p className='text-xs text-gray-500 mb-4 -mt-2'>
+                <p className='text-xs text-muted mb-4 -mt-2'>
                   You have physical items in your order. Select your division, district and upazila
                   — we&apos;ll work out the delivery zone and cost automatically.
                 </p>
 
                 {deliveryArea && (
-                  <div className='mb-4 flex items-center gap-2 p-3 bg-blue-50 border border-blue-100 text-[#074079] rounded-md text-xs font-medium'>
-                    <MapPin className='w-4 h-4 text-[#DA7C36] shrink-0' />
+                  <div className='mb-4 flex items-center gap-2 p-3 bg-blue-50 border border-blue-100 text-navy rounded-md text-xs font-medium'>
+                    <MapPin className='w-4 h-4 text-orange shrink-0' />
                     Detected:{" "}
                     {deliveryArea === "INSIDE_DHAKA"
                       ? "Inside Dhaka"
@@ -972,7 +796,7 @@ export default function CheckoutPage() {
 
                 <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
                   <div>
-                    <label className='block text-xs font-semibold text-gray-700 mb-1'>
+                    <label className="block text-sm font-semibold text-navy mb-1">
                       Division *
                     </label>
                     <select
@@ -980,11 +804,14 @@ export default function CheckoutPage() {
                       required
                       value={shippingDetails.divisionId}
                       onChange={handleInputChange}
-                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md bg-white focus:outline-hidden focus:border-[#DA7C36] transition-colors'
+                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md bg-white focus:outline-hidden focus:border-orange transition-colors'
                     >
                       <option value=''>Select division</option>
                       {divisions.map(division => (
-                        <option key={division.id} value={division.id}>
+                        <option
+                          key={division.id}
+                          value={division.id}
+                        >
                           {division.name}
                         </option>
                       ))}
@@ -992,7 +819,7 @@ export default function CheckoutPage() {
                   </div>
 
                   <div>
-                    <label className='block text-xs font-semibold text-gray-700 mb-1'>
+                    <label className="block text-sm font-semibold text-navy mb-1">
                       District *
                     </label>
                     <select
@@ -1001,11 +828,14 @@ export default function CheckoutPage() {
                       disabled={!shippingDetails.divisionId}
                       value={shippingDetails.districtId}
                       onChange={handleInputChange}
-                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md bg-white focus:outline-hidden focus:border-[#DA7C36] transition-colors disabled:bg-gray-50 disabled:text-gray-400'
+                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md bg-white focus:outline-hidden focus:border-orange transition-colors disabled:bg-gray-50 disabled:text-muted'
                     >
                       <option value=''>Select district</option>
                       {filteredDistricts.map(district => (
-                        <option key={district.id} value={district.id}>
+                        <option
+                          key={district.id}
+                          value={district.id}
+                        >
                           {district.name}
                         </option>
                       ))}
@@ -1013,7 +843,7 @@ export default function CheckoutPage() {
                   </div>
 
                   <div className='sm:col-span-2'>
-                    <label className='block text-xs font-semibold text-gray-700 mb-1'>
+                    <label className="block text-sm font-semibold text-navy mb-1">
                       Upazila *
                     </label>
                     <select
@@ -1022,11 +852,14 @@ export default function CheckoutPage() {
                       disabled={!shippingDetails.districtId}
                       value={shippingDetails.upazilaId}
                       onChange={handleInputChange}
-                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md bg-white focus:outline-hidden focus:border-[#DA7C36] transition-colors disabled:bg-gray-50 disabled:text-gray-400'
+                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md bg-white focus:outline-hidden focus:border-orange transition-colors disabled:bg-gray-50 disabled:text-muted'
                     >
                       <option value=''>Select upazila</option>
                       {filteredUpazilas.map(upazila => (
-                        <option key={upazila.id} value={upazila.id}>
+                        <option
+                          key={upazila.id}
+                          value={upazila.id}
+                        >
                           {upazila.name}
                         </option>
                       ))}
@@ -1034,7 +867,7 @@ export default function CheckoutPage() {
                   </div>
 
                   <div className='sm:col-span-2'>
-                    <label className='block text-xs font-semibold text-gray-700 mb-1'>
+                    <label className="block text-sm font-semibold text-navy mb-1">
                       Full Name *
                     </label>
                     <input
@@ -1044,11 +877,11 @@ export default function CheckoutPage() {
                       value={shippingDetails.fullName}
                       onChange={handleInputChange}
                       placeholder='John Doe'
-                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md focus:outline-hidden focus:border-[#DA7C36] transition-colors'
+                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md focus:outline-hidden focus:border-orange transition-colors'
                     />
                   </div>
                   <div>
-                    <label className='block text-xs font-semibold text-gray-700 mb-1'>
+                    <label className="block text-sm font-semibold text-navy mb-1">
                       Phone Number *
                     </label>
                     <input
@@ -1058,11 +891,11 @@ export default function CheckoutPage() {
                       value={shippingDetails.phoneNumber}
                       onChange={handleInputChange}
                       placeholder='+880 1234...'
-                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md focus:outline-hidden focus:border-[#DA7C36] transition-colors'
+                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md focus:outline-hidden focus:border-orange transition-colors'
                     />
                   </div>
                   <div>
-                    <label className='block text-xs font-semibold text-gray-700 mb-1'>
+                    <label className="block text-sm font-semibold text-navy mb-1">
                       Postal Code *
                     </label>
                     <input
@@ -1072,11 +905,11 @@ export default function CheckoutPage() {
                       value={shippingDetails.postalCode}
                       onChange={handleInputChange}
                       placeholder='1230'
-                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md focus:outline-hidden focus:border-[#DA7C36] transition-colors'
+                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md focus:outline-hidden focus:border-orange transition-colors'
                     />
                   </div>
                   <div className='sm:col-span-2'>
-                    <label className='block text-xs font-semibold text-gray-700 mb-1'>
+                    <label className="block text-sm font-semibold text-navy mb-1">
                       Street Address *
                     </label>
                     <input
@@ -1086,7 +919,7 @@ export default function CheckoutPage() {
                       value={shippingDetails.addressLine}
                       onChange={handleInputChange}
                       placeholder='House 12, Road 4, Sector 3'
-                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md focus:outline-hidden focus:border-[#DA7C36] transition-colors'
+                      className='w-full px-3 py-2 text-sm border border-gray-200 rounded-md focus:outline-hidden focus:border-orange transition-colors'
                     />
                   </div>
                 </div>
@@ -1098,49 +931,35 @@ export default function CheckoutPage() {
               className='bg-white rounded-lg shadow-md p-6 sm:p-8 animate-fade-in'
               style={{ animationDelay: "150ms" }}
             >
-              <h2 className='text-lg font-bold text-[#074079] mb-6'>Payment Option</h2>
+              <h2 className='text-lg font-bold text-navy mb-6'>Payment Option</h2>
               <div className='grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4'>
-                {quoteLoading ? (
-                  <p role='status' className='text-sm text-gray-600'>
-                    Checking your order total…
-                  </p>
-                ) : noPaymentRequired ? (
-                  <p
-                    role='status'
-                    className='rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800'
+                {paymentMethods.map(method => (
+                  <button
+                    key={method.id}
+                    type='button'
+                    disabled={method.disabled}
+                    onClick={() => setPaymentMethod(method.id)}
+                    className={`p-4 rounded-lg border transition-all duration-300 flex items-center gap-3 text-left cursor-pointer hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 ${
+                      paymentMethod === method.id
+                        ? "border-orange bg-orange-50 shadow-md"
+                        : "border-gray-200 hover:border-gray-300"
+                    }`}
                   >
-                    No payment required. Confirm your order to access your courses and digital
-                    products.
-                  </p>
-                ) : (
-                  paymentMethods.map(method => (
-                    <button
-                      key={method.id}
-                      type='button'
-                      disabled={method.disabled}
-                      onClick={() => setPaymentMethod(method.id)}
-                      className={`p-4 rounded-lg border transition-all duration-300 flex items-center gap-3 text-left cursor-pointer hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 ${
-                        paymentMethod === method.id
-                          ? "border-[#DA7C36] bg-orange-50 shadow-md"
-                          : "border-gray-200 hover:border-gray-300"
-                      }`}
-                    >
-                      <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white shadow-sm'>
-                        <method.icon
-                          className={`h-5 w-5 ${
-                            paymentMethod === method.id ? "text-[#DA7C36]" : "text-gray-500"
-                          }`}
-                        />
-                      </div>
-                      <span>
-                        <span className='block text-sm font-semibold text-gray-800'>
-                          {method.label}
-                        </span>
-                        <span className='block text-xs text-gray-500'>{method.description}</span>
+                    <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white shadow-sm'>
+                      <method.icon
+                        className={`h-5 w-5 ${
+                          paymentMethod === method.id ? "text-orange" : "text-muted"
+                        }`}
+                      />
+                    </div>
+                    <span>
+                      <span className='block text-sm font-semibold text-navy'>
+                        {method.label}
                       </span>
-                    </button>
-                  ))
-                )}
+                      <span className='block text-xs text-muted'>{method.description}</span>
+                    </span>
+                  </button>
+                ))}
               </div>
             </div>
           </div>
@@ -1151,16 +970,16 @@ export default function CheckoutPage() {
               className='bg-white rounded-lg shadow-lg p-6 sticky top-36 animate-fade-in'
               style={{ animationDelay: "300ms" }}
             >
-              <h2 className='text-xl font-bold text-[#074079] mb-6'>Order Summary</h2>
+              <h2 className='text-xl font-bold text-navy mb-6'>Order Summary</h2>
 
               <div className='space-y-3 border-t border-gray-200 pt-4'>
-                <div className='flex justify-between text-gray-700'>
+                <div className='flex justify-between text-navy'>
                   <span>Sub-total</span>
                   <span className='font-semibold'>
-                    ৳{Number(quote?.subtotal ?? orderSummary.subtotal ?? 0).toFixed(2)}
+                    ৳{Number(orderSummary.subtotal || 0).toFixed(2)}
                   </span>
                 </div>
-                <div className='flex justify-between text-gray-700'>
+                <div className='flex justify-between text-navy'>
                   <span>Shipping</span>
                   <span className='font-semibold'>
                     {isLoadingShippingQuote
@@ -1171,85 +990,49 @@ export default function CheckoutPage() {
                   </span>
                 </div>
                 {hasPhysicalBook && totalPhysicalWeight > 0 && (
-                  <div className='flex justify-between text-xs text-gray-500'>
+                  <div className='flex justify-between text-xs text-muted'>
                     <span>Physical weight</span>
                     <span>{totalPhysicalWeight.toFixed(2)} kg</span>
                   </div>
                 )}
                 {extraWeightCharge > 0 && (
-                  <div className='flex justify-between text-xs text-gray-500'>
+                  <div className='flex justify-between text-xs text-muted'>
                     <span>Extra weight charge</span>
                     <span>৳{extraWeightCharge.toFixed(2)}</span>
                   </div>
                 )}
-                <div className='flex justify-between text-lg font-bold text-[#074079] pt-3 border-t border-gray-200'>
+                <div className='flex justify-between text-lg font-bold text-navy pt-3 border-t border-gray-200'>
                   <span>Total</span>
-                  <span className='text-[#DA7C36]'>৳{grandTotal.toFixed(2)} BDT</span>
+                  <span className='text-orange'>৳{grandTotal.toFixed(2)} BDT</span>
                 </div>
               </div>
 
-              {(quoteError || checkoutError) && (
-                <div
-                  role='alert'
-                  className='mt-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800'
-                >
-                  <p>{quoteError || checkoutError}</p>
-                  <button
-                    type='button'
-                    className='mt-2 font-semibold underline'
-                    onClick={() => {
-                      setCheckoutError("");
-                      setQuoteRevision(value => value + 1);
-                    }}
-                  >
-                    Refresh checkout total
-                  </button>
-                </div>
-              )}
-              {!user && (
-                <Link
-                  href='/login'
-                  className='mt-4 block text-sm font-semibold text-orange-700 underline'
-                >
-                  Sign in to confirm your order
-                </Link>
-              )}
               <button
                 disabled={!canCheckout || isSubmitting}
                 onClick={handleCheckout}
-                className='w-full mt-6 py-3 bg-linear-to-r from-[#DA7C36] to-orange-dark text-white rounded-lg font-bold text-base hover:shadow-lg hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100'
+                className='w-full mt-6 py-3 bg-linear-to-r from-orange to-orange-dark text-white rounded-lg font-bold text-base hover:shadow-lg hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100'
               >
                 {isSubmitting ? (
                   <span className='animate-pulse'>PROCESSING...</span>
-                ) : quoteLoading ? (
-                  <span className='animate-pulse'>CHECKING TOTAL...</span>
                 ) : isCheckingStock ? (
                   <span className='animate-pulse'>CHECKING STOCK...</span>
                 ) : stockIssues.length > 0 ? (
                   "ITEM OUT OF STOCK"
                 ) : !isFormValid ? (
                   "FILL SHIPPING DETAILS"
-                ) : noPaymentRequired ? (
-                  "CONFIRM ORDER"
                 ) : paymentMethod === "CASH_ON_DELIVERY" ? (
                   "PLACE COD ORDER"
                 ) : (
-                  "PROCEED TO PAYMENT"
+                  "CONTINUE TO PAYMENT"
                 )}
                 {!isSubmitting && !isCheckingStock && <ArrowRight className='w-5 h-5' />}
               </button>
 
               {!canCheckout && !isCheckingStock && (
-                <p className='text-[11px] text-red-500 text-center mt-2 font-medium'>
+                <p className='text-xs text-red-500 text-center mt-2 font-medium'>
                   {stockIssues.length > 0
                     ? "Please resolve the out-of-stock item(s) above to continue."
-                    : quoteError
-                      ? "Refresh the checkout total to continue."
-                      : quoteLoading
-                        ? "Verifying the current prices…"
-                        : hasPhysicalBook && !isFormValid
-                          ? "Delivery address details are required to buy physical items."
-                          : "Add available products and sign in to continue."}
+                    : "Delivery address details are required to buy physical books."}
                 </p>
               )}
             </div>

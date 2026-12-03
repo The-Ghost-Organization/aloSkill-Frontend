@@ -34,7 +34,7 @@ const badgeRules = [
   },
   {
     badge: "Premium",
-    text: "text-orange-500",
+    text: "text-orange",
     border: "border-orange-500/20",
     criteria: "Manual admin assignment only",
   },
@@ -52,7 +52,7 @@ export default function BadgesPage() {
       <div className='grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5'>
         {/* Badge Rules Card */}
         <div className='relative overflow-hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 before:absolute before:inset-0 before:bg-linear-to-br before:from-white/5 before:to-transparent before:pointer-events-none'>
-          <div className="font-['Syne'] font-bold text-[15px] text-slate-100 mb-5">Badge Rules</div>
+          <div className="font-sans font-bold text-[15px] text-slate-100 mb-5">Badge Rules</div>
 
           {badgeRules.map(b => (
             <div
@@ -61,25 +61,25 @@ export default function BadgesPage() {
             >
               <div className='flex justify-between items-center mb-2'>
                 <div className={`font-bold text-sm ${b.text}`}>🏅 {b.badge} Badge</div>
-                <button className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-['Outfit'] text-xs font-semibold transition-all bg-transparent text-slate-400 border border-slate-800 hover:bg-slate-900 hover:text-slate-100 hover:border-slate-700 cursor-pointer">
+                <button className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-sans text-xs font-semibold transition-all bg-transparent text-slate-400 border border-slate-800 hover:bg-slate-900 hover:text-slate-100 hover:border-slate-700 cursor-pointer">
                   Edit
                 </button>
               </div>
-              <div className='font-mono text-xs text-slate-400'>{b.criteria}</div>
+              <div className='font-sans text-xs text-soft'>{b.criteria}</div>
             </div>
           ))}
 
-          <button className="w-full flex justify-center items-center gap-1.5 px-4.5 py-2.5 rounded-lg font-['Outfit'] text-[13px] font-semibold transition-all mt-2 bg-linear-to-br from-orange-500 to-orange-700 text-white shadow-lg shadow-orange-500/25 hover:shadow-orange-500/45 hover:-translate-y-px cursor-pointer border-none">
+          <button className="w-full flex justify-center items-center gap-1.5 px-4.5 py-2.5 rounded-lg font-sans text-[13px] font-semibold transition-all mt-2 bg-linear-to-br from-orange-500 to-orange-700 text-white shadow-lg shadow-orange-500/25 hover:shadow-orange-500/45 hover:-translate-y-px cursor-pointer border-none">
             + Add Badge Rule
           </button>
         </div>
 
         {/* Radar Card */}
         <div className='relative overflow-hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 before:absolute before:inset-0 before:bg-linear-to-br before:from-white/5 before:to-transparent before:pointer-events-none'>
-          <div className="font-['Syne'] font-bold text-[15px] text-slate-100 mb-1">
+          <div className="font-sans font-bold text-[15px] text-slate-100 mb-1">
             Instructor Score Radar
           </div>
-          <div className='font-mono text-[11px] uppercase tracking-widest text-slate-500 mb-4'>
+          <div className='font-sans text-xs uppercase tracking-widest text-soft mb-4'>
             James Carter — Platinum
           </div>
 
@@ -92,7 +92,7 @@ export default function BadgesPage() {
                 <PolarGrid stroke='#1e293b' /> {/* slate-800 */}
                 <PolarAngleAxis
                   dataKey='s'
-                  tick={{ fontSize: 11, fill: "#64748b", fontFamily: "var(--font-dm-mono)" }}
+                  tick={{ fontSize: 11, fill: "#64748b" }}
                 />
                 <Radar
                   dataKey='v'
@@ -107,9 +107,8 @@ export default function BadgesPage() {
                     background: "#0f172a", // slate-900
                     border: "1px solid #1e293b", // slate-800
                     borderRadius: "12px",
-                    color: "#f1f5f9", // slate-100
+                    color: "var(--color-text)", // slate-100
                     fontSize: "12px",
-                    fontFamily: "var(--font-outfit)",
                   }}
                 />
               </RadarChart>
@@ -120,7 +119,7 @@ export default function BadgesPage() {
 
       {/* Automation Controls Card */}
       <div className='relative overflow-hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 before:absolute before:inset-0 before:bg-linear-to-br before:from-white/5 before:to-transparent before:pointer-events-none'>
-        <div className="font-['Syne'] font-bold text-[15px] text-slate-100 mb-5">
+        <div className="font-sans font-bold text-[15px] text-slate-100 mb-5">
           Automation Controls
         </div>
         <div className='grid grid-cols-1 md:grid-cols-3 gap-3.5'>
@@ -134,8 +133,8 @@ export default function BadgesPage() {
               className='bg-slate-950 border border-slate-800 rounded-xl p-4 flex justify-between items-start hover:border-slate-700 transition-colors'
             >
               <div>
-                <div className='font-semibold text-[13px] text-slate-100 mb-1'>{l}</div>
-                <div className='text-[11px] text-slate-500'>{s}</div>
+                <div className='font-semibold text-sm text-text mb-1'>{l}</div>
+                <div className='text-xs text-soft'>{s}</div>
               </div>
               <Toggle on={Boolean(on)} />
             </div>

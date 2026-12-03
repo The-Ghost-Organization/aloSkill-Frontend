@@ -55,8 +55,8 @@ export default function ResendVerificationPage() {
             <div className='w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6'>
               <CheckCircle2 className='w-10 h-10 text-green-600' />
             </div>
-            <h4 className='text-2xl font-bold text-gray-900 mb-3'>Email Sent! 📧</h4>
-            <p className='text-gray-600 mb-6 text-sm'>
+            <h4 className='text-2xl font-bold text-navy mb-3'>Email Sent! 📧</h4>
+            <p className='text-muted mb-6 text-sm'>
               We have sent a new verification link to your email address. Please check your inbox
               and spam folder.
             </p>
@@ -93,8 +93,8 @@ export default function ResendVerificationPage() {
             <div className='w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4'>
               <Mail className='w-8 h-8 text-blue-600' />
             </div>
-            <h4 className='text-3xl font-bold text-gray-900 mb-2'>Resend Verification</h4>
-            <p className='text-gray-600 text-sm'>
+            <h4 className='text-3xl font-bold text-navy mb-2'>Resend Verification</h4>
+            <p className='text-muted text-sm'>
               Enter your email to receive a new verification link
             </p>
           </div>
@@ -124,12 +124,12 @@ export default function ResendVerificationPage() {
             <div>
               <label
                 htmlFor='email'
-                className='block text-sm font-semibold text-gray-700 mb-2'
+                className='block text-sm font-semibold text-navy mb-2'
               >
                 Email Address
               </label>
               <div className='relative'>
-                <Mail className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none' />
+                <Mail className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted pointer-events-none' />
                 <input
                   id='email'
                   type='email'
@@ -180,7 +180,7 @@ export default function ResendVerificationPage() {
 
           {/* Footer Links */}
           <div className='mt-6 text-center space-y-2'>
-            <p className='text-sm text-gray-600'>
+            <p className='text-sm text-muted'>
               Remember your credentials?{" "}
               <button
                 onClick={() => router.push("/auth/signin")}
@@ -189,7 +189,7 @@ export default function ResendVerificationPage() {
                 Sign In
               </button>
             </p>
-            <p className='text-sm text-gray-600'>
+            <p className='text-sm text-muted'>
               Dont have an account?{" "}
               <button
                 onClick={() => router.push("/auth/signup")}

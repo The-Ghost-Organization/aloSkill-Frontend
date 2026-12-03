@@ -1,6 +1,5 @@
 "use client";
 
-import { Inter, Space_Grotesk } from "next/font/google";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
@@ -8,16 +7,6 @@ import { apiClient } from "../../../lib/api/client";
 
 const AUTO_REDIRECT_SECONDS = 10;
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-display",
-});
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-body",
-});
 
 type VerifyState =
   | { status: "verifying" }
@@ -110,7 +99,7 @@ function VerifyPayment() {
 
   return (
     <main
-      className={`${spaceGrotesk.variable} ${inter.variable} relative min-h-screen overflow-hidden bg-[linear-gradient(135deg,#12163A_0%,#1B2050_50%,#241B4D_100%)] font-(family-name:--font-body) text-white`}
+      className={`relative min-h-screen overflow-hidden bg-[linear-gradient(135deg,#12163A_0%,#1B2050_50%,#241B4D_100%)] font-sans text-white`}
     >
       {/* ambient orbs, present in every state for visual continuity */}
       <div
@@ -165,7 +154,7 @@ function VerifyPayment() {
                   <span className='h-2 w-2 rounded-full bg-white/70 motion-safe:animate-bounce motion-reduce:animate-none [animation-delay:300ms]' />
                 </div>
               </div>
-              <h1 className='mb-2 font-(family-name:--font-display) text-2xl font-bold sm:text-3xl'>
+              <h1 className='mb-2 font-sans text-2xl font-bold sm:text-3xl'>
                 Confirming your payment
               </h1>
               <p className='text-sm text-white/60'>
@@ -234,7 +223,7 @@ function VerifyPayment() {
               <p className='mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#33D6C0] opacity-0 motion-safe:animate-[riseIn_0.6s_ease-out_0.2s_forwards] motion-reduce:opacity-100'>
                 {isCashOnDelivery ? "Order confirmed" : "Payment confirmed"}
               </p>
-              <h1 className='mb-3 font-(family-name:--font-display) text-3xl font-bold leading-tight opacity-0 motion-safe:animate-[riseIn_0.6s_ease-out_0.3s_forwards] motion-reduce:opacity-100 sm:text-4xl'>
+              <h1 className='mb-3 font-sans text-3xl font-bold leading-tight opacity-0 motion-safe:animate-[riseIn_0.6s_ease-out_0.3s_forwards] motion-reduce:opacity-100 sm:text-4xl'>
                 {isCashOnDelivery ? "Your COD order is placed 🎉" : "You&apos;re all set 🎉"}
               </h1>
               {/* <p className="mb-8 text-sm text-white/70 opacity-0 motion-safe:animate-[riseIn_0.6s_ease-out_0.4s_forwards] motion-reduce:opacity-100">
@@ -260,7 +249,7 @@ function VerifyPayment() {
               <div className='opacity-0 motion-safe:animate-[riseIn_0.6s_ease-out_0.6s_forwards] motion-reduce:opacity-100'>
                 <Link
                   href='/dashboard/student'
-                  className='inline-flex w-full items-center justify-center rounded-xl bg-[#33D6C0] px-5 py-3 text-sm font-semibold text-[#0F1229] transition-transform duration-200 hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0'
+                  className='inline-flex w-full items-center justify-center rounded-xl bg-[#33D6C0] px-5 py-3 text-sm font-semibold text-navy-deep transition-transform duration-200 hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0'
                 >
                   Go to dashboard now
                 </Link>
@@ -297,7 +286,7 @@ function VerifyPayment() {
                 </div>
               </div>
 
-              <h1 className='mb-3 font-(family-name:--font-display) text-3xl font-bold leading-tight'>
+              <h1 className='mb-3 font-sans text-3xl font-bold leading-tight'>
                 We couldn&apos;t confirm this payment
               </h1>
               <p className='mb-8 text-sm text-white/70'>{state.message}</p>
