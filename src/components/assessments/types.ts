@@ -61,3 +61,26 @@ export type Overview = {
   submissions: Submission[];
   serverTime?: string;
 };
+export type QuizResultsResponse = {
+  quizzes: {
+    id: string;
+    title: string;
+    isActive: boolean;
+    passingScore: number;
+    attemptsAllowed: number;
+    lessonId: string | null;
+    lessonTitle: string;
+  }[];
+  students: {
+    quizId: string;
+    userId: string;
+    attemptsUsed: number;
+    inProgress: boolean;
+    bestScore: number | null;
+    passed: boolean;
+    lastSubmittedAt: string | null;
+    attempts: { id: string; scoreAchieved: number; isPassed: boolean; startedAt: string; submittedAt: string }[];
+    student: { id: string; email: string; displayName: string | null };
+  }[];
+  truncated: boolean;
+};

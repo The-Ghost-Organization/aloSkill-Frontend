@@ -5,6 +5,7 @@ import { ClipboardCheck, Loader2 } from 'lucide-react';
 import { apiClient } from '@/lib/api/client';
 import type { Submission } from '@/components/assessments/types';
 import { downloadAssessmentFile } from '@/components/assessments/download';
+import QuizResults from '@/components/assessments/QuizResults';
 const field =
   'w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600';
 const button =
@@ -145,7 +146,8 @@ function AssessmentReviews() {
     [loading, setLoading] = useState(false),
     [error, setError] = useState(''),
     [revision, setRevision] = useState(0),
-    [filter, setFilter] = useState('SUBMITTED');
+    [filter, setFilter] = useState('SUBMITTED'),
+    [view, setView] = useState<'assignments' | 'quizzes'>('assignments');
   const generation = useRef(0);
   useEffect(() => {
     const request = ++generation.current;
@@ -180,7 +182,7 @@ function AssessmentReviews() {
         </div>
         <h1 className="text-3xl font-bold text-gray-900">Assessment reviews</h1>
         <p className="mt-2 text-sm text-gray-600">
-          Review student work, provide feedback and publish assignment grades.
+          Review student work, publish assignment grades and follow quiz results.
         </p>
       </header>
       <form
@@ -201,9 +203,26 @@ function AssessmentReviews() {
             placeholder="Open from a course curriculum or enter its ID"
           />
         </label>
-        <button className={button}>Load submissions</button>
+        <button className={button}>Load course</button>
       </form>
       {courseId && (
+        <div role="tablist" aria-label="Assessment type" className="flex gap-1 border-b">
+          {([['assignments', 'Assignments'], ['quizzes', 'Quiz results']] as const).map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              role="tab"
+              aria-selected={view === value}
+              onClick={() => setView(value)}
+              className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-semibold ${view === value ? 'border-emerald-700 text-emerald-800' : 'border-transparent text-gray-600 hover:text-gray-900'}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+      {courseId && view === 'quizzes' && <QuizResults courseId={courseId} revision={revision} />}
+      {courseId && view === 'assignments' && (
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-gray-600">{items.length} submissions loaded</p>
           <label className="text-sm">
@@ -221,7 +240,7 @@ function AssessmentReviews() {
           </label>
         </div>
       )}
-      {loading ? (
+      {view === 'quizzes' && courseId ? null : loading ? (
         <div className="flex items-center gap-3 rounded-xl border bg-white p-8 text-gray-600">
           <Loader2 className="h-5 w-5 animate-spin" />
           Loading student work…
