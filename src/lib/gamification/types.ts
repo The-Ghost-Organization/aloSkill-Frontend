@@ -13,6 +13,10 @@ export type GamificationSettings = {
   coursePoints: number;
   quizPoints: number;
   reviewPoints: number;
+  redeemEnabled: boolean;
+  pointsPerTaka: number;
+  minRedeemPoints: number;
+  redeemValidDays: number;
   gold: TierThresholds;
   platinum: TierThresholds;
   updatedAt: string;
@@ -40,6 +44,9 @@ export type MyGamification = {
   enabled: boolean;
   pointsPerAction: { lesson: number; course: number; quiz: number; review: number };
   totalPoints: number;
+  balance: number;
+  redeem: { enabled: boolean; pointsPerTaka: number; minPoints: number; validDays: number };
+  rewards: RewardCoupon[];
   allTimeRank: number | null;
   weekPoints: number;
   weekRank: number | null;
@@ -48,9 +55,20 @@ export type MyGamification = {
   recent: { id: string; points: number; reason: string; note: string | null; createdAt: string }[];
 };
 
+export type RewardCoupon = {
+  id: string;
+  code: string;
+  amount: number;
+  points: number;
+  createdAt: string;
+  endsAt: string | null;
+  status: "active" | "used" | "expired" | "cancelled";
+};
+
 export type GamificationOverview = {
   enabled: boolean;
   totalPoints: number;
+  redemptions: { pointsSpent: number; couponsIssued: number; couponsUsed: number; discountGiven: number };
   pointsLast30Days: number;
   activeEarnersLast30Days: number;
   achievements: Achievement[];
@@ -91,6 +109,8 @@ export const REASON_LABEL: Record<string, string> = {
   QUIZ_PASSED: "Quiz passed",
   REVIEW_POSTED: "Review posted",
   ADJUSTMENT: "Adjusted by Aloskill",
+  REDEEMED: "Spent on a coupon",
+  REDEEM_REFUNDED: "Coupon returned",
 };
 
 export type AdminAccess = {

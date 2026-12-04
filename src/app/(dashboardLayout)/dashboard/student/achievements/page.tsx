@@ -9,6 +9,7 @@ import {
   type MyGamification,
   REASON_LABEL,
 } from "@/lib/gamification/types";
+import RewardsPanel from "./RewardsPanel";
 
 const PERIODS: { id: LeaderboardPeriod; label: string }[] = [
   { id: "week", label: "This week" },
@@ -38,12 +39,14 @@ export default function StudentAchievementsPage() {
   const [board, setBoard] = useState<{ entries: LeaderboardEntry[]; me: { userId: string; points: number; rank: number | null } } | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    void apiClient.get<MyGamification>("/gamification/me").then(r => {
-      if (r.success && r.data) setMe(r.data);
-      else setError(r.message ?? "Could not load your progress.");
-    });
+  const loadMe = useCallback(async () => {
+    const r = await apiClient.get<MyGamification>("/gamification/me");
+    if (r.success && r.data) setMe(r.data);
+    else setError(r.message ?? "Could not load your progress.");
   }, []);
+  useEffect(() => {
+    void loadMe();
+  }, [loadMe]);
 
   const loadBoard = useCallback(async () => {
     setBoard(null);
@@ -78,9 +81,9 @@ export default function StudentAchievementsPage() {
           <div className='grid grid-cols-2 gap-4 lg:grid-cols-4'>
             <Stat
               icon={<Star className='h-4 w-4 text-orange-500' />}
-              label='Total points'
+              label='Points earned'
               value={n(me.totalPoints)}
-              hint={me.allTimeRank ? `Rank #${n(me.allTimeRank)} overall` : undefined}
+              hint={`${n(me.balance)} to spend${me.allTimeRank ? ` · rank #${n(me.allTimeRank)}` : ""}`}
             />
             <Stat
               icon={<Medal className='h-4 w-4 text-orange-500' />}
@@ -100,6 +103,8 @@ export default function StudentAchievementsPage() {
               value={`${earned} / ${me.achievements.length}`}
             />
           </div>
+
+          <RewardsPanel me={me} onChange={() => void loadMe()} />
 
           <section>
             <h2 className='mb-3 font-semibold text-gray-900'>Badges</h2>

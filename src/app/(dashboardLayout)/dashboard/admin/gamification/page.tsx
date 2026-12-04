@@ -7,9 +7,28 @@ import type { GamificationOverview, GamificationSettings } from "@/lib/gamificat
 import { buttonClass, cardClass, EmptyRow, inputClass, Notice, StatTile } from "../AdminUi";
 import { SectionHeader } from "../Components";
 
-type PointsForm = Pick<GamificationSettings, "isEnabled" | "lessonPoints" | "coursePoints" | "quizPoints" | "reviewPoints">;
+type PointsForm = Pick<
+  GamificationSettings,
+  | "isEnabled"
+  | "lessonPoints"
+  | "coursePoints"
+  | "quizPoints"
+  | "reviewPoints"
+  | "redeemEnabled"
+  | "pointsPerTaka"
+  | "minRedeemPoints"
+  | "redeemValidDays"
+>;
 
-const POINT_FIELDS: { key: keyof Omit<PointsForm, "isEnabled">; label: string }[] = [
+type NumberField = Exclude<keyof PointsForm, "isEnabled" | "redeemEnabled">;
+
+const REDEEM_FIELDS: { key: NumberField; label: string; min: number }[] = [
+  { key: "pointsPerTaka", label: "Points for ৳1 off", min: 1 },
+  { key: "minRedeemPoints", label: "Minimum points per coupon", min: 1 },
+  { key: "redeemValidDays", label: "Days a coupon stays valid", min: 1 },
+];
+
+const POINT_FIELDS: { key: NumberField; label: string }[] = [
   { key: "lessonPoints", label: "Lesson completed" },
   { key: "coursePoints", label: "Course completed" },
   { key: "quizPoints", label: "Quiz passed (first pass)" },
@@ -35,8 +54,18 @@ export default function AdminGamificationPage() {
     if (o.success && o.data) setOverview(o.data);
     else setError(o.message ?? "Could not load gamification.");
     if (s.success && s.data) {
-      const { isEnabled, lessonPoints, coursePoints, quizPoints, reviewPoints } = s.data;
-      setForm({ isEnabled, lessonPoints, coursePoints, quizPoints, reviewPoints });
+      const d = s.data;
+      setForm({
+        isEnabled: d.isEnabled,
+        lessonPoints: d.lessonPoints,
+        coursePoints: d.coursePoints,
+        quizPoints: d.quizPoints,
+        reviewPoints: d.reviewPoints,
+        redeemEnabled: d.redeemEnabled,
+        pointsPerTaka: d.pointsPerTaka,
+        minRedeemPoints: d.minRedeemPoints,
+        redeemValidDays: d.redeemValidDays,
+      });
     }
   }, []);
   useEffect(() => {
@@ -93,6 +122,17 @@ export default function AdminGamificationPage() {
         <StatTile label='Points awarded, all time' value={overview ? n(overview.totalPoints) : "…"} tone='text-orange-400' />
         <StatTile label='Points, last 30 days' value={overview ? n(overview.pointsLast30Days) : "…"} tone='text-amber-400' />
         <StatTile label='Students earning, last 30 days' value={overview ? n(overview.activeEarnersLast30Days) : "…"} />
+        <StatTile label='Points spent on coupons' value={overview ? n(overview.redemptions.pointsSpent) : "…"} tone='text-emerald-400' />
+        <StatTile
+          label='Reward coupons used / issued'
+          value={overview ? `${n(overview.redemptions.couponsUsed)} / ${n(overview.redemptions.couponsIssued)}` : "…"}
+          tone='text-emerald-400'
+        />
+        <StatTile
+          label='Discount given by reward coupons'
+          value={overview ? `৳${n(overview.redemptions.discountGiven)}` : "…"}
+          tone='text-emerald-400'
+        />
       </div>
 
       <div className='mb-6 grid grid-cols-1 gap-6 xl:grid-cols-2'>
@@ -126,6 +166,34 @@ export default function AdminGamificationPage() {
                   />
                 </label>
               ))}
+              <div className='mt-2 border-t border-slate-800 pt-3'>
+                <label className='flex cursor-pointer items-center gap-2 text-sm text-slate-300'>
+                  <input
+                    type='checkbox'
+                    checked={form.redeemEnabled}
+                    onChange={e => setForm({ ...form, redeemEnabled: e.target.checked })}
+                    className='accent-orange-500'
+                  />
+                  Students can spend points on a coupon
+                </label>
+              </div>
+              {REDEEM_FIELDS.map(f => (
+                <label key={f.key} className='flex items-center justify-between gap-4 text-sm text-slate-300'>
+                  {f.label}
+                  <input
+                    type='number'
+                    min={f.min}
+                    value={form[f.key]}
+                    onChange={e => setForm({ ...form, [f.key]: Math.max(f.min, Math.floor(Number(e.target.value) || f.min)) })}
+                    className={`${inputClass} w-28 text-right`}
+                  />
+                </label>
+              ))}
+              <p className='text-xs text-slate-500'>
+                Reward coupons are one-time, platform-funded taka discounts that only the student can use. At these settings{" "}
+                {form.minRedeemPoints.toLocaleString("en-US")} points buy ৳
+                {Math.ceil(form.minRedeemPoints / Math.max(1, form.pointsPerTaka)).toLocaleString("en-US")} off.
+              </p>
               <div className='flex justify-end'>
                 <button type='button' disabled={saving} onClick={() => void save()} className={buttonClass.primary}>
                   <Save size={13} /> {saving ? "Saving…" : "Save"}
