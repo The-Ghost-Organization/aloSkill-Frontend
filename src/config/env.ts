@@ -19,10 +19,6 @@ const envSchema = z.object({
     .string()
     .min(1, { message: "Google Client ID is Required" })
     .default(process.env["NEXT_PUBLIC_GOOGLE_CLIENT_ID"] as string),
-  NEXT_PUBLIC_GOOGLE_CLIENT_SECRET: z
-    .string()
-    .min(1, { message: "Google Client Secret is Required" })
-    .default(process.env["NEXT_PUBLIC_GOOGLE_CLIENT_SECRET"] as string),
 });
 
 export const config = envSchema.parse(process.env);

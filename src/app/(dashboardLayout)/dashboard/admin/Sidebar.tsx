@@ -5,43 +5,58 @@ import {
   BarChart2,
   Bell,
   BookOpen,
+  BookText,
   CheckCircle,
   DollarSign,
   Gamepad2,
   Globe,
   GraduationCap,
+  Layers,
   LayoutDashboard,
   LogOut,
   Menu,
+  Package,
+  MessageSquare,
   Settings,
   Shield,
   ShoppingBag,
   Star,
   Tag,
+  UserCog,
   Users,
   Zap,
 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { apiClient } from "@/lib/api/client";
 import { Avatar } from "./Components";
-import { NAV_ITEMS } from "./Data";
+import type { AdminAccess } from "@/lib/gamification/types";
+import { NAV_ITEMS, NAV_PERMISSION } from "./Data";
 
 const NAV_ICONS: Record<string, React.ReactNode> = {
   dashboard: <LayoutDashboard size={17} />,
-  students: <Users size={17} />,
+  users: <Users size={17} />,
   instructors: <GraduationCap size={17} />,
+  authors: <BookText size={17} />,
   courses: <BookOpen size={17} />,
   books: <ShoppingBag size={17} />,
+  products: <ShoppingBag size={17} />,
+  orders: <Package size={17} />,
   finance: <DollarSign size={17} />,
   reviews: <Star size={17} />,
   badges: <Award size={17} />,
   coupons: <Tag size={17} />,
+  bundles: <Layers size={17} />,
+  certificates: <Award size={17} />,
   approvals: <CheckCircle size={17} />,
   cms: <Globe size={17} />,
   analytics: <BarChart2 size={17} />,
   notifications: <Bell size={17} />,
+  messages: <MessageSquare size={17} />,
   security: <Shield size={17} />,
   settings: <Settings size={17} />,
   gamification: <Gamepad2 size={17} />,
+  team: <UserCog size={17} />,
 };
 
 interface SidebarProps {
@@ -60,7 +75,45 @@ export default function Sidebar({
   const router = useRouter();
   const pathname = usePathname();
 
-  const activeId = pathname === "/" ? "dashboard" : pathname.replace("/", "");
+  const activeId = pathname === "/dashboard/admin" ? "dashboard" : pathname.split("/")[3];
+
+  // Live badge counts (pending approvals, flagged reviews, …). Refreshed on
+  // navigation so a badge drops as soon as the admin acts on it.
+  const [counts, setCounts] = useState<Record<string, number>>({});
+  useEffect(() => {
+    let active = true;
+    void apiClient.get<Record<string, number>>("/admin/nav-counts").then(response => {
+      if (active && response.success && response.data) setCounts(response.data);
+    });
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
+  // Hide pages this admin's permissions don't cover. The server enforces the
+  // same rules; this only keeps the menu honest.
+  const [access, setAccess] = useState<AdminAccess | null>(null);
+  useEffect(() => {
+    let active = true;
+    void apiClient.get<AdminAccess>("/admin/me/access").then(response => {
+      if (active && response.success && response.data) setAccess(response.data);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+  const canSee = (id: string): boolean => {
+    if (!access || access.fullAccess) return true;
+    const needed = NAV_PERMISSION[id] ?? "full";
+    if (needed === "any") return true;
+    if (needed === "full") return false;
+    return access.permissions.includes(needed);
+  };
+
+  const badgeFor = (id: string): string | null => {
+    const value = counts[id];
+    if (!value || value <= 0) return null;
+    return value > 99 ? "99+" : String(value);
+  };
 
   const handleNav = (id: string) => {
     router.push(id === "dashboard" ? "/dashboard/admin" : `/dashboard/admin/${id}`);
@@ -123,10 +176,7 @@ export default function Sidebar({
         >
           {/* Logo mark */}
           <div className='w-[38px] h-[38px] rounded-[10px] bg-[linear-gradient(135deg,#da7c36,#d15100)] flex items-center justify-center flex-shrink-0 shadow-[0_0_20px_rgba(218,124,54,0.4)]'>
-            <Zap
-              size={18}
-              color='white'
-            />
+            <Zap size={18} color='white' />
           </div>
 
           {/* Brand text — only when expanded */}
@@ -153,16 +203,14 @@ export default function Sidebar({
               "transition-colors duration-150",
             ].join(" ")}
           >
-            <Menu
-              size={16}
-              color='currentColor'
-            />
+            <Menu size={16} color='currentColor' />
           </button>
         </div>
 
         {/* Nav */}
         <nav className='flex-1 overflow-y-auto py-2.5 px-2'>
-          {NAV_ITEMS.map(item => {
+          {NAV_ITEMS.filter(navItem => canSee(navItem.id)).map((navItem) => {
+            const item = { ...navItem, badge: badgeFor(navItem.id) };
             const isActive = activeId === item.id;
             return (
               <div
@@ -209,13 +257,9 @@ export default function Sidebar({
         </nav>
 
         {/* Profile */}
-        <div className='px-2 py-3 border-t border-navy-border'>
-          <div className='flex items-center gap-2.5 p-2.5 rounded-[10px] bg-navy border border-navy-border'>
-            <Avatar
-              name='Super Admin'
-              size={34}
-              gradient='135deg, #da7c36, #d15100'
-            />
+        <div className='px-2 py-3 border-t border-[#1a3158]'>
+          <div className='flex items-center gap-2.5 p-2.5 rounded-[10px] bg-[#0d1f3c] border border-[#1a3158]'>
+            <Avatar name='Super Admin' size={34} gradient='135deg, #da7c36, #d15100' />
 
             {showLogoText && (
               <>
@@ -227,11 +271,7 @@ export default function Sidebar({
                     FULL ACCESS
                   </div>
                 </div>
-                <LogOut
-                  size={15}
-                  color='#3d5a80'
-                  className='cursor-pointer flex-shrink-0'
-                />
+                <LogOut size={15} color='#3d5a80' className='cursor-pointer flex-shrink-0' />
               </>
             )}
           </div>

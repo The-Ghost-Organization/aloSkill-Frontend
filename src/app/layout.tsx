@@ -1,11 +1,14 @@
 import { APPEARANCE_STYLE_ID, appearanceToCss } from "@/lib/appearance/appearance";
 import { getSiteAppearance } from "@/lib/appearance/getSiteAppearance";
 import { fontVariables } from "@/styles/fonts.ts";
+import MaintenanceGate from "@/components/shared/maintenance/MaintenanceGate";
+import { getSiteSettings } from "@/lib/site-settings/getSiteSettings";
+import { SiteSettingsProvider } from "@/lib/site-settings/SiteSettingsContext";
 import type { Metadata } from "next";
 import "./globals.css";
 import { SessionProvider } from "./contexts/SessionContext.tsx";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   metadataBase: new URL("https://aloskill.com"),
   title: {
     default: "আলো স্কিল - Start Learning Today",
@@ -58,12 +61,38 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * Default metadata, with the SEO fields from Admin → Settings layered on top.
+ * Pages that set their own title still use the "%s | <site name>" template.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  const title = settings.seoTitle ?? (baseMetadata.title as { default: string }).default;
+  const description = settings.seoDescription ?? baseMetadata.description ?? undefined;
+  const ogImages = settings.ogImage
+    ? [{ url: settings.ogImage, width: 1200, height: 630, alt: settings.platformName }]
+    : baseMetadata.openGraph?.images;
+  return {
+    ...baseMetadata,
+    title: { default: title, template: `%s | ${settings.seoTitle ? settings.platformName : "আলো স্কিল"}` },
+    description,
+    openGraph: { ...baseMetadata.openGraph, title, description, images: ogImages },
+    twitter: {
+      ...baseMetadata.twitter,
+      title,
+      description,
+      images: settings.ogImage ? [settings.ogImage] : baseMetadata.twitter?.images,
+    },
+    ...(settings.favicon ? { icons: { icon: settings.favicon } } : {}),
+  };
+}
+
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const appearance = await getSiteAppearance();
+  const [appearance, siteSettings] = await Promise.all([getSiteAppearance(), getSiteSettings()]);
 
   return (
     <html lang='en' className={fontVariables}>
@@ -76,9 +105,13 @@ export default async function RootLayout({
         />
       </head>
       <body className='antialiased'>
-        <SessionProvider>
-          <main>{children}</main>
-        </SessionProvider>
+        <SiteSettingsProvider value={siteSettings}>
+          <SessionProvider>
+            <MaintenanceGate>
+              <main>{children}</main>
+            </MaintenanceGate>
+          </SessionProvider>
+        </SiteSettingsProvider>
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 "use client";
-import "@/app/globals.css";
+
 import { apiClient } from "@/lib/api/client.ts";
+import InstructorTierBadge from "@/components/gamification/InstructorTierBadge";
 import {
   BookOpen,
   Facebook,
@@ -21,6 +22,7 @@ import type { InstructorDetail } from "../../../../types/instructor.types.ts";
 import { useSessionContext } from "../../../contexts/SessionContext.tsx";
 import { AboutTab } from "./about.tsx";
 import { CoursesTab } from "./courses.tsx";
+import { ReviewsTab } from "./reviews.tsx";
 export default function InstructorDetailsClient({ booksTab }: { booksTab: ReactNode }) {
   const params = useParams();
   const instructorId = params["id"] as string;
@@ -131,7 +133,18 @@ export default function InstructorDetailsClient({ booksTab }: { booksTab: ReactN
                   <h1 className='text-2xl sm:text-3xl font-bold text-navy mb-1'>
                     {instructor.displayName}
                   </h1>
+                  <InstructorTierBadge instructorId={instructorId} />
                   <p className='text-muted mb-3'>{instructor.skills.join(", ")}</p>
+
+                  {instructor.authorProfile && (
+                    <Link
+                      href={`/authors/${instructor.authorProfile.slug}`}
+                      className='mb-4 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-bold text-orange-700 hover:bg-orange-100'
+                    >
+                      <BookOpen className='h-3.5 w-3.5' />
+                      Author Profile
+                    </Link>
+                  )}
 
                   {/* Stats */}
                   <div className='flex flex-wrap gap-4 text-sm'>
@@ -228,6 +241,11 @@ export default function InstructorDetailsClient({ booksTab }: { booksTab: ReactN
                       {instructor.totalCourses}
                     </span>
                   )}
+                  {tab.id === "reviews" && instructor.reviews.length > 0 && (
+                    <span className='ml-2 rounded-full bg-orange-100 px-2 py-0.5 text-xs text-orange-700'>
+                      {instructor.reviews.length}
+                    </span>
+                  )}
                   {activeTab === tab.id && (
                     <div className='absolute bottom-0 left-0 right-0 h-1 bg-orange animate-expand'></div>
                   )}
@@ -246,13 +264,7 @@ export default function InstructorDetailsClient({ booksTab }: { booksTab: ReactN
               />
             )}
             <div className={activeTab === "books" ? "block" : "hidden"}>{booksTab}</div>
-            {activeTab === "reviews" && (
-              <div className='text-center py-12'>
-                <Star className='w-16 h-16 text-muted mx-auto mb-4' />
-                <h3 className='text-xl font-semibold text-navy mb-2'>No Reviews Yet</h3>
-                <p className='text-muted'>Be the first to review this instructor!</p>
-              </div>
-            )}
+            {activeTab === "reviews" && <ReviewsTab reviews={instructor.reviews ?? []} />}
           </div>
         </div>
       </div>

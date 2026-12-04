@@ -1,8 +1,9 @@
 "use client";
 
-import { Bell, ChevronRight, Menu, Settings } from "lucide-react";
+import { ChevronRight, Menu, Settings } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { Avatar } from "./Components";
+import NotificationCenter from "@/components/realtime/NotificationCenter";
 
 const PAGE_LABELS: Record<string, string> = {
   "": "Dashboard",
@@ -15,6 +16,8 @@ const PAGE_LABELS: Record<string, string> = {
   reviews: "Reviews & Ratings",
   badges: "Badges & Ranking",
   coupons: "Coupons & Discounts",
+  bundles: "Bundle Offers",
+  certificates: "Certificates",
   approvals: "Approval Workflow",
   cms: "CMS / Content",
   analytics: "Analytics & Reports",
@@ -22,6 +25,7 @@ const PAGE_LABELS: Record<string, string> = {
   security: "Security & Control",
   settings: "Platform Settings",
   gamification: "Gamification",
+  team: "Admin Team",
 };
 
 export default function Topbar({ onMenuClick }: { onMenuClick?: () => void }) {
@@ -62,12 +66,7 @@ export default function Topbar({ onMenuClick }: { onMenuClick?: () => void }) {
 
       {/* Actions */}
       <div className='flex gap-2'>
-        {/* Bell */}
-        <div className='relative w-[38px] h-[38px] rounded-[9px] border border-navy-border bg-navy-deep flex items-center justify-center cursor-pointer text-soft flex-shrink-0 transition-all duration-[180ms] hover:border-navy-hover hover:text-soft'>
-          <Bell size={16} />
-          {/* notification dot */}
-          <div className='absolute top-2 right-2 w-[7px] h-[7px] rounded-full bg-orange border-2 border-navy-deep' />
-        </div>
+        <NotificationCenter theme="dark" />
 
         {/* Settings */}
         <div className='hidden sm:flex w-[38px] h-[38px] rounded-[9px] border border-navy-border bg-navy-deep items-center justify-center cursor-pointer text-soft flex-shrink-0 transition-all duration-[180ms] hover:border-navy-hover hover:text-soft'>

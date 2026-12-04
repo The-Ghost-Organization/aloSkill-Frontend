@@ -34,6 +34,13 @@ export const inter = Inter({
   display: "swap",
 });
 
+export const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
 export const hindSiliguri = Hind_Siliguri({
   subsets: ["latin", "bengali"],
   weight: ["400", "500", "600", "700"],

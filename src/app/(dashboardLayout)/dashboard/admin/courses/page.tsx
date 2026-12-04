@@ -1,36 +1,9 @@
-"use client";
-
-import { Archive, Eye, Home, Search } from "lucide-react";
-import { useState } from "react";
-import { Badge, ProgressBar, SectionHeader } from "../Components";
-import { COURSES } from "../Data";
-
-const statusV: Record<string, string> = {
-  Approved: "green",
-  Pending: "orange",
-  Draft: "gray",
-  Rejected: "red",
-};
+import { Plus } from "lucide-react";
+import Link from "next/link";
+import { SectionHeader } from "../Components";
+import CourseManagement from "./CourseManagement";
 
 export default function CoursesPage() {
-  const [statusFilter, setStatusFilter] = useState("all");
-  const [search, setSearch] = useState("");
-
-  const filtered = COURSES.filter(c => {
-    const m =
-      c.title.toLowerCase().includes(search.toLowerCase()) ||
-      c.instructor.toLowerCase().includes(search.toLowerCase());
-    return m && (statusFilter === "all" || c.status.toLowerCase() === statusFilter);
-  });
-
-  const counts = {
-    all: COURSES.length,
-    approved: COURSES.filter(c => c.status === "Approved").length,
-    pending: COURSES.filter(c => c.status === "Pending").length,
-    draft: COURSES.filter(c => c.status === "Draft").length,
-    rejected: COURSES.filter(c => c.status === "Rejected").length,
-  };
-
   return (
     <div className='animate-page-enter'>
       <SectionHeader
