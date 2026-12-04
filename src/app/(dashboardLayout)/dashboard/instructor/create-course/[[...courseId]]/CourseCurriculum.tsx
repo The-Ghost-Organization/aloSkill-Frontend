@@ -948,6 +948,39 @@ export default function CourseCurriculum({
     }));
   };
 
+  // Single- and multiple-choice questions take 2 to 4 options (server rule).
+  // Positions are renumbered so they stay 1..n after a removal.
+  const changeQuizOptionCount = (
+    moduleId: number,
+    lessonId: number,
+    questionId: number,
+    change: { add: true } | { remove: number }
+  ) => {
+    setCourseData(prev => ({
+      ...prev,
+      modules: prev.modules.map(module => module.position !== moduleId ? module : {
+        ...module,
+        lessons: module.lessons.map(lesson => lesson.position !== lessonId || !lesson.quiz ? lesson : {
+          ...lesson,
+          quiz: {
+            ...lesson.quiz,
+            questions: lesson.quiz.questions.map(question => {
+              if (question.position !== questionId || question.type === "TRUE_FALSE") return question;
+              const options = "add" in change
+                ? question.options.length >= 4
+                  ? question.options
+                  : [...question.options, { position: question.options.length + 1, text: "", isCorrect: false }]
+                : question.options.length <= 2
+                  ? question.options
+                  : question.options.filter(option => option.position !== change.remove);
+              return { ...question, options: options.map((option, index) => ({ ...option, position: index + 1 })) };
+            }),
+          },
+        }),
+      }),
+    }));
+  };
+
   // Bug 8 fix: a real radio (one answer / true-false) or checkbox (multiple answers).
   // Picking a different radio option now moves the correct answer instead of
   // showing alert(); the limits enforced by validation are unchanged.
@@ -1632,7 +1665,7 @@ export default function CourseCurriculum({
               </div>
             </Field>
           </div>
-          <Field label='Attempts allowed' htmlFor={`quiz-attempts-${key}`} hint='Highest score is retained. Between 1 and 10 attempts.'>
+          <Field label='Attempts allowed' htmlFor={`quiz-attempts-${key}`} hint='Students pass if any attempt reaches the pass mark. Between 1 and 10 attempts.'>
             <input id={`quiz-attempts-${key}`} type='number' min={1} max={10} value={quiz.attemptsAllowed} className={inputClass(false)} onChange={e => handleQuizInputChange(moduleId, lesson.position, 'attemptsAllowed', Number(e.target.value))} />
           </Field>
         </div>
@@ -1764,10 +1797,35 @@ export default function CourseCurriculum({
                             {option.isCorrect && (
                               <span className='shrink-0 text-[11px] font-semibold text-emerald-700'>Correct</span>
                             )}
+                            {!isTrueFalse && question.options.length > 2 && (
+                              <button
+                                type='button'
+                                onClick={() => changeQuizOptionCount(moduleId, lesson.position, question.position, { remove: option.position })}
+                                aria-label={`Remove option ${oIndex + 1}`}
+                                className='shrink-0 rounded p-1 text-gray-400 hover:bg-red-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600'
+                              >
+                                <Trash2 className='h-3.5 w-3.5' aria-hidden='true' />
+                              </button>
+                            )}
                           </div>
                         );
                       })}
                     </div>
+                    {!isTrueFalse && (
+                      <div className='mt-2 flex items-center justify-between gap-2'>
+                        <p className='text-xs text-gray-500'>{question.options.length} of 4 options · at least 2</p>
+                        {question.options.length < 4 && (
+                          <button
+                            type='button'
+                            onClick={() => changeQuizOptionCount(moduleId, lesson.position, question.position, { add: true })}
+                            className='inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:text-emerald-800'
+                          >
+                            <Plus className='h-3.5 w-3.5' aria-hidden='true' />
+                            Add option
+                          </button>
+                        )}
+                      </div>
+                    )}
                   </fieldset>
 
                   {(hasDuplicate || notice || qIssues.length > 0) && (
