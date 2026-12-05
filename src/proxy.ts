@@ -45,6 +45,12 @@ export default withAuth(
       pathname.startsWith("/instructors") ||
       pathname.startsWith("/about") ||
       pathname.startsWith("/books") ||
+      pathname.startsWith("/bundles") ||
+      pathname.startsWith("/certificates") ||
+      pathname === "/terms" ||
+      pathname === "/privacy" ||
+      pathname === "/refund-policy" ||
+      pathname.startsWith("/pages/") ||
       pathname.startsWith("/alo")
     ) {
       return NextResponse.next();
@@ -107,6 +113,12 @@ export default withAuth(
           path.startsWith("/help") ||
           path.startsWith("/about") ||
           path.startsWith("/products") ||
+          path.startsWith("/bundles") ||
+          path.startsWith("/certificates") ||
+          path === "/terms" ||
+          path === "/privacy" ||
+          path === "/refund-policy" ||
+          path.startsWith("/pages/") ||
           path.startsWith("/alo");
 
         if (isPublicRoute) {

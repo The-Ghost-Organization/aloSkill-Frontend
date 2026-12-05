@@ -5,11 +5,14 @@ import { apiClient } from "./client";
 export interface RegisterPayload {
   displayName: string;
   email: string;
-  gender: "MALE" | "FEMALE";
+  /** Optional: one-tap Google sign-up does not ask for it. */
+  gender?: "MALE" | "FEMALE";
   password?: string;
   phoneNumber?: string;
   bio?: string | undefined;
   googleId?: string;
+  /** Google-signed ID token; the API verifies it before trusting googleId/email. */
+  googleIdToken?: string;
   avatarUrl?: string | null;
 }
 
@@ -17,6 +20,8 @@ export interface LoginPayload {
   email: string;
   password?: string;
   googleId?: string;
+  /** Google-signed ID token; the API verifies it before trusting googleId/email. */
+  googleIdToken?: string;
   role?: string;
 }
 

@@ -13,7 +13,7 @@ export type AdminUser = {
 export type AdminUserDetails = AdminUser & {
   locale: string | null; suspendReason: string | null; adminNote: string | null;
   updatedAt: string; lastLoginIP: string | null; phoneNumber: string | null;
-  studentProfile: { displayName: string; gender: string; bio: string | null } | null;
+  studentProfile: { displayName: string; gender: string | null; bio: string | null } | null;
   instructorProfile: null | {
     id: string; displayName: string; gender: string; DOB: string; nationality: string;
     address: string; city: string; qualifications: string; experience: number;

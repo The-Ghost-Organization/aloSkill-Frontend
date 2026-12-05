@@ -117,11 +117,19 @@ export function clearPurchasedCartItems(
 
 export type CheckoutQuote = {
   subtotal: number;
+  /** Coupon discount in BDT (0 when no coupon). */
+  discount?: number;
+  coupon?: { code: string; discount: number } | null;
+  /** Bundles in this checkout and what each saves against the normal prices. */
+  bundles?: { id: string; title: string; savings: number }[];
+  bundleSavings?: number;
   shippingCost: number;
   total: number;
   totalWeight: number;
   paymentRequired: boolean;
   needsShipping: boolean;
+  /** True when online payment needs a mobile number and none is on file yet. */
+  needsContactPhone?: boolean;
   items: {
     courseId?: string;
     bookId?: string;
@@ -130,5 +138,7 @@ export type CheckoutQuote = {
     format: "PHYSICAL" | "DIGITAL";
     price: string;
     quantity: number;
+    discountAmount?: string;
+    bundleId?: string;
   }[];
 };

@@ -8,6 +8,7 @@ const button =
   'inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50';
 const secondary =
   'rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-medium hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-emerald-600 disabled:opacity-50';
+const SAVE_DELAY_MS = 800;
 const input =
   'mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600';
 export default function LessonAssessments({
@@ -38,13 +39,20 @@ export default function LessonAssessments({
   const generation = useRef(0),
     saveVersion = useRef(0);
   const attemptId = useRef<string | null>(null);
+  // Answer clicks are batched into one save per pause, so rapid changes don't each cost a request.
+  const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cancelPendingSave = useCallback(() => {
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    saveTimer.current = null;
+  }, []);
   useEffect(() => {
     mounted.current = true;
     return () => {
       mounted.current = false;
       generation.current++;
+      cancelPendingSave();
     };
-  }, []);
+  }, [cancelPendingSave]);
   const load = useCallback(async () => {
     const request = ++generation.current;
     const response = await apiClient.get<Overview>(`/assessments/lessons/${lessonId}`);
@@ -90,6 +98,7 @@ export default function LessonAssessments({
     setBusy(true);
     setConfirm(false);
     setError('');
+    cancelPendingSave(); // The submission itself carries the latest answers.
     await queue.current;
     const response = await apiClient.post<Attempt>(`/assessments/attempts/${attempt.id}/submit`, {
       answers: answers.current,
@@ -105,7 +114,7 @@ export default function LessonAssessments({
     setSaveState('Submitted');
     await load();
     if (response.data.isPassed) onPassed?.();
-  }, [attempt, load, onPassed]);
+  }, [attempt, cancelPendingSave, load, onPassed]);
   const deadline = attempt?.deadlineAt ? new Date(attempt.deadlineAt).getTime() : null;
   const remaining = deadline ? Math.max(0, Math.ceil((deadline - now - offset) / 1000)) : null;
   const autoSubmitted = useRef('');
@@ -139,9 +148,16 @@ export default function LessonAssessments({
     setAttempt({ ...attempt, answers: next });
     setSaveState('Saving answers…');
     const version = ++saveVersion.current;
+    cancelPendingSave();
+    saveTimer.current = setTimeout(() => {
+      saveTimer.current = null;
+      enqueueSave(attempt.id, version, next);
+    }, SAVE_DELAY_MS);
+  }
+  function enqueueSave(id: string, version: number, next: Record<string, string[]>) {
     queue.current = queue.current.then(async () => {
       if (version !== saveVersion.current) return;
-      const response = await apiClient.patch<Attempt>(`/assessments/attempts/${attempt.id}`, {
+      const response = await apiClient.patch<Attempt>(`/assessments/attempts/${id}`, {
         answers: next,
       });
       if (!mounted.current) return;
@@ -432,7 +448,7 @@ export default function LessonAssessments({
                   {quiz.duration
                     ? 'The timer continues if you leave this page. Your attempt submits when time runs out.'
                     : 'You can leave and resume an unfinished attempt.'}{' '}
-                  Each submitted attempt counts toward your limit.
+                  Each attempt you start counts toward your limit.
                 </p>
                 <button
                   className={button}

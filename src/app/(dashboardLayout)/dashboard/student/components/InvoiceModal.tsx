@@ -17,7 +17,8 @@ type Props = {
 };
 
 export default function InvoiceModal({ order, onClose, onDownload }: Props) {
-  const subtotal = Number(order.totalAmount) - Number(order.shippingCost || 0);
+  const discount = Number(order.discountAmount ?? 0);
+  const subtotal = Number(order.totalAmount) - Number(order.shippingCost || 0) + discount;
   const handleBackdropClick = (event: MouseEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) onClose();
   };
@@ -119,6 +120,12 @@ export default function InvoiceModal({ order, onClose, onDownload }: Props) {
               <dt>Subtotal</dt>
               <dd>{fmt(subtotal)}</dd>
             </div>
+            {discount > 0 && (
+              <div className='flex justify-between text-emerald-700'>
+                <dt>Coupon {order.couponCode}</dt>
+                <dd>−{fmt(discount)}</dd>
+              </div>
+            )}
             <div className='flex justify-between text-gray-600'>
               <dt>Shipping</dt>
               <dd>{fmt(Number(order.shippingCost || 0))}</dd>

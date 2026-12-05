@@ -23,6 +23,7 @@ import LessonAssessments from "@/components/assessments/LessonAssessments";
 import BunnyVideoPlayer from "./BunnyVideoPlayer";
 import YouTubeVideoPlayer from "./YouTubeVideoPlayer";
 import CommentsTab from "./CommentsTab";
+import CourseCertificateBar from "./CourseCertificateBar";
 import DescriptionTab from "./DescriptionTab";
 import LectureNotesTab from "./LectureNotesTab";
 import { useRightClickProtection } from "./Userightclickprotection.ts";
@@ -254,9 +255,9 @@ export default function CoursePage() {
   useEffect(() => { setActiveTab('description'); }, [activeContent?.id]);
   const tabs = [
     { id: "description", label: "Description", component: DescriptionTab },
-    { id: "lectures", label: "Lectures Notes", component: LectureNotesTab },
+    { id: "lectures", label: "Notes", component: LectureNotesTab },
     { id: "attach", label: "Attach File", component: AttachFileTab },
-    { id: "comments", label: "Comments", component: CommentsTab },
+    { id: "comments", label: "Q&A", component: CommentsTab },
   ];
 
   const ActiveTabComponent = tabs.find(tab => tab.id === activeTab)?.component;
@@ -400,6 +401,15 @@ export default function CoursePage() {
                 />
               </div>
             </div> */}
+            {typeof id === "string" && (
+              <CourseCertificateBar
+                courseId={id}
+                completedLessons={course.modules.reduce(
+                  (sum, mod) => sum + mod.lessons.filter(lesson => lesson.lessonProgress[0]?.completed).length,
+                  0,
+                )}
+              />
+            )}
             {/* Lecture Title */}
             <div className='bg-transparent border-b border-gray-300 mt-4 pb-4'>
               <h2 className='text-lg font-bold text-navy'>{activeContent?.title}</h2>

@@ -19,6 +19,8 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
     { name: "Books", path: "/dashboard/student/books" },
     { name: "Instructors", path: "/dashboard/student/teachers" },
     { name: "Wishlist", path: "/dashboard/student/wishlist" },
+    { name: "Certificates", path: "/dashboard/student/certificates" },
+    { name: "Achievements", path: "/dashboard/student/achievements" },
     { name: "Purchases & Orders", path: "/dashboard/student/purchase" },
     { name: "Messages", path: "/dashboard/student/message" },
     { name: "Settings", path: "/dashboard/student/settings" },

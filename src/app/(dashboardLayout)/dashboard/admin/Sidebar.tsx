@@ -11,21 +11,27 @@ import {
   Gamepad2,
   Globe,
   GraduationCap,
+  Layers,
   LayoutDashboard,
   LogOut,
   Menu,
+  Package,
   MessageSquare,
   Settings,
   Shield,
   ShoppingBag,
   Star,
   Tag,
+  UserCog,
   Users,
   Zap,
 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { apiClient } from "@/lib/api/client";
 import { Avatar } from "./Components";
-import { NAV_ITEMS } from "./Data";
+import type { AdminAccess } from "@/lib/gamification/types";
+import { NAV_ITEMS, NAV_PERMISSION } from "./Data";
 
 const NAV_ICONS: Record<string, React.ReactNode> = {
   dashboard: <LayoutDashboard size={17} />,
@@ -35,10 +41,13 @@ const NAV_ICONS: Record<string, React.ReactNode> = {
   courses: <BookOpen size={17} />,
   books: <ShoppingBag size={17} />,
   products: <ShoppingBag size={17} />,
+  orders: <Package size={17} />,
   finance: <DollarSign size={17} />,
   reviews: <Star size={17} />,
   badges: <Award size={17} />,
   coupons: <Tag size={17} />,
+  bundles: <Layers size={17} />,
+  certificates: <Award size={17} />,
   approvals: <CheckCircle size={17} />,
   cms: <Globe size={17} />,
   analytics: <BarChart2 size={17} />,
@@ -47,6 +56,7 @@ const NAV_ICONS: Record<string, React.ReactNode> = {
   security: <Shield size={17} />,
   settings: <Settings size={17} />,
   gamification: <Gamepad2 size={17} />,
+  team: <UserCog size={17} />,
 };
 
 interface SidebarProps {
@@ -66,6 +76,44 @@ export default function Sidebar({
   const pathname = usePathname();
 
   const activeId = pathname === "/dashboard/admin" ? "dashboard" : pathname.split("/")[3];
+
+  // Live badge counts (pending approvals, flagged reviews, …). Refreshed on
+  // navigation so a badge drops as soon as the admin acts on it.
+  const [counts, setCounts] = useState<Record<string, number>>({});
+  useEffect(() => {
+    let active = true;
+    void apiClient.get<Record<string, number>>("/admin/nav-counts").then(response => {
+      if (active && response.success && response.data) setCounts(response.data);
+    });
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
+  // Hide pages this admin's permissions don't cover. The server enforces the
+  // same rules; this only keeps the menu honest.
+  const [access, setAccess] = useState<AdminAccess | null>(null);
+  useEffect(() => {
+    let active = true;
+    void apiClient.get<AdminAccess>("/admin/me/access").then(response => {
+      if (active && response.success && response.data) setAccess(response.data);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+  const canSee = (id: string): boolean => {
+    if (!access || access.fullAccess) return true;
+    const needed = NAV_PERMISSION[id] ?? "full";
+    if (needed === "any") return true;
+    if (needed === "full") return false;
+    return access.permissions.includes(needed);
+  };
+
+  const badgeFor = (id: string): string | null => {
+    const value = counts[id];
+    if (!value || value <= 0) return null;
+    return value > 99 ? "99+" : String(value);
+  };
 
   const handleNav = (id: string) => {
     router.push(id === "dashboard" ? "/dashboard/admin" : `/dashboard/admin/${id}`);
@@ -161,7 +209,8 @@ export default function Sidebar({
 
         {/* Nav */}
         <nav className='flex-1 overflow-y-auto py-2.5 px-2'>
-          {NAV_ITEMS.map((item) => {
+          {NAV_ITEMS.filter(navItem => canSee(navItem.id)).map((navItem) => {
+            const item = { ...navItem, badge: badgeFor(navItem.id) };
             const isActive = activeId === item.id;
             return (
               <div

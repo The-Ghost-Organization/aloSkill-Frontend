@@ -13,6 +13,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { couponStorage } from "@/lib/coupon/couponStorage";
 import { apiClient } from "../../../../lib/api/client";
 import {
   rememberCheckoutOrder,
@@ -30,6 +31,8 @@ import upazilasData from "@/lib/bd-division-district/upazilas.json";
 // IDs match the Bangladesh location JSON used by this form. Tejgaon Circle is
 // treated as Dhaka city; other Dhaka-district upazilas use the suburban rate.
 const DHAKA_DISTRICT_ID = "1";
+// Bangladeshi mobile: 01XXXXXXXXX, optionally prefixed with 88 or +88 (same rule as the API).
+const BD_MOBILE_REGEX = /^(?:\+?88)?01[3-9]\d{8}$/;
 const TEJGAON_CIRCLE_UPAZILA_ID = "6";
 
 type Division = { id: string; name: string; bn_name: string };
@@ -101,6 +104,12 @@ export default function CheckoutPage() {
   const bookId = searchParams.get("bookId");
   const format = searchParams.get("format");
   const courseId = searchParams.get("courseId");
+  const bundleIdParam = searchParams.get("bundleId");
+  // Instructor bundles in this checkout. The server re-prices their items.
+  const [bundleIds, setBundleIds] = useState<string[]>([]);
+  // Couriers an admin has turned on and not paused; the buyer picks one for physical items.
+  const [couriers, setCouriers] = useState<{ courier: string; label: string }[] | null>(null);
+  const [selectedCourier, setSelectedCourier] = useState("");
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const submitting = useRef(false);
@@ -109,6 +118,17 @@ export default function CheckoutPage() {
   const [quoteError, setQuoteError] = useState("");
   const [checkoutError, setCheckoutError] = useState("");
   const [quoteRevision, setQuoteRevision] = useState(0);
+  // Coupon code carried over from the cart (or typed here). The server
+  // validates it and works out the discount in the checkout quote.
+  const [couponCode, setCouponCode] = useState("");
+  const [couponInput, setCouponInput] = useState("");
+  useEffect(() => {
+    const saved = couponStorage.get();
+    if (saved) {
+      setCouponCode(saved);
+      setCouponInput(saved);
+    }
+  }, []);
   const [orderSummary, setOrderSummary] = useState<OrderSummary>({
     items: { books: [], courses: [], products: [] },
     quantities: { courses: [], books: [], products: [] },
@@ -126,6 +146,10 @@ export default function CheckoutPage() {
     districtId: "",
     upazilaId: "",
   });
+
+  // Mobile number for the payment gateway, asked only when the API says none is
+  // on file (e.g. one-tap Google users buying a course). Saved to their profile.
+  const [contactPhone, setContactPhone] = useState("");
 
   // Stock check state
   const [stockIssues, setStockIssues] = useState<StockIssue[]>([]);
@@ -199,7 +223,33 @@ export default function CheckoutPage() {
         return;
       }
 
-      // 2. Direct Book Purchase
+      // 2. Bundle purchase: all of the bundle's courses and e-books at the bundle price.
+      if (bundleIdParam) {
+        const response = await apiClient.get<{
+          bundle: { id: string; title: string; price: number };
+          courses: OrderSummary["items"]["courses"];
+          books: OrderSummary["items"]["books"];
+        }>(`/bundle/checkout/${encodeURIComponent(bundleIdParam)}`);
+        if (response.success && response.data) {
+          const { bundle, courses, books } = response.data;
+          setBundleIds([bundle.id]);
+          setOrderSummary(prev => ({
+            ...prev,
+            items: { products: [], courses, books },
+            quantities: {
+              products: [],
+              courses: courses.map(course => ({ courseId: course.id, quantity: 1 })),
+              books: books.map(book => ({ bookId: book.id, quantity: 1, format: "EBOOK" })),
+            },
+            subtotal: Number(bundle.price),
+          }));
+        } else {
+          setCheckoutError(response.message ?? "This bundle is not available.");
+        }
+        return;
+      }
+
+      // 3. Direct Book Purchase
       if (bookId && format) {
         try {
           const response = await apiClient.get<OrderSummary["items"]["books"][0]>(
@@ -268,7 +318,7 @@ export default function CheckoutPage() {
         return;
       }
 
-      // 3. Direct Course Purchase
+      // 4. Direct Course Purchase
       if (courseId) {
         try {
           const response = await apiClient.get<{
@@ -317,7 +367,7 @@ export default function CheckoutPage() {
     }
 
     fetchOrderSummary();
-  }, [isCart, bookId, format, courseId]);
+  }, [isCart, bookId, format, courseId, bundleIdParam]);
 
   const targetBooks = orderSummary?.quantities?.books || [];
   const hasPhysicalBook =
@@ -492,6 +542,8 @@ export default function CheckoutPage() {
     paymentMethod: "ONLINE_PAYMENT",
     shippingDetails: requestShipping,
     orderSummary,
+    ...(couponCode ? { couponCode } : {}),
+    ...(bundleIds.length ? { bundleIds } : {}),
   });
   useEffect(() => {
     let stale = false;
@@ -526,9 +578,14 @@ export default function CheckoutPage() {
     };
   }, [quotePayload, user?.id, quoteRevision]);
 
+  const needsContactPhone = Boolean(quote?.needsContactPhone);
+  const normalizedContactPhone = contactPhone.replace(/[\s-]/g, "");
+  const contactPhoneValid = BD_MOBILE_REGEX.test(normalizedContactPhone);
+
   const canCheckout =
     Boolean(user && quote && !quote.needsShipping && !quoteLoading && !quoteError) &&
     isFormValid &&
+    (!needsContactPhone || contactPhoneValid) &&
     stockIssues.length === 0 &&
     !isCheckingStock &&
     !stockCheckError &&
@@ -548,6 +605,15 @@ export default function CheckoutPage() {
       return { ...prev, [name]: value };
     });
   };
+
+  useEffect(() => {
+    if (!hasPhysicalBook || couriers) return;
+    void apiClient.get<{ courier: string; label: string }[]>("/order/couriers").then(r => {
+      const list = r.success && r.data ? r.data : [];
+      setCouriers(list);
+      setSelectedCourier(current => current || list[0]?.courier || "");
+    });
+  }, [hasPhysicalBook, couriers]);
 
   const handleCheckout = async () => {
     if (!user) {
@@ -579,6 +645,8 @@ export default function CheckoutPage() {
         ...JSON.parse(quotePayload),
         paymentMethod: noPaymentRequired ? "ONLINE_PAYMENT" : paymentMethod,
         expectedTotal: fresh.data.total,
+        ...(hasPhysicalBook && selectedCourier ? { courier: selectedCourier } : {}),
+        ...(fresh.data.needsContactPhone ? { contactPhone: normalizedContactPhone } : {}),
       };
       const checkoutRequestId = checkoutRequestKey(user.id, checkoutPayload);
       const response = await apiClient.post<{
@@ -600,6 +668,7 @@ export default function CheckoutPage() {
         return;
       }
       rememberCheckoutOrder(response.data.orderId);
+      couponStorage.clear();
       if (response.data.gatewayUrl && response.data.paymentType === "ONLINE_PAYMENT") {
         window.location.assign(response.data.gatewayUrl);
       } else {
@@ -1093,6 +1162,39 @@ export default function CheckoutPage() {
               </div>
             )}
 
+            {hasPhysicalBook && couriers && (
+              <div className='bg-white rounded-lg shadow-md p-6 sm:p-8'>
+                <h2 className='text-lg font-bold text-navy mb-4'>Delivery courier</h2>
+                {couriers.length === 0 ? (
+                  <p className='text-sm text-gray-600'>
+                    Our couriers are busy right now. You can still order, and we will send your parcel as soon as
+                    one is available.
+                  </p>
+                ) : couriers.length === 1 ? (
+                  <p className='text-sm text-gray-600'>Your parcel will be delivered by {couriers[0]?.label}.</p>
+                ) : (
+                  <div className='grid grid-cols-1 gap-3 sm:grid-cols-3' role='radiogroup' aria-label='Delivery courier'>
+                    {couriers.map(option => (
+                      <button
+                        key={option.courier}
+                        type='button'
+                        role='radio'
+                        aria-checked={selectedCourier === option.courier}
+                        onClick={() => setSelectedCourier(option.courier)}
+                        className={`rounded-lg border p-3 text-sm font-semibold transition ${
+                          selectedCourier === option.courier
+                            ? "border-[#DA7C36] bg-orange-50 text-gray-900"
+                            : "border-gray-200 text-gray-700 hover:border-gray-300"
+                        }`}
+                      >
+                        {option.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* Payment Options Wrapper */}
             <div
               className='bg-white rounded-lg shadow-md p-6 sm:p-8 animate-fade-in'
@@ -1153,6 +1255,48 @@ export default function CheckoutPage() {
             >
               <h2 className='text-xl font-bold text-navy mb-6'>Order Summary</h2>
 
+              <form
+                className='mb-4 flex gap-2'
+                onSubmit={e => {
+                  e.preventDefault();
+                  const next = couponInput.trim().toUpperCase();
+                  setCouponCode(next);
+                  if (next) couponStorage.set(next);
+                  else couponStorage.clear();
+                }}
+              >
+                <input
+                  type='text'
+                  value={couponInput}
+                  onChange={e => setCouponInput(e.target.value)}
+                  placeholder='Coupon code'
+                  maxLength={40}
+                  aria-label='Coupon code'
+                  className='min-w-0 flex-1 rounded border border-gray-200 px-3 py-1.5 text-sm uppercase focus:outline-none focus:ring-1 focus:ring-orange'
+                />
+                {couponCode && couponInput.trim().toUpperCase() === couponCode ? (
+                  <button
+                    type='button'
+                    onClick={() => {
+                      setCouponCode("");
+                      setCouponInput("");
+                      couponStorage.clear();
+                    }}
+                    className='rounded border border-gray-300 px-3 py-1.5 text-sm font-medium text-navy hover:bg-gray-50'
+                  >
+                    Remove
+                  </button>
+                ) : (
+                  <button
+                    type='submit'
+                    disabled={!couponInput.trim() && !couponCode}
+                    className='rounded bg-orange-500 px-3 py-1.5 text-sm font-medium text-white hover:bg-orange-600 disabled:opacity-50'
+                  >
+                    Apply
+                  </button>
+                )}
+              </form>
+
               <div className='space-y-3 border-t border-gray-200 pt-4'>
                 <div className='flex justify-between text-navy'>
                   <span>Sub-total</span>
@@ -1160,6 +1304,19 @@ export default function CheckoutPage() {
                     ৳{Number(quote?.subtotal ?? orderSummary.subtotal ?? 0).toFixed(2)}
                   </span>
                 </div>
+                {quote?.bundles?.map(bundle =>
+                  bundle.savings > 0 ? (
+                    <p key={bundle.id} className='text-sm text-emerald-700'>
+                      Bundle price for {bundle.title} applied. You save ৳{bundle.savings.toFixed(2)}.
+                    </p>
+                  ) : null,
+                )}
+                {Number(quote?.discount ?? 0) > 0 && (
+                  <div className='flex justify-between text-emerald-700'>
+                    <span>Coupon {quote?.coupon?.code}</span>
+                    <span className='font-semibold'>−৳{Number(quote?.discount).toFixed(2)}</span>
+                  </div>
+                )}
                 <div className='flex justify-between text-navy'>
                   <span>Shipping</span>
                   <span className='font-semibold'>
@@ -1194,6 +1351,19 @@ export default function CheckoutPage() {
                   className='mt-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800'
                 >
                   <p>{quoteError || checkoutError}</p>
+                  {quoteError && couponCode && /coupon/i.test(quoteError) && (
+                    <button
+                      type='button'
+                      className='mt-2 mr-3 font-semibold underline'
+                      onClick={() => {
+                        setCouponCode("");
+                        setCouponInput("");
+                        couponStorage.clear();
+                      }}
+                    >
+                      Remove coupon
+                    </button>
+                  )}
                   <button
                     type='button'
                     className='mt-2 font-semibold underline'
@@ -1213,6 +1383,29 @@ export default function CheckoutPage() {
                 >
                   Sign in to confirm your order
                 </Link>
+              )}
+              {needsContactPhone && (
+                <div className='mt-4'>
+                  <label
+                    htmlFor='contactPhone'
+                    className='block text-sm font-semibold text-navy mb-1.5'
+                  >
+                    Mobile number *
+                  </label>
+                  <input
+                    id='contactPhone'
+                    type='tel'
+                    inputMode='tel'
+                    autoComplete='tel'
+                    value={contactPhone}
+                    onChange={e => setContactPhone(e.target.value)}
+                    placeholder='01XXXXXXXXX'
+                    className='w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500'
+                  />
+                  <p className='mt-1 text-xs text-gray-500'>
+                    Needed by the payment gateway. We&apos;ll save it to your profile.
+                  </p>
+                </div>
               )}
               <button
                 disabled={!canCheckout || isSubmitting}
@@ -1249,7 +1442,9 @@ export default function CheckoutPage() {
                         ? "Verifying the current prices…"
                         : hasPhysicalBook && !isFormValid
                           ? "Delivery address details are required to buy physical items."
-                          : "Add available products and sign in to continue."}
+                          : needsContactPhone && !contactPhoneValid
+                            ? "Enter a valid mobile number (01XXXXXXXXX) to continue."
+                            : "Add available products and sign in to continue."}
                 </p>
               )}
             </div>

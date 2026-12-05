@@ -37,6 +37,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import TrackView from "@/components/content/TrackView";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { courseAddToCartHandler } from "../../../../lib/course/courseHelper.ts";
 import type { CourseDetailsPublic } from "../allCourses.types.ts";
@@ -333,6 +334,7 @@ export default function CourseDetailPage() {
 
   return (
     <main className='min-h-screen bg-[#f7f9fc]'>
+      <TrackView entityType='COURSE' entityId={courseId} />
       <section className='relative overflow-hidden bg-orange text-white'>
         <div className='absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(249,115,22,0.22),transparent_38%),radial-gradient(circle_at_bottom_left,rgba(237, 241, 247, 0.18),transparent_40%)]' />
         <div className='absolute -right-24 top-10 h-72 w-72 rounded-full border border-white/10' />

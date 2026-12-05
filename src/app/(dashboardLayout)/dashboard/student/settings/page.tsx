@@ -13,9 +13,24 @@ type StudentSettings = {
   avatarUrl: string | null;
   displayName: string;
   phoneNumber: string;
-  gender: Gender;
+  // "" = not set yet (one-tap Google sign-up does not ask for it).
+  gender: Gender | "";
   bio: string;
 };
+
+// The API returns null for phone, gender and bio when they have not been set.
+type StudentSettingsResponse = Omit<StudentSettings, "phoneNumber" | "gender" | "bio"> & {
+  phoneNumber: string | null;
+  gender: Gender | null;
+  bio: string | null;
+};
+
+const toFormProfile = (data: StudentSettingsResponse): StudentSettings => ({
+  ...data,
+  phoneNumber: data.phoneNumber ?? "",
+  gender: data.gender ?? "",
+  bio: data.bio ?? "",
+});
 
 type PasswordForm = {
   currentPassword: string;
@@ -29,7 +44,7 @@ const emptyProfile: StudentSettings = {
   avatarUrl: null,
   displayName: "",
   phoneNumber: "",
-  gender: "MALE",
+  gender: "",
   bio: "",
 };
 
@@ -68,14 +83,14 @@ export default function StudentSettingsPage() {
     setLoading(true);
     setError("");
 
-    const response = await apiClient.get<StudentSettings>("/user/student/me/settings");
+    const response = await apiClient.get<StudentSettingsResponse>("/user/student/me/settings");
     if (!response.success || !response.data) {
       setError(response.message || "Unable to load your profile information.");
       setLoading(false);
       return;
     }
 
-    setProfile(response.data);
+    setProfile(toFormProfile(response.data));
     setLoading(false);
   };
 
@@ -161,17 +176,19 @@ export default function StudentSettingsPage() {
       setError("Display name must be at least 3 characters.");
       return;
     }
-    if (profile.phoneNumber.trim().length < 11) {
-      setError("Please enter a valid phone number.");
+    const phone = profile.phoneNumber.replace(/[\s-]/g, "");
+    if (phone && !/^(?:\+?88)?01[3-9]\d{8}$/.test(phone)) {
+      setError("Please enter a valid Bangladeshi mobile number, e.g. 01XXXXXXXXX.");
       return;
     }
 
     setSaving(true);
     try {
-      const response = await apiClient.patch<StudentSettings>("/user/student/me/settings", {
+      const response = await apiClient.patch<StudentSettingsResponse>("/user/student/me/settings", {
         displayName: profile.displayName.trim(),
-        phoneNumber: profile.phoneNumber.trim(),
-        gender: profile.gender,
+        // Phone and gender are optional; only send them once the student fills them in.
+        ...(phone ? { phoneNumber: phone } : {}),
+        ...(profile.gender ? { gender: profile.gender } : {}),
         bio: profile.bio.trim() || null,
         avatarUrl: profile.avatarUrl,
       });
@@ -180,7 +197,7 @@ export default function StudentSettingsPage() {
         throw new Error(response.message || "Unable to update your profile.");
       }
 
-      setProfile(response.data);
+      setProfile(toFormProfile(response.data));
       setMessage("Your profile has been updated successfully.");
     } catch (saveError) {
       setError(saveError instanceof Error ? saveError.message : "Unable to update your profile.");
@@ -340,7 +357,9 @@ export default function StudentSettingsPage() {
             </div>
 
             <div>
-              <label className='mb-1.5 block text-sm font-medium text-gray-700'>Phone number</label>
+              <label className='mb-1.5 block text-sm font-medium text-gray-700'>
+                Phone number <span className='text-xs text-gray-400'>(optional)</span>
+              </label>
               <input
                 className={fieldClass}
                 value={profile.phoneNumber}
@@ -354,8 +373,11 @@ export default function StudentSettingsPage() {
               <select
                 className={fieldClass}
                 value={profile.gender}
-                onChange={event => updateProfile("gender", event.target.value as Gender)}
+                onChange={event => updateProfile("gender", event.target.value as Gender | "")}
               >
+                <option value='' disabled>
+                  Select gender
+                </option>
                 <option value='MALE'>Male</option>
                 <option value='FEMALE'>Female</option>
               </select>

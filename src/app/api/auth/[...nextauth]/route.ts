@@ -341,6 +341,21 @@ const getRefreshedTokens = async (refreshToken: string): Promise<RefreshResolved
   }
 };
 
+// The API needs a display name of at least 3 characters; Google names can be
+// missing or very short, so fall back to the email's local part.
+const googleDisplayName = (name: string | null | undefined, email: string | null | undefined) => {
+  const trimmed = name?.trim() ?? "";
+  if (trimmed.length >= 3) return trimmed.slice(0, 60);
+  const local = email?.split("@")[0]?.trim() ?? "";
+  return local.length >= 3 ? local.slice(0, 60) : "Aloskill learner";
+};
+
+// Server-only: never prefix this with NEXT_PUBLIC_, or it ships to the browser.
+const googleClientSecret = process.env["GOOGLE_CLIENT_SECRET"];
+if (!googleClientSecret) {
+  console.warn("GOOGLE_CLIENT_SECRET is not set; Google sign-in is disabled.");
+}
+
 export const authOptions: NextAuthOptions = {
   providers: [
     CredentialsProvider({
@@ -380,17 +395,21 @@ export const authOptions: NextAuthOptions = {
       },
     }),
 
-    GoogleProvider({
-      clientId: envConfig.NEXT_PUBLIC_GOOGLE_CLIENT_ID,
-      clientSecret: envConfig.NEXT_PUBLIC_GOOGLE_CLIENT_SECRET,
-      authorization: {
-        params: {
-          prompt: "consent",
-          access_type: "offline",
-          response_type: "code",
-        },
-      },
-    }),
+    ...(googleClientSecret
+      ? [
+          GoogleProvider({
+            clientId: envConfig.NEXT_PUBLIC_GOOGLE_CLIENT_ID,
+            clientSecret: googleClientSecret,
+            authorization: {
+              params: {
+                prompt: "consent",
+                access_type: "offline",
+                response_type: "code",
+              },
+            },
+          }),
+        ]
+      : []),
   ],
 
   session: {
@@ -424,10 +443,17 @@ export const authOptions: NextAuthOptions = {
     async signIn({ user, account, profile }) {
       if (account?.provider !== "google") return true;
 
+      // The API only trusts a Google sign-in it can verify with this signed token.
+      const googleIdToken = account.id_token;
+      if (!googleIdToken) {
+        return "/auth/signin?error=GoogleTokenMissing";
+      }
+
       try {
         const userFromDB = await authService.login({
           email: user.email,
           googleId: profile?.sub as string,
+          googleIdToken,
         });
 
         let result;
@@ -435,12 +461,12 @@ export const authOptions: NextAuthOptions = {
           if (!userFromDB?.message?.includes("User does not exist")) {
             return `/auth/signin?error=${userFromDB.message}`;
           }
+          // One-tap sign-up: create the account straight away. Phone and gender
+          // are optional and asked for later only where needed (checkout, settings).
           const registerResponse = await authService.register({
-            displayName: profile?.name || "",
+            displayName: googleDisplayName(profile?.name ?? user.name, user.email),
             email: user.email,
-            phoneNumber: "01000000000",
-            gender: "MALE",
-            googleId: profile?.sub || account.providerAccountId || "",
+            googleIdToken,
             avatarUrl: user?.image ?? null,
           });
 

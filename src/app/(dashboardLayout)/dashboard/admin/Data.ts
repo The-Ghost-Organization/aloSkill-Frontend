@@ -68,13 +68,6 @@ export const APPROVALS = [
   { id: "APR-005", type: "Course Update", title: "Full-Stack Bootcamp v2.0", by: "James Carter", date: "Feb 15, 2025", priority: "Normal" },
 ];
 
-export const REVIEWS = [
-  { id: 1, student: "Priya Sharma", course: "Full-Stack Bootcamp", rating: 5, comment: "Absolutely life-changing course. Best investment I've made in my education.", date: "Feb 18", reported: false },
-  { id: 2, student: "Carlos Mendez", course: "UI/UX Design Masterclass", rating: 4, comment: "Great content, some sections could use more depth but overall excellent.", date: "Feb 17", reported: false },
-  { id: 3, student: "spammer_bot", course: "Python for Data Science", rating: 1, comment: "SPAM! CLICK HERE!! BUY DISCOUNT AT XYZ.COM!!", date: "Feb 16", reported: true },
-  { id: 4, student: "Yuki Tanaka", course: "Digital Marketing Pro", rating: 5, comment: "Comprehensive and well-structured. Highly recommended for anyone starting out.", date: "Feb 15", reported: false },
-];
-
 export const PAYOUTS = [
   { id: "PAY-001", instructor: "James Carter", amount: 2400, method: "Bank Transfer", date: "Feb 18, 2025", status: "Pending" },
   { id: "PAY-002", instructor: "Sofia Lin", amount: 1100, method: "PayPal", date: "Feb 16, 2025", status: "Pending" },
@@ -95,19 +88,23 @@ export const TRANSACTIONS = [
   { id: "TXN-8817", type: "Enrollment", desc: "Fatima Al-Hassan — Bootcamp Bundle", amount: +290, date: "Feb 17", status: "Flagged" },
 ];
 
-export const NAV_ITEMS = [
+// Badge numbers come live from GET /admin/nav-counts (see Sidebar.tsx).
+export const NAV_ITEMS: { id: string; label: string; badge: number | null }[] = [
   { id: "dashboard", label: "Dashboard", badge: null },
-  { id: "users", label: "Users", badge: 12 },
-  { id: "instructors", label: "Instructors", badge: 2 },
-  { id: "authors", label: "Authors", badge: 3 },
+  { id: "users", label: "Users", badge: null },
+  { id: "instructors", label: "Instructors", badge: null },
+  { id: "authors", label: "Authors", badge: null },
   { id: "courses", label: "Courses", badge: null },
   { id: "books", label: "Books", badge: null },
   { id: "products", label: "Products", badge: null },
+  { id: "orders", label: "Orders", badge: null },
   { id: "finance", label: "Financial", badge: null },
-  { id: "reviews", label: "Reviews", badge: 7 },
+  { id: "reviews", label: "Reviews", badge: null },
   { id: "badges", label: "Badges & Ranking", badge: null },
   { id: "coupons", label: "Coupons", badge: null },
-  { id: "approvals", label: "Approvals", badge: 5 },
+  { id: "bundles", label: "Bundles", badge: null },
+  { id: "certificates", label: "Certificates", badge: null },
+  { id: "approvals", label: "Approvals", badge: null },
   { id: "cms", label: "CMS / Content", badge: null },
   { id: "analytics", label: "Analytics", badge: null },
   { id: "notifications", label: "Notifications", badge: null },
@@ -115,4 +112,36 @@ export const NAV_ITEMS = [
   { id: "security", label: "Security", badge: null },
   { id: "settings", label: "Settings", badge: null },
   { id: "gamification", label: "Gamification", badge: null },
+  { id: "team", label: "Admin Team", badge: null },
 ];
+
+/**
+ * The admin permission each sidebar page needs (see the server's
+ * adminPermissions.logic.ts). "any" pages are open to every admin;
+ * "full" pages only to admins with full access.
+ */
+export const NAV_PERMISSION: Record<string, string> = {
+  dashboard: "any",
+  users: "users",
+  instructors: "users",
+  authors: "books",
+  courses: "courses",
+  books: "books",
+  products: "books",
+  orders: "orders",
+  finance: "finance",
+  reviews: "reviews",
+  badges: "gamification",
+  coupons: "coupons",
+  bundles: "bundles",
+  certificates: "certificates",
+  approvals: "approvals",
+  cms: "cms",
+  analytics: "analytics",
+  notifications: "notifications",
+  messages: "messages",
+  security: "security",
+  settings: "settings",
+  gamification: "gamification",
+  team: "full",
+};

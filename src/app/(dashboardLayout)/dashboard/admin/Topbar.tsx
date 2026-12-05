@@ -16,6 +16,8 @@ const PAGE_LABELS: Record<string, string> = {
   reviews: "Reviews & Ratings",
   badges: "Badges & Ranking",
   coupons: "Coupons & Discounts",
+  bundles: "Bundle Offers",
+  certificates: "Certificates",
   approvals: "Approval Workflow",
   cms: "CMS / Content",
   analytics: "Analytics & Reports",
@@ -23,6 +25,7 @@ const PAGE_LABELS: Record<string, string> = {
   security: "Security & Control",
   settings: "Platform Settings",
   gamification: "Gamification",
+  team: "Admin Team",
 };
 
 export default function Topbar({ onMenuClick }: { onMenuClick?: () => void }) {
