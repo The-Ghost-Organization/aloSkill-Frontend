@@ -8,14 +8,40 @@ import {
   type AdminPrize,
   type AdminQuestion,
   type CouponScope,
+  GAME_NAMES,
+  gameApi,
+  type GameKind,
   prizeChances,
 } from "@/lib/gamification/playAndWin";
 import { buttonClass, cardClass, EmptyRow, inputClass, Notice, StatTile } from "../AdminUi";
 
 type Form = Pick<
   AdminGame,
-  "isEnabled" | "title" | "subtitle" | "validHours" | "firstPurchaseOnly" | "questions" | "prizes"
->;
+  | "isEnabled"
+  | "title"
+  | "subtitle"
+  | "validHours"
+  | "firstPurchaseOnly"
+  | "priority"
+  | "questions"
+  | "prizes"
+> & { startsAt: string; endsAt: string };
+
+/** ISO time to the value of a datetime-local input (the admin's own time zone), and back. */
+const toLocalInput = (iso: string | null) => {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+};
+const fromLocalInput = (v: string) => (v ? new Date(v).toISOString() : null);
+
+const SCORE_LABEL: Record<GameKind, string> = {
+  quiz: "Correct needed",
+  founder: "Stars needed",
+  dokan: "Stars needed",
+  mela: "Stars needed",
+  wheel: "—",
+};
 
 const SCOPES: { value: CouponScope; label: string }[] = [
   { value: "ALL", label: "Anything" },
@@ -31,10 +57,11 @@ const pct = (v: number) => `${v.toFixed(v > 0 && v < 1 ? 1 : 0)}%`;
 const toNumber = (v: string) => (v.trim() === "" ? null : Math.max(0, Number(v)));
 
 /**
- * Admin → Gamification → "Play & win": the homepage quiz, its prizes and odds,
- * and how it converts. Prizes become one-time coupons that only the winner can use.
+ * Admin → Gamification → Homepage games: one game's schedule, words, prizes
+ * and odds, and how it converts. Prizes become one-time coupons that only the
+ * winner can use. Only the quiz has editable questions.
  */
-export default function PlayAndWinSettings() {
+export default function GameEditor({ kind, onSaved }: { kind: GameKind; onSaved: () => void }) {
   const [game, setGame] = useState<AdminGame | null>(null);
   const [form, setForm] = useState<Form | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -43,9 +70,9 @@ export default function PlayAndWinSettings() {
   const [confirmRound, setConfirmRound] = useState(false);
 
   const load = useCallback(async () => {
-    const r = await apiClient.get<AdminGame>("/gamification/admin/play");
+    const r = await apiClient.get<AdminGame>(gameApi.adminGame(kind));
     if (!r.success || !r.data) {
-      setError(r.message ?? "Could not load the Play & win game.");
+      setError(r.message ?? "Could not load the game.");
       return;
     }
     const d = r.data;
@@ -56,10 +83,13 @@ export default function PlayAndWinSettings() {
       subtitle: d.subtitle,
       validHours: d.validHours,
       firstPurchaseOnly: d.firstPurchaseOnly,
+      priority: d.priority,
+      startsAt: toLocalInput(d.startsAt),
+      endsAt: toLocalInput(d.endsAt),
       questions: d.questions,
       prizes: d.prizes,
     });
-  }, []);
+  }, [kind]);
 
   useEffect(() => {
     void load();
@@ -70,10 +100,13 @@ export default function PlayAndWinSettings() {
       form
         ? {
             lowest: prizeChances(form.prizes, 0),
-            highest: prizeChances(form.prizes, form.questions.length),
+            highest: prizeChances(
+              form.prizes,
+              kind === "quiz" ? form.questions.length : (game?.maxScore ?? 0)
+            ),
           }
         : null,
-    [form]
+    [form, kind, game?.maxScore]
   );
 
   if (!form || !game) {
@@ -82,7 +115,7 @@ export default function PlayAndWinSettings() {
         {error ? (
           <Notice tone='error'>{error}</Notice>
         ) : (
-          <EmptyRow>Loading Play &amp; win…</EmptyRow>
+          <EmptyRow>Loading {GAME_NAMES[kind]}…</EmptyRow>
         )}
       </section>
     );
@@ -98,7 +131,13 @@ export default function PlayAndWinSettings() {
 
   const save = async () => {
     setSaving(true);
-    const r = await apiClient.put<AdminGame>("/gamification/admin/play", form);
+    const { startsAt, endsAt, questions, ...rest } = form;
+    const r = await apiClient.put<AdminGame>(gameApi.adminGame(kind), {
+      ...rest,
+      ...(kind === "quiz" ? { questions } : {}),
+      startsAt: fromLocalInput(startsAt),
+      endsAt: fromLocalInput(endsAt),
+    });
     setSaving(false);
     if (!r.success) {
       setError(r.message ?? "Could not save the game.");
@@ -108,15 +147,16 @@ export default function PlayAndWinSettings() {
     setError(null);
     setNotice(
       form.isEnabled
-        ? "Saved. The game is live on the homepage."
+        ? "Saved. The game is on; it shows on the homepage while it is inside its dates and has the highest priority."
         : "Saved. The game is switched off."
     );
     void load();
+    onSaved();
   };
 
   const newRound = async () => {
     setConfirmRound(false);
-    const r = await apiClient.post<AdminGame>("/gamification/admin/play/new-round", {});
+    const r = await apiClient.post<AdminGame>(gameApi.adminRound(kind), {});
     if (!r.success) {
       setError(r.message ?? "Could not start a new round.");
       return;
@@ -140,20 +180,27 @@ export default function PlayAndWinSettings() {
               size={16}
               className='text-orange-400'
             />{" "}
-            Play &amp; win (homepage quiz)
+            {GAME_NAMES[kind]}
           </h3>
           <p className='mt-1 max-w-2xl text-xs text-slate-400'>
-            Visitors answer a short quiz and sign in to unlock a personal, one-time discount coupon.
-            Every player wins something; more correct answers add bigger prizes to the draw. Round{" "}
-            {game.round}.
+            {kind === "quiz"
+              ? "Visitors answer a short quiz. More correct answers add bigger prizes to the draw."
+              : kind === "wheel"
+                ? "Visitors spin a wheel after signing in. Weights set how often each segment comes up."
+                : "Visitors make 5 business decisions in a short Bangla story. Their score earns 0 to 3 stars; more stars add bigger prizes to the draw."}{" "}
+            Everyone signs in to unlock a personal, one-time coupon. Round {game.round}.
           </p>
         </div>
         <span
           className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-            game.isEnabled ? "bg-emerald-500/10 text-emerald-400" : "bg-slate-800 text-slate-400"
+            game.live
+              ? "bg-emerald-500/10 text-emerald-400"
+              : game.isEnabled
+                ? "bg-amber-500/10 text-amber-400"
+                : "bg-slate-800 text-slate-400"
           }`}
         >
-          {game.isEnabled ? "Live" : "Off"}
+          {game.live ? "Live now" : game.isEnabled ? "Scheduled / not live" : "Off"}
         </span>
       </div>
 
@@ -191,7 +238,7 @@ export default function PlayAndWinSettings() {
             onChange={e => setForm({ ...form, isEnabled: e.target.checked })}
             className='accent-orange-500'
           />
-          Show the game on the homepage
+          Game is on (shows on the homepage inside its dates)
         </label>
         <label className='flex cursor-pointer items-center gap-2 text-sm text-slate-300'>
           <input
@@ -224,6 +271,40 @@ export default function PlayAndWinSettings() {
             }
           />
         </label>
+        <label className='grid gap-1 text-xs text-slate-400'>
+          Starts (leave empty to start now)
+          <input
+            className={inputClass}
+            type='datetime-local'
+            value={form.startsAt}
+            onChange={e => setForm({ ...form, startsAt: e.target.value })}
+          />
+        </label>
+        <label className='grid gap-1 text-xs text-slate-400'>
+          Ends (leave empty to run until switched off)
+          <input
+            className={inputClass}
+            type='datetime-local'
+            value={form.endsAt}
+            onChange={e => setForm({ ...form, endsAt: e.target.value })}
+          />
+        </label>
+        <label className='grid gap-1 text-xs text-slate-400'>
+          Priority (0-100; when games overlap, the highest shows)
+          <input
+            className={inputClass}
+            type='number'
+            min={0}
+            max={100}
+            value={form.priority}
+            onChange={e =>
+              setForm({
+                ...form,
+                priority: Math.min(100, Math.max(0, Math.floor(Number(e.target.value) || 0))),
+              })
+            }
+          />
+        </label>
         <label className='grid gap-1 text-xs text-slate-400 lg:col-span-2'>
           Text under the headline
           <input
@@ -235,109 +316,124 @@ export default function PlayAndWinSettings() {
         </label>
       </div>
 
-      <h4 className='mb-2 mt-6 text-sm font-semibold text-slate-200'>Questions</h4>
-      <div className='grid gap-3'>
-        {form.questions.map((q, i) => (
-          <div
-            key={q.id}
-            className='rounded-xl border border-slate-800 bg-slate-950/50 p-3'
-          >
-            <div className='flex items-center gap-2'>
-              <span className='font-mono text-xs text-slate-500'>Q{i + 1}</span>
-              <input
-                className={`${inputClass} flex-1`}
-                placeholder='Question'
-                maxLength={200}
-                value={q.prompt}
-                onChange={e => setQuestion(i, { prompt: e.target.value })}
-              />
-              <button
-                type='button'
-                className={buttonClass.danger}
-                disabled={form.questions.length <= 1}
-                onClick={() =>
-                  setForm({ ...form, questions: form.questions.filter((_, k) => k !== i) })
-                }
-                aria-label={`Remove question ${i + 1}`}
+      {game.story && (
+        <div className='mt-6 rounded-xl border border-slate-800 bg-slate-950/50 p-3 text-xs text-slate-400'>
+          <p className='mb-1 font-semibold text-slate-200'>Story content is built in</p>
+          Score needed for 1, 2 and 3 stars: {game.story.stars.map(n).join(" / ")}. Player types:{" "}
+          {Object.values(game.story.types)
+            .map(t => t.title)
+            .join(", ")}
+          .
+        </div>
+      )}
+
+      {kind === "quiz" && (
+        <>
+          <h4 className='mb-2 mt-6 text-sm font-semibold text-slate-200'>Questions</h4>
+          <div className='grid gap-3'>
+            {form.questions.map((q, i) => (
+              <div
+                key={q.id}
+                className='rounded-xl border border-slate-800 bg-slate-950/50 p-3'
               >
-                <Trash2 size={13} />
-              </button>
-            </div>
-            <div className='mt-2 grid gap-2 sm:grid-cols-2'>
-              {q.options.map((option, k) => (
-                <div
-                  key={k}
-                  className='flex items-center gap-2'
-                >
-                  <input
-                    type='radio'
-                    name={`answer-${q.id}`}
-                    checked={q.answer === k}
-                    onChange={() => setQuestion(i, { answer: k })}
-                    className='accent-emerald-500'
-                    aria-label={`Option ${k + 1} is correct`}
-                    title='Correct answer'
-                  />
+                <div className='flex items-center gap-2'>
+                  <span className='font-mono text-xs text-slate-500'>Q{i + 1}</span>
                   <input
                     className={`${inputClass} flex-1`}
-                    placeholder={`Option ${k + 1}`}
-                    maxLength={100}
-                    value={option}
-                    onChange={e =>
-                      setQuestion(i, {
-                        options: q.options.map((o, j) => (j === k ? e.target.value : o)),
-                      })
-                    }
+                    placeholder='Question'
+                    maxLength={200}
+                    value={q.prompt}
+                    onChange={e => setQuestion(i, { prompt: e.target.value })}
                   />
-                  {q.options.length > 2 && (
-                    <button
-                      type='button'
-                      className={buttonClass.ghost}
-                      onClick={() =>
-                        setQuestion(i, {
-                          options: q.options.filter((_, j) => j !== k),
-                          answer: q.answer === k ? 0 : q.answer > k ? q.answer - 1 : q.answer,
-                        })
-                      }
-                      aria-label={`Remove option ${k + 1}`}
-                    >
-                      <Trash2 size={12} />
-                    </button>
-                  )}
+                  <button
+                    type='button'
+                    className={buttonClass.danger}
+                    disabled={form.questions.length <= 1}
+                    onClick={() =>
+                      setForm({ ...form, questions: form.questions.filter((_, k) => k !== i) })
+                    }
+                    aria-label={`Remove question ${i + 1}`}
+                  >
+                    <Trash2 size={13} />
+                  </button>
                 </div>
-              ))}
-            </div>
-            {q.options.length < 4 && (
-              <button
-                type='button'
-                className={`${buttonClass.ghost} mt-2`}
-                onClick={() => setQuestion(i, { options: [...q.options, ""] })}
-              >
-                <Plus size={12} /> Option
-              </button>
-            )}
+                <div className='mt-2 grid gap-2 sm:grid-cols-2'>
+                  {q.options.map((option, k) => (
+                    <div
+                      key={k}
+                      className='flex items-center gap-2'
+                    >
+                      <input
+                        type='radio'
+                        name={`answer-${q.id}`}
+                        checked={q.answer === k}
+                        onChange={() => setQuestion(i, { answer: k })}
+                        className='accent-emerald-500'
+                        aria-label={`Option ${k + 1} is correct`}
+                        title='Correct answer'
+                      />
+                      <input
+                        className={`${inputClass} flex-1`}
+                        placeholder={`Option ${k + 1}`}
+                        maxLength={100}
+                        value={option}
+                        onChange={e =>
+                          setQuestion(i, {
+                            options: q.options.map((o, j) => (j === k ? e.target.value : o)),
+                          })
+                        }
+                      />
+                      {q.options.length > 2 && (
+                        <button
+                          type='button'
+                          className={buttonClass.ghost}
+                          onClick={() =>
+                            setQuestion(i, {
+                              options: q.options.filter((_, j) => j !== k),
+                              answer: q.answer === k ? 0 : q.answer > k ? q.answer - 1 : q.answer,
+                            })
+                          }
+                          aria-label={`Remove option ${k + 1}`}
+                        >
+                          <Trash2 size={12} />
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+                {q.options.length < 4 && (
+                  <button
+                    type='button'
+                    className={`${buttonClass.ghost} mt-2`}
+                    onClick={() => setQuestion(i, { options: [...q.options, ""] })}
+                  >
+                    <Plus size={12} /> Option
+                  </button>
+                )}
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
-      <button
-        type='button'
-        className={`${buttonClass.ghost} mt-2`}
-        disabled={form.questions.length >= 10}
-        onClick={() =>
-          setForm({
-            ...form,
-            questions: [
-              ...form.questions,
-              { id: newId("q"), prompt: "", options: ["", ""], answer: 0 },
-            ],
-          })
-        }
-      >
-        <Plus size={12} /> Question
-      </button>
-      <p className='mt-1 text-xs text-slate-500'>
-        Keep it to 3 to 5 easy questions. The green dot marks the correct answer.
-      </p>
+          <button
+            type='button'
+            className={`${buttonClass.ghost} mt-2`}
+            disabled={form.questions.length >= 10}
+            onClick={() =>
+              setForm({
+                ...form,
+                questions: [
+                  ...form.questions,
+                  { id: newId("q"), prompt: "", options: ["", ""], answer: 0 },
+                ],
+              })
+            }
+          >
+            <Plus size={12} /> Question
+          </button>
+          <p className='mt-1 text-xs text-slate-500'>
+            Keep it to 3 to 5 easy questions. The green dot marks the correct answer.
+          </p>
+        </>
+      )}
 
       <h4 className='mb-2 mt-6 text-sm font-semibold text-slate-200'>Prizes and odds</h4>
       <div className='overflow-x-auto'>
@@ -350,8 +446,10 @@ export default function PlayAndWinSettings() {
               <th className='px-2 py-2 font-medium'>Min order ৳</th>
               <th className='px-2 py-2 font-medium'>On</th>
               <th className='px-2 py-2 font-medium'>Weight</th>
-              <th className='px-2 py-2 font-medium'>Correct needed</th>
-              <th className='px-2 py-2 text-right font-medium'>Chance 0 / all right</th>
+              <th className='px-2 py-2 font-medium'>{SCORE_LABEL[kind]}</th>
+              <th className='px-2 py-2 text-right font-medium'>
+                {kind === "wheel" ? "Chance" : "Chance lowest / best score"}
+              </th>
               <th className='py-2 pl-2 text-right font-medium'>Won / used</th>
               <th />
             </tr>
@@ -453,7 +551,8 @@ export default function PlayAndWinSettings() {
                       className={`${inputClass} w-16 text-right`}
                       type='number'
                       min={0}
-                      max={form.questions.length}
+                      max={kind === "quiz" ? form.questions.length : game.maxScore}
+                      disabled={kind === "wheel"}
                       value={p.minCorrect}
                       onChange={e =>
                         setPrize(i, {
@@ -463,7 +562,9 @@ export default function PlayAndWinSettings() {
                     />
                   </td>
                   <td className='px-2 py-2 text-right tabular-nums text-slate-300'>
-                    {pct(chances?.lowest.get(p.id) ?? 0)} / {pct(chances?.highest.get(p.id) ?? 0)}
+                    {kind === "wheel"
+                      ? pct(chances?.lowest.get(p.id) ?? 0)
+                      : `${pct(chances?.lowest.get(p.id) ?? 0)} / ${pct(chances?.highest.get(p.id) ?? 0)}`}
                   </td>
                   <td className='py-2 pl-2 text-right tabular-nums text-slate-400'>
                     {n(stat?.won ?? 0)} / {n(stat?.used ?? 0)}
@@ -514,8 +615,8 @@ export default function PlayAndWinSettings() {
         <Plus size={12} /> Prize
       </button>
       <p className='mt-1 text-xs text-slate-500'>
-        A player is in the draw for every prize whose &quot;correct needed&quot; they reach; weight
-        sets the relative chance. Keep at least one prize at 0 correct so everyone wins. Prizes are
+        A player is in the draw for every prize whose score needed (correct answers or stars) they reach; weight
+        sets the relative chance. Keep at least one prize at 0 so everyone wins. Prizes are
         platform-funded, single-use and only usable by the winner. Won / used counts are for this
         round.
       </p>
