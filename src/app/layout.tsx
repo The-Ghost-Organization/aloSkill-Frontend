@@ -1,13 +1,12 @@
+import MaintenanceGate from "@/components/shared/maintenance/MaintenanceGate";
 import { APPEARANCE_STYLE_ID, appearanceToCss } from "@/lib/appearance/appearance";
 import { getSiteAppearance } from "@/lib/appearance/getSiteAppearance";
-import { fontVariables } from "@/styles/fonts.ts";
-import MaintenanceGate from "@/components/shared/maintenance/MaintenanceGate";
 import { getSiteSettings } from "@/lib/site-settings/getSiteSettings";
 import { SiteSettingsProvider } from "@/lib/site-settings/SiteSettingsContext";
+import { fontVariables } from "@/styles/fonts.ts";
 import type { Metadata } from "next";
-// @ts-expect-error Next.js handles CSS imports at build time.
-import "./globals.css";
 import { SessionProvider } from "./contexts/SessionContext.tsx";
+import "./globals.css";
 
 const baseMetadata: Metadata = {
   metadataBase: new URL("https://aloskill.com"),
@@ -75,7 +74,10 @@ export async function generateMetadata(): Promise<Metadata> {
     : baseMetadata.openGraph?.images;
   return {
     ...baseMetadata,
-    title: { default: title, template: `%s | ${settings.seoTitle ? settings.platformName : "আলো স্কিল"}` },
+    title: {
+      default: title,
+      template: `%s | ${settings.seoTitle ? settings.platformName : "আলো স্কিল"}`,
+    },
     description,
     openGraph: { ...baseMetadata.openGraph, title, description, images: ogImages },
     twitter: {
@@ -96,7 +98,10 @@ export default async function RootLayout({
   const [appearance, siteSettings] = await Promise.all([getSiteAppearance(), getSiteSettings()]);
 
   return (
-    <html lang='en' className={fontVariables}>
+    <html
+      lang='en'
+      className={fontVariables}
+    >
       <head>
         {/* Admin-managed theme (Admin → Settings → Appearance). The CSS is built
             only from sanitized values: allowlisted font keys and hex colors. */}
