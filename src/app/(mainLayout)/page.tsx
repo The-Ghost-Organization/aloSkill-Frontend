@@ -14,6 +14,7 @@ import ProcessPerfect from "../(HomePageComponents)/(Process)/Process.tsx";
 import TestimonialSlider from "../(HomePageComponents)/(TestimonialSection)/TestimonialSlider";
 import { DiscoverBooksSectionCarousel } from "../(HomePageComponents)/DiscoverBooksSectionCarousel.tsx";
 import HomepageProductsSection from "../(HomePageComponents)/HomepageProductsSection";
+import PlayAndWinSection from "../(HomePageComponents)/PlayAndWinSection";
 import FAQStickyStack from "../(HomePageComponents)/FAQStickyStack.tsx";
 import StdTestimonials from "../(HomePageComponents)/StdTestimonials.tsx";
 
@@ -30,6 +31,7 @@ export default function HomePage() {
       <StatsSection />
       <CategoriesSectionAnimated />
       <WhyLearnSectionAnimated />
+      <PlayAndWinSection />
       <PopularCoursesSection />
       <DiscoverBooksSectionCarousel />
       <HomepageProductsSection />

@@ -6,6 +6,7 @@ import { apiClient } from "@/lib/api/client";
 import type { GamificationOverview, GamificationSettings } from "@/lib/gamification/types";
 import { buttonClass, cardClass, EmptyRow, inputClass, Notice, StatTile } from "../AdminUi";
 import { SectionHeader } from "../Components";
+import PlayAndWinSettings from "./PlayAndWinSettings";
 
 type PointsForm = Pick<
   GamificationSettings,
@@ -134,6 +135,8 @@ export default function AdminGamificationPage() {
           tone='text-emerald-400'
         />
       </div>
+
+      <PlayAndWinSettings />
 
       <div className='mb-6 grid grid-cols-1 gap-6 xl:grid-cols-2'>
         <section className={`${cardClass} p-5`}>
