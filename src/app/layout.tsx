@@ -2,6 +2,7 @@ import { APPEARANCE_STYLE_ID, appearanceToCss } from "@/lib/appearance/appearanc
 import { getSiteAppearance } from "@/lib/appearance/getSiteAppearance";
 import { fontVariables } from "@/styles/fonts.ts";
 import type { Metadata } from "next";
+// @ts-expect-error Next.js handles CSS imports at build time.
 import "./globals.css";
 import { SessionProvider } from "./contexts/SessionContext.tsx";
 
