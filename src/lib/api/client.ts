@@ -1,4 +1,5 @@
 import { config } from "../../config/env";
+import { clearClientAccessToken, getClientAccessToken } from "./clientSession";
 
 const API_BASE_URL = config.NEXT_PUBLIC_BACKEND_API_URL.replace(/\/+$/, "");
 
@@ -46,10 +47,9 @@ class ApiClient {
       // Client components can obtain the token automatically.
       // Server components/actions should pass Authorization explicitly from getServerSession().
       if (!headers.has("Authorization") && typeof window !== "undefined") {
-        const { getSession } = await import("next-auth/react");
-        const session = await getSession();
-        if (session?.accessToken) {
-          headers.set("Authorization", `Bearer ${session.accessToken}`);
+        const accessToken = await getClientAccessToken();
+        if (accessToken) {
+          headers.set("Authorization", `Bearer ${accessToken}`);
         }
       }
 
@@ -64,6 +64,8 @@ class ApiClient {
         : null;
 
       if (!response.ok) {
+        // A rejected token may be stale; ask next-auth for a fresh one next time.
+        if (response.status === 401) clearClientAccessToken();
         return {
           success: false,
           message: payload?.message || `Request failed with status ${response.status}.`,
@@ -110,10 +112,9 @@ class ApiClient {
       const headers = new Headers();
 
       if (typeof window !== "undefined") {
-        const { getSession } = await import("next-auth/react");
-        const session = await getSession();
-        if (session?.accessToken) {
-          headers.set("Authorization", `Bearer ${session.accessToken}`);
+        const accessToken = await getClientAccessToken();
+        if (accessToken) {
+          headers.set("Authorization", `Bearer ${accessToken}`);
         }
       }
 
@@ -135,9 +136,8 @@ class ApiClient {
   async createFormUploader() {
     const headers = new Headers();
     if (typeof window !== 'undefined') {
-      const { getSession } = await import('next-auth/react');
-      const session = await getSession();
-      if (session?.accessToken) headers.set('Authorization', `Bearer ${session.accessToken}`);
+      const accessToken = await getClientAccessToken();
+      if (accessToken) headers.set('Authorization', `Bearer ${accessToken}`);
     }
     return <T>(endpoint: string, formData: FormData, onProgress: (fraction: number) => void): Promise<ApiResponse<T>> =>
       new Promise(resolve => {

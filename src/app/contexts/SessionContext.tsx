@@ -3,6 +3,7 @@
 import { SessionProvider as NextAuthSessionProvider, useSession } from "next-auth/react";
 import { createContext, useContext, useEffect, useState } from "react";
 import { apiClient } from "../../lib/api/client";
+import { clearClientAccessToken } from "../../lib/api/clientSession";
 import { RealtimeProvider } from "@/components/realtime/RealtimeProvider";
 
 interface SessionType {
@@ -49,19 +50,25 @@ function SessionContextProvider({ children }: { children: React.ReactNode }) {
   const [isCartUpdate, setIsCartUpdate] = useState<boolean>(false);
   const [categories, setCategories] = useState<Category[] | null>(null);
 
+  // Categories do not depend on who is signed in, so load them once instead
+  // of again every time the session refreshes (next-auth refreshes it on
+  // every window focus).
   useEffect(() => {
-    const getCategories = async () => {
-      try {
-        const response = await apiClient.get<Category[]>("/course/category");
-        if (response.success && response.data) {
-          setCategories(response.data);
-          return;
-        }
-      } catch (_error) {
-        return undefined;
-      }
+    let cancelled = false;
+    apiClient
+      .get<Category[]>("/course/category")
+      .then(response => {
+        if (!cancelled && response.success && response.data) setCategories(response.data);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
     };
-    getCategories();
+  }, []);
+
+  useEffect(() => {
+    // Sign-in, sign-out or a refreshed token: drop the cached API token.
+    clearClientAccessToken();
     setSessionValue({
       user: session?.user || null,
       isLoading: status === "loading",

@@ -3,7 +3,6 @@
 import SectionHeader from "@/components/sections/SectionHeader";
 import { apiClient } from "@/lib/api/client";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { getSession } from "next-auth/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { bookDraftStorage } from "@/lib/storage/courseDraftStorage.ts";
@@ -216,14 +215,8 @@ export function DiscoverBooksSectionCarousel() {
 
     async function fetchBooks() {
       try {
-        const session = await getSession();
-        const headers: Record<string, string> = {};
-
-        if (session?.accessToken) {
-          headers["Authorization"] = `Bearer ${session.accessToken}`;
-        }
-
-        const response = await apiClient.get<BookResponse>("/book/public/all-books", headers);
+        // apiClient adds the signed-in user's token itself.
+        const response = await apiClient.get<BookResponse>("/book/public/all-books");
 
         if (!mounted) return;
 
