@@ -1,12 +1,12 @@
 import type { BookResponse } from "@/app/(withoutSidebarLayout)/books/Books.type";
-import { config } from "@/config/env";
+import { API_BASE_URL } from "@/config/apiUrl";
 import { BookOpen } from "lucide-react";
 import InstructorBooksGrid from "./InstructorBooksGrid.tsx";
 
 const getBooks = async (instructorId: string): Promise<BookResponse> => {
   try {
     const response = await fetch(
-      `${config.NEXT_PUBLIC_BACKEND_API_URL}/book/instructor/${instructorId}/books`,
+      `${API_BASE_URL}/book/instructor/${instructorId}/books`,
       {
         cache: "no-store",
       }

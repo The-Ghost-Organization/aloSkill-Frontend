@@ -1,4 +1,4 @@
-import { config } from "@/config/env";
+import { API_BASE_URL } from "@/config/apiUrl";
 import {
   APPEARANCE_CACHE_TAG,
   DEFAULT_APPEARANCE,
@@ -6,7 +6,6 @@ import {
   type SiteAppearance,
 } from "./appearance";
 
-const API_BASE_URL = config.NEXT_PUBLIC_BACKEND_API_URL.replace(/\/+$/, "");
 
 /**
  * Reads the site appearance for the root layout. Cached for 5 minutes and

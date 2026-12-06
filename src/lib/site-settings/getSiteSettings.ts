@@ -1,7 +1,6 @@
-import { config } from "@/config/env";
+import { API_BASE_URL } from "@/config/apiUrl";
 import { DEFAULT_SITE_SETTINGS, SITE_SETTINGS_CACHE_TAG, sanitizeSiteSettings, type SiteSettings } from "./siteSettings";
 
-const API_BASE_URL = config.NEXT_PUBLIC_BACKEND_API_URL.replace(/\/+$/, "");
 
 /**
  * Reads the public site settings for layouts and metadata. Cached for a

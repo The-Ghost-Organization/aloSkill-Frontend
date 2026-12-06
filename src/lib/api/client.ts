@@ -1,7 +1,6 @@
-import { config } from "../../config/env";
+import { API_BASE_URL } from "../../config/apiUrl";
 import { clearClientAccessToken, getClientAccessToken } from "./clientSession";
 
-const API_BASE_URL = config.NEXT_PUBLIC_BACKEND_API_URL.replace(/\/+$/, "");
 
 export const API_ENDPOINTS = {
   FINANCE: { ADMIN: "/finance/admin", INSTRUCTOR: "/finance/instructor" },

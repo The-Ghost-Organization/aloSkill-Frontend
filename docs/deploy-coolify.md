@@ -64,7 +64,8 @@ For each app (or create a new one: + New → Docker Image):
 4. Environment variables: keep the existing runtime values. Untick
    "Available at Buildtime" (nothing is built on the VPS any more).
    - Frontend runtime needs at least `NEXTAUTH_SECRET` (32+ chars) and
-     `NEXTAUTH_URL`.
+     `NEXTAUTH_URL`. When the frontend and the server run on the same VPS, also
+     set `BACKEND_INTERNAL_API_URL` (see "Frontend → server on the same VPS").
    - Server keeps `DATABASE_URL`, JWT/cookie secrets, Redis, EPS, Resend, etc.
      `PORT` defaults to 5000.
 5. Server only, optional:
@@ -89,6 +90,39 @@ For each app (or create a new one: + New → Docker Image):
 
 If the two Coolify secrets are missing, the workflow still pushes the image and
 skips the deploy step.
+
+## Frontend → server on the same VPS
+
+The Next.js server also calls the API itself (page rendering, route handlers,
+NextAuth login). If it calls the public URL, the request leaves the VPS and has
+to come back in on the VPS's own public IP. Many VPS networks drop that
+("hairpin NAT"), and the log shows
+`ConnectTimeoutError ... attempted addresses: <VPS IP>:443`. The browser is not
+affected.
+
+Fix: let the frontend reach the server over Coolify's Docker network.
+
+1. Server app → Configuration → General (Network section in newer versions) →
+   **Network aliases**: `aloskill-api` → Save → Redeploy. The alias stays the
+   same across deployments, unlike the generated container name.
+2. Check both apps use the same destination (Server → Destinations; the default
+   is the `coolify` network). Apps on the same destination share one network.
+3. Frontend app → Environment variables → add
+   `BACKEND_INTERNAL_API_URL=http://aloskill-api:5000/api/v1` (runtime only,
+   not build time) → Redeploy. It is read at runtime, so no new image build is
+   needed.
+
+Server-side code uses `BACKEND_INTERNAL_API_URL` when it is set and falls back
+to `NEXT_PUBLIC_BACKEND_API_URL`. The browser always uses the public URL.
+
+To confirm the cause, open the frontend container's terminal in Coolify:
+
+```bash
+# Public URL from inside the container: times out if hairpin NAT is the cause
+node -e "fetch('https://<api-domain>/api/v1/settings/public',{signal:AbortSignal.timeout(10000)}).then(r=>console.log('public',r.status)).catch(e=>console.log('public failed',e.cause?.code||e.message))"
+# Internal URL: should print 200
+node -e "fetch('http://aloskill-api:5000/api/v1/settings/public').then(r=>console.log('internal',r.status)).catch(e=>console.log('internal failed',e.cause?.code||e.message))"
+```
 
 ## Rolling back
 

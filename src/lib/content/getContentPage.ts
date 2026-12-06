@@ -1,4 +1,4 @@
-import { config } from "@/config/env";
+import { API_BASE_URL } from "@/config/apiUrl";
 
 export type ContentPage = {
   slug: string;
@@ -8,7 +8,6 @@ export type ContentPage = {
   updatedAt: string;
 };
 
-const API_BASE_URL = config.NEXT_PUBLIC_BACKEND_API_URL.replace(/\/+$/, "");
 export const contentPageTag = (slug: string) => `content-page:${slug}`;
 
 /** A published CMS page, or null when it is missing, unpublished or the API is down. */

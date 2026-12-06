@@ -31,6 +31,6 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     headers.set('Content-Disposition', response.headers.get('content-disposition') || 'attachment');
     return new NextResponse(response.body, { headers });
   } catch {
-    return new NextResponse('The frontend server could not reach the attachment download service. Check that the backend is running and NEXT_PUBLIC_BACKEND_API_URL is reachable from the frontend server.', { status: 502 });
+    return new NextResponse('The frontend server could not reach the attachment download service. Check that the backend is running and the API URL (BACKEND_INTERNAL_API_URL, or NEXT_PUBLIC_BACKEND_API_URL) is reachable from the frontend server.', { status: 502 });
   }
 }
