@@ -4,6 +4,7 @@ import { ChevronDown, SlidersHorizontal, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { apiClient } from "../../../lib/api/client";
 import { courseAddToCartHandler } from "../../../lib/course/courseHelper.ts";
+import { usePublicCourses } from "../../../lib/course/usePublicCourses.ts";
 import { courseDraftStorage } from "../../../lib/storage/courseDraftStorage.ts";
 import { useSessionContext } from "../../contexts/SessionContext.tsx";
 import FilterSidebar, { type CourseFilterState } from "./(FilterSection)/FilterSidebar.tsx";
@@ -20,6 +21,8 @@ const SORT_OPTIONS = [
 
 interface ClientPageProps {
   initialCourses: CourseType[];
+  /** False when the server could not reach the API; the browser then loads the list. */
+  loadedOnServer: boolean;
 }
 
 const getCoursePrice = (course: CourseType) =>
@@ -88,7 +91,11 @@ function EmptyState({ onReset }: { onReset: () => void }) {
   );
 }
 
-export default function AllCoursesClientPage({ initialCourses }: ClientPageProps) {
+export default function AllCoursesClientPage({
+  initialCourses: serverCourses,
+  loadedOnServer,
+}: ClientPageProps) {
+  const { courses: initialCourses, loading } = usePublicCourses(serverCourses, loadedOnServer);
   const maxCoursePrice = useMemo(() => {
     const highest = Math.max(0, ...initialCourses.map(getCoursePrice));
     if (highest <= 0) return 10000;
@@ -257,6 +264,22 @@ export default function AllCoursesClientPage({ initialCourses }: ClientPageProps
 
   return (
     <>
+      <div className='border-b border-gray-100'>
+        <div className='mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14'>
+          <p className='mb-2 text-xs font-bold uppercase tracking-[0.22em] text-amber-500'>
+            Learn with AloSkill
+          </p>
+          <h1 className='text-3xl font-black leading-none text-gray-900 sm:text-4xl lg:text-5xl'>
+            All Courses
+          </h1>
+          <p className='mt-2 text-sm text-gray-400'>
+            {loading
+              ? "Loading courses…"
+              : `${initialCourses.length} ${initialCourses.length === 1 ? "course" : "courses"} available to help you build practical skills`}
+          </p>
+        </div>
+      </div>
+
       <div className='border-b border-gray-100 bg-white'>
         <div className='mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8'>
           <p className='text-xs text-gray-500'>

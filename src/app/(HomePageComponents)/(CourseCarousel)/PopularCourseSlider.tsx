@@ -5,10 +5,18 @@ import { useEffect, useState } from "react";
 import type { CourseType } from "../../(withoutSidebarLayout)/courses/allCourses.types";
 import CourseCard from "../../(withoutSidebarLayout)/courses/CourseCard";
 import { courseAddToCartHandler } from "../../../lib/course/courseHelper";
+import { usePublicCourses } from "../../../lib/course/usePublicCourses";
 import { courseDraftStorage } from "../../../lib/storage/courseDraftStorage";
 import { useSessionContext } from "../../contexts/SessionContext";
 
-export default function PopularCourseSlider({ courses }: { courses: CourseType[] }) {
+export default function PopularCourseSlider({
+  courses: initialCourses,
+  loadedOnServer,
+}: {
+  courses: CourseType[];
+  loadedOnServer: boolean;
+}) {
+  const { courses } = usePublicCourses(initialCourses, loadedOnServer);
   const [cartItems, setCartItems] = useState<{ courseId: string; quantity: number }[]>([]);
   const [wishlistItems] = useState<Set<string>>(new Set());
   const { setCartUpdate } = useSessionContext();

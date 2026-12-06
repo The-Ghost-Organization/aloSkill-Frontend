@@ -21,7 +21,9 @@ export const API_ENDPOINTS = {
   },
 } as const;
 
-interface ApiResponse<T = unknown> {
+const SERVER_FETCH_TIMEOUT_MS = 10_000;
+
+export interface ApiResponse<T = unknown> {
   success: boolean;
   message?: string;
   data?: T;
@@ -55,6 +57,11 @@ class ApiClient {
       const response = await fetch(`${this.baseURL}${endpoint}`, {
         ...options,
         headers,
+        // On the server a hung API call would hold the whole page render, so
+        // give up after a while and let the page show its fallback instead.
+        signal:
+          options.signal ??
+          (typeof window === "undefined" ? AbortSignal.timeout(SERVER_FETCH_TIMEOUT_MS) : undefined),
       });
 
       const contentType = response.headers.get("content-type") || "";

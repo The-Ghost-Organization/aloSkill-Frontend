@@ -1,7 +1,6 @@
 import { Pencil } from "lucide-react";
 import { getServerSession } from "next-auth";
 import Link from "next/link";
-import type { CourseType } from "../../(withoutSidebarLayout)/courses/allCourses.types";
 import SectionHeader from "../../../components/sections/SectionHeader";
 import { getAllCourses } from "../../../lib/course/courseHelper";
 import { authOptions } from "../../api/auth/[...nextauth]/route";
@@ -9,10 +8,7 @@ import PopularCourseSlider from "./PopularCourseSlider";
 
 export default async function PopularCoursesSection() {
   const session = await getServerSession(authOptions);
-  const user = session?.user;
-  const response = (await getAllCourses(user?.id)) as { data: any };
-  const courses: CourseType[] | [] =
-    response?.data && Array.isArray(response.data) ? response.data : [];
+  const { ok, courses } = await getAllCourses(session?.accessToken ?? undefined);
 
   return (
     <section className='py-16 md:py-24 bg-linear-to-b from-white to-gray-50 relative'>
@@ -29,7 +25,7 @@ export default async function PopularCoursesSection() {
             buttonText='View All Courses'
           />
         </Link>
-        <PopularCourseSlider courses={courses} />
+        <PopularCourseSlider courses={courses} loadedOnServer={ok} />
       </div>
     </section>
   );
