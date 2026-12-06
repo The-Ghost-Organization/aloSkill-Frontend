@@ -6,7 +6,6 @@ import { type NextRequest, NextResponse } from "next/server";
 export default withAuth(
   async function proxy(request: NextRequest) {
     const ua = request.headers.get("user-agent") || "unknown";
-    console.log("userAgent : ", new Date().toLocaleTimeString(), ua);
 
     const response = NextResponse.next();
 
