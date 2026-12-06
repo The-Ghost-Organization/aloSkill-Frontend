@@ -1,0 +1,15 @@
+# Keep the build context small and free of secrets.
+.git
+.github
+.husky
+.history
+.vscode
+.next
+node_modules
+coverage
+*.log
+.env
+.env.*
+Dockerfile
+.dockerignore
+tree.md
