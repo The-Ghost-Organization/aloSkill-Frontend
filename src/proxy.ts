@@ -1,4 +1,5 @@
 import { config as envConfig } from "@/config/env";
+import { ADMIN_HOME_PATH, ADMIN_LOGIN_PATH } from "@/lib/auth/adminLogin";
 import { getToken, type JWT } from "next-auth/jwt";
 import { withAuth } from "next-auth/middleware";
 import { type NextRequest, NextResponse } from "next/server";
@@ -56,6 +57,14 @@ export default withAuth(
     }
 
     if (token && token?.["error"]) {
+      // An admin whose session ran out goes back to the admin sign-in, and
+      // lands on the page they were on once signed in again.
+      if (pathname.startsWith(ADMIN_HOME_PATH)) {
+        const url = new URL(ADMIN_LOGIN_PATH, request.url);
+        url.searchParams.set("reason", "expired");
+        url.searchParams.set("callbackUrl", `${pathname}${request.nextUrl.search}`);
+        return NextResponse.redirect(url);
+      }
       return NextResponse.redirect(new URL(`/auth/signin`, request.url));
     }
 

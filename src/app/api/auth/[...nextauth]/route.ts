@@ -287,6 +287,11 @@
 
 import { config as envConfig } from "@/config/env";
 import { authService } from "@/lib/api/auth.service.ts";
+import {
+  clientIpFrom,
+  resetAdminLoginAttempts,
+  takeAdminLoginAttempt,
+} from "@/lib/auth/loginRateLimit";
 import { type UserRole } from "@/types/next-auth.js";
 import { jwtDecode } from "jwt-decode";
 import NextAuth, { type NextAuthOptions, type User } from "next-auth";
@@ -366,11 +371,18 @@ export const authOptions: NextAuthOptions = {
         password: { label: "Password", type: "password" },
         role: { label: "Role", type: "text" },
       },
-      async authorize(credentials): Promise<User | null> {
+      async authorize(credentials, req): Promise<User | null> {
         if (!credentials?.email || !credentials?.password) {
           throw new Error("Email and password required");
         }
-        const loginFn = credentials.role === "admin" ? authService.loginAdmin : authService.login;
+        const isAdminLogin = credentials.role === "admin";
+        const clientIp = clientIpFrom(req?.headers);
+
+        if (isAdminLogin && !takeAdminLoginAttempt(clientIp)) {
+          throw new Error("Too many failed attempts. Please try again later.");
+        }
+
+        const loginFn = isAdminLogin ? authService.loginAdmin : authService.login;
 
         const apiRes = await loginFn({
           email: credentials.email,
@@ -379,6 +391,15 @@ export const authOptions: NextAuthOptions = {
 
         if (!apiRes.success || !apiRes.data) {
           throw new Error(apiRes.message || "Authentication failed");
+        }
+
+        if (isAdminLogin) {
+          // The API already checked the role; this guards against a mixed-up response.
+          const roles: string[] = ([] as string[]).concat(apiRes.data.role ?? []);
+          if (!roles.includes("ADMIN")) {
+            throw new Error("Invalid email or password");
+          }
+          resetAdminLoginAttempts(clientIp);
         }
 
         const user = apiRes.data;
