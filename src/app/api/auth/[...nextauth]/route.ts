@@ -287,6 +287,7 @@
 
 import { config as envConfig } from "@/config/env";
 import { authService } from "@/lib/api/auth.service.ts";
+import { forwardedClientHeaders } from "@/lib/auth/forwardedClient";
 import {
   clientIpFrom,
   resetAdminLoginAttempts,
@@ -322,7 +323,9 @@ const getRefreshedTokens = async (refreshToken: string): Promise<RefreshResolved
     return existing.promise;
   }
 
-  const promise = authService.refreshToken(refreshToken);
+  const promise = forwardedClientHeaders().then(clientHeaders =>
+    authService.refreshToken(refreshToken, clientHeaders)
+  );
   refreshCache.set(refreshToken, { promise, timestamp: now });
 
   try {
@@ -384,10 +387,13 @@ export const authOptions: NextAuthOptions = {
 
         const loginFn = isAdminLogin ? authService.loginAdmin : authService.login;
 
-        const apiRes = await loginFn({
-          email: credentials.email,
-          password: credentials.password,
-        });
+        const apiRes = await loginFn(
+          {
+            email: credentials.email,
+            password: credentials.password,
+          },
+          await forwardedClientHeaders(req?.headers)
+        );
 
         if (!apiRes.success || !apiRes.data) {
           throw new Error(apiRes.message || "Authentication failed");
@@ -471,11 +477,15 @@ export const authOptions: NextAuthOptions = {
       }
 
       try {
-        const userFromDB = await authService.login({
-          email: user.email,
-          googleId: profile?.sub as string,
-          googleIdToken,
-        });
+        const clientHeaders = await forwardedClientHeaders();
+        const userFromDB = await authService.login(
+          {
+            email: user.email,
+            googleId: profile?.sub as string,
+            googleIdToken,
+          },
+          clientHeaders
+        );
 
         let result;
         if (!userFromDB.success) {
@@ -484,12 +494,15 @@ export const authOptions: NextAuthOptions = {
           }
           // One-tap sign-up: create the account straight away. Phone and gender
           // are optional and asked for later only where needed (checkout, settings).
-          const registerResponse = await authService.register({
-            displayName: googleDisplayName(profile?.name ?? user.name, user.email),
-            email: user.email,
-            googleIdToken,
-            avatarUrl: user?.image ?? null,
-          });
+          const registerResponse = await authService.register(
+            {
+              displayName: googleDisplayName(profile?.name ?? user.name, user.email),
+              email: user.email,
+              googleIdToken,
+              avatarUrl: user?.image ?? null,
+            },
+            clientHeaders
+          );
 
           if (!registerResponse.success) {
             return `/auth/signin?error=${registerResponse.message}`;
