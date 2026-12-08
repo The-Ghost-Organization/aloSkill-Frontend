@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Pencil, ShieldCheck, UserPlus } from "lucide-react";
+import { Check, Pencil, ShieldCheck, UserMinus, UserPlus } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api/client";
 import { buttonClass, cardClass, EmptyRow, formatDateTime, Notice } from "../AdminUi";
@@ -83,6 +83,8 @@ export default function AdminTeamPage() {
   const [newEmail, setNewEmail] = useState("");
   const [myPassword, setMyPassword] = useState("");
   const [addError, setAddError] = useState<string | null>(null);
+  const [removing, setRemoving] = useState<TeamMember | null>(null);
+  const [removeError, setRemoveError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     const r = await apiClient.get<{ admins: TeamMember[]; catalog: Catalog }>("/admin/team");
@@ -172,6 +174,30 @@ export default function AdminTeamPage() {
     void load();
   };
 
+  const openRemove = (a: TeamMember) => {
+    setRemoving(a);
+    setMyPassword("");
+    setRemoveError(null);
+  };
+
+  const removeAdmin = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!removing) return;
+    setSaving(true);
+    setRemoveError(null);
+    const r = await apiClient.delete(`/admin/team/${removing.id}`, { currentPassword: myPassword });
+    setSaving(false);
+    setMyPassword("");
+    if (!r.success) {
+      setRemoveError(r.message ?? "Could not remove the admin.");
+      return;
+    }
+    setNotice(`${removing.email} is no longer an admin and has been signed out of the admin panel.`);
+    setError(null);
+    setRemoving(null);
+    void load();
+  };
+
   const labelOf = (key: string) => catalog.find(c => c.key === key)?.label ?? key;
 
   return (
@@ -238,9 +264,19 @@ export default function AdminTeamPage() {
                   <td className='px-3 py-3 text-xs text-slate-400'>{a.updatedAt ? formatDateTime(a.updatedAt) : "Never"}</td>
                   <td className='px-5 py-3 text-right'>
                     {!a.isYou && (
-                      <button type='button' onClick={() => open(a)} className={buttonClass.ghost}>
-                        <Pencil size={13} /> Edit access
-                      </button>
+                      <div className='flex justify-end gap-2'>
+                        <button type='button' onClick={() => open(a)} className={buttonClass.ghost}>
+                          <Pencil size={13} /> Edit access
+                        </button>
+                        <button
+                          type='button'
+                          onClick={() => openRemove(a)}
+                          className={buttonClass.danger}
+                          aria-label={`Remove ${a.email} as admin`}
+                        >
+                          <UserMinus size={13} /> Remove
+                        </button>
+                      </div>
                     )}
                   </td>
                 </tr>
@@ -251,7 +287,7 @@ export default function AdminTeamPage() {
       </div>
       <p className='mt-3 text-xs text-slate-500'>
         Use Add admin to give someone access by email. An existing student or instructor account becomes an admin and can
-        then only sign in through the admin sign-in. You cannot change your own access.
+        then only sign in through the admin sign-in. You cannot change or remove your own access.
       </p>
 
       {editing && (
@@ -354,6 +390,58 @@ export default function AdminTeamPage() {
               </button>
               <button type='submit' disabled={saving} className={buttonClass.primary}>
                 <UserPlus size={13} /> {saving ? "Adding…" : "Add admin"}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {removing && (
+        <div className='fixed inset-0 z-100 flex items-center justify-center bg-black/60 p-4' onClick={() => setRemoving(null)}>
+          <form
+            role='dialog'
+            aria-modal='true'
+            aria-labelledby='remove-admin-title'
+            onSubmit={event => void removeAdmin(event)}
+            className='w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-6'
+            onClick={e => e.stopPropagation()}
+          >
+            <h2 id='remove-admin-title' className='text-lg font-bold text-slate-100'>
+              Remove {removing.name} as admin?
+            </h2>
+            <ul className='mt-3 list-disc space-y-1 pl-5 text-sm text-slate-400'>
+              <li>They lose access to the admin panel and are signed out of it.</li>
+              <li>Their account stays. If admin was their only role, it becomes a normal student account.</li>
+              <li>You can add them back later with Add admin.</li>
+            </ul>
+
+            <label htmlFor='remove-own-password' className='mt-5 block text-sm font-medium text-slate-200'>
+              Your password
+            </label>
+            <input
+              id='remove-own-password'
+              type='password'
+              required
+              autoFocus
+              autoComplete='current-password'
+              maxLength={128}
+              value={myPassword}
+              onChange={e => setMyPassword(e.target.value)}
+              className={`mt-1.5 ${inputClass}`}
+            />
+
+            {removeError && (
+              <p role='alert' className='mt-4 rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-300'>
+                {removeError}
+              </p>
+            )}
+
+            <div className='mt-6 flex justify-end gap-2'>
+              <button type='button' onClick={() => setRemoving(null)} className={buttonClass.ghost}>
+                Cancel
+              </button>
+              <button type='submit' disabled={saving} className={buttonClass.danger}>
+                <UserMinus size={13} /> {saving ? "Removing…" : "Remove admin"}
               </button>
             </div>
           </form>
