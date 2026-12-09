@@ -2,7 +2,8 @@ import { apiClient } from "@/lib/api/client";
 import { BookOpen, Globe2, GraduationCap, UserRound } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { resolveCreatorSlug } from "@/lib/api/creator";
 
 import { BookResponse } from "@/app/(withoutSidebarLayout)/books/Books.type.ts";
 import AuthorBooksGrid from "./AuthorBooksGrid";
@@ -67,6 +68,9 @@ function normalizeBooks(books: AuthorProfile["books"]): BookResponse {
 
 export default async function AuthorPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  // An author who is also an Aloskill creator has one page for everything.
+  const creatorSlug = await resolveCreatorSlug({ authorSlug: slug });
+  if (creatorSlug) permanentRedirect(`/creators/${creatorSlug}`);
   const response = await apiClient.get<AuthorProfile>(`/book/public/authors/${slug}`);
   const author = response.success ? response.data : null;
 

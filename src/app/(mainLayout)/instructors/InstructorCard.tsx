@@ -35,7 +35,7 @@ function InstructorCard({
   };
 
   return (
-    <Link href={`/instructors/${instructor.id}`}>
+    <Link href={(instructor.slug ? `/creators/${instructor.slug}` : `/instructors/${instructor.id}`) as never}>
       <div
         className={`
          relative bg-white rounded-xl overflow-hidden
@@ -62,7 +62,9 @@ function InstructorCard({
               navigator.share({
                 title: instructor.displayName,
                 text: `Check out ${instructor.displayName} `,
-                url: window.location.href,
+                url: instructor.slug
+                  ? `${window.location.origin}/creators/${instructor.slug}`
+                  : window.location.href,
               });
             }
           }}
@@ -143,8 +145,17 @@ function InstructorCard({
                 {instructor.displayName}
               </h3>
               <p className='text-sm text-muted  truncate mb-1'>
-                {instructor?.skills && instructor?.skills.join(", ")}
+                {instructor.headline || (instructor?.skills && instructor?.skills.join(", "))}
               </p>
+              {instructor.specialties && instructor.specialties.length > 0 && (
+                <div className='flex flex-wrap gap-1'>
+                  {instructor.specialties.map(item => (
+                    <span key={item} className='rounded bg-orange-50 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-orange-700'>
+                      {item === "INSTRUCTOR" ? "Instructor" : item === "AUTHOR" ? "Author" : "Tools"}
+                    </span>
+                  ))}
+                </div>
+              )}
 
               {/* Status Badges */}
               {/* <div className='flex flex-wrap gap-1 mt-1'>

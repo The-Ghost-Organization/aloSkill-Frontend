@@ -16,6 +16,7 @@ export default function AllInstructorsPage() {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   const [searchQuery, setSearchQuery] = useState("");
+  const [specialty, setSpecialty] = useState<"" | "INSTRUCTOR" | "AUTHOR" | "MAKER">("");
 
   useEffect(() => {
     const fetchInstructors = async () => {
@@ -43,6 +44,10 @@ export default function AllInstructorsPage() {
   useEffect(() => {
     let filtered = [...instructors];
 
+    if (specialty) {
+      filtered = filtered.filter(instructor => (instructor.specialties ?? ["INSTRUCTOR"]).includes(specialty));
+    }
+
     if (searchQuery) {
       const query = searchQuery.toLowerCase();
       filtered = filtered.filter(instructor => {
@@ -53,11 +58,12 @@ export default function AllInstructorsPage() {
     }
 
     setFilteredInstructors(filtered);
-  }, [searchQuery, instructors]);
+  }, [searchQuery, specialty, instructors]);
 
   // Reset filters
   const resetFilters = () => {
     setSearchQuery("");
+    setSpecialty("");
   };
 
   // Loading State
@@ -66,7 +72,7 @@ export default function AllInstructorsPage() {
       <div className='min-h-screen bg-linear-to-br from-orange-50 via-purple-50 to-blue-50 flex items-center justify-center'>
         <div className='text-center'>
           <Loader2 className='w-16 h-16 text-navy animate-spin mx-auto mb-4' />
-          <p className='text-lg text-muted font-semibold'>Loading instructors...</p>
+          <p className='text-lg text-muted font-semibold'>Loading creators...</p>
         </div>
       </div>
     );
@@ -99,16 +105,37 @@ export default function AllInstructorsPage() {
 
         <div className='relative max-w-7xl mx-auto px-4 text-center'>
           <PageHeading
-            badge='Experts'
-            title='Meet Our Instructors'
-            subtitle='Learn from experienced professionals dedicated to your success'
+            badge='Creators'
+            title='Meet Our Creators'
+            subtitle='Instructors, authors and makers sharing their courses, books and tools'
           />
+
+          <div className='mb-6 flex flex-wrap justify-center gap-2' role='group' aria-label='Filter creators'>
+            {[
+              { key: "", label: "All" },
+              { key: "INSTRUCTOR", label: "Instructors" },
+              { key: "AUTHOR", label: "Authors" },
+              { key: "MAKER", label: "Makers" },
+            ].map(option => (
+              <button
+                key={option.key || "all"}
+                type='button'
+                aria-pressed={specialty === option.key}
+                onClick={() => setSpecialty(option.key as typeof specialty)}
+                className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${
+                  specialty === option.key ? "bg-[#074079] text-white" : "bg-white text-slate-600 ring-1 ring-slate-200 hover:ring-orange-300"
+                }`}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
 
           {/* Stats */}
           <div className=' flex justify-center gap-8 animate-fade-in'>
             <div className='text-center'>
               <div className='text-3xl font-bold text-navy'>{instructors.length}</div>
-              <div className='text-sm text-muted'>Total Instructors</div>
+              <div className='text-sm text-muted'>Total Creators</div>
             </div>
             <div className='text-center'>
               <div className='text-3xl font-bold text-navy'>
@@ -129,13 +156,13 @@ export default function AllInstructorsPage() {
         <section className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16'>
           <div className='text-center py-16 bg-white rounded-2xl shadow-lg'>
             <Users className='w-16 h-16 text-muted mx-auto mb-4' />
-            <h3 className='text-xl font-semibold text-navy mb-2'>No Instructors Found</h3>
+            <h3 className='text-xl font-semibold text-navy mb-2'>No Creators Found</h3>
             <p className='text-muted mb-4'>
-              {searchQuery
-                ? "Try adjusting your search query"
-                : "No instructors available at the moment"}
+              {searchQuery || specialty
+                ? "Try another search or filter"
+                : "No creators available at the moment"}
             </p>
-            {searchQuery && (
+            {(searchQuery || specialty) && (
               <button
                 onClick={resetFilters}
                 className='px-6 py-3 bg-[#074079] text-white rounded-lg hover:bg-[#053052] transition-colors font-semibold'

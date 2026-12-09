@@ -12,6 +12,9 @@ export interface InstructorListApiResponse {
 
 export interface Instructor {
   id: string;
+  slug?: string | null;
+  headline?: string | null;
+  specialties?: ("INSTRUCTOR" | "AUTHOR" | "MAKER")[];
   avatarUrl: string | null;
   role: string[];
   skills: string[];
