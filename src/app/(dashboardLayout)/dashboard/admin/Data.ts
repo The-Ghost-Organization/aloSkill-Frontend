@@ -113,6 +113,7 @@ export const NAV_ITEMS: { id: string; label: string; badge: number | null }[] = 
   { id: "settings", label: "Settings", badge: null },
   { id: "gamification", label: "Gamification", badge: null },
   { id: "team", label: "Admin Team", badge: null },
+  { id: "account", label: "My Account", badge: null },
 ];
 
 /**
@@ -144,4 +145,5 @@ export const NAV_PERMISSION: Record<string, string> = {
   settings: "settings",
   gamification: "gamification",
   team: "full",
+  account: "any",
 };

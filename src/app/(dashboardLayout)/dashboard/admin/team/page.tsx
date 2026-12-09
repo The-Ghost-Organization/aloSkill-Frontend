@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Pencil, ShieldCheck, UserMinus, UserPlus } from "lucide-react";
+import { Check, KeyRound, Pencil, ShieldCheck, UserMinus, UserPlus } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api/client";
 import { buttonClass, cardClass, EmptyRow, formatDateTime, Notice } from "../AdminUi";
@@ -85,6 +85,8 @@ export default function AdminTeamPage() {
   const [addError, setAddError] = useState<string | null>(null);
   const [removing, setRemoving] = useState<TeamMember | null>(null);
   const [removeError, setRemoveError] = useState<string | null>(null);
+  const [resetting, setResetting] = useState<TeamMember | null>(null);
+  const [resetError, setResetError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     const r = await apiClient.get<{ admins: TeamMember[]; catalog: Catalog }>("/admin/team");
@@ -198,6 +200,37 @@ export default function AdminTeamPage() {
     void load();
   };
 
+  const openReset = (a: TeamMember) => {
+    setResetting(a);
+    setMyPassword("");
+    setResetError(null);
+  };
+
+  const sendReset = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!resetting) return;
+    setSaving(true);
+    setResetError(null);
+    const r = await apiClient.post<{ emailSent: boolean }>(`/admin/team/${resetting.id}/reset-password`, {
+      currentPassword: myPassword,
+    });
+    setSaving(false);
+    setMyPassword("");
+    if (!r.success || !r.data) {
+      setResetError(r.message ?? "Could not start the password reset.");
+      return;
+    }
+    if (r.data.emailSent) {
+      setNotice(`We emailed ${resetting.email} a link to set a new password (valid 24 hours).`);
+      setError(null);
+    } else {
+      setError(
+        `The email to ${resetting.email} could not be sent. Check the server's email settings, or reset it from the server terminal.`
+      );
+    }
+    setResetting(null);
+  };
+
   const labelOf = (key: string) => catalog.find(c => c.key === key)?.label ?? key;
 
   return (
@@ -270,6 +303,14 @@ export default function AdminTeamPage() {
                         </button>
                         <button
                           type='button'
+                          onClick={() => openReset(a)}
+                          className={buttonClass.ghost}
+                          aria-label={`Reset password for ${a.email}`}
+                        >
+                          <KeyRound size={13} /> Reset password
+                        </button>
+                        <button
+                          type='button'
                           onClick={() => openRemove(a)}
                           className={buttonClass.danger}
                           aria-label={`Remove ${a.email} as admin`}
@@ -287,7 +328,8 @@ export default function AdminTeamPage() {
       </div>
       <p className='mt-3 text-xs text-slate-500'>
         Use Add admin to give someone access by email. An existing student or instructor account becomes an admin and can
-        then only sign in through the admin sign-in. You cannot change or remove your own access.
+        then only sign in through the admin sign-in. You cannot change or remove your own access. To change your own
+        password, open My Account.
       </p>
 
       {editing && (
@@ -390,6 +432,57 @@ export default function AdminTeamPage() {
               </button>
               <button type='submit' disabled={saving} className={buttonClass.primary}>
                 <UserPlus size={13} /> {saving ? "Adding…" : "Add admin"}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {resetting && (
+        <div className='fixed inset-0 z-100 flex items-center justify-center bg-black/60 p-4' onClick={() => setResetting(null)}>
+          <form
+            role='dialog'
+            aria-modal='true'
+            aria-labelledby='reset-admin-title'
+            onSubmit={event => void sendReset(event)}
+            className='w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-6'
+            onClick={e => e.stopPropagation()}
+          >
+            <h2 id='reset-admin-title' className='text-lg font-bold text-slate-100'>
+              Reset password for {resetting.name}?
+            </h2>
+            <ul className='mt-3 list-disc space-y-1 pl-5 text-sm text-slate-400'>
+              <li>We email {resetting.email} a link to set a new password. It works for 24 hours.</li>
+              <li>Their current password keeps working until they use the link.</li>
+            </ul>
+
+            <label htmlFor='reset-own-password' className='mt-5 block text-sm font-medium text-slate-200'>
+              Your password
+            </label>
+            <input
+              id='reset-own-password'
+              type='password'
+              required
+              autoFocus
+              autoComplete='current-password'
+              maxLength={128}
+              value={myPassword}
+              onChange={e => setMyPassword(e.target.value)}
+              className={`mt-1.5 ${inputClass}`}
+            />
+
+            {resetError && (
+              <p role='alert' className='mt-4 rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-300'>
+                {resetError}
+              </p>
+            )}
+
+            <div className='mt-6 flex justify-end gap-2'>
+              <button type='button' onClick={() => setResetting(null)} className={buttonClass.ghost}>
+                Cancel
+              </button>
+              <button type='submit' disabled={saving} className={buttonClass.primary}>
+                <KeyRound size={13} /> {saving ? "Sending…" : "Send reset link"}
               </button>
             </div>
           </form>

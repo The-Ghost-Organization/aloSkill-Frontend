@@ -13,6 +13,7 @@ import {
   GraduationCap,
   Layers,
   LayoutDashboard,
+  KeyRound,
   LogOut,
   Menu,
   Package,
@@ -57,6 +58,7 @@ const NAV_ICONS: Record<string, React.ReactNode> = {
   settings: <Settings size={17} />,
   gamification: <Gamepad2 size={17} />,
   team: <UserCog size={17} />,
+  account: <KeyRound size={17} />,
 };
 
 interface SidebarProps {
