@@ -31,8 +31,8 @@ export function CourseCard({ course }: { course: CreatorCourse }) {
       <div className='flex flex-1 flex-col p-4'>
         <p className='text-[11px] font-semibold uppercase tracking-wider text-blue-600'>{course.category ?? "Course"}</p>
         <h3 className='mt-1 line-clamp-2 font-bold text-slate-900 group-hover:text-orange-600'>{course.title}</h3>
-        <div className='mt-auto flex items-center justify-between pt-3 text-sm text-slate-500'>
-          <span className='flex items-center gap-1'>
+        <div className='mt-auto flex flex-wrap items-end justify-between gap-x-3 gap-y-1 pt-3 text-sm text-slate-500'>
+          <span className='flex items-center gap-1 whitespace-nowrap'>
             {course.ratingCount > 0 && (
               <>
                 <Star className='h-3.5 w-3.5 fill-amber-400 text-amber-400' aria-hidden='true' />
@@ -41,7 +41,7 @@ export function CourseCard({ course }: { course: CreatorCourse }) {
             )}{" "}
             {course.enrollmentCount.toLocaleString("en-BD")} students
           </span>
-          <span className='font-bold text-slate-900'>
+          <span className='whitespace-nowrap font-bold text-slate-900'>
             {struck && <s className='mr-1 text-xs font-normal text-slate-400'>{taka(struck)}</s>}
             {price ? taka(price) : "Free"}
           </span>
@@ -73,7 +73,7 @@ export function BookCard({ book }: { book: CreatorBook }) {
         >
           {book.role === "AUTHOR" ? "Author" : "Publisher"}
         </span>
-        <h3 className='mt-1 line-clamp-2 font-bold text-slate-900 group-hover:text-orange-600'>{book.title}</h3>
+        <h3 className='mt-1 line-clamp-2 break-words font-bold text-slate-900 group-hover:text-orange-600'>{book.title}</h3>
         <p className='mt-0.5 truncate text-xs text-slate-500'>{book.author}</p>
         <p className='mt-0.5 text-xs text-slate-400'>{book.formats.map(format => (format === "E_BOOK" ? "E-book" : "Print")).join(" · ")}</p>
         <p className='mt-auto pt-2 text-sm font-bold text-slate-900'>{price ? `From ${taka(price)}` : ""}</p>

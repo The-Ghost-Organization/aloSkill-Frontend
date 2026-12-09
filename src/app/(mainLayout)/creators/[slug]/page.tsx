@@ -205,7 +205,7 @@ export default async function CreatorPage({ params, searchParams }: PageProps) {
           )}
         </div>
         <div className='mx-auto max-w-6xl px-4 sm:px-6 lg:px-8'>
-          <div className='-mt-12 flex flex-col gap-5 pb-6 sm:-mt-14 sm:flex-row sm:items-end'>
+          <div className='-mt-12 flex flex-col gap-5 pb-6 sm:-mt-14 sm:flex-row sm:items-start'>
             <div className='relative h-24 w-24 shrink-0 overflow-hidden rounded-3xl border-4 border-white bg-orange-100 shadow-md sm:h-28 sm:w-28'>
               {profile.avatarUrl ? (
                 <Image src={profile.avatarUrl} alt={profile.displayName} fill sizes='112px' className='object-cover' priority />
@@ -213,7 +213,7 @@ export default async function CreatorPage({ params, searchParams }: PageProps) {
                 <UserRound className='m-auto mt-6 h-12 w-12 text-orange-500' aria-hidden='true' />
               )}
             </div>
-            <div className='min-w-0 flex-1'>
+            <div className='min-w-0 flex-1 sm:pt-16'>
               <h1 className='text-2xl font-black tracking-tight text-slate-950 sm:text-3xl'>{profile.displayName}</h1>
               {profile.headline && <p className='mt-1 text-sm font-medium text-slate-600 sm:text-base'>{profile.headline}</p>}
               <div className='mt-3 flex flex-wrap items-center gap-2'>
@@ -234,7 +234,7 @@ export default async function CreatorPage({ params, searchParams }: PageProps) {
                 )}
               </div>
             </div>
-            <div className='flex gap-2'>
+            <div className='flex gap-2 sm:pt-16'>
               <ShareButton url={url} title={profile.displayName} />
             </div>
           </div>
