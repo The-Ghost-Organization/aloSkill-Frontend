@@ -353,12 +353,12 @@ export default function HeroSection() {
               </GradientButton>
             </motion.div>
 
-            <Link href='/auth/instructor-signup'>
+            <Link href='/auth/creator-signup'>
               <motion.div
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <BorderGradientButton icon={Send}>Become Instructor</BorderGradientButton>
+                <BorderGradientButton icon={Send}>Become a Creator</BorderGradientButton>
               </motion.div>
             </Link>
           </motion.div>
@@ -368,12 +368,12 @@ export default function HeroSection() {
               className='flex flex-col sm:flex-row items-center justify-center gap-4'
               variants={itemVariants}
             >
-              <Link href='/auth/instructor-signup'>
+              <Link href='/auth/creator-signup'>
                 <motion.div
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <BorderGradientButton icon={Send}>Become Instructor</BorderGradientButton>
+                  <BorderGradientButton icon={Send}>Become a Creator</BorderGradientButton>
                 </motion.div>
               </Link>
             </motion.div>

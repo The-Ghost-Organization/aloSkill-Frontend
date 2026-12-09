@@ -3,13 +3,26 @@ import type { InstructorResponse } from "@/lib/api/auth.service.ts";
 import { apiClient } from "@/lib/api/client.ts";
 import { Plus, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState, type Dispatch, type SetStateAction } from "react";
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
+import { buildCreatorPayload, clearCreatorDraft } from "./creatorDraft.ts";
 import InstructorRegistrationFooterAction from "./InstructorRegistrationFooterAction.tsx";
 import type { FormData } from "./page.tsx";
 
+type SlugStatus = { state: "idle" | "checking" | "ok" | "bad"; message: string };
+const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const toSlug = (value: string) =>
+  value
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 40);
+
 type Inputs = {
   bio: string;
+  headline: string;
   website: string;
   terms: boolean;
   demoVideo: string;
@@ -43,30 +56,64 @@ const InstructorStep4 = ({
     url: "",
   });
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null);
+  const teaches = instructorData.specialties.includes("INSTRUCTOR");
+  const [slug, setSlug] = useState(instructorData.slug || toSlug(instructorData.displayName));
+  const [slugStatus, setSlugStatus] = useState<SlugStatus>({ state: "idle", message: "" });
+
+  // Live availability check, debounced so typing does not flood the server.
+  useEffect(() => {
+    if (!slug) {
+      setSlugStatus({ state: "idle", message: "" });
+      return;
+    }
+    if (slug.length < 3 || !SLUG_PATTERN.test(slug)) {
+      setSlugStatus({ state: "bad", message: "Use 3 to 40 lowercase English letters, numbers and single hyphens." });
+      return;
+    }
+    setSlugStatus({ state: "checking", message: "Checking…" });
+    const timer = setTimeout(async () => {
+      const response = await apiClient.get<{ available: boolean; reason: string | null }>(
+        `/creator/slug-available?slug=${encodeURIComponent(slug)}`
+      );
+      if (!response.success || !response.data) {
+        setSlugStatus({ state: "idle", message: "" });
+        return;
+      }
+      setSlugStatus(
+        response.data.available
+          ? { state: "ok", message: "Available" }
+          : { state: "bad", message: response.data.reason ?? "That profile URL is taken." }
+      );
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [slug]);
 
   // Router for redirecting after successful submission
   const router = useRouter();
 
   const onSubmit: SubmitHandler<Inputs> = async data => {
     if (instructorData.skills.length === 0) {
-      setError({ ...error, skillError: "Atleast one skill is required" });
+      setError({ ...error, skillError: "At least one skill is required." });
+      return;
     }
-    if (instructorData.socialAccount.length === 0) {
-      setError({ ...error, socialError: "Atleast one social media account is required" });
+    if (slugStatus.state === "bad" || slugStatus.state === "checking") {
+      setApiResponse({ status: "Error", message: "Please choose an available profile URL." });
+      return;
     }
-    setInstructorData({
+    const finalData: FormData = {
       ...instructorData,
       bio: data.bio,
+      headline: data.headline,
       website: data.website,
-      demoVideo: data.demoVideo,
-    });
+      demoVideo: data.demoVideo || undefined,
+      slug,
+    };
+    setInstructorData(finalData);
 
-    const response = await apiClient.post<InstructorResponse>("/auth/register-instructor", {
-      ...instructorData,
-      bio: data.bio,
-      website: data.website,
-      demoVideo: data.demoVideo ? data.demoVideo : undefined,
-    });
+    const response = await apiClient.post<InstructorResponse>(
+      "/auth/register-creator",
+      buildCreatorPayload(finalData)
+    );
 
     if (!response.success) {
       setApiResponse({ status: "Error", message: response.message ?? "Something went wrong" });
@@ -76,7 +123,8 @@ const InstructorStep4 = ({
         status: "Success",
         message: response.message ?? "Application Submitted Successfully",
       });
-      setToast({ message: "sent a verification !", type: "success" });
+      setToast({ message: "Application sent!", type: "success" });
+      clearCreatorDraft();
 
       if (response?.data?.redirectToVerificationPage) {
         router.push("/auth/verification-sent");
@@ -187,7 +235,12 @@ const InstructorStep4 = ({
         onSubmit={handleSubmit(onSubmit)}
         className='space-y-4'
       >
-        <h2 className='mb-4'>Additional Information</h2>
+        <div className='mb-4'>
+          <h2 className='text-lg font-extrabold text-navy sm:text-xl'>Your public profile</h2>
+          <p className='mt-0.5 text-xs text-muted'>
+            This is what learners and readers see on your creator page.
+          </p>
+        </div>
         <div className='grid grid-cols-1 md:grid-cols-2 gap-3'>
           {/* Tell us about yourself */}
           <div className='md:col-span-2'>
@@ -206,13 +259,59 @@ const InstructorStep4 = ({
               })}
               rows={3}
               defaultValue={instructorData.bio}
-              placeholder='Tell us about yourself, your teaching philosophy, and what makes you unique...'
+              placeholder='Tell us about yourself, what you teach, write or make, and what makes you unique...'
               className={`w-full text-sm px-3 py-2 rounded border focus:ring-1 focus:ring-orange focus:border-transparent focus:outline-none transition placeholder:text-sm resize-none ${errors.bio ? "border-red-200 bg-red-50" : "border-gray-200"}`}
             />
             {errors.bio && <span className='text-xs text-red-500 mt-1'>{errors.bio.message}</span>}
           </div>
 
+          {/* Headline */}
+          <div className='md:col-span-2'>
+            <label htmlFor='headline' className='block text-sm font-medium text-navy mb-1'>
+              Headline
+            </label>
+            <input
+              id='headline'
+              {...register("headline", {
+                maxLength: { value: 120, message: "Keep the headline under 120 characters." },
+                pattern: { value: /^[^<>]*$/, message: "Angle brackets (< >) are not allowed." },
+              })}
+              defaultValue={instructorData.headline}
+              placeholder='e.g. Data science teacher and author of two novels'
+              className={`w-full text-sm px-3 py-2 rounded border focus:ring-1 focus:ring-orange focus:border-transparent focus:outline-none transition placeholder:text-sm ${errors.headline ? "border-red-200 bg-red-50" : "border-gray-200"}`}
+            />
+            {errors.headline && <span className='text-xs text-red-500 mt-1'>{errors.headline.message}</span>}
+          </div>
+
+          {/* Profile URL */}
+          <div className='md:col-span-2'>
+            <label htmlFor='slug' className='block text-sm font-medium text-navy mb-1'>
+              Profile URL
+            </label>
+            <div
+              className={`flex items-center overflow-hidden rounded border text-sm ${slugStatus.state === "bad" ? "border-red-200 bg-red-50" : "border-gray-200"}`}
+            >
+              <span className='shrink-0 bg-gray-100 px-3 py-2 text-gray-500'>aloskill.com/creators/</span>
+              <input
+                id='slug'
+                value={slug}
+                onChange={e => setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40))}
+                placeholder='your-name'
+                className='min-w-0 flex-1 bg-transparent px-2 py-2 focus:outline-none'
+                aria-describedby='slug-status'
+              />
+            </div>
+            <span
+              id='slug-status'
+              aria-live='polite'
+              className={`mt-1 block text-xs ${slugStatus.state === "ok" ? "text-green-600" : slugStatus.state === "bad" ? "text-red-500" : "text-gray-400"}`}
+            >
+              {slugStatus.message || "Leave empty and we will make one from your name."}
+            </span>
+          </div>
+
           {/* Course Demo Video */}
+          {teaches && (
           <div className='md:col-span-2'>
             <label className='block text-sm font-medium text-navy mb-1'>
               <span className=''>Course Demo Video Link </span>
@@ -230,6 +329,7 @@ const InstructorStep4 = ({
               <span className='text-xs text-red-500 mt-1'>{errors.demoVideo.message}</span>
             )}
           </div>
+          )}
 
           {/* Skills */}
           <div className='md:col-span-2'>
@@ -276,7 +376,7 @@ const InstructorStep4 = ({
           {/* Social Accounts */}
           <div className='md:col-span-2'>
             <label className='block text-sm font-medium text-navy mb-1'>
-              <span className=''>Social Accounts *</span>
+              <span className=''>Social Accounts</span>
             </label>
             <div className='flex gap-2 mb-2'>
               <select
@@ -360,7 +460,12 @@ const InstructorStep4 = ({
                 type='checkbox'
                 className='w-4 h-4 accent-orange'
               />
-              <span>Terms and Conditions</span>
+              <span>
+                I agree to the{" "}
+                <a href='/terms' target='_blank' className='text-orange-600 underline'>
+                  Terms and Conditions
+                </a>
+              </span>
             </div>
             {errors.terms && (
               <span className='text-xs text-red-500 mt-1'>{errors.terms.message}</span>
@@ -372,6 +477,7 @@ const InstructorStep4 = ({
           handlePrevious={handlePrevious}
           isSubmitting={isSubmitting}
           currentStep={currentStep}
+          isLast
         />
 
         {toast && (

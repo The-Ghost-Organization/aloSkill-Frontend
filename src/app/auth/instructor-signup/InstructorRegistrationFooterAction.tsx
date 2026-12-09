@@ -7,16 +7,19 @@ const InstructorRegistrationFooterAction = ({
   isSubmitting,
   currentStep,
   handlePrevious,
+  isLast = false,
 }: {
   handleCancel?: () => void;
   isSubmitting: boolean;
   currentStep: number;
   handlePrevious?: () => void;
+  isLast?: boolean;
 }) => {
   return (
     <div className='flex items-center justify-between'>
       {currentStep > 0 ? (
         <button
+          type='button'
           onClick={handlePrevious}
           className='px-4 py-1.5 text-navy rounded bg-gray-100 font-medium hover:text-navy hover:bg-gray-200 transition-colors cursor-pointer'
         >
@@ -24,6 +27,7 @@ const InstructorRegistrationFooterAction = ({
         </button>
       ) : (
         <button
+          type='button'
           onClick={handleCancel}
           className='px-4 py-1.5 text-navy rounded bg-gray-100 font-medium hover:text-navy hover:bg-gray-200 transition-colors cursor-pointer'
         >
@@ -32,6 +36,7 @@ const InstructorRegistrationFooterAction = ({
       )}
       <button
         type='submit'
+        disabled={isSubmitting}
         className='px-4 py-1.5 bg-orange text-white rounded font-medium hover:bg-orange-light transition-colors cursor-pointer'
       >
         {isSubmitting ? (
@@ -40,7 +45,7 @@ const InstructorRegistrationFooterAction = ({
             Saving...
           </span>
         ) :
-          currentStep === 4 ? 'Submit' : 'Save and Next'
+          isLast ? 'Submit application' : 'Save and Next'
         }
       </button>
     </div>

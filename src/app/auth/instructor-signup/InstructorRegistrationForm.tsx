@@ -7,20 +7,51 @@ import {
   BookOpen,
   Briefcase,
   CheckCircle2,
+  GraduationCap,
   Home,
+  LayoutGrid,
   LogIn,
   User,
+  Wrench,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useSessionContext } from "../../contexts/SessionContext.tsx";
+import { loadCreatorDraft, saveCreatorDraft } from "./creatorDraft.ts";
+import CreatorStepAuthor from "./CreatorStepAuthor.tsx";
+import CreatorStepMaker from "./CreatorStepMaker.tsx";
+import CreatorStepSpecialties from "./CreatorStepSpecialties.tsx";
 import InstructorStep0 from "./InstructorStep0.tsx";
 import InstructorStep1 from "./InstructorStep1.tsx";
 import InstructorStep2 from "./InstructorStep2.tsx";
 import InstructorStep3 from "./InstructorStep3.tsx";
 import InstructorStep4 from "./InstructorStep4.tsx";
 
+export type CreatorSpecialty = "INSTRUCTOR" | "AUTHOR" | "MAKER";
+
+export interface PublishedWork {
+  title: string;
+  publisher: string;
+  year: string;
+  link: string;
+}
+
 export interface FormData {
+  specialties: CreatorSpecialty[];
+  author: {
+    penName: string;
+    genres: string[];
+    publishedWorks: PublishedWork[];
+    writingSample: string;
+  };
+  maker: {
+    whatYouMake: string;
+    category: string;
+    samplePhotos: string[];
+    source: "" | "OWN" | "RESELL";
+  };
+  headline: string;
+  slug: string;
   displayName: string;
   profileImage: string | null;
   DOB: string;
@@ -57,6 +88,11 @@ export const InstructorRegistrationForm = ({ embedded = false }: { embedded?: bo
     message: string;
   }>({ status: "", message: "" });
   const [instructorData, setInstructorData] = useState<FormData>({
+    specialties: [],
+    author: { penName: "", genres: [], publishedWorks: [], writingSample: "" },
+    maker: { whatYouMake: "", category: "", samplePhotos: [], source: "" },
+    headline: "",
+    slug: "",
     displayName: "",
     profileImage: null,
     DOB: "",
@@ -86,22 +122,56 @@ export const InstructorRegistrationForm = ({ embedded = false }: { embedded?: bo
 
   useEffect(() => {
     if (user?.role?.includes("INSTRUCTOR")) {
-      router.push("/");
+      router.push("/dashboard/instructor/settings");
     }
     if (user?.email) {
       setInstructorData(prev => ({ ...prev, email: user?.email }));
     }
   }, [user, router]);
 
-  const STEPS = [
-    { number: 0, title: "Login Info", icon: LogIn },
-    { number: 1, title: "Personal Info", icon: User },
-    { number: 2, title: "Professional", icon: Briefcase },
-    { number: 3, title: "Course Details", icon: BookOpen },
-    { number: 4, title: "Additional", icon: Award },
-  ];
+  // Restore an unfinished application from this browser once, then keep saving it.
+  const restored = useRef(false);
+  useEffect(() => {
+    if (restored.current) return;
+    restored.current = true;
+    const draft = loadCreatorDraft();
+    if (draft) {
+      setInstructorData(prev => ({
+        ...prev,
+        ...draft.data,
+        email: prev.email || draft.data.email || "",
+        password: undefined,
+      }));
+      // A new account must type its password again, so it restarts on the first step.
+      setCurrentStep(user?.email ? draft.step : 0);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (restored.current && apiResponse.status !== "Success") {
+      saveCreatorDraft(instructorData, currentStep);
+    }
+  }, [instructorData, currentStep, apiResponse.status]);
 
-  const progressPercent = (currentStep / (STEPS.length - 1)) * 100;
+  type StepKey = "account" | "specialties" | "personal" | "professional" | "course" | "author" | "maker" | "profile";
+  const isLoggedIn = Boolean(user?.email);
+  const STEPS = useMemo(() => {
+    const all: { key: StepKey; title: string; icon: typeof LogIn; show: boolean }[] = [
+      { key: "account", title: "Account", icon: LogIn, show: !isLoggedIn },
+      { key: "specialties", title: "Create", icon: LayoutGrid, show: true },
+      { key: "personal", title: "About you", icon: User, show: true },
+      { key: "professional", title: "Expertise", icon: Briefcase, show: true },
+      { key: "course", title: "Courses", icon: GraduationCap, show: instructorData.specialties.includes("INSTRUCTOR") },
+      { key: "author", title: "Books", icon: BookOpen, show: instructorData.specialties.includes("AUTHOR") },
+      { key: "maker", title: "Tools", icon: Wrench, show: instructorData.specialties.includes("MAKER") },
+      { key: "profile", title: "Profile", icon: Award, show: true },
+    ];
+    return all.filter(step => step.show).map((step, number) => ({ ...step, number }));
+  }, [isLoggedIn, instructorData.specialties]);
+
+  const safeStep = Math.min(currentStep, STEPS.length - 1);
+  const activeKey = STEPS[safeStep]?.key;
+  const progressPercent = STEPS.length > 1 ? (safeStep / (STEPS.length - 1)) * 100 : 0;
 
   const StatusMessage = () => {
     if (!apiResponse.status) return null;
@@ -141,7 +211,7 @@ export const InstructorRegistrationForm = ({ embedded = false }: { embedded?: bo
 
           {/* Center label */}
           <span className='hidden text-sm font-medium text-gray-400 sm:block'>
-            Instructor Application
+            Creator Application
           </span>
 
           {/* Return Home button */}
@@ -162,14 +232,14 @@ export const InstructorRegistrationForm = ({ embedded = false }: { embedded?: bo
           <div className='mb-3 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1'>
             <div className='h-1.5 w-1.5 rounded-full bg-orange-500' />
             <span className='text-xs font-semibold text-orange-600'>
-              Join Our Instructor Community
+              Teach, write or sell on Aloskill
             </span>
           </div>
           <h1 className='mb-2 text-[26px] font-extrabold tracking-tight text-gray-900'>
-            Become an <span className='text-orange-500'>Instructor</span>
+            Become a <span className='text-orange-500'>Creator</span>
           </h1>
           <p className='text-sm text-gray-500'>
-            Share your expertise and empower thousands of learners across Bangladesh
+            One profile for your courses, books and tools, seen by learners across Bangladesh
           </p>
         </div>
 
@@ -184,14 +254,14 @@ export const InstructorRegistrationForm = ({ embedded = false }: { embedded?: bo
                   <div className='flex flex-col items-center gap-1.5'>
                     <div
                       className={`flex h-9 w-9 items-center justify-center rounded-full border-2 transition-all duration-300 ${
-                        currentStep > step.number
+                        safeStep > step.number
                           ? "border-green-400 bg-green-400 text-white shadow-md shadow-green-100"
-                          : currentStep === step.number
+                          : safeStep === step.number
                             ? "border-orange-500 bg-orange-500 text-white shadow-md shadow-orange-200"
                             : "border-gray-200 bg-white text-gray-300"
                       }`}
                     >
-                      {currentStep > step.number ? (
+                      {safeStep > step.number ? (
                         <CheckCircle2 className='h-4 w-4' />
                       ) : (
                         <step.icon className='h-4 w-4' />
@@ -199,9 +269,9 @@ export const InstructorRegistrationForm = ({ embedded = false }: { embedded?: bo
                     </div>
                     <span
                       className={`hidden text-[10px] font-semibold tracking-wide sm:block ${
-                        currentStep > step.number
+                        safeStep > step.number
                           ? "text-green-500"
-                          : currentStep === step.number
+                          : safeStep === step.number
                             ? "text-orange-500"
                             : "text-gray-300"
                       }`}
@@ -216,9 +286,9 @@ export const InstructorRegistrationForm = ({ embedded = false }: { embedded?: bo
                         className='absolute inset-y-0 left-0 rounded-full bg-orange-400 transition-all duration-500'
                         style={{
                           width:
-                            currentStep > step.number
+                            safeStep > step.number
                               ? "100%"
-                              : currentStep === step.number
+                              : safeStep === step.number
                                 ? "50%"
                                 : "0%",
                         }}
@@ -247,41 +317,65 @@ export const InstructorRegistrationForm = ({ embedded = false }: { embedded?: bo
           <div className='p-6 sm:p-8'>
             <StatusMessage />
 
-            {currentStep === 0 && (
+            {activeKey === "account" && (
               <InstructorStep0
-                currentStep={currentStep}
+                currentStep={safeStep}
                 setCurrentStep={setCurrentStep}
                 instructorData={instructorData}
                 setInstructorData={setInstructorData}
               />
             )}
-            {currentStep === 1 && (
+            {activeKey === "specialties" && (
+              <CreatorStepSpecialties
+                currentStep={safeStep}
+                setCurrentStep={setCurrentStep}
+                instructorData={instructorData}
+                setInstructorData={setInstructorData}
+              />
+            )}
+            {activeKey === "personal" && (
               <InstructorStep1
-                currentStep={currentStep}
+                currentStep={safeStep}
                 setCurrentStep={setCurrentStep}
                 instructorData={instructorData}
                 setInstructorData={setInstructorData}
               />
             )}
-            {currentStep === 2 && (
+            {activeKey === "professional" && (
               <InstructorStep2
-                currentStep={currentStep}
+                currentStep={safeStep}
                 setCurrentStep={setCurrentStep}
                 instructorData={instructorData}
                 setInstructorData={setInstructorData}
               />
             )}
-            {currentStep === 3 && (
+            {activeKey === "course" && (
               <InstructorStep3
-                currentStep={currentStep}
+                currentStep={safeStep}
                 setCurrentStep={setCurrentStep}
                 instructorData={instructorData}
                 setInstructorData={setInstructorData}
               />
             )}
-            {currentStep === 4 && (
+            {activeKey === "author" && (
+              <CreatorStepAuthor
+                currentStep={safeStep}
+                setCurrentStep={setCurrentStep}
+                instructorData={instructorData}
+                setInstructorData={setInstructorData}
+              />
+            )}
+            {activeKey === "maker" && (
+              <CreatorStepMaker
+                currentStep={safeStep}
+                setCurrentStep={setCurrentStep}
+                instructorData={instructorData}
+                setInstructorData={setInstructorData}
+              />
+            )}
+            {activeKey === "profile" && (
               <InstructorStep4
-                currentStep={currentStep}
+                currentStep={safeStep}
                 setCurrentStep={setCurrentStep}
                 instructorData={instructorData}
                 setInstructorData={setInstructorData}
@@ -293,7 +387,7 @@ export const InstructorRegistrationForm = ({ embedded = false }: { embedded?: bo
           {/* ── Card Footer ── */}
           <div className='flex items-center justify-between border-t border-gray-100 bg-gray-50 px-6 py-3'>
             <p className='text-[11px] text-gray-400'>
-              Step <span className='font-semibold text-gray-600'>{currentStep + 1}</span> of{" "}
+              Step <span className='font-semibold text-gray-600'>{safeStep + 1}</span> of{" "}
               <span className='font-semibold text-gray-600'>{STEPS.length}</span>
             </p>
             <p className='text-[11px] text-gray-400'>🔒 Your data is securely encrypted</p>

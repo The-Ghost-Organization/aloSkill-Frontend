@@ -2,7 +2,7 @@
 
 import InstructorRegistrationForm from "@/app/auth/instructor-signup/InstructorRegistrationForm.tsx";
 import { useSessionContext } from "@/app/contexts/SessionContext";
-import { ArrowDown, ArrowRight, BookOpen, CheckCircle2, GraduationCap, Users } from "lucide-react";
+import { ArrowDown, ArrowRight, BookOpen, CheckCircle2, GraduationCap, Wrench } from "lucide-react";
 import Link from "next/link";
 
 const opportunities = [
@@ -14,12 +14,12 @@ const opportunities = [
   {
     icon: BookOpen,
     title: "Publish your books",
-    description: "Instructors can submit their own books for review and publication.",
+    description: "Writers and authors can sell e-books and printed books, with delivery handled for them.",
   },
   {
-    icon: Users,
-    title: "Connect with learners",
-    description: "Build your instructor profile and help learners grow through your content.",
+    icon: Wrench,
+    title: "Sell your tools",
+    description: "Makers can list kits and products; everything you create shows on one profile.",
   },
 ];
 
@@ -36,17 +36,17 @@ export default function EarnPage() {
             Earn with AloSkill
           </span>
           <h1 className='mt-5 text-3xl font-extrabold leading-tight sm:text-4xl'>
-            Share your expertise. Grow as an instructor.
+            Teach, write or sell. One creator profile for all of it.
           </h1>
           <p className='mt-4 max-w-xl text-sm leading-7 text-slate-200 sm:text-base'>
-            Teach learners through courses, publish your own books, and build your presence on
-            AloSkill. Start by applying to become an instructor.
+            Teach learners through courses, publish your books, sell your tools, and show them all
+            on one public profile. Start by applying to become a creator.
           </p>
           <a
             href='#instructor-application'
             className='mt-7 inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-600'
           >
-            {isInstructor ? "Your instructor dashboard" : "Become an instructor"}{" "}
+            {isInstructor ? "Your creator dashboard" : "Become a creator"}{" "}
             <ArrowDown className='h-4 w-4' />
           </a>
         </div>
@@ -94,7 +94,7 @@ export default function EarnPage() {
             id='application-heading'
             className='mt-2 text-2xl font-bold text-slate-900'
           >
-            Your instructor journey starts here
+            Your creator journey starts here
           </h2>
           <div className='mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-600'>
             <span className='inline-flex items-center gap-2'>
@@ -111,9 +111,9 @@ export default function EarnPage() {
         {!isLoading &&
           (isInstructor ? (
             <div className='mx-auto max-w-3xl rounded-2xl border border-orange-200 bg-white p-6 text-center'>
-              <h3 className='text-lg font-bold text-slate-900'>You are already an instructor</h3>
+              <h3 className='text-lg font-bold text-slate-900'>You are already a creator</h3>
               <p className='mt-2 text-sm text-slate-600'>
-                Continue creating courses and managing your books from your dashboard.
+                Keep creating courses, books and products from your dashboard.
               </p>
               <Link
                 href='/dashboard/instructor'

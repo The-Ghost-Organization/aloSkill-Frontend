@@ -88,9 +88,7 @@ const InstructorStep0 = ({
       password: isLoggedIn ? instructorData.password : data.password,
     });
 
-    if (currentStep < 4) {
-      setCurrentStep(currentStep + 1);
-    }
+    setCurrentStep(currentStep + 1);
   };
 
   const handleCancel = () => {

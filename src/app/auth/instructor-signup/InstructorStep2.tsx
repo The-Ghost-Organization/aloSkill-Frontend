@@ -30,9 +30,7 @@ const InstructorStep2 = ({
 
   // ── Handlers — unchanged ────────────────────────────────────────────────────
   const onSubmit: SubmitHandler<Inputs> = async data => {
-    if (currentStep < 4) {
-      setCurrentStep(currentStep + 1);
-    }
+    setCurrentStep(currentStep + 1);
     data.experience = Number(data.experience);
     data.teachingExperience = Number(data.teachingExperience);
     setInstructorData({

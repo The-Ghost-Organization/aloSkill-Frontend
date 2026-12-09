@@ -69,10 +69,10 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
 
               {/* Become Instructor Button */}
               <Link
-                href={"/auth/instructor-signup"}
+                href={"/auth/creator-signup"}
                 className='w-full sm:w-auto text-center px-3 sm:px-4 py-2 bg-orange-50 text-orange-dark rounded font-medium hover:bg-orange-100 transition-colors flex items-center justify-center gap-2 text-sm sm:text-base'
               >
-                Become Instructor
+                Become a Creator
                 <ChevronRight />
               </Link>
             </div>
