@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 
 import InstructorCard from "@/app/(mainLayout)/instructors/InstructorCard";
-import BorderGradientButton from "@/components/buttons/BorderGradientButton.tsx";
 import GradientButton from "@/components/buttons/GradientButton.tsx";
 import SectionHeader from "@/components/sections/SectionHeader.tsx";
 import { apiClient } from "@/lib/api/client.ts";
@@ -19,10 +18,6 @@ export function InstructorsSectionAdvanced() {
   const handleAllInstructor = () => {
     setLoading(true);
     router.push("/instructors");
-  };
-  const handleAllCourses = () => {
-    setLoading(true);
-    router.push("/courses");
   };
   useEffect(() => {
     const fetchFeatured = async () => {
@@ -49,7 +44,6 @@ export function InstructorsSectionAdvanced() {
 
           <div className='px-4 sm:px-6 lg:px-8 animate-fade-in'>
             <SectionHeader
-              badge='Our Instructor'
               title='Meet our'
               color_title='Expert Instructors'
               subtitle='Learn from industry experts and entrepreneurs who share real-world skills you can apply immediately.'
@@ -65,7 +59,6 @@ export function InstructorsSectionAdvanced() {
               >
                 All Experts
               </GradientButton>
-              <BorderGradientButton onClick={handleAllCourses}>Find Courses</BorderGradientButton>
             </div>
           </div>
 

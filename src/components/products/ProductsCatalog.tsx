@@ -204,14 +204,32 @@ function Pagination({
 
 export default function ProductsCatalog({
   onTotalChange,
+  urlSearch = null,
+  urlCategory = null,
 }: {
   onTotalChange?: (total: number) => void;
+  /** `?q=` from the URL (sidebar product search). */
+  urlSearch?: string | null;
+  /** `?category=` from the URL (sidebar category links). */
+  urlCategory?: string | null;
 }) {
   const { products, loading, error, truncated, reload } = useProductCatalog();
   const [filters, setFilters] = useState<ProductFilterState>(initialProductFilters);
   const [page, setPage] = useState(1);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const gridTopRef = useRef<HTMLDivElement>(null);
+
+  // Apply search/category coming from the URL, e.g. the sidebar's product search.
+  useEffect(() => {
+    if (urlSearch === null && urlCategory === null) return;
+    setFilters(prev => ({
+      ...initialProductFilters,
+      sort: prev.sort,
+      search: (urlSearch ?? "").slice(0, 120),
+      categories: urlCategory ? [urlCategory] : [],
+    }));
+    setPage(1);
+  }, [urlSearch, urlCategory]);
 
   useEffect(() => {
     if (!loading) onTotalChange?.(products.length);

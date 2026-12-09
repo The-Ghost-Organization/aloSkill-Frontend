@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { productMoney, type Product, type ProductPage } from "./product.types";
+import { PRODUCT_CATEGORIES } from "./catalog";
 
 const field =
   "mt-1 w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 text-sm focus:outline-orange-500";
@@ -315,10 +316,16 @@ export default function ProductManager({
                 className={field}
                 required
                 maxLength={80}
-                placeholder='Stationery, course kit, learning tool…'
+                placeholder='Books & Resources, Tools, Business & Educational…'
+                list='product-category-suggestions'
                 value={form.category}
                 onChange={e => setForm({ ...form, category: e.target.value })}
               />
+              <datalist id='product-category-suggestions'>
+                {PRODUCT_CATEGORIES.map(c => (
+                  <option key={c} value={c} />
+                ))}
+              </datalist>
             </label>
             <label className='text-sm'>
               Proposed selling price (BDT)

@@ -61,7 +61,8 @@ export function countActiveProductFilters(filters: ProductFilterState): number {
  */
 export function applyProductFilters(products: Product[], filters: ProductFilterState): Product[] {
   const query = filters.search.trim().toLowerCase();
-  const categorySet = new Set(filters.categories);
+  // Categories are free text, so match them case-insensitively.
+  const categorySet = new Set(filters.categories.map(c => c.trim().toLowerCase()));
   const priceFilterActive = filters.minPrice !== null || filters.maxPrice !== null;
 
   const result = products.filter(product => {
@@ -69,7 +70,7 @@ export function applyProductFilters(products: Product[], filters: ProductFilterS
       const haystack = `${product.title} ${product.category}`.toLowerCase();
       if (!haystack.includes(query)) return false;
     }
-    if (categorySet.size > 0 && !categorySet.has(product.category)) return false;
+    if (categorySet.size > 0 && !categorySet.has(product.category.trim().toLowerCase())) return false;
 
     if (priceFilterActive) {
       const price = productPrice(product);

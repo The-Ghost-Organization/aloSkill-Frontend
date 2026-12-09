@@ -1,7 +1,7 @@
 "use client";
 import BorderGradientButton from "@/components/buttons/BorderGradientButton.tsx";
 import { motion, type Variants } from "framer-motion";
-import { ArrowRightIcon, Award, BookOpen, Send, Sparkles, Star, Users } from "lucide-react";
+import { ArrowRightIcon, BookOpen, Send, Sparkles, Star, Users } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -19,9 +19,8 @@ const avatars = [
 ];
 
 const features = [
-  { icon: BookOpen, label: "Learn & Earn Togethe" },
+  { icon: BookOpen, label: "Learn & Earn Together" },
   { icon: Users, label: "Industry Expert Instructors" },
-  { icon: Award, label: "Start Learning & Get Certified" },
 ];
 
 const stats = [
@@ -358,7 +357,7 @@ export default function HeroSection() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <BorderGradientButton icon={Send}>Become a Creator</BorderGradientButton>
+                <BorderGradientButton icon={Send}>Become an Instructor or Writer</BorderGradientButton>
               </motion.div>
             </Link>
           </motion.div>
@@ -373,7 +372,7 @@ export default function HeroSection() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <BorderGradientButton icon={Send}>Become a Creator</BorderGradientButton>
+                  <BorderGradientButton icon={Send}>Become an Instructor or Writer</BorderGradientButton>
                 </motion.div>
               </Link>
             </motion.div>

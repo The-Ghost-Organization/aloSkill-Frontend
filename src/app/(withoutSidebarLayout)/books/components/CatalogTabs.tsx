@@ -6,6 +6,8 @@ import {
   type CatalogTab,
   DEFAULT_CATALOG_TAB,
   parseCatalogTab,
+  PRODUCT_CATEGORY_PARAM,
+  PRODUCT_SEARCH_PARAM,
 } from "@/components/products/catalog";
 import ProductsCatalog from "@/components/products/ProductsCatalog";
 import { BookOpen, ShoppingBag } from "lucide-react";
@@ -140,7 +142,11 @@ export default function CatalogTabs({
         aria-labelledby='catalog-tab-products'
         hidden={activeTab !== "products"}
       >
-        {productsMounted && <ProductsCatalog onTotalChange={setProductCount} />}
+        {productsMounted && <ProductsCatalog
+            onTotalChange={setProductCount}
+            urlSearch={searchParams.get(PRODUCT_SEARCH_PARAM)}
+            urlCategory={searchParams.get(PRODUCT_CATEGORY_PARAM)}
+          />}
       </div>
     </>
   );

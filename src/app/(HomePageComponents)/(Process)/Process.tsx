@@ -1,37 +1,38 @@
 // "use client";
 
 import SectionMiddleHeader from "@/components/sections/SectionMiddleHeader.tsx";
-import { Code2, PenTool, Rocket, Search } from "lucide-react";
+import { Award, BookOpenCheck, GraduationCap, UserPlus } from "lucide-react";
 import styles from "./process.module.css";
 
+// How a learner moves through AloSkill, from sign-up to a certificate.
 const steps = [
   {
     id: "01",
-    title: "Strategy & Scope",
-    desc: "We dive deep to map the technical blueprint and business KPIs.",
-    icon: Search,
-    color: "from-cyan-500 to-blue-500", // Start Cool
+    title: "Create a Free Account",
+    desc: "বিনামূল্যে রেজিস্ট্রেশন করুন এবং আপনার প্রোফাইল তৈরি করুন।",
+    icon: UserPlus,
+    color: "from-cyan-500 to-blue-500",
   },
   {
     id: "02",
-    title: "UX/UI Design",
-    desc: "High-fidelity prototypes that visualize the exact end-product.",
-    icon: PenTool,
-    color: "from-blue-500 to-violet-500", // Transition
+    title: "Choose a Course or Book",
+    desc: "আপনার লক্ষ্য অনুযায়ী কোর্স, বই বা বান্ডেল বেছে নিন।",
+    icon: BookOpenCheck,
+    color: "from-blue-500 to-violet-500",
   },
   {
     id: "03",
-    title: "Development",
-    desc: "Scalable, clean code built on modern stacks like Next.js.",
-    icon: Code2,
-    color: "from-violet-500 to-fuchsia-500", // Heat up
+    title: "Learn & Practice",
+    desc: "ভিডিও লেসন, কুইজ ও অ্যাসাইনমেন্টের মাধ্যমে নিজের গতিতে শিখুন।",
+    icon: GraduationCap,
+    color: "from-violet-500 to-fuchsia-500",
   },
   {
     id: "04",
-    title: "Launch & Scale",
-    desc: "Seamless deployment with analytics and performance monitoring.",
-    icon: Rocket,
-    color: "from-fuchsia-500 to-amber-500", // Victory
+    title: "Get Certified & Grow",
+    desc: "কোর্স শেষ করে সার্টিফিকেট নিন এবং ক্যারিয়ারে এগিয়ে যান।",
+    icon: Award,
+    color: "from-fuchsia-500 to-amber-500",
   },
 ];
 
@@ -44,7 +45,7 @@ export default function ProcessPerfect() {
           <SectionMiddleHeader
             title='The Execution'
             color_title='Flow'
-            subtitle='AloSkill-এ আপনার প্রজেক্টের জন্য আমরা যেভাবে কাজ করি।'
+            subtitle='AloSkill-এ আপনার শেখার যাত্রা যেভাবে এগোয় — চারটি সহজ ধাপে।'
           />
         </div>
 

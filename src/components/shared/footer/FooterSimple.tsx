@@ -13,41 +13,33 @@ import {
 import Image from "next/image";
 import Logo from "../header/Logo.tsx";
 
+// About Us, Student Spotlight, Business Strategy and Project Management are turned off.
 const footerLinks = {
   usefulLinks: [
-    { label: "About Us", href: "/about" },
     { label: "Privacy Policy", href: "/privacy" },
     { label: "Terms & condition", href: "/terms" },
     { label: "Refund policy", href: "/refund-policy" },
-    { label: "Student spotlight", href: "/spotlight" },
   ],
   learning: [
-    { label: "Business Strategy", href: "/learning/business" },
-    { label: "Become A Teacher", href: "/learning/teacher" },
-    { label: "Project Management", href: "/learning/project" },
+    { label: "Become an Instructor or Writer", href: "/auth/creator-signup" },
     { label: "Membership", href: "/membership" },
   ],
-  resources: [
-    { label: "Online Guides", href: "/guides" },
-    { label: "Latest News", href: "/news" },
-    { label: "Forum", href: "/forum" },
-    { label: "Downloads", href: "/downloads" },
-  ],
+  resources: [{ label: "Latest News", href: "/news" }],
   contact: [
     {
       icon: Phone,
-      label: "+88-658 654 528",
-      href: "tel:+8801658654528",
+      label: "+880 1896-121939",
+      href: "tel:+8801896121939",
     },
     {
       icon: Mail,
-      label: "info@aloskill.com",
-      href: "mailto:info@aloskill.com",
+      label: "support@aloskill.com",
+      href: "mailto:support@aloskill.com",
     },
     {
       icon: MapPin,
-      label: "PO Box 16122 Collins Street, West Victoria 8007 Australia",
-      href: "#",
+      label: "20, Tipu Sultan Road, Wari, Dhaka-1203",
+      href: "https://www.google.com/maps/search/?api=1&query=20+Tipu+Sultan+Road+Wari+Dhaka+1203",
     },
   ],
 };

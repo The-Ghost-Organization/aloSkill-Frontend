@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 const socialLinks = [
-  { icon: Mail, href: "mailto:info@aloskill.com", label: "Email" },
+  { icon: Mail, href: "mailto:support@aloskill.com", label: "Email" },
   { icon: Facebook, href: "facebook.com", label: "Facebook" },
   { icon: Instagram, href: "facebook.com", label: "Instagram" },
 ];

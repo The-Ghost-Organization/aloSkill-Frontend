@@ -20,7 +20,7 @@ import {
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
-const SUPPORT_EMAIL = "info@aloskill.com";
+const SUPPORT_EMAIL = "support@aloskill.com";
 const SUPPORT_PHONE_DISPLAY = "+880 1658-654528";
 const SUPPORT_PHONE_HREF = "tel:+8801658654528";
 

@@ -15,7 +15,6 @@ import TestimonialSlider from "../(HomePageComponents)/(TestimonialSection)/Test
 import { DiscoverBooksSectionCarousel } from "../(HomePageComponents)/DiscoverBooksSectionCarousel.tsx";
 import HomepageProductsSection from "../(HomePageComponents)/HomepageProductsSection";
 import HomepageGameSection from "../(HomePageComponents)/HomepageGameSection";
-import FAQStickyStack from "../(HomePageComponents)/FAQStickyStack.tsx";
 import StdTestimonials from "../(HomePageComponents)/StdTestimonials.tsx";
 
 const MobileMenuWrapper = dynamic(() => import("../(HomePageComponents)/MobileMenuWrapper.tsx"));
@@ -31,14 +30,14 @@ export default function HomePage() {
       <StatsSection />
       <CategoriesSectionAnimated />
       <WhyLearnSectionAnimated />
+      <ProcessPerfect />
       <HomepageGameSection />
       <PopularCoursesSection />
       <DiscoverBooksSectionCarousel />
       <HomepageProductsSection />
       <InstructorsSectionAdvanced />
       <StdTestimonials />
-      <ProcessPerfect />
-      <FAQStickyStack />
+      {/* Common Questions (FAQStickyStack) is turned off on the homepage. */}
       <TestimonialSlider />
      
       <CertificateSectionSimple />
