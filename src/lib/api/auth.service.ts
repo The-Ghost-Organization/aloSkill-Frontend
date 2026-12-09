@@ -81,10 +81,11 @@ export const authService = {
   currentUser: null as UserData | null,
 
   // Register new user
-  async register(payload: RegisterPayload) {
-    const response = await apiClient.post<AuthResponse>("/auth/register", payload);
+  async register(payload: RegisterPayload, extraHeaders?: Record<string, string>) {
+    const response = await apiClient.post<AuthResponse>("/auth/register", payload, extraHeaders);
 
-    if (response.success && response.data) {
+    // Only cache in the browser: on the server this object is shared by every visitor.
+    if (typeof window !== "undefined" && response.success && response.data) {
       // Store user data in memory
       this.currentUser = response.data;
     }
@@ -93,8 +94,8 @@ export const authService = {
   },
 
   // Login user
-  async login(payload: LoginPayload) {
-    const response = await apiClient.post<AuthResponse>("/auth/login", payload);
+  async login(payload: LoginPayload, extraHeaders?: Record<string, string>) {
+    const response = await apiClient.post<AuthResponse>("/auth/login", payload, extraHeaders);
 
     // if (response.success && response.data) {
     //   this.currentUser = response.data;
@@ -104,8 +105,8 @@ export const authService = {
   },
 
   // Login admin
-  async loginAdmin(payload: LoginPayload) {
-    const response = await apiClient.post<AuthResponse>("/auth/admin-login", payload);
+  async loginAdmin(payload: LoginPayload, extraHeaders?: Record<string, string>) {
+    const response = await apiClient.post<AuthResponse>("/auth/admin-login", payload, extraHeaders);
 
     // if (response.success && response.data) {
     //   this.currentUser = response.data;
@@ -153,13 +154,14 @@ export const authService = {
   },
 
   // Refresh access token (automatic via cookies)
-  async refreshToken(token: string) {
+  async refreshToken(token: string, extraHeaders?: Record<string, string>) {
     const response = await apiClient.post<AuthResponse>(
       "/auth/refresh",
       {},
-      { Authorization: `Bearer ${token}` }
+      { ...extraHeaders, Authorization: `Bearer ${token}` }
     );
-    if (response.success && response.data) {
+    // Only cache in the browser: on the server this object is shared by every visitor.
+    if (typeof window !== "undefined" && response.success && response.data) {
       this.currentUser = response.data;
     }
 
