@@ -5,8 +5,13 @@ import { revalidatePath } from "next/cache";
 import { apiClient } from "../../../../../lib/api/client";
 import { authOptions } from "../../../../api/auth/[...nextauth]/route";
 
+export type CreatorSpecialty = "INSTRUCTOR" | "AUTHOR" | "MAKER";
+export type SpecialtyStatus = "PENDING" | "APPROVED" | "REJECTED";
+
 export type AdminInstructor = {
   id: string;
+  slug: string | null;
+  specialties: { specialty: CreatorSpecialty; status: SpecialtyStatus }[];
   userId: string;
   displayName: string;
   status: "PENDING" | "APPROVED" | "REJECTED";
@@ -18,13 +23,32 @@ export type AdminInstructor = {
   user: { email: string; status: "ACTIVE" | "INACTIVE" | "SUSPENDED" | "PENDING_VERIFICATION"; avatarUrl: string | null };
 };
 
-export type InstructorDetails = Omit<AdminInstructor, "rating" | "ratingCount" | "courseCount" | "activeEnrollments"> & {
+export type InstructorDetails = Omit<AdminInstructor, "rating" | "ratingCount" | "courseCount" | "activeEnrollments" | "specialties"> & {
   bio: string;
   expertise: string | null;
   website: string | null;
   adminNote: string | null;
   suspendReason: string | null;
   authorBookCount: number;
+  headline: string | null;
+  qualifications: string;
+  experience: number;
+  teaching: {
+    proposedCourseCategory: string | null;
+    courseLevel: string | null;
+    courseType: string | null;
+    prevTeachingApproach: string | null;
+    language: string | null;
+    demoVideo: string | null;
+  };
+  specialties: {
+    specialty: CreatorSpecialty;
+    status: SpecialtyStatus;
+    answers: Record<string, unknown> | null;
+    reviewNote: string | null;
+    reviewedAt: string | null;
+    createdAt: string;
+  }[];
   stats: {
     courses: number;
     activeEnrollments: number;
@@ -61,6 +85,24 @@ export const updateInstructor = async (
   const result = await apiClient.patch(
     `/user/admin/instructors/${encodeURIComponent(id)}/action`,
     { action, note },
+    await adminHeaders()
+  );
+  if (result.success) {
+    revalidatePath("/dashboard/admin/instructors");
+    revalidatePath("/dashboard/admin/approvals");
+  }
+  return result;
+};
+
+export const reviewSpecialty = async (
+  profileId: string,
+  specialty: CreatorSpecialty,
+  action: "APPROVE" | "REJECT",
+  note: string
+) => {
+  const result = await apiClient.patch(
+    `/user/admin/instructors/${encodeURIComponent(profileId)}/specialties/${specialty}`,
+    { action, note: note || undefined },
     await adminHeaders()
   );
   if (result.success) {

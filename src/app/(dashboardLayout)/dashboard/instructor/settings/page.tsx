@@ -3,6 +3,7 @@
 import { apiClient } from "@/lib/api/client";
 import { Globe2, Loader2, Save, Upload } from "lucide-react";
 import Image from "next/image";
+import CreatorProfileSettings from "./CreatorProfileSettings";
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type ReactNode } from "react";
 
 type SocialPlatform = "FACEBOOK" | "TWITTER" | "INSTAGRAM" | "LINKEDIN" | "YOUTUBE";
@@ -21,11 +22,12 @@ type InstructorSettings = {
   experience: number;
   address: string;
   city: string;
-  nationality: string;
+  nationality: string | null;
   socialAccounts: Array<{ platform: SocialPlatform; url: string }>;
 };
 
-type FormState = Omit<InstructorSettings, "id" | "socialAccounts"> & {
+type FormState = Omit<InstructorSettings, "id" | "socialAccounts" | "nationality"> & {
+  nationality: string;
   facebook: string;
   twitter: string;
   instagram: string;
@@ -108,7 +110,7 @@ export default function AccountSettings() {
         experience: data.experience,
         address: data.address,
         city: data.city,
-        nationality: data.nationality,
+        nationality: data.nationality ?? "",
         facebook: socialValue(data.socialAccounts, "FACEBOOK"),
         twitter: socialValue(data.socialAccounts, "TWITTER"),
         instagram: socialValue(data.socialAccounts, "INSTAGRAM"),
@@ -488,6 +490,8 @@ export default function AccountSettings() {
           {saving ? "Saving..." : "Save Changes"}
         </button>
       </div>
+
+      {form.email && <CreatorProfileSettings email={form.email} />}
     </div>
   );
 }

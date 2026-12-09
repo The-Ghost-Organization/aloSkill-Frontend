@@ -376,6 +376,18 @@ export default async function ReviewPage({
                   )}
                   <dl className="min-w-0 flex-1">
                     <Field label="Display name" value={data.displayName} />
+                    <Field
+                      label="Applying to create"
+                      value={
+                        Array.isArray(data.specialties) && data.specialties.length
+                          ? data.specialties
+                              .map((s: { specialty: string }) =>
+                                s.specialty === "INSTRUCTOR" ? "Courses" : s.specialty === "AUTHOR" ? "Books" : "Tools and products"
+                              )
+                              .join(", ")
+                          : "Courses"
+                      }
+                    />
                     <Field label="Email" value={data.user?.email} />
                     <Field
                       label="Phone ending"
