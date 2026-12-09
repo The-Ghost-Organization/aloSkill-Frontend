@@ -42,6 +42,8 @@ export default withAuth(
       pathname.startsWith("/auth") ||
       pathname.startsWith("/courses") ||
       pathname.startsWith("/instructors") ||
+      pathname.startsWith("/creators") ||
+      pathname.startsWith("/authors") ||
       pathname.startsWith("/about") ||
       pathname.startsWith("/books") ||
       pathname.startsWith("/bundles") ||
@@ -101,6 +103,8 @@ export default withAuth(
           path.startsWith("/auth") ||
           path.startsWith("/courses") ||
           path.startsWith("/instructors") ||
+          path.startsWith("/creators") ||
+          path.startsWith("/authors") ||
           path.startsWith("/studentHub") ||
           path.startsWith("/books") ||
           path.startsWith("/events") ||
