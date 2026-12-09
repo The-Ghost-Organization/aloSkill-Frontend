@@ -3,6 +3,7 @@
 import { authService } from "@/lib/api/auth.service";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, CheckCircle2, Eye, EyeOff, Loader2, Lock } from "lucide-react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -63,7 +64,7 @@ export default function ResetPasswordPage() {
       });
       if (res?.success ?? true) {
         setIsSuccess(true);
-        setTimeout(() => router.push("/auth/signin"), 1500);
+        setTimeout(() => router.push("/auth/signin"), 4000);
       } else {
         setApiError(res?.message || "Failed to reset password");
       }
@@ -99,6 +100,12 @@ export default function ResetPasswordPage() {
             <div>
               <p className='font-semibold text-navy'>Password reset successful!</p>
               <p className='text-sm text-muted'>Redirecting to sign in...</p>
+              <p className='text-sm text-muted mt-1'>
+                Admin?{" "}
+                <Link href='/alo/auth/admin' className='font-medium text-navy underline'>
+                  Sign in on the admin page
+                </Link>
+              </p>
             </div>
           </div>
         ) : (
