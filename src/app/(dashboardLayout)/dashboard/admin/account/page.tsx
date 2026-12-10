@@ -3,7 +3,7 @@
 import { KeyRound } from "lucide-react";
 import { useState } from "react";
 import { apiClient } from "@/lib/api/client";
-import { buttonClass, cardClass, Notice } from "../AdminUi";
+import { buttonClass, cardClass, Notice, PasswordInput } from "../AdminUi";
 import { SectionHeader } from "../Components";
 
 const inputClass =
@@ -61,45 +61,45 @@ export default function AdminAccountPage() {
         <label htmlFor='current-password' className='mt-5 block text-sm font-medium text-slate-200'>
           Current password
         </label>
-        <input
+        <PasswordInput
           id='current-password'
-          type='password'
           required
           autoComplete='current-password'
           maxLength={MAX_LENGTH}
           value={currentPassword}
           onChange={e => setCurrentPassword(e.target.value)}
-          className={`mt-1.5 ${inputClass}`}
+          wrapperClassName='mt-1.5'
+          className={inputClass}
         />
 
         <label htmlFor='new-password' className='mt-4 block text-sm font-medium text-slate-200'>
           New password
         </label>
-        <input
+        <PasswordInput
           id='new-password'
-          type='password'
           required
           autoComplete='new-password'
           minLength={MIN_LENGTH}
           maxLength={MAX_LENGTH}
           value={newPassword}
           onChange={e => setNewPassword(e.target.value)}
-          className={`mt-1.5 ${inputClass}`}
+          wrapperClassName='mt-1.5'
+          className={inputClass}
         />
         <p className='mt-1 text-xs text-slate-500'>At least {MIN_LENGTH} characters. A long passphrase is best.</p>
 
         <label htmlFor='confirm-password' className='mt-4 block text-sm font-medium text-slate-200'>
           Confirm new password
         </label>
-        <input
+        <PasswordInput
           id='confirm-password'
-          type='password'
           required
           autoComplete='new-password'
           maxLength={MAX_LENGTH}
           value={confirmPassword}
           onChange={e => setConfirmPassword(e.target.value)}
-          className={`mt-1.5 ${inputClass}`}
+          wrapperClassName='mt-1.5'
+          className={inputClass}
         />
 
         {error && (

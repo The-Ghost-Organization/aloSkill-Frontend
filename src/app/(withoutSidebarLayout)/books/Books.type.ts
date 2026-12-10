@@ -50,6 +50,8 @@ export type BookDetailsResponse = {
     bio: string | null;
     instructorProfileId: string | null;
   } | null;
+  /** Additional authors, in display order (empty when the book has one author). */
+  coAuthors?: { id: string; name: string; slug: string }[];
   translator: string | null;
   editor: string | null;
   publisher: string;

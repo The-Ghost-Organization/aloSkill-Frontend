@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Eye, EyeOff } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 
@@ -135,4 +135,31 @@ export function useDebounced<T>(value: T, delay = 350): T {
     return () => clearTimeout(id);
   }, [value, delay]);
   return debounced;
+}
+
+/**
+ * Password input with a show/hide (eye) toggle. Accepts the usual input props;
+ * `className` styles the input itself, `wrapperClassName` the surrounding box.
+ */
+export function PasswordInput({
+  className = "",
+  wrapperClassName = "",
+  ...props
+}: Omit<React.InputHTMLAttributes<HTMLInputElement>, "type"> & { wrapperClassName?: string }) {
+  const [visible, setVisible] = useState(false);
+  return (
+    <div className={`relative ${wrapperClassName}`}>
+      <input {...props} type={visible ? "text" : "password"} className={`${className} pr-10`} />
+      <button
+        type='button'
+        onClick={() => setVisible(v => !v)}
+        aria-label={visible ? "Hide password" : "Show password"}
+        aria-pressed={visible}
+        title={visible ? "Hide password" : "Show password"}
+        className='absolute inset-y-0 right-0 flex w-10 items-center justify-center text-slate-500 transition-colors hover:text-slate-200 focus-visible:text-slate-200 focus-visible:outline-none'
+      >
+        {visible ? <EyeOff size={16} /> : <Eye size={16} />}
+      </button>
+    </div>
+  );
 }

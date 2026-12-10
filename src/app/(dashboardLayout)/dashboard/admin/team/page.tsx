@@ -3,7 +3,7 @@
 import { Check, KeyRound, Pencil, ShieldCheck, UserMinus, UserPlus } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api/client";
-import { buttonClass, cardClass, EmptyRow, formatDateTime, Notice } from "../AdminUi";
+import { buttonClass, cardClass, EmptyRow, formatDateTime, Notice, PasswordInput } from "../AdminUi";
 import { Avatar, SectionHeader } from "../Components";
 
 type TeamMember = {
@@ -408,15 +408,15 @@ export default function AdminTeamPage() {
             <label htmlFor='confirm-own-password' className='mt-5 block text-sm font-medium text-slate-200'>
               Your password
             </label>
-            <input
+            <PasswordInput
               id='confirm-own-password'
-              type='password'
               required
               autoComplete='current-password'
               maxLength={128}
               value={myPassword}
               onChange={e => setMyPassword(e.target.value)}
-              className={`mt-1.5 ${inputClass}`}
+              wrapperClassName='mt-1.5'
+              className={inputClass}
             />
             <p className='mt-1 text-xs text-slate-500'>Needed to confirm it&apos;s really you adding an admin.</p>
 
@@ -459,16 +459,16 @@ export default function AdminTeamPage() {
             <label htmlFor='reset-own-password' className='mt-5 block text-sm font-medium text-slate-200'>
               Your password
             </label>
-            <input
+            <PasswordInput
               id='reset-own-password'
-              type='password'
               required
               autoFocus
               autoComplete='current-password'
               maxLength={128}
               value={myPassword}
               onChange={e => setMyPassword(e.target.value)}
-              className={`mt-1.5 ${inputClass}`}
+              wrapperClassName='mt-1.5'
+              className={inputClass}
             />
 
             {resetError && (
@@ -511,16 +511,16 @@ export default function AdminTeamPage() {
             <label htmlFor='remove-own-password' className='mt-5 block text-sm font-medium text-slate-200'>
               Your password
             </label>
-            <input
+            <PasswordInput
               id='remove-own-password'
-              type='password'
               required
               autoFocus
               autoComplete='current-password'
               maxLength={128}
               value={myPassword}
               onChange={e => setMyPassword(e.target.value)}
-              className={`mt-1.5 ${inputClass}`}
+              wrapperClassName='mt-1.5'
+              className={inputClass}
             />
 
             {removeError && (

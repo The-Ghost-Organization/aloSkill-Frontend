@@ -29,7 +29,10 @@ import {
 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { signOut, useSession } from "next-auth/react";
 import { apiClient } from "@/lib/api/client";
+import { clearClientAccessToken } from "@/lib/api/clientSession";
+import { ADMIN_LOGIN_PATH } from "@/lib/auth/adminLogin";
 import { Avatar } from "./Components";
 import type { AdminAccess } from "@/lib/gamification/types";
 import { NAV_ITEMS, NAV_PERMISSION } from "./Data";
@@ -109,6 +112,27 @@ export default function Sidebar({
     if (needed === "any") return true;
     if (needed === "full") return false;
     return access.permissions.includes(needed);
+  };
+
+  const { data: session } = useSession();
+  const adminName = session?.user?.name?.trim() || session?.user?.email || "Admin";
+  const [signingOut, setSigningOut] = useState(false);
+  const handleSignOut = async () => {
+    if (signingOut) return;
+    setSigningOut(true);
+    try {
+      // Revoke the refresh token on the server first so the session can't be
+      // reused; a failure here must not keep the admin signed in locally.
+      await fetch("/api/logout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ logoutAll: false }),
+      });
+    } catch {
+      // ignored: the local session is cleared below either way
+    }
+    clearClientAccessToken();
+    await signOut({ callbackUrl: ADMIN_LOGIN_PATH });
   };
 
   const badgeFor = (id: string): string | null => {
@@ -260,22 +284,31 @@ export default function Sidebar({
 
         {/* Profile */}
         <div className='px-2 py-3 border-t border-[#1a3158]'>
-          <div className='flex items-center gap-2.5 p-2.5 rounded-[10px] bg-[#0d1f3c] border border-[#1a3158]'>
-            <Avatar name='Super Admin' size={34} gradient='135deg, #da7c36, #d15100' />
+          <div
+            className={`flex items-center gap-2.5 rounded-[10px] bg-[#0d1f3c] border border-[#1a3158] ${
+              showLogoText ? "p-2.5" : "flex-col p-1.5"
+            }`}
+          >
+            <Avatar name={adminName} size={34} gradient='135deg, #da7c36, #d15100' />
 
             {showLogoText && (
-              <>
-                <div className='flex-1 min-w-0'>
-                  <div className='text-sm font-semibold text-text truncate'>
-                    Super Admin
-                  </div>
-                  <div className='text-xs text-soft uppercase tracking-[1.5px]'>
-                    FULL ACCESS
-                  </div>
+              <div className='flex-1 min-w-0'>
+                <div className='text-sm font-semibold text-text truncate'>{adminName}</div>
+                <div className='text-xs text-soft uppercase tracking-[1.5px]'>
+                  {access && !access.fullAccess ? "LIMITED ACCESS" : "FULL ACCESS"}
                 </div>
-                <LogOut size={15} color='#3d5a80' className='cursor-pointer flex-shrink-0' />
-              </>
+              </div>
             )}
+            <button
+              type='button'
+              onClick={handleSignOut}
+              disabled={signingOut}
+              title='Sign out'
+              aria-label='Sign out'
+              className='flex-shrink-0 rounded-md p-1.5 text-[#3d5a80] transition-colors hover:bg-[#1a3158] hover:text-white disabled:opacity-50'
+            >
+              <LogOut size={15} />
+            </button>
           </div>
         </div>
       </aside>

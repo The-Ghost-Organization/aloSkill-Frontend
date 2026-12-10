@@ -30,15 +30,16 @@ import { useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import * as z from "zod";
+import { BOOK_COVER, BOOK_COVER_GUIDANCE, prepareBookCover } from "@/lib/books/bookCover";
 import { apiClient } from "../../../../../../lib/api/client";
 import { useSessionContext } from "../../../../../contexts/SessionContext";
 import { type BookEditData } from "../books.types";
+import CoAuthorPicker, { type AuthorOption, MAX_CO_AUTHORS } from "../CoAuthorPicker";
 
 const PdfPreviewModal = dynamic(() => import("./PdfPreviewModal.tsx"), {
   ssr: false,
 });
 
-const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
 
 function extractBunnyUrl(payload: unknown): string {
   const candidates: unknown[] = [payload];
@@ -87,6 +88,7 @@ const bookSchema = z
       .min(1, "Author name is required")
       .regex(/^[^<>]*$/, "Author name must not contain any opening or closing HTML tags"),
     authorProfileId: z.uuid("Select an author profile"),
+    coAuthorIds: z.array(z.uuid()).max(MAX_CO_AUTHORS, `At most ${MAX_CO_AUTHORS} additional authors`),
     translator: z
       .string()
       .regex(/^[^<>]*$/, "Translator name must not contain any opening or closing HTML tags")
@@ -175,10 +177,12 @@ const bookSchema = z
       z.url("Cover image must be a valid URL"),
       z.custom<File>(v => v instanceof File, "Cover image must be a File"),
     ]),
-    previewPdf: z.union([
-      z.url("Preview PDF must be a valid URL"),
-      z.custom<File>(v => v instanceof File, "Preview PDF must be a File"),
-    ]),
+    previewPdf: z
+      .union([
+        z.url("Preview PDF must be a valid URL"),
+        z.custom<File>(v => v instanceof File, "Preview PDF must be a File"),
+      ])
+      .optional(),
     ebookPdf: z
       .union([
         z.url("E-Book PDF must be a valid URL"),
@@ -263,6 +267,7 @@ export default function AddBookPage() {
   const [pdfPreviewUrl, setPdfPreviewUrl] = useState<string | null>(null);
   const [isPdfModalOpen, setIsPdfModalOpen] = useState(false);
   const [imageError, setImageError] = useState<string | null>(null);
+  const [coverNote, setCoverNote] = useState<string | null>(null);
   const [imageUploadError, setImageUploadError] = useState<string>("");
   const [fileUploadError, setFileUploadError] = useState<string>("");
   const [fileLoading, setFileLoading] = useState<boolean>(false);
@@ -275,6 +280,7 @@ export default function AddBookPage() {
   const [authorResultsOpen, setAuthorResultsOpen] = useState(false);
   const [authorsLoading, setAuthorsLoading] = useState(false);
   const [authorSearchError, setAuthorSearchError] = useState("");
+  const [coAuthors, setCoAuthors] = useState<AuthorOption[]>([]);
   const [uploadedPdfPreview, setUploadedPdfPreview] = useState<string | null>(null);
   const [uploadedEbookPreview, setUploadedEbookPdf] = useState<string | null>(null);
 
@@ -295,6 +301,7 @@ export default function AddBookPage() {
   } = useForm<BookFormValues>({
     resolver: zodResolver(bookSchema),
     defaultValues: {
+      coAuthorIds: [],
       formats: ["Hardcover"],
       stock: 0,
     },
@@ -357,6 +364,12 @@ export default function AddBookPage() {
           setValue("author", book.author);
           setAuthorSearch(book.author);
           if (book.authorProfileId) setValue("authorProfileId", book.authorProfileId);
+          const loadedCoAuthors = book.coAuthors ?? [];
+          setCoAuthors(loadedCoAuthors);
+          setValue(
+            "coAuthorIds",
+            loadedCoAuthors.map(author => author.id)
+          );
           setValue("translator", book.translator || "");
           setValue("editor", book.editor || "");
           setValue("publisher", book.publisher);
@@ -499,76 +512,36 @@ export default function AddBookPage() {
     }
   };
 
-  // const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-  //   const file = e.target.files?.[0];
-  //   setImageError(null);
-
-  //   if (file) {
-  //     if (!ACCEPTED_IMAGE_TYPES.includes(file.type)) {
-  //       setImageError("Only .jpg, .jpeg, .png and .webp formats are supported.");
-  //       return;
-  //     }
-
-  //     const img = document.createElement("img");
-  //     const objectUrl = URL.createObjectURL(file);
-
-  //     img.onload = async () => {
-  //       if (img.width === 800 && img.height === 1200) {
-  //         const uploadedImage = await uploadImageToBunny(file);
-  //         if (uploadedImage.url !== "") {
-  //           setValue("coverImageUrl", uploadedImage.url);
-  //           setCoverPreview(objectUrl);
-  //           setValue("coverImage", file);
-  //           trigger("coverImage");
-  //         }
-  //       } else {
-  //         setImageError(
-  //           `Invalid dimensions. Got ${img.width}x${img.height}px. Required: 800x1200px.`
-  //         );
-  //         URL.revokeObjectURL(objectUrl);
-  //       }
-  //     };
-
-  //     img.src = objectUrl;
-  //   }
-  // };
-
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const input = e.target;
+    const file = input.files?.[0];
+    // Let the same file be picked again after an error.
+    input.value = "";
     setImageError(null);
+    setCoverNote(null);
+    if (!file) return;
 
-    if (file) {
-      if (!ACCEPTED_IMAGE_TYPES.includes(file.type)) {
-        setImageError("Only .jpg, .jpeg, .png and .webp formats are supported.");
-        return;
-      }
-
-      const img = document.createElement("img");
-      const objectUrl = URL.createObjectURL(file);
-
-      img.onload = async () => {
-        // Enforce 130 x 186 px dimensions
-        if (img.width === 130 && img.height === 186) {
-          const uploadedImage = await uploadImageToBunny(file);
-          if (uploadedImage.url !== "") {
-            setValue("coverImageUrl", uploadedImage.url, {
-              shouldDirty: true,
-              shouldValidate: true,
-            });
-            setCoverPreview(objectUrl);
-            setValue("coverImage", file);
-            void trigger(["coverImage", "coverImageUrl"]);
-          }
-        } else {
-          setImageError(
-            `Invalid dimensions. Got ${img.width}x${img.height}px. Required: 130x186px.`
-          );
-          URL.revokeObjectURL(objectUrl);
-        }
-      };
-
-      img.src = objectUrl;
+    let prepared;
+    try {
+      prepared = await prepareBookCover(file);
+    } catch (error) {
+      setImageError(error instanceof Error ? error.message : "This image could not be used.");
+      return;
     }
+
+    const uploadedImage = await uploadImageToBunny(prepared.file);
+    if (uploadedImage.url === "") return;
+
+    if (coverPreview?.startsWith("blob:")) URL.revokeObjectURL(coverPreview);
+    setValue("coverImageUrl", uploadedImage.url, { shouldDirty: true, shouldValidate: true });
+    setCoverPreview(URL.createObjectURL(prepared.file));
+    setValue("coverImage", prepared.file);
+    void trigger(["coverImage", "coverImageUrl"]);
+    setCoverNote(
+      prepared.cropped
+        ? `Your image (${prepared.originalWidth} × ${prepared.originalHeight} px) was centre-cropped to ${BOOK_COVER.ratioLabel}. Remove it and upload a ${BOOK_COVER.ratioLabel} image if the crop cut something off.`
+        : null
+    );
   };
 
   const handlePdfUpload = async (
@@ -613,6 +586,7 @@ export default function AddBookPage() {
         setValue("coverImage", undefined as any);
         setValue("coverImageUrl", undefined as any);
         setCoverPreview(null);
+        setCoverNote(null);
         setImageError(null);
         setImageUploadError("");
       }
@@ -664,6 +638,15 @@ export default function AddBookPage() {
       const filteredFiles = value.filter(item => item.fileType !== "EBOOK");
       setValue("files", [...filteredFiles]);
     }
+  };
+
+  const updateCoAuthors = (next: AuthorOption[]) => {
+    setCoAuthors(next);
+    setValue(
+      "coAuthorIds",
+      next.map(author => author.id),
+      { shouldDirty: true, shouldValidate: true }
+    );
   };
 
   const onSubmit = async (data: BookFormValues) => {
@@ -901,6 +884,8 @@ export default function AddBookPage() {
                                 className='block w-full px-3 py-2 text-left text-sm text-gray-800 hover:bg-gray-100 focus:bg-gray-100'
                                 onMouseDown={event => event.preventDefault()}
                                 onClick={() => {
+                                  // The main author can't also be listed as a co-author.
+                                  updateCoAuthors(coAuthors.filter(item => item.id !== author.id));
                                   setValue("authorProfileId", author.id, { shouldValidate: true });
                                   setValue("author", author.name, { shouldValidate: true });
                                   setAuthorSearch(author.name);
@@ -938,6 +923,22 @@ export default function AddBookPage() {
                     </div>
                   </Field>
                 </div>
+
+                <Field
+                  label='Additional Authors (optional)'
+                  error={errors.coAuthorIds?.message}
+                >
+                  <CoAuthorPicker
+                    value={coAuthors}
+                    onChange={updateCoAuthors}
+                    mainAuthorId={watch("authorProfileId") || undefined}
+                    inputClassName={getInputClass(!!errors.coAuthorIds)}
+                  />
+                  <p className='mt-1.5 text-xs text-gray-500'>
+                    For books with more than one writer. Shown on the book page in this order, after
+                    the main author.
+                  </p>
+                </Field>
 
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
                   <Field
@@ -1264,12 +1265,13 @@ export default function AddBookPage() {
                     {uploadedCover || coverPreview ? (
                       <div className='relative rounded overflow-hidden border border-white/10 group'>
                         <Image
-                          width={130}
-                          height={186}
+                          width={BOOK_COVER.width}
+                          height={BOOK_COVER.height}
                           priority
+                          unoptimized
                           src={coverPreview as string}
                           alt='Cover Image Preview'
-                          className='w-full h-auto object-cover'
+                          className='aspect-[2/3] w-full h-auto object-cover'
                         />
                         <button
                           type='button'
@@ -1279,16 +1281,16 @@ export default function AddBookPage() {
                           <X size={16} />
                         </button>
                         <div className='absolute bottom-2 left-2 px-2 py-1 bg-black/60 backdrop-blur rounded text-xs text-white'>
-                          130 × 186px
+                          {BOOK_COVER.ratioLabel} · {BOOK_COVER.width} × {BOOK_COVER.height}px
                         </div>
                       </div>
                     ) : (
                       <div className='relative'>
                         <input
                           type='file'
-                          accept='.jpg,.jpeg,.png,.webp'
+                          accept={BOOK_COVER.accept}
                           className='absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10'
-                          onChange={handleImageUpload}
+                          onChange={e => void handleImageUpload(e)}
                         />
                         <div
                           className={`border-2 border-dashed rounded p-8 flex flex-col items-center justify-center transition-all ${imageError || imageUploadError || errors.coverImage ? "border-red-500/30 bg-red-500/5" : "border-white/10 hover:border-indigo-500/30 hover:bg-indigo-500/5"}`}
@@ -1302,13 +1304,16 @@ export default function AddBookPage() {
                           <p className='text-sm font-medium text-soft text-center'>
                             Upload Cover
                           </p>
-                          <span className='text-xs text-soft mt-1'>Required: 130 × 186px</span>
+                          <span className='text-xs text-soft mt-1 text-center'>{BOOK_COVER_GUIDANCE}</span>
                         </div>
                       </div>
                     )}
                   </>
                 )}
               </Field>
+              {coverNote && (
+                <p role='status' className='mt-2 text-xs text-amber-500'>{coverNote}</p>
+              )}
             </Card>
 
             {/* Preview PDF */}
@@ -1320,10 +1325,10 @@ export default function AddBookPage() {
                 />
               }
               iconBg='bg-cyan-500/10'
-              title='Preview PDF (Read Only)'
+              title='Preview PDF (Read Only, optional)'
             >
               <Field
-                label='For User Preview'
+                label='For user preview. Leave empty if you have no sample pages.'
                 error={(errors.previewPdf?.message as string) || fileUploadError}
               >
                 {fileLoading ? (

@@ -755,7 +755,7 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
             ═══════════════════════════════════════════════════════════════ */}
 
             <div className='flex flex-col items-center gap-4 [animation:book-fade-up_0.4s_ease-out_both] lg:sticky lg:top-8 lg:h-fit lg:items-stretch'>
-              <div className='relative mx-auto aspect-[3/4] w-full max-w-64 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_24px_60px_rgba(15,23,42,0.12)] lg:max-w-none'>
+              <div className='relative mx-auto aspect-[2/3] w-full max-w-64 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_24px_60px_rgba(15,23,42,0.12)] lg:max-w-none'>
                 <Image
                   src={book.coverImage}
                   alt={`Cover of ${book.title}`}
@@ -855,6 +855,17 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
                 ) : (
                   <span className='font-semibold text-slate-800'>{book.author}</span>
                 )}
+                {(book.coAuthors ?? []).map((coAuthor, index, all) => (
+                  <span key={coAuthor.id}>
+                    {index === all.length - 1 ? " and " : ", "}
+                    <Link
+                      href={`/authors/${coAuthor.slug}`}
+                      className='font-semibold text-slate-800 underline decoration-orange-300 underline-offset-4 hover:text-orange-600'
+                    >
+                      {coAuthor.name}
+                    </Link>
+                  </span>
+                ))}
                 {book.translator && (
                   <>
                     {" "}
@@ -999,8 +1010,8 @@ export default function BookDetailsClient({ book, relatedBooks }: BookDetailsCli
 
                     <div className='grid gap-x-8 gap-y-3 sm:grid-cols-2'>
                       <InfoRow
-                        label='Author'
-                        value={book.author}
+                        label={book.coAuthors?.length ? "Authors" : "Author"}
+                        value={[book.author, ...(book.coAuthors ?? []).map(a => a.name)].join(", ")}
                       />
 
                       <InfoRow

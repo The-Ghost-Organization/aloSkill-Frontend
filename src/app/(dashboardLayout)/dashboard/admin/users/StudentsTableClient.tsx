@@ -4,6 +4,7 @@ import { AlertTriangle, Eye, LoaderCircle, Plus, Search, UserRound, X } from "lu
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useEffect, useMemo, useState, useTransition } from "react";
+import { PasswordInput } from "../AdminUi";
 import { createAdminUser, getAdminUserDetails, runAdminUserAction } from "./action";
 import type {
   AdminUser,
@@ -312,11 +313,18 @@ function Field(props: React.InputHTMLAttributes<HTMLInputElement> & { title: str
   return (
     <label>
       <span className={label}>{title}</span>
-      <input
-        {...rest}
-        name={rest.name}
-        className={input}
-      />
+      {rest.type === "password" ? (
+        <PasswordInput
+          {...rest}
+          className={input}
+        />
+      ) : (
+        <input
+          {...rest}
+          name={rest.name}
+          className={input}
+        />
+      )}
     </label>
   );
 }

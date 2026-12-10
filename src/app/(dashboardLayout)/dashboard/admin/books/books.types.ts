@@ -47,6 +47,7 @@ export type BookEditData = {
   title: string;
   author: string;
   authorProfileId: string | null;
+  coAuthors?: { id: string; name: string; slug: string }[];
   translator: string | null;
   editor: string | null;
   publisher: string;
