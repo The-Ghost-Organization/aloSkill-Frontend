@@ -1,6 +1,7 @@
 "use client";
 
 import { apiClient } from "@/lib/api/client";
+import { IMAGE_PRESETS, MAX_IMAGE_INPUT_BYTES, compressImage } from "@/lib/images/compressImage";
 import { Eye, EyeOff, Loader2, Save, ShieldCheck, Upload, UserRound } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
@@ -108,8 +109,8 @@ export default function StudentSettingsPage() {
         resolve("Please select a valid image file.");
         return;
       }
-      if (file.size > 4 * 1024 * 1024) {
-        resolve("Profile image must be smaller than 4MB.");
+      if (file.size > MAX_IMAGE_INPUT_BYTES) {
+        resolve("Profile image must be smaller than 20MB.");
         return;
       }
 
@@ -147,7 +148,7 @@ export default function StudentSettingsPage() {
     setUploading(true);
     try {
       const formData = new FormData();
-      formData.append("file", file);
+      formData.append("file", await compressImage(file, IMAGE_PRESETS.avatar));
       const folder = encodeURIComponent(`students/${profile.id}/profile`);
       const response = await apiClient.postFormData<string>(
         `/course/file-upload?folder=${folder}`,

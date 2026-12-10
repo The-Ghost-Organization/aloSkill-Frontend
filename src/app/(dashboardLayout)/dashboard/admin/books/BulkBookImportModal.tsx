@@ -13,6 +13,8 @@ import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { apiClient } from "../../../../../lib/api/client";
+import { prepareBookCover } from "@/lib/books/bookCover";
+import { IMAGE_PRESETS, compressImage } from "@/lib/images/compressImage";
 import type { BulkBookImportResult } from "./books.types";
 
 function ImportDialogPortal({ children }: { children: ReactNode }) {
@@ -165,12 +167,20 @@ export default function BulkBookImportModal() {
       const mediaUrls: Record<string, string> = {};
       for (const [index, mediaFile] of mediaFiles.entries()) {
         setProgress(`Uploading media ${index + 1} of ${mediaFiles.length}: ${mediaFile.name}`);
-        const mediaData = new FormData();
-        mediaData.append("file", mediaFile);
         const folder =
           mediaFile.type.startsWith("image/") || /\.(jpe?g|png|webp|gif)$/i.test(mediaFile.name)
             ? "books/covers"
             : "books/pdfs";
+        // Covers get the standard 2:3 size; anything that can't be (too small,
+        // unreadable) is still shrunk. The sheet maps by the original file name.
+        let upload: File = mediaFile;
+        if (folder === "books/covers") {
+          upload = await prepareBookCover(mediaFile)
+            .then(cover => cover.file)
+            .catch(() => compressImage(mediaFile, IMAGE_PRESETS.banner).catch(() => mediaFile));
+        }
+        const mediaData = new FormData();
+        mediaData.append("file", upload);
         const uploadResponse = await apiClient.postFormData<string>(
           `/course/instructor-file-upload?folder=${encodeURIComponent(folder)}`,
           mediaData

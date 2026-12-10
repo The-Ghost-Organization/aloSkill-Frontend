@@ -1,6 +1,7 @@
 "use client";
 
 import { apiClient } from "@/lib/api/client";
+import { IMAGE_PRESETS, compressImage, type ImageSize } from "@/lib/images/compressImage";
 import { ExternalLink, ImagePlus, Loader2, Plus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -28,9 +29,9 @@ const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const field =
   "w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm text-gray-800 outline-none transition focus:border-orange-400 focus:bg-white focus:ring-2 focus:ring-orange-100";
 
-async function uploadImage(file: File, folder: string) {
+async function uploadImage(file: File, folder: string, size: ImageSize = IMAGE_PRESETS.photo) {
   const body = new FormData();
-  body.append("file", file);
+  body.append("file", await compressImage(file, size));
   const response = await apiClient.postFormData<string>(
     `/course/instructor-file-upload?folder=${encodeURIComponent(folder)}`,
     body
@@ -228,7 +229,7 @@ export default function CreatorProfileSettings({ email }: { email: string }) {
     if (!file) return;
     try {
       setSaving(true);
-      setCover(await uploadImage(file, `${email}/profile`));
+      setCover(await uploadImage(file, `${email}/profile`, IMAGE_PRESETS.banner));
     } catch (uploadError) {
       setNotice({ ok: false, text: uploadError instanceof Error ? uploadError.message : "Upload failed." });
     } finally {

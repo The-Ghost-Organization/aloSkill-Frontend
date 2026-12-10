@@ -1,4 +1,5 @@
 import { getFileIdFromUrl } from "@/lib/course/utils.tsx";
+import { IMAGE_PRESETS, compressImage } from "@/lib/images/compressImage";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CloudUpload, ImageIcon, Loader, Play, Plus, RefreshCw, Trash2, Upload } from "lucide-react";
 import Image from "next/image";
@@ -651,7 +652,7 @@ function AdvanceInformation({
       }
       setUploadError("");
       const formData = new FormData();
-      formData.append("file", file);
+      formData.append("file", await compressImage(file, IMAGE_PRESETS.thumbnail));
       const response = await apiClient.postFormData<string>(
         `/course/file-upload?folder=${user.id}`,
         formData

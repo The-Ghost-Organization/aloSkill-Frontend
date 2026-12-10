@@ -1,6 +1,7 @@
 "use client";
 
 import { apiClient } from "@/lib/api/client";
+import { IMAGE_PRESETS, MAX_IMAGE_INPUT_BYTES, compressImage } from "@/lib/images/compressImage";
 import { Globe2, Loader2, Save, Upload } from "lucide-react";
 import Image from "next/image";
 import CreatorProfileSettings from "./CreatorProfileSettings";
@@ -136,8 +137,8 @@ export default function AccountSettings() {
         resolve("Please select an image file.");
         return;
       }
-      if (file.size > 1024 * 1024) {
-        resolve("Profile image must be under 1MB.");
+      if (file.size > MAX_IMAGE_INPUT_BYTES) {
+        resolve("Profile image must be under 20MB.");
         return;
       }
 
@@ -175,7 +176,7 @@ export default function AccountSettings() {
     setUploading(true);
     try {
       const uploadData = new FormData();
-      uploadData.append("file", file);
+      uploadData.append("file", await compressImage(file, IMAGE_PRESETS.avatar));
 
       const folder = encodeURIComponent(`${form.email}/profile`);
       const response = await apiClient.postFormData<string>(

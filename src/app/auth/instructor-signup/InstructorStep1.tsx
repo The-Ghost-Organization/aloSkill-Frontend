@@ -1,5 +1,6 @@
 import { useSessionContext } from "@/app/contexts/SessionContext.tsx";
 import { apiClient } from "@/lib/api/client.ts";
+import { IMAGE_PRESETS, compressImage } from "@/lib/images/compressImage";
 import { Loader, Upload } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState, type ChangeEvent, type Dispatch, type SetStateAction } from "react";
@@ -109,18 +110,20 @@ const InstructorStep1 = ({
       return { name: "", url: "" };
     }
     try {
-      if (file.size > MAX_SIGNUP_IMAGE_BYTES) {
-        setUploadError("Image must be 5 MB or smaller.");
-        return { name: "", url: "" };
-      }
       const isValidRatio = await validateImageRatio(file);
       if (!isValidRatio.isValid) {
         setUploadError(isValidRatio.error);
         return { name: "", url: "" };
       }
+      // Shrink before upload; the 5 MB server limit applies to the result.
+      const compressed = await compressImage(file, IMAGE_PRESETS.avatar);
+      if (compressed.size > MAX_SIGNUP_IMAGE_BYTES) {
+        setUploadError("Image must be 5 MB or smaller.");
+        return { name: "", url: "" };
+      }
       setUploadError("");
       const formData = new FormData();
-      formData.append("file", file);
+      formData.append("file", compressed);
       const response = await apiClient.postFormData<string>(
         // Public, image-only route; the server chooses the storage folder.
         "/course/signup-file-upload",

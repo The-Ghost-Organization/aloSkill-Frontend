@@ -1,6 +1,7 @@
 "use client";
 
 import { apiClient } from "@/lib/api/client.ts";
+import { IMAGE_PRESETS, compressImage } from "@/lib/images/compressImage";
 import { ImagePlus, Loader2, X } from "lucide-react";
 import Image from "next/image";
 import { useState, type ChangeEvent, type Dispatch, type FormEvent, type SetStateAction } from "react";
@@ -40,15 +41,17 @@ const CreatorStepMaker = ({
       setErrors(prev => ({ ...prev, samplePhotos: "Choose an image file." }));
       return;
     }
-    if (file.size > MAX_IMAGE_BYTES) {
-      setErrors(prev => ({ ...prev, samplePhotos: "Each photo must be 5 MB or smaller." }));
-      return;
-    }
     setUploading(true);
     setErrors(prev => ({ ...prev, samplePhotos: "" }));
     try {
+      // Shrink before upload; the 5 MB server limit applies to the result.
+      const compressed = await compressImage(file, IMAGE_PRESETS.photo);
+      if (compressed.size > MAX_IMAGE_BYTES) {
+        setErrors(prev => ({ ...prev, samplePhotos: "Each photo must be 5 MB or smaller." }));
+        return;
+      }
       const body = new FormData();
-      body.append("file", file);
+      body.append("file", compressed);
       // Public, image-only route; the server chooses the storage folder.
       const response = await apiClient.postFormData<string>("/course/signup-file-upload", body);
       if (!response.success || !response.data) {

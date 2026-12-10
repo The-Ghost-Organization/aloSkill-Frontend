@@ -1,3 +1,5 @@
+import { encodeCanvas, loadImage } from "@/lib/images/compressImage";
+
 /**
  * The one standard size for book covers.
  *
@@ -36,24 +38,6 @@ export type PreparedBookCover = {
 };
 
 const RATIO_TOLERANCE = 0.01;
-
-const loadImage = (file: File): Promise<HTMLImageElement> =>
-  new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file);
-    const img = new window.Image();
-    img.onload = () => {
-      URL.revokeObjectURL(url);
-      resolve(img);
-    };
-    img.onerror = () => {
-      URL.revokeObjectURL(url);
-      reject(new Error("This image could not be read. Try a different file."));
-    };
-    img.src = url;
-  });
-
-const canvasToBlob = (canvas: HTMLCanvasElement, type: string, quality: number) =>
-  new Promise<Blob | null>(resolve => canvas.toBlob(resolve, type, quality));
 
 /**
  * Validates a cover upload and returns a 2:3 WebP (JPEG where the browser
@@ -96,32 +80,26 @@ export async function prepareBookCover(file: File): Promise<PreparedBookCover> {
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
-  const context = canvas.getContext("2d");
-  if (!context) throw new Error("Your browser could not process the image.");
-  context.imageSmoothingEnabled = true;
-  context.imageSmoothingQuality = "high";
   // A white backdrop keeps transparent PNG covers from turning black as JPEG.
-  context.fillStyle = "#ffffff";
-  context.fillRect(0, 0, width, height);
-  context.drawImage(
-    img,
-    Math.round((sourceWidth - cropWidth) / 2),
-    Math.round((sourceHeight - cropHeight) / 2),
-    cropWidth,
-    cropHeight,
-    0,
-    0,
-    width,
-    height
+  const { blob, extension } = await encodeCanvas(
+    canvas,
+    context => {
+      context.fillStyle = "#ffffff";
+      context.fillRect(0, 0, width, height);
+      context.drawImage(
+        img,
+        Math.round((sourceWidth - cropWidth) / 2),
+        Math.round((sourceHeight - cropHeight) / 2),
+        cropWidth,
+        cropHeight,
+        0,
+        0,
+        width,
+        height
+      );
+    },
+    { webp: 0.88, jpeg: 0.9 }
   );
-
-  let blob = await canvasToBlob(canvas, "image/webp", 0.88);
-  let extension = "webp";
-  if (!blob || blob.type !== "image/webp") {
-    blob = await canvasToBlob(canvas, "image/jpeg", 0.9);
-    extension = "jpg";
-  }
-  if (!blob) throw new Error("Your browser could not process the image.");
 
   const baseName = file.name.replace(/\.[^.]+$/, "").slice(0, 80) || "cover";
   return {

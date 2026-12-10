@@ -1,6 +1,7 @@
 "use client";
 
 import InstructorPricing from "@/components/finance/InstructorPricing";
+import { IMAGE_PRESETS, MAX_IMAGE_INPUT_BYTES, compressImage } from "@/lib/images/compressImage";
 import { apiClient } from "@/lib/api/client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -150,11 +151,11 @@ export default function ProductManager({
       for (const file of Array.from(files)) {
         if (
           !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
-          file.size > 5 * 1024 * 1024
+          file.size > MAX_IMAGE_INPUT_BYTES
         )
-          throw new Error("Use JPG, PNG or WebP images up to 5 MB each.");
+          throw new Error("Use JPG, PNG or WebP images up to 20 MB each.");
         const data = new FormData();
-        data.append("file", file);
+        data.append("file", await compressImage(file, IMAGE_PRESETS.photo));
         const result = await apiClient.postFormData<unknown>(
           "/course/instructor-file-upload?folder=products/images",
           data
