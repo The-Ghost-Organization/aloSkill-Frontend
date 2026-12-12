@@ -30,6 +30,21 @@ export interface ApiResponse<T = unknown> {
   errors?: unknown[];
 }
 
+function readNestedErrors(data: unknown): unknown[] | undefined {
+  if (!data || typeof data !== "object") return undefined;
+  const errors = (data as { errors?: unknown }).errors;
+  return Array.isArray(errors) ? errors : undefined;
+}
+
+function uploadStatusMessage(status: number): string {
+  if (status === 413) return "The file is too large for the server to accept.";
+  if (status === 401) return "Your session has expired. Please sign in again.";
+  if (status === 403) return "You don't have permission to upload files.";
+  if (status === 429) return "Too many uploads. Please wait a while and try again.";
+  if (status >= 500) return `The server could not save the file (HTTP ${status}). Please try again.`;
+  return `Upload failed (HTTP ${status}).`;
+}
+
 class ApiClient {
   private baseURL: string;
 
@@ -75,7 +90,8 @@ class ApiClient {
         return {
           success: false,
           message: payload?.message || `Request failed with status ${response.status}.`,
-          errors: payload?.errors,
+          // The server nests validation issues under data.errors.
+          errors: payload?.errors ?? readNestedErrors(payload?.data),
         };
       }
 
@@ -129,11 +145,29 @@ class ApiClient {
         body: formData,
         headers,
       });
-      const data = (await response.json()) as ApiResponse<T>;
-      return data;
+      const contentType = response.headers.get("content-type") || "";
+      // A proxy in front of the API can answer with HTML (e.g. 413 or 502), so
+      // only parse JSON when the server says it is JSON.
+      const payload = contentType.includes("application/json")
+        ? ((await response.json().catch(() => null)) as ApiResponse<T> | null)
+        : null;
+
+      if (!response.ok) {
+        if (response.status === 401) clearClientAccessToken();
+        return {
+          success: false,
+          message: payload?.message || uploadStatusMessage(response.status),
+          errors: payload?.errors ?? readNestedErrors(payload?.data),
+        };
+      }
+
+      return payload ?? { success: false, message: "The server returned an invalid response." };
     } catch (error) {
       console.error(`Form-data API request failed: ${endpoint}`, error);
-      return { success: false, message: "Network error." };
+      return {
+        success: false,
+        message: "The upload could not reach the server. Check your connection and try again.",
+      };
     }
   }
 

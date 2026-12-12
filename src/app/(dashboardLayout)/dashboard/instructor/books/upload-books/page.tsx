@@ -27,10 +27,17 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import React, { useEffect, useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+import React, { useEffect, useRef, useState } from "react";
+import { Controller, type FieldErrors, useForm } from "react-hook-form";
 import * as z from "zod";
 import { BOOK_COVER, BOOK_COVER_GUIDANCE, prepareBookCover } from "@/lib/books/bookCover";
+import {
+  MAX_BOOK_PDF_BYTES,
+  describeApiFailure,
+  errorMessage,
+  formatMegabytes,
+  summarizeFormErrors,
+} from "@/lib/books/bookFormErrors";
 import { apiClient } from "../../../../../../lib/api/client";
 import { useSessionContext } from "../../../../../contexts/SessionContext";
 import { type BookEditData } from "../books.types";
@@ -177,7 +184,7 @@ const bookSchema = z
       .string()
       .regex(/^[^<>]*$/, "Meta description must not contain any opening or closing HTML tags")
       .optional(),
-    coverImageUrl: z.url("Cover Image url must be a valid URL"),
+    coverImageUrl: z.url({ error: "Upload a book cover" }),
     files: z.array(
       z.object({
         name: z
@@ -187,10 +194,13 @@ const bookSchema = z
         fileType: z.enum(["PREVIEW", "EBOOK"]),
       })
     ),
-    coverImage: z.union([
-      z.url("Cover image must be a valid URL"),
-      z.custom<File>(v => v instanceof File, "Cover image must be a File"),
-    ]),
+    coverImage: z.union(
+      [
+        z.url("Cover image must be a valid URL"),
+        z.custom<File>(v => v instanceof File, "Cover image must be a File"),
+      ],
+      { error: "Upload a book cover" }
+    ),
     previewPdf: z
       .union([
         z.url("Preview PDF must be a valid URL"),
@@ -274,6 +284,7 @@ const bookSchema = z
   );
 
 type BookFormValues = z.input<typeof bookSchema>;
+type PdfField = "previewPdf" | "ebookPdf";
 
 // ─── MAIN COMPONENT ────────────────────────────────────────────────
 export default function AddBookPage() {
@@ -283,11 +294,13 @@ export default function AddBookPage() {
   const [imageError, setImageError] = useState<string | null>(null);
   const [coverNote, setCoverNote] = useState<string | null>(null);
   const [imageUploadError, setImageUploadError] = useState<string>("");
-  const [fileUploadError, setFileUploadError] = useState<string>("");
-  const [fileLoading, setFileLoading] = useState<boolean>(false);
+  // Kept per field so an e-book upload error shows under the e-book box.
+  const [fileUploadErrors, setFileUploadErrors] = useState<Partial<Record<PdfField, string>>>({});
+  const [fileLoading, setFileLoading] = useState<PdfField | null>(null);
   const [loadEditDataError, setLoadEditDataError] = useState<string>("");
   const [imageUploadLoading, setImageUploadLoading] = useState<boolean>(false);
-  const [uploadError, setUploadError] = useState<string>("");
+  const [submitErrors, setSubmitErrors] = useState<string[]>([]);
+  const [removeError, setRemoveError] = useState<string>("");
   const [categories, setCategories] = useState<{ id: string; name: string }[]>([]);
   const [uploadedPdfPreview, setUploadedPdfPreview] = useState<string | null>(null);
   const [uploadedEbookPreview, setUploadedEbookPdf] = useState<string | null>(null);
@@ -311,6 +324,9 @@ export default function AddBookPage() {
     defaultValues: {
       formats: ["Hardcover"],
       stock: 0,
+      // Hardcover-only books with no preview send no files; without this
+      // default the hidden "files" field failed validation silently.
+      files: [],
       status: "PENDING",
     },
   });
@@ -418,13 +434,19 @@ export default function AddBookPage() {
 
   // ─── HANDLERS ────────────────────────────────────────────────────
 
-  const uploadFileToBunny = async (file: File): Promise<{ name: string; url: string }> => {
-    setFileLoading(true);
-    setFileUploadError("");
+  const setFileUploadError = (field: PdfField, message: string) =>
+    setFileUploadErrors(current => ({ ...current, [field]: message }));
+
+  const uploadFileToBunny = async (
+    file: File,
+    field: PdfField
+  ): Promise<{ name: string; url: string }> => {
+    setFileLoading(field);
+    setFileUploadError(field, "");
 
     if (!user?.email) {
-      setFileUploadError("User not authenticated.");
-      setFileLoading(false);
+      setFileUploadError(field, "Your session has expired. Please sign in again.");
+      setFileLoading(null);
       return { name: "", url: "" };
     }
 
@@ -438,7 +460,10 @@ export default function AddBookPage() {
       );
 
       if (!response.success || !response.data) {
-        setFileUploadError(response.message || "Upload failed: try different Image or try again");
+        setFileUploadError(
+          field,
+          response.message || "The PDF could not be uploaded. Please try again."
+        );
         return { name: "", url: "" };
       }
 
@@ -447,10 +472,10 @@ export default function AddBookPage() {
         url: extractBunnyUrl(response.data),
       };
     } catch (error: unknown) {
-      setFileUploadError(error instanceof Error ? error.message : "An unknown error occurred.");
+      setFileUploadError(field, errorMessage(error, "The PDF could not be uploaded. Please try again."));
       return { name: "", url: "" };
     } finally {
-      setFileLoading(false);
+      setFileLoading(null);
     }
   };
 
@@ -458,7 +483,7 @@ export default function AddBookPage() {
     setImageUploadLoading(true);
     setImageUploadError("");
     if (!user?.email) {
-      setImageUploadError("User not authenticated.");
+      setImageUploadError("Your session has expired. Please sign in again.");
       setImageUploadLoading(false);
       return { url: "" };
     }
@@ -474,7 +499,9 @@ export default function AddBookPage() {
       );
 
       if (!response.success || !response.data) {
-        setImageUploadError("Upload failed: try different Image or try again");
+        setImageUploadError(
+          response.message || "The cover could not be uploaded. Try a different image or try again."
+        );
         return { url: "" };
       }
 
@@ -482,7 +509,9 @@ export default function AddBookPage() {
         url: extractBunnyUrl(response.data),
       };
     } catch (error: unknown) {
-      setImageUploadError(error instanceof Error ? error.message : "An unknown error occurred.");
+      setImageUploadError(
+        errorMessage(error, "The cover could not be uploaded. Try a different image or try again.")
+      );
       return { url: "" };
     } finally {
       setImageUploadLoading(false);
@@ -523,50 +552,67 @@ export default function AddBookPage() {
 
   const handlePdfUpload = async (
     e: React.ChangeEvent<HTMLInputElement>,
-    field: "previewPdf" | "ebookPdf"
+    field: PdfField
   ) => {
-    const file = e.target.files?.[0];
-    if (file && file.type === "application/pdf") {
-      const uploadedResult = await uploadFileToBunny(file);
-      if (uploadedResult && uploadedResult.url !== "") {
-        const currentFileType = field === "previewPdf" ? "PREVIEW" : "EBOOK";
+    const input = e.target;
+    const file = input.files?.[0];
+    // Let the same file be picked again after an error.
+    input.value = "";
+    if (!file) return;
+    const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+    if (!isPdf) {
+      setFileUploadError(field, "Please choose a PDF file.");
+      return;
+    }
+    if (file.size > MAX_BOOK_PDF_BYTES) {
+      setFileUploadError(
+        field,
+        `This PDF is ${formatMegabytes(file.size)}. PDFs must be ${formatMegabytes(MAX_BOOK_PDF_BYTES)} or smaller.`
+      );
+      return;
+    }
 
-        const fileItem = {
-          name: uploadedResult.name,
-          url: uploadedResult.url,
-          fileType: currentFileType,
-        } as const;
+    const uploadedResult = await uploadFileToBunny(file, field);
+    if (uploadedResult.url === "") return;
 
-        const currentFiles = watch("files") || [];
+    const currentFileType = field === "previewPdf" ? "PREVIEW" : "EBOOK";
+    const fileItem = {
+      name: uploadedResult.name,
+      url: uploadedResult.url,
+      fileType: currentFileType,
+    } as const;
+    const currentFiles = watch("files") || [];
+    const filteredFiles = currentFiles.filter(item => item.fileType !== currentFileType);
 
-        const filteredFiles = currentFiles.filter(item => item.fileType !== currentFileType);
+    setValue("files", [...filteredFiles, fileItem], { shouldValidate: true });
+    setValue(field, file);
+    void trigger(field);
 
-        setValue("files", [...filteredFiles, fileItem]);
-        setValue(field, file);
-        trigger(field);
-
-        if (field === "previewPdf") {
-          setPdfPreviewUrl(URL.createObjectURL(file));
-        }
-      }
+    if (field === "previewPdf") {
+      setPdfPreviewUrl(URL.createObjectURL(file));
     }
   };
 
-  const removeFile = async (field: "coverImage" | "previewPdf" | "ebookPdf") => {
+  const removeFile = async (field: "coverImage" | PdfField) => {
+    setRemoveError("");
+    const removeFailed = (message?: string) =>
+      setRemoveError(message || "The file could not be removed. Please try again.");
     // setValue(field, undefined as any);
     if (field === "coverImage") {
       const deletedResult = await apiClient.delete("/course/delete-file", {
         fileUrl: watch("coverImageUrl"),
       });
-      if (deletedResult.success) {
-        if (coverPreview) URL.revokeObjectURL(coverPreview);
-        setValue("coverImage", undefined as any);
-        setValue("coverImageUrl", undefined as any);
-        setCoverPreview(null);
-        setCoverNote(null);
-        setImageError(null);
-        setImageUploadError("");
+      if (!deletedResult.success) {
+        removeFailed(deletedResult.message);
+        return;
       }
+      if (coverPreview?.startsWith("blob:")) URL.revokeObjectURL(coverPreview);
+      setValue("coverImage", undefined as any);
+      setValue("coverImageUrl", undefined as any);
+      setCoverPreview(null);
+      setCoverNote(null);
+      setImageError(null);
+      setImageUploadError("");
       return;
     }
 
@@ -579,13 +625,14 @@ export default function AddBookPage() {
         fileUrl: currentFiles.find(f => f.fileType === "PREVIEW")?.url || "",
       });
       if (!deletedResult.success) {
+        removeFailed(deletedResult.message);
         return;
       }
       setValue("files", [...filteredFiles]);
       setValue("previewPdf", undefined as any);
       if (pdfPreviewUrl) URL.revokeObjectURL(pdfPreviewUrl);
       setPdfPreviewUrl(null);
-      setFileUploadError("");
+      setFileUploadError(field, "");
     }
 
     if (field === "ebookPdf") {
@@ -593,11 +640,12 @@ export default function AddBookPage() {
         fileUrl: currentFiles.find(f => f.fileType === "EBOOK")?.url || "",
       });
       if (!deletedResult.success) {
+        removeFailed(deletedResult.message);
         return;
       }
       setValue("files", [...filteredFiles]);
       setValue("ebookPdf", undefined as any);
-      setFileUploadError("");
+      setFileUploadError(field, "");
     }
   };
 
@@ -617,47 +665,73 @@ export default function AddBookPage() {
     }
   };
 
+  const errorSummaryRef = useRef<HTMLDivElement>(null);
+
+  // Every failed save lists its reasons above the form and scrolls to them.
+  const showSubmitErrors = (lines: string[]) => {
+    setSubmitErrors(lines);
+    requestAnimationFrame(() => {
+      errorSummaryRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      errorSummaryRef.current?.focus({ preventScroll: true });
+    });
+  };
+
+  const onInvalid = (formErrors: FieldErrors<BookFormValues>) => {
+    const lines = summarizeFormErrors(formErrors);
+    showSubmitErrors(lines.length > 0 ? lines : ["Some fields need attention. Check the form and try again."]);
+  };
+
   const onSubmit = async (data: BookFormValues) => {
+    setSubmitErrors([]);
     if (!instructorName) {
-      setUploadError(
-        "Instructor name could not be loaded from your profile. Please complete your instructor profile before uploading a book."
-      );
+      showSubmitErrors([
+        "Instructor name could not be loaded from your profile. Please complete your instructor profile before uploading a book.",
+      ]);
+      return;
+    }
+    if (fileLoading || imageUploadLoading) {
+      showSubmitErrors(["Wait for the file upload to finish, then save again."]);
       return;
     }
 
     const { ebookPdf, previewPdf, coverImage, ...restData } = data;
     const rest = {
       ...restData,
+      files: restData.files ?? [],
       // Do not trust a client-side field value for instructor authorship.
       author: instructorName,
     };
-    if (editBookId) {
-      const updateResult = await apiClient.put<{ id: string }>(
-        `/book/update-book?bookId=${editBookId}`,
-        rest
-      );
-      if (updateResult.success) {
-        alert("Book updated and sent for admin review.");
-        router.push("/dashboard/instructor/books");
-      } else {
-        setUploadError(updateResult.message || "Failed to update book. Please try again.");
-      }
-    } else {
-      const uploadBookResult = await apiClient.post<{ id: string }>("/book/upload-book", rest);
-      if (uploadBookResult.success) {
-        alert(
-          rest.status === "DRAFT" ? "Book draft saved." : "Book uploaded and sent for admin review."
+    try {
+      if (editBookId) {
+        const updateResult = await apiClient.put<{ id: string }>(
+          `/book/update-book?bookId=${editBookId}`,
+          rest
         );
-        router.push("/dashboard/instructor/books");
+        if (updateResult.success) {
+          alert("Book updated and sent for admin review.");
+          router.push("/dashboard/instructor/books");
+        } else {
+          showSubmitErrors(describeApiFailure(updateResult, "Failed to update the book. Please try again."));
+        }
       } else {
-        setUploadError(uploadBookResult.message || "Failed to upload book. Please try again.");
+        const uploadBookResult = await apiClient.post<{ id: string }>("/book/upload-book", rest);
+        if (uploadBookResult.success) {
+          alert(
+            rest.status === "DRAFT" ? "Book draft saved." : "Book uploaded and sent for admin review."
+          );
+          router.push("/dashboard/instructor/books");
+        } else {
+          showSubmitErrors(describeApiFailure(uploadBookResult, "Failed to upload the book. Please try again."));
+        }
       }
+    } catch (error) {
+      showSubmitErrors([errorMessage(error, "Something went wrong while saving the book. Please try again.")]);
     }
   };
 
   const submitWithStatus = (status: "PENDING" | "DRAFT") => {
     setValue("status", status);
-    void handleSubmit(onSubmit)();
+    void handleSubmit(onSubmit, onInvalid)();
   };
 
   return (
@@ -681,10 +755,14 @@ export default function AddBookPage() {
             </div>
           </div>
 
-          {(uploadError || loadEditDataError) && (
+          {(submitErrors.length > 0 || removeError || loadEditDataError) && (
             <div className='flex items-center gap-2 text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-1.5'>
               <AlertCircle size={15} />
-              <span>{uploadError || loadEditDataError}</span>
+              <span>
+                {submitErrors.length > 0
+                  ? "Book not saved. See the problems below."
+                  : removeError || loadEditDataError}
+              </span>
             </div>
           )}
 
@@ -750,8 +828,27 @@ export default function AddBookPage() {
           </p>
         </div>
 
+        {(submitErrors.length > 0 || removeError) && (
+          <div
+            ref={errorSummaryRef}
+            tabIndex={-1}
+            role='alert'
+            className='mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 outline-none'
+          >
+            <div className='flex items-center gap-2 font-semibold'>
+              <AlertCircle size={16} />
+              {submitErrors.length > 0 ? "The book was not saved" : "Could not remove the file"}
+            </div>
+            <ul className='mt-2 list-disc space-y-1 pl-6'>
+              {(submitErrors.length > 0 ? submitErrors : [removeError]).map(line => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         <form
-          onSubmit={handleSubmit(onSubmit)}
+          onSubmit={handleSubmit(onSubmit, onInvalid)}
           className='grid grid-cols-1 lg:grid-cols-3 gap-6'
         >
           {/* ── LEFT COLUMN ── */}
@@ -1208,9 +1305,9 @@ export default function AddBookPage() {
             >
               <Field
                 label='For user preview. Leave empty if you have no sample pages.'
-                error={(errors.previewPdf?.message as string) || fileUploadError}
+                error={(errors.previewPdf?.message as string) || fileUploadErrors.previewPdf}
               >
-                {fileLoading ? (
+                {fileLoading === "previewPdf" ? (
                   <div className='p-6 rounded-lg border border-slate-200 bg-slate-50 text-muted flex items-center justify-center gap-2'>
                     <Loader className='animate-spin' /> Uploading file...
                   </div>
@@ -1333,9 +1430,9 @@ export default function AddBookPage() {
                 >
                   <Field
                     label='Product File'
-                    error={errors.ebookPdf?.message as string}
+                    error={(errors.ebookPdf?.message as string) || fileUploadErrors.ebookPdf}
                   >
-                    {fileLoading ? (
+                    {fileLoading === "ebookPdf" ? (
                       <div className='p-6 rounded-lg border border-slate-200 bg-slate-50 text-muted flex items-center justify-center gap-2'>
                         <Loader className='animate-spin' /> Uploading file...
                       </div>
