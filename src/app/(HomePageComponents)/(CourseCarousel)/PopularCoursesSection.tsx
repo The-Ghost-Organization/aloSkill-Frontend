@@ -10,13 +10,20 @@ export default async function PopularCoursesSection() {
   const session = await getServerSession(authOptions);
   const { ok, courses } = await getAllCourses(session?.accessToken ?? undefined);
 
-  return (
-    <section className='py-16 md:py-24 bg-linear-to-b from-white to-gray-50 relative'>
-      <div className='absolute top-16 right-16 opacity-10 pointer-events-none'>
-        <Pencil className='w-32 h-32 text-orange-dark rotate-12' />
-      </div>
+  // No published courses: leave the section out of the homepage entirely.
+  // (When the server could not reach the API, the slider decides in the browser.)
+  if (ok && courses.length === 0) return null;
 
-      <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10'>
+  return (
+    <PopularCourseSlider
+      courses={courses}
+      loadedOnServer={ok}
+      decoration={
+        <div className='absolute top-16 right-16 opacity-10 pointer-events-none'>
+          <Pencil className='w-32 h-32 text-orange-dark rotate-12' />
+        </div>
+      }
+      header={
         <Link href={"/courses"}>
           <SectionHeader
             title='Aloskill Course Student'
@@ -25,8 +32,7 @@ export default async function PopularCoursesSection() {
             buttonText='View All Courses'
           />
         </Link>
-        <PopularCourseSlider courses={courses} loadedOnServer={ok} />
-      </div>
-    </section>
+      }
+    />
   );
 }

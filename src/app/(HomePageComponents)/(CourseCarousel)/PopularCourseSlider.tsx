@@ -1,7 +1,7 @@
 "use client";
 
 import Slider from "@/components/slider/Slider";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { CourseType } from "../../(withoutSidebarLayout)/courses/allCourses.types";
 import CourseCard from "../../(withoutSidebarLayout)/courses/CourseCard";
 import { courseAddToCartHandler } from "../../../lib/course/courseHelper";
@@ -12,11 +12,15 @@ import { useSessionContext } from "../../contexts/SessionContext";
 export default function PopularCourseSlider({
   courses: initialCourses,
   loadedOnServer,
+  header,
+  decoration,
 }: {
   courses: CourseType[];
   loadedOnServer: boolean;
+  header: ReactNode;
+  decoration?: ReactNode;
 }) {
-  const { courses } = usePublicCourses(initialCourses, loadedOnServer);
+  const { courses, loading } = usePublicCourses(initialCourses, loadedOnServer);
   const [cartItems, setCartItems] = useState<{ courseId: string; quantity: number }[]>([]);
   const [wishlistItems] = useState<Set<string>>(new Set());
   const { setCartUpdate } = useSessionContext();
@@ -43,21 +47,32 @@ export default function PopularCourseSlider({
     />
   ));
 
+  // Render nothing while the browser fallback is loading, and nothing at all
+  // when there are no courses (or they could not be loaded), so the homepage
+  // never shows an empty or half-built courses section.
+  if (loading || courses.length === 0) return null;
+
   return (
-    <Slider
-      slides={courseSlides}
-      visibleCount={2}
-      breakpoints={{
-        640: { visibleCount: 1 },
-        768: { visibleCount: 2 },
-        1440: { visibleCount: 3 },
-      }}
-      autoplay={true}
-      loop
-      autoplayInterval={3000}
-      showArrows
-      showDots
-      gap={16}
-    />
+    <section className='py-16 md:py-24 bg-linear-to-b from-white to-gray-50 relative'>
+      {decoration}
+      <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10'>
+        {header}
+        <Slider
+          slides={courseSlides}
+          visibleCount={2}
+          breakpoints={{
+            640: { visibleCount: 1 },
+            768: { visibleCount: 2 },
+            1440: { visibleCount: 3 },
+          }}
+          autoplay={true}
+          loop
+          autoplayInterval={3000}
+          showArrows
+          showDots
+          gap={16}
+        />
+      </div>
+    </section>
   );
 }

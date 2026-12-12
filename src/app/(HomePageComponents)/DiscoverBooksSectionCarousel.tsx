@@ -314,6 +314,11 @@ export function DiscoverBooksSectionCarousel() {
     };
   }, [clearResumeTimeout, pauseCarousel, resumeCarousel]);
 
+  // Show the section only once books have loaded and there is at least one.
+  // While loading, on an error, or with no books, render nothing, so the
+  // homepage never shows an empty books slider or a skeleton that disappears.
+  if (isLoading || books.length === 0) return null;
+
   return (
     <section
       className='overflow-hidden bg-white py-14 sm:py-20'
@@ -356,46 +361,28 @@ export function DiscoverBooksSectionCarousel() {
             aria-label='Book list'
             role='list'
           >
-            {isLoading &&
-              Array.from({ length: 5 }, (_, index) => (
-                <BookCardSkeleton key={`book-skeleton-${index}`} />
-              ))}
-
-            {!isLoading &&
-              books.map((book, index) => (
-                <div
-                  key={book.id}
-                  data-book-card
-                  role='listitem'
-                  className='
+            {books.map((book, index) => (
+              <div
+                key={book.id}
+                data-book-card
+                role='listitem'
+                className='
                     w-[76vw] max-w-[260px] shrink-0 snap-start
                     sm:w-[220px]
                     lg:w-[calc((100%_-_6rem)/5)]
                   '
-                >
-                  <BookCard
-                    book={book}
-                    index={index}
-                    cartItems={cartItems}
-                    onAddToCart={handleAddToCart}
-                  />
-                </div>
-              ))}
-
-            {!isLoading && books.length === 0 && (
-              <div
-                className='w-full rounded-xl border border-gray-100 bg-gray-50 py-16 text-center'
-                role='status'
               >
-                <p className='text-sm font-medium text-muted'>
-                  No books available at the moment.
-                </p>
-                <p className='mt-1 text-xs text-muted'>Please check again later.</p>
+                <BookCard
+                  book={book}
+                  index={index}
+                  cartItems={cartItems}
+                  onAddToCart={handleAddToCart}
+                />
               </div>
-            )}
+            ))}
           </div>
 
-          {!isLoading && books.length > 1 && (
+          {books.length > 1 && (
             <>
               <div
                 className='
@@ -474,28 +461,5 @@ function CarouselButton({
         aria-hidden='true'
       />
     </button>
-  );
-}
-
-function BookCardSkeleton() {
-  return (
-    <div
-      className='
-        w-[76vw] max-w-[260px] shrink-0 snap-start
-        sm:w-[220px]
-        lg:w-[calc((100%_-_6rem)/5)]
-      '
-      aria-hidden='true'
-    >
-      <div className='aspect-[3/4] animate-pulse rounded-xl bg-gray-200' />
-
-      <div className='mt-4 h-4 animate-pulse rounded bg-gray-200' />
-      <div className='mt-2 h-3 w-2/3 animate-pulse rounded bg-gray-200' />
-
-      <div className='mt-4 flex items-center justify-between'>
-        <div className='h-4 w-16 animate-pulse rounded bg-gray-200' />
-        <div className='h-8 w-8 animate-pulse rounded-full bg-gray-200' />
-      </div>
-    </div>
   );
 }

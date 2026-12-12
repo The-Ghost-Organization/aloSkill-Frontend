@@ -2,7 +2,7 @@
 
 import SectionHeader from "@/components/sections/SectionHeader";
 import { PRODUCTS_CATALOG_HREF } from "@/components/products/catalog";
-import ProductCard, { ProductCardSkeleton } from "@/components/products/ProductCard";
+import ProductCard from "@/components/products/ProductCard";
 import type { Product, ProductPage } from "@/components/products/product.types";
 import { apiClient } from "@/lib/api/client";
 import Link from "next/link";
@@ -27,7 +27,9 @@ export default function HomepageProductsSection() {
     };
   }, []);
 
-  if (!loading && !error && !products.length) return null;
+  // Render nothing while loading, on an error, or when there are no products,
+  // so the homepage never shows an empty tools section or a flashing skeleton.
+  if (loading || error || !products.length) return null;
 
   return (
     <section
@@ -50,29 +52,15 @@ export default function HomepageProductsSection() {
             View all products →
           </Link>
         </div>
-        {error ? (
-          <p
-            role='alert'
-            className='rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600'
-          >
-            {error}
-          </p>
-        ) : (
-          <div
-            className='grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4'
-            aria-busy={loading}
-          >
-            {loading
-              ? Array.from({ length: 4 }).map((_, i) => <ProductCardSkeleton key={i} />)
-              : products.map((product, i) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    index={i}
-                  />
-                ))}
-          </div>
-        )}
+        <div className='grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4'>
+          {products.map((product, i) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              index={i}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );
