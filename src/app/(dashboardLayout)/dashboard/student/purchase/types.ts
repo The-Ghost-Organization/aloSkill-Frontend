@@ -8,7 +8,8 @@ export type OrderStatus =
   | "PAID"
   | "FAILED"
   | "CANCELLED"
-  | "REFUNDED";
+  | "REFUNDED"
+  | "RETURNED";
 
 export type OrderItem = {
   id: string;
@@ -23,6 +24,15 @@ export type OrderItem = {
   product?: { id: string; title: string; imageUrls: string[] } | null;
   book?: { id?: string; title: string; author: string; coverImage: string } | null;
   course?: { id?: string; title: string; thumbnailUrl: string | null } | null;
+};
+
+export type OrderStatusEvent = {
+  id: string;
+  status: OrderStatus;
+  note: string | null;
+  courierName: string | null;
+  trackingNumber: string | null;
+  createdAt: string;
 };
 
 export type StudentOrder = {
@@ -44,6 +54,11 @@ export type StudentOrder = {
   courierStatus?: string | null;
   courierStatusUpdatedAt?: string | null;
   courierLastError?: string | null;
+  /** Courier and tracking number an admin entered by hand. */
+  deliveryCourierName?: string | null;
+  deliveryTrackingNumber?: string | null;
+  /** Delivery steps recorded by the team, oldest first (order detail only). */
+  statusEvents?: OrderStatusEvent[];
   createdAt: string;
   updatedAt?: string;
   shippingAddress?: {
@@ -77,6 +92,7 @@ export const orderStatusLabel: Record<OrderStatus, string> = {
   FAILED: "Failed",
   CANCELLED: "Cancelled",
   REFUNDED: "Refunded",
+  RETURNED: "Returned",
 };
 
 export function orderItemType(item: OrderItem) {

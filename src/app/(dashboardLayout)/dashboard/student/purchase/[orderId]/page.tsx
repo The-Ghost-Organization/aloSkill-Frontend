@@ -25,15 +25,34 @@ const trackingSteps: { status: OrderStatus; label: string }[] = [
   { status: "DELIVERED", label: "Delivered" },
 ];
 
+/** Payment is settled (or not needed) for orders in these states. */
+const PAID_STATUSES: OrderStatus[] = [
+  "PAID",
+  "CONFIRMED",
+  "PROCESSING",
+  "SHIPPED",
+  "OUT_FOR_DELIVERY",
+  "DELIVERED",
+];
+
 const progressRank: Partial<Record<OrderStatus, number>> = {
   PENDING: 0,
-  PAID: 1,
+  // Paid but not yet confirmed by the team: still at "Order placed".
+  PAID: 0,
   CONFIRMED: 1,
   PROCESSING: 2,
   SHIPPED: 3,
   OUT_FOR_DELIVERY: 4,
   DELIVERED: 5,
 };
+
+const COURIER_LABELS: Record<string, string> = {
+  STEADFAST: "Steadfast",
+  PATHAO: "Pathao",
+  REDX: "RedX",
+  PAPERFLY: "Paperfly",
+};
+const courierLabel = (value?: string | null) => (value ? (COURIER_LABELS[value] ?? value) : null);
 
 function formatDate(value?: string | null) {
   if (!value) return "—";
@@ -87,7 +106,7 @@ export default function OrderTrackingPage() {
       await loadOrder();
     } catch {
       setTrackingError(
-        "Live Steadfast tracking is temporarily unavailable. Please try again shortly.",
+        "Live courier tracking is temporarily unavailable. Please try again shortly."
       );
     } finally {
       setRefreshingTracking(false);
@@ -95,16 +114,11 @@ export default function OrderTrackingPage() {
   };
 
   useEffect(() => {
-    if (
-      !order ||
-      cleared.current === order.id ||
-      !["PAID", "PROCESSING", "SHIPPED", "OUT_FOR_DELIVERY", "DELIVERED"].includes(order.status)
-    )
-      return;
+    if (!order || cleared.current === order.id || !PAID_STATUSES.includes(order.status)) return;
     // This follows an owned order response, never a success query parameter.
     clearPurchasedCartItems(order.orderItems, order.id);
     cleared.current = order.id;
-    setCartUpdate?.((previous) => !previous);
+    setCartUpdate?.(previous => !previous);
   }, [order, setCartUpdate]);
 
   const currentRank = useMemo(() => {
@@ -142,16 +156,22 @@ export default function OrderTrackingPage() {
       />
     );
 
-  const physical = order.orderItems.some((item) => item.format === "PHYSICAL");
-  const fulfilled = ["PAID", "PROCESSING", "SHIPPED", "OUT_FOR_DELIVERY", "DELIVERED"].includes(
-    order.status,
-  );
-  const cancelled = order.status === "CANCELLED" || order.status === "FAILED";
+  const physical = order.orderItems.some(item => item.format === "PHYSICAL");
+  const cashOnDelivery = order.paymentMethod === "CASH_ON_DELIVERY";
+  // Cash on Delivery is paid at the door, so its digital items open on delivery.
+  const fulfilled = cashOnDelivery
+    ? order.status === "DELIVERED"
+    : PAID_STATUSES.includes(order.status);
+  const cancelled = ["CANCELLED", "FAILED", "RETURNED"].includes(order.status);
   const discount = Number(order.discountAmount ?? 0);
   const subtotal = Number(order.totalAmount) - Number(order.shippingCost) + discount;
-  const courierItem = order.orderItems.find((item) => item.trackingNumber || item.courierName);
-  const courierName = order.courierName ?? courierItem?.courierName;
-  const trackingCode = order.courierTrackingCode ?? courierItem?.trackingNumber;
+  const courierItem = order.orderItems.find(item => item.trackingNumber || item.courierName);
+  const courierName =
+    order.deliveryCourierName ?? courierLabel(order.courierName ?? courierItem?.courierName);
+  const trackingCode =
+    order.deliveryTrackingNumber ?? order.courierTrackingCode ?? courierItem?.trackingNumber;
+  const liveTracking = Boolean(order.courierTrackingCode);
+  const events = order.statusEvents ?? [];
   const courierStatus = order.courierStatus?.replaceAll("_", " ");
 
   return (
@@ -180,7 +200,9 @@ export default function OrderTrackingPage() {
           role='status'
           className='rounded-xl border border-green-200 bg-green-50 p-5 text-green-900'
         >
-          <h1 className='text-xl font-bold'>Order confirmed</h1>
+          <h1 className='text-xl font-bold'>
+            {physical && order.status === "PAID" ? "Payment received" : "Order confirmed"}
+          </h1>
           <p className='mt-2 text-sm'>
             {order.paymentMethod === "NO_PAYMENT_REQUIRED"
               ? "No payment was required. Your courses and digital products are ready."
@@ -193,8 +215,10 @@ export default function OrderTrackingPage() {
           role='status'
           className='rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900'
         >
-          {order.paymentMethod === "CASH_ON_DELIVERY"
-            ? "Your order is placed. Payment is due on delivery."
+          {cashOnDelivery
+            ? order.status === "PENDING"
+              ? "Your order is placed. Our team will confirm it soon. Payment is due on delivery."
+              : "Your order is on its way. Payment is due on delivery."
             : "Your order is pending payment. Access will be available after payment is confirmed."}
           <button
             type='button'
@@ -226,7 +250,9 @@ export default function OrderTrackingPage() {
 
         {cancelled ? (
           <div className='mt-6 rounded-lg bg-red-50 p-4 text-sm font-medium text-red-700'>
-            This order is {order.status.toLowerCase()}.
+            {order.status === "RETURNED"
+              ? "This parcel was returned to us. Contact support if you still want the items."
+              : `This order is ${order.status.toLowerCase()}.`}
           </div>
         ) : physical ? (
           <ol className='mt-8 grid gap-0 sm:grid-cols-6'>
@@ -271,38 +297,72 @@ export default function OrderTrackingPage() {
                 <p className='mt-1 break-all text-sm text-gray-600'>
                   {trackingCode
                     ? `Tracking ID: ${trackingCode}`
-                    : "Tracking ID will appear after the order is submitted to the courier."}
+                    : "Tracking details will appear here once your parcel is handed to the courier."}
                 </p>
               </div>
               <span className='inline-flex w-fit rounded-full bg-orange-100 px-3 py-1.5 text-xs font-semibold capitalize text-orange-700'>
-                {courierStatus ?? "awaiting courier update"}
+                {courierStatus ?? orderStatusLabel[order.status]}
               </span>
             </div>
-            <div className='mt-4 flex flex-col gap-3 border-t border-gray-200 pt-4 sm:flex-row sm:items-center sm:justify-between'>
-              <p className='text-xs text-gray-500'>
-                Last checked: {formatDate(order.courierStatusUpdatedAt)}
-              </p>
-              <button
-                type='button'
-                onClick={() => void refreshTracking()}
-                disabled={refreshingTracking || !trackingCode}
-                className='inline-flex items-center justify-center gap-2 rounded-lg border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-orange-600 hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-50'
-              >
-                <RefreshCw className={`h-4 w-4 ${refreshingTracking ? "animate-spin" : ""}`} />{" "}
-                {refreshingTracking ? "Checking Steadfast…" : "Refresh live tracking"}
-              </button>
-            </div>
+            {liveTracking && (
+              <div className='mt-4 flex flex-col gap-3 border-t border-gray-200 pt-4 sm:flex-row sm:items-center sm:justify-between'>
+                <p className='text-xs text-gray-500'>
+                  Last checked: {formatDate(order.courierStatusUpdatedAt)}
+                </p>
+                <button
+                  type='button'
+                  onClick={() => void refreshTracking()}
+                  disabled={refreshingTracking || !trackingCode}
+                  className='inline-flex items-center justify-center gap-2 rounded-lg border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-orange-600 hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-50'
+                >
+                  <RefreshCw className={`h-4 w-4 ${refreshingTracking ? "animate-spin" : ""}`} />{" "}
+                  {refreshingTracking ? "Checking the courier…" : "Refresh live tracking"}
+                </button>
+              </div>
+            )}
             {trackingError && (
-              <p role='alert' className='mt-3 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700'>
+              <p
+                role='alert'
+                className='mt-3 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700'
+              >
                 {trackingError}
               </p>
             )}
-            {order.courierLastError && !trackingCode && (
-              <p className='mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800'>
-                Courier submission is still pending. Our team can retry it without recreating your
-                order.
-              </p>
-            )}
+          </div>
+        )}
+
+        {physical && (
+          <div className='mt-6'>
+            <p className='text-xs font-semibold uppercase tracking-wide text-gray-400'>
+              Delivery updates
+            </p>
+            <ol className='mt-3 space-y-3 border-l-2 border-orange-100 pl-4'>
+              <li>
+                <p className='text-sm font-semibold text-navy'>Order placed</p>
+                <p className='text-xs text-gray-500'>{formatDate(order.createdAt)}</p>
+              </li>
+              {events.map(event => (
+                <li key={event.id}>
+                  <p className='text-sm font-semibold text-navy'>
+                    {orderStatusLabel[event.status] ?? event.status}
+                  </p>
+                  <p className='text-xs text-gray-500'>{formatDate(event.createdAt)}</p>
+                  {(event.courierName || event.trackingNumber) && (
+                    <p className='mt-1 break-all text-xs text-gray-600'>
+                      {[
+                        event.courierName,
+                        event.trackingNumber && `Tracking ${event.trackingNumber}`,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </p>
+                  )}
+                  {event.note && (
+                    <p className='mt-1 whitespace-pre-line text-sm text-gray-700'>{event.note}</p>
+                  )}
+                </li>
+              ))}
+            </ol>
           </div>
         )}
       </section>
@@ -311,8 +371,11 @@ export default function OrderTrackingPage() {
         <section className='rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6'>
           <h2 className='font-bold text-navy'>Order items</h2>
           <div className='mt-4 divide-y divide-gray-100'>
-            {order.orderItems.map((item) => (
-              <div key={item.id} className='flex items-center justify-between gap-4 py-4'>
+            {order.orderItems.map(item => (
+              <div
+                key={item.id}
+                className='flex items-center justify-between gap-4 py-4'
+              >
                 <div className='flex min-w-0 items-center gap-3'>
                   {item.product?.imageUrls[0] && (
                     <img

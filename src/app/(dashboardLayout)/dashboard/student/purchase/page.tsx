@@ -41,7 +41,7 @@ function matchesType(order: StudentOrder, filter: ProductFilter) {
 
 function statusTone(status: OrderStatus) {
   if (["FAILED", "CANCELLED"].includes(status)) return "bg-red-50 text-red-700";
-  if (status === "REFUNDED") return "bg-gray-100 text-navy";
+  if (status === "REFUNDED" || status === "RETURNED") return "bg-gray-100 text-navy";
   if (status === "DELIVERED" || status === "PAID") return "bg-green-50 text-green-700";
   return "bg-orange-50 text-orange-dark";
 }
