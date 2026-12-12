@@ -91,10 +91,10 @@ export interface CreatorPage<T> {
 /** Public creator data is the same for everyone, so pages cache it for 5 minutes. */
 const REVALIDATE_SECONDS = 300;
 
-async function getJson<T>(path: string): Promise<T | null> {
+async function getJson<T>(path: string, fresh = false): Promise<T | null> {
   try {
     const response = await fetch(`${API_BASE_URL}${path}`, {
-      next: { revalidate: REVALIDATE_SECONDS },
+      ...(fresh ? { cache: "no-store" as const } : { next: { revalidate: REVALIDATE_SECONDS } }),
       signal: AbortSignal.timeout(10_000),
     });
     if (!response.ok) return null;
@@ -108,8 +108,20 @@ async function getJson<T>(path: string): Promise<T | null> {
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-export const fetchCreatorProfile = (slug: string) =>
-  SLUG_PATTERN.test(slug) ? getJson<CreatorProfile>(`/creator/public/${slug}`) : Promise.resolve(null);
+export const fetchCreatorProfile = (slug: string, fresh = false) =>
+  SLUG_PATTERN.test(slug) ? getJson<CreatorProfile>(`/creator/public/${slug}`, fresh) : Promise.resolve(null);
+
+export type CreatorPageState = "LIVE" | "UNDER_REVIEW" | "UNAVAILABLE" | "NOT_FOUND";
+
+/**
+ * Why a handle has no page. Never cached, so a page approved a minute ago shows at once.
+ * `null` means the API could not be reached, which is an outage, not a missing page.
+ */
+export const fetchCreatorState = async (slug: string): Promise<CreatorPageState | null> => {
+  if (!SLUG_PATTERN.test(slug)) return "NOT_FOUND";
+  const result = await getJson<{ state: CreatorPageState }>(`/creator/state/${slug}`, true);
+  return result?.state ?? null;
+};
 
 export const fetchCreatorTab = <T>(slug: string, tab: Exclude<CreatorTab, "overview">, page: number, extra = "") =>
   getJson<CreatorPage<T>>(`/creator/public/${slug}/${tab}?page=${page}${extra}`);

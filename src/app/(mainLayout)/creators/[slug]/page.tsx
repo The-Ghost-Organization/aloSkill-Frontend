@@ -7,11 +7,12 @@ import {
   type CreatorReview,
   type CreatorTab,
   fetchCreatorProfile,
+  fetchCreatorState,
   fetchCreatorTab,
   resolveCreatorSlug,
   SITE_URL,
 } from "@/lib/api/creator";
-import { Briefcase, CalendarDays, Globe2, GraduationCap, Star, UserRound } from "lucide-react";
+import { Briefcase, CalendarDays, Clock3, Globe2, GraduationCap, Star, UserRound } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -33,8 +34,23 @@ const SPECIALTY_LABEL: Record<string, string> = {
 
 const TIER_LABEL: Record<string, string> = { GOLD: "Gold creator", PLATINUM: "Platinum creator", PREMIUM: "Premium creator" };
 
-// One request per render, shared by generateMetadata and the page.
-const loadProfile = cache(async (slug: string) => fetchCreatorProfile(slug.toLowerCase()));
+/**
+ * One lookup per render, shared by generateMetadata and the page.
+ * When there is no profile, `state` says why: under review, gone, never existed,
+ * or `null` when the API could not be reached.
+ */
+const loadPage = cache(async (rawSlug: string) => {
+  const slug = rawSlug.toLowerCase();
+  const profile = await fetchCreatorProfile(slug);
+  if (profile) return { profile, state: "LIVE" as const };
+  const state = await fetchCreatorState(slug);
+  if (state === "LIVE") {
+    // Approved after the cached "not found" answer: read it again without the cache.
+    const fresh = await fetchCreatorProfile(slug, true);
+    return { profile: fresh, state: fresh ? state : null };
+  }
+  return { profile: null, state };
+});
 
 const roleWords = (profile: CreatorProfile) => {
   const words = profile.specialties.map(item => SPECIALTY_LABEL[item]?.toLowerCase()).filter(Boolean);
@@ -47,8 +63,13 @@ const describe = (profile: CreatorProfile) =>
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const profile = await loadProfile(slug);
-  if (!profile) return { title: "Creator not found", robots: { index: false } };
+  const { profile, state } = await loadPage(slug);
+  if (!profile) {
+    return {
+      title: state === "UNDER_REVIEW" ? "Creator profile under review" : "Creator not found",
+      robots: { index: false },
+    };
+  }
   const url = `${SITE_URL}/creators/${profile.slug}`;
   const title = `${profile.displayName}, ${roleWords(profile)} on Aloskill`;
   const description = describe(profile);
@@ -155,9 +176,12 @@ function Highlights<T>({
 export default async function CreatorPage({ params, searchParams }: PageProps) {
   const { slug: rawSlug } = await params;
   const query = await searchParams;
-  const profile = await loadProfile(rawSlug);
+  const { profile, state } = await loadPage(rawSlug);
 
   if (!profile) {
+    // The API is down or unreachable: show the error page, never a 404 that search engines keep.
+    if (state === null) throw new Error("Creator API could not be reached.");
+    if (state === "UNDER_REVIEW") return <UnderReview />;
     // A renamed page keeps working: send its old address to the new one.
     const moved = await resolveCreatorSlug({ oldSlug: rawSlug.toLowerCase() });
     if (moved) permanentRedirect(`/creators/${moved}`);
@@ -456,6 +480,31 @@ export default async function CreatorPage({ params, searchParams }: PageProps) {
         )}
 
         {tab !== "overview" && !list && <EmptyState text='This section could not be loaded. Please try again in a moment.' />}
+      </div>
+    </main>
+  );
+}
+
+function UnderReview() {
+  return (
+    <main className='flex min-h-[60vh] items-center justify-center bg-slate-50 px-4 py-16'>
+      <div className='max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm'>
+        <div className='mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-amber-50'>
+          <Clock3 className='h-7 w-7 text-amber-500' aria-hidden='true' />
+        </div>
+        <h1 className='mt-5 text-xl font-bold text-slate-900'>This creator page is under review</h1>
+        <p className='mt-2 text-sm leading-6 text-slate-600'>
+          Our team checks every new creator before their page goes live. This usually takes a day or two. Please check
+          back soon.
+        </p>
+        <div className='mt-6 flex flex-wrap justify-center gap-3'>
+          <Link href='/creators' className='rounded-lg bg-orange px-4 py-2 text-sm font-semibold text-white'>
+            Browse creators
+          </Link>
+          <Link href='/courses' className='rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700'>
+            Explore courses
+          </Link>
+        </div>
       </div>
     </main>
   );
