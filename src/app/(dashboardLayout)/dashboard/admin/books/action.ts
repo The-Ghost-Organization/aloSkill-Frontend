@@ -39,6 +39,19 @@ export const updateBookStatus = async (bookId: string) => {
   return updateResult;
 };
 
+export const publishDraftBook = async (bookId: string) => {
+  const result = await apiClient.patch<{ id: string; status: string }>(
+    `/book/admin/books/${encodeURIComponent(bookId)}/publish`,
+    {},
+    await adminHeaders()
+  );
+  if (result.success) {
+    revalidatePath("/dashboard/admin/books");
+    revalidatePath("/books");
+  }
+  return { success: result.success, message: result.message };
+};
+
 export const updateBookSelling = async (
   bookId: string,
   action: "STOP" | "RESUME",

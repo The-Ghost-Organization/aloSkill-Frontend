@@ -111,7 +111,7 @@ export default async function InstructorBooksPage() {
                             href={`/dashboard/instructor/books/upload-books?editBookid=${book.id}`}
                             className='rounded-lg px-2.5 py-1.5 font-semibold text-orange-dark transition hover:bg-orange-50 hover:text-orange-dark'
                           >
-                            Edit
+                            {book.status === "DRAFT" ? "Edit & submit" : "Edit"}
                           </Link>
                         </td>
                       </tr>
@@ -130,6 +130,7 @@ export default async function InstructorBooksPage() {
           </div>
 
           <p className='text-xs text-muted'>
+            Drafts are visible only to you: open one and choose Submit for Review when it is ready.
             Pending books are visible only to you and administrators. They appear in the public
             store only after an administrator approves them.
           </p>

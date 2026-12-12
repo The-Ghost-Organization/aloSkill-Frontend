@@ -7,7 +7,21 @@ export type WeeklyBookMetrics = {
   dailyRevenue: number[];
 };
 
+export type DraftBook = {
+  id: string;
+  title: string;
+  author: string;
+  coverImage: string;
+  formats: string[];
+  physicalRegularPrice: number | null;
+  digitalRegularPrice: number | null;
+  updatedAt: string;
+  category: { id: string; name: string } | null;
+};
+
 export type BookState = {
+  /** Drafts saved from the admin form; older API builds leave this out. */
+  drafts?: DraftBook[];
   totalBooks: number;
   totalSold: number;
   totalStock: number;

@@ -310,6 +310,7 @@ export default function AddBookPage() {
   const router = useRouter();
   const querydata = useSearchParams();
   const editBookId = querydata.get("editBookid");
+  const [loadedStatus, setLoadedStatus] = useState<string | null>(null);
 
   const {
     register,
@@ -392,6 +393,7 @@ export default function AddBookPage() {
           setValue("metaKeywords", book.metaKeywords || "");
           setValue("metaDescription", book.metaDescription || "");
           setValue("status", book.status === "DRAFT" ? "DRAFT" : "PENDING");
+          setLoadedStatus(book.status ?? null);
           setValue("coverImageUrl", book.coverImage);
           setValue("coverImage", book.coverImage as unknown as File);
           setCoverPreview(book.coverImage);
@@ -708,7 +710,9 @@ export default function AddBookPage() {
           rest
         );
         if (updateResult.success) {
-          alert("Book updated and sent for admin review.");
+          alert(
+            rest.status === "DRAFT" ? "Draft saved." : "Book updated and sent for admin review."
+          );
           router.push("/dashboard/instructor/books");
         } else {
           showSubmitErrors(describeApiFailure(updateResult, "Failed to update the book. Please try again."));
@@ -767,7 +771,7 @@ export default function AddBookPage() {
           )}
 
           <div className='flex items-center gap-3'>
-            {!editBookId ? (
+            {!editBookId || loadedStatus === "DRAFT" ? (
               <>
                 <button
                   type='button'

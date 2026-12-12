@@ -303,6 +303,9 @@ export default function AddBookPage() {
   const querydata = useSearchParams();
   const editBookId = querydata.get("editBookid");
   const [editLoading, setEditLoading] = useState(Boolean(editBookId));
+  const [loadedStatus, setLoadedStatus] = useState<string | null>(null);
+  // Set by the Publish button: save as a draft first, then publish it.
+  const publishAfterSave = useRef(false);
 
   const {
     register,
@@ -378,6 +381,7 @@ export default function AddBookPage() {
         if (!active) return;
         if (response.success && response.data) {
           const book = response.data;
+          setLoadedStatus(book.status ?? null);
           setValue("title", book.title);
           setValue("author", book.author);
           setAuthorSearch(book.author);
@@ -717,43 +721,78 @@ export default function AddBookPage() {
 
   const onSubmit = async (data: BookFormValues) => {
     setSubmitErrors([]);
+    const publish = publishAfterSave.current;
+    publishAfterSave.current = false;
     if (fileLoading || imageUploadLoading) {
       showSubmitErrors(["Wait for the file upload to finish, then save again."]);
       return;
     }
     const { ebookPdf, previewPdf, coverImage, ...rest } = data;
-    const payload = { ...rest, files: rest.files ?? [] };
+    const payload = {
+      ...rest,
+      files: rest.files ?? [],
+      // Publishing saves a draft first, then moves it into the store.
+      status: publish ? ("DRAFT" as const) : rest.status,
+    };
     try {
-      if (editBookId) {
-        const updateResult = await apiClient.put<{ id: string }>(
-          `/book/update-book?bookId=${editBookId}`,
-          payload
+      const saved = editBookId
+        ? await apiClient.put<string | { id: string }>(
+            `/book/update-book?bookId=${editBookId}`,
+            payload
+          )
+        : await apiClient.post<string | { id: string }>("/book/upload-book", payload);
+      if (!saved.success) {
+        showSubmitErrors(
+          describeApiFailure(
+            saved,
+            editBookId
+              ? "Failed to update the book. Please try again."
+              : "Failed to upload the book. Please try again."
+          )
         );
-        if (updateResult.success) {
-          alert(`Book successfully updated!`);
-          router.push("/dashboard/admin/books");
-        } else {
-          showSubmitErrors(describeApiFailure(updateResult, "Failed to update the book. Please try again."));
-        }
-      } else {
-        const uploadBookResult = await apiClient.post<{ id: string }>("/book/upload-book", payload);
-        if (uploadBookResult.success) {
-          alert(`Book successfully uploaded! for id ${uploadBookResult.data?.id}`);
-          router.push("/dashboard/admin/books");
-        } else {
-          showSubmitErrors(describeApiFailure(uploadBookResult, "Failed to upload the book. Please try again."));
-        }
+        return;
       }
+      const savedId =
+        (typeof saved.data === "string" ? saved.data : saved.data?.id) || editBookId || "";
+
+      if (publish) {
+        const published = await apiClient.patch<{ id: string }>(
+          `/book/admin/books/${encodeURIComponent(savedId)}/publish`,
+          {}
+        );
+        if (!published.success) {
+          showSubmitErrors([
+            "The book was saved as a draft but could not be published.",
+            published.message || "Please try again from the Draft books list.",
+          ]);
+          if (!editBookId && savedId) {
+            router.replace(`/dashboard/admin/books/upload-books?editBookid=${savedId}`);
+          }
+          return;
+        }
+        alert("Book published. It is now in the store.");
+      } else if (payload.status === "DRAFT") {
+        alert("Draft saved. You can find it under Draft books on the Books page.");
+      } else {
+        alert(editBookId ? "Book successfully updated!" : "Book saved and sent to Approvals.");
+      }
+      router.push("/dashboard/admin/books");
     } catch (error) {
       showSubmitErrors([errorMessage(error, "Something went wrong while saving the book. Please try again.")]);
     }
   };
 
   // "Save Draft" used to be a button with no handler, so clicking it did nothing.
-  const submitWithStatus = (status: "PENDING" | "DRAFT") => {
+  const submitWithStatus = (status: "PENDING" | "DRAFT", publish = false) => {
+    publishAfterSave.current = publish;
     setValue("status", status);
-    void handleSubmit(onSubmit, onInvalid)();
+    void handleSubmit(onSubmit, (formErrors: FieldErrors<BookFormValues>) => {
+      publishAfterSave.current = false;
+      onInvalid(formErrors);
+    })();
   };
+  // New books and drafts get Save Draft + Publish; other books keep Update.
+  const showDraftActions = !editBookId || loadedStatus === "DRAFT";
 
   if (editBookId && editLoading) {
     return (
@@ -823,7 +862,7 @@ export default function AddBookPage() {
           )}
 
           <div className='flex items-center gap-3'>
-            {!editBookId ? (
+            {showDraftActions ? (
               <>
                 <button
                   type='button'
@@ -835,12 +874,12 @@ export default function AddBookPage() {
                 </button>
                 <button
                   type='button'
-                  onClick={() => submitWithStatus("PENDING")}
+                  onClick={() => submitWithStatus("DRAFT", true)}
                   disabled={isSubmitting}
                   className='flex items-center gap-2 px-5 py-2 text-sm font-semibold rounded bg-linear-to-r from-orange to-orange-dark hover:from-orange-dark hover:to-orange shadow shadow-orange/20 transition-colors duration-500 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer'
                 >
                   {isSubmitting ? (
-                    <span className='animate-pulse'>Processing...</span>
+                    <span className='animate-pulse'>Saving...</span>
                   ) : (
                     <>
                       <Save size={15} />
@@ -851,7 +890,8 @@ export default function AddBookPage() {
               </>
             ) : (
               <button
-                onClick={handleSubmit(onSubmit, onInvalid)}
+                type='button'
+                onClick={() => submitWithStatus("PENDING")}
                 disabled={isSubmitting}
                 className='flex items-center gap-2 px-5 py-2 text-sm font-semibold rounded bg-linear-to-r from-orange to-orange-dark hover:from-orange-dark hover:to-orange shadow shadow-orange/20 transition-colors duration-500 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer'
               >
@@ -873,9 +913,11 @@ export default function AddBookPage() {
         <div className='mb-7'>
           <div className='inline-flex items-center gap-1.5 text-xs font-medium text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 rounded-full px-3 py-1 mb-3'>
             <BookOpen size={11} />
-            New Entry
+            {loadedStatus === "DRAFT" ? "Draft" : editBookId ? "Edit Entry" : "New Entry"}
           </div>
-          <h1 className='text-3xl font-bold tracking-tight'>Add New Book</h1>
+          <h1 className='text-3xl font-bold tracking-tight'>
+            {loadedStatus === "DRAFT" ? "Edit Draft Book" : editBookId ? "Edit Book" : "Add New Book"}
+          </h1>
           <p className='text-soft text-sm mt-1'>
             Fill in the details to list a new product in the store.
           </p>

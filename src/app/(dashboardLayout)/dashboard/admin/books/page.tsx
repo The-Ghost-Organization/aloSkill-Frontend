@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SectionHeader } from "../Components";
 import { BookHeaderActions } from "./BookComponents";
 import BookInventoryTable from "./BookInventoryTable";
+import DraftBooksPanel from "./DraftBooksPanel";
 import BulkBookImportModal from "./BulkBookImportModal";
 import { getBookData } from "./action";
 import type { WeeklyBookMetrics } from "./books.types";
@@ -188,6 +189,7 @@ export default async function BooksPage() {
         shipping. Weeks start Monday in Bangladesh time. Dashed line shows last week; paid orders
         are dated by order creation because the schema has no payment date.
       </p>
+      <DraftBooksPanel drafts={data?.drafts ?? []} />
       <BookInventoryTable books={books} />
     </div>
   );
