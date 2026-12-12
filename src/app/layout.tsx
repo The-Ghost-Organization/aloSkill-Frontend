@@ -86,7 +86,8 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       images: settings.ogImage ? [settings.ogImage] : baseMetadata.twitter?.images,
     },
-    ...(settings.favicon ? { icons: { icon: settings.favicon } } : {}),
+    // Admin-set favicon wins; otherwise the bundled public/favicon.ico.
+    icons: { icon: settings.favicon || "/favicon.ico" },
   };
 }
 
