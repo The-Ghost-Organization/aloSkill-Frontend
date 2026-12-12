@@ -16,6 +16,10 @@ export interface CreatorCourse {
   enrollmentCount: number;
   level: string;
   category: string | null;
+  /** Added with the 2026-12 page redesign; older APIs leave these out. */
+  language?: string;
+  moduleCount?: number;
+  summary?: string | null;
 }
 
 export interface CreatorBook {
@@ -33,6 +37,8 @@ export interface CreatorBook {
   publisher: string;
   category: string | null;
   role: "AUTHOR" | "PUBLISHER";
+  pages?: number | null;
+  summary?: string | null;
 }
 
 export interface CreatorProduct {
@@ -76,7 +82,14 @@ export interface CreatorProfile {
   specialties: CreatorSpecialty[];
   tier: string | null;
   authorSlug: string | null;
-  stats: { courses: number; books: number; products: number; reviews: number; rating: number | null; students: number };
+  stats: {
+    courses: number;
+    books: number;
+    products: number;
+    reviews: number;
+    rating: number | null;
+    students: number;
+  };
   highlights: { courses: CreatorCourse[]; books: CreatorBook[]; products: CreatorProduct[] };
 }
 
@@ -109,7 +122,9 @@ async function getJson<T>(path: string, fresh = false): Promise<T | null> {
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export const fetchCreatorProfile = (slug: string, fresh = false) =>
-  SLUG_PATTERN.test(slug) ? getJson<CreatorProfile>(`/creator/public/${slug}`, fresh) : Promise.resolve(null);
+  SLUG_PATTERN.test(slug)
+    ? getJson<CreatorProfile>(`/creator/public/${slug}`, fresh)
+    : Promise.resolve(null);
 
 export type CreatorPageState = "LIVE" | "UNDER_REVIEW" | "UNAVAILABLE" | "NOT_FOUND";
 
@@ -123,16 +138,30 @@ export const fetchCreatorState = async (slug: string): Promise<CreatorPageState 
   return result?.state ?? null;
 };
 
-export const fetchCreatorTab = <T>(slug: string, tab: Exclude<CreatorTab, "overview">, page: number, extra = "") =>
-  getJson<CreatorPage<T>>(`/creator/public/${slug}/${tab}?page=${page}${extra}`);
+export const fetchCreatorTab = <T>(
+  slug: string,
+  tab: Exclude<CreatorTab, "overview">,
+  page: number,
+  extra = ""
+) => getJson<CreatorPage<T>>(`/creator/public/${slug}/${tab}?page=${page}${extra}`);
 
 /** Finds the creator page for an old /instructors/<id>, /authors/<slug> or renamed /creators/<slug> link. */
-export const resolveCreatorSlug = async (query: { userId?: string; authorSlug?: string; oldSlug?: string }) => {
-  const params = new URLSearchParams(Object.entries(query).filter(([, value]) => Boolean(value)) as [string, string][]);
+export const resolveCreatorSlug = async (query: {
+  userId?: string;
+  authorSlug?: string;
+  oldSlug?: string;
+}) => {
+  const params = new URLSearchParams(
+    Object.entries(query).filter(([, value]) => Boolean(value)) as [string, string][]
+  );
   const result = await getJson<{ slug: string | null }>(`/creator/resolve?${params.toString()}`);
   return result?.slug ?? null;
 };
 
-export const fetchCreatorSitemap = () => getJson<{ slug: string; updatedAt: string }[]>("/creator/sitemap");
+export const fetchCreatorSitemap = () =>
+  getJson<{ slug: string; updatedAt: string }[]>("/creator/sitemap");
 
-export const SITE_URL = (process.env["NEXT_PUBLIC_SITE_URL"] ?? "https://aloskill.com").replace(/\/+$/, "");
+export const SITE_URL = (process.env["NEXT_PUBLIC_SITE_URL"] ?? "https://aloskill.com").replace(
+  /\/+$/,
+  ""
+);
