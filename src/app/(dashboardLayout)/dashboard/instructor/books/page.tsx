@@ -145,12 +145,12 @@ export default async function InstructorBooksPage() {
                   id='linked-books-heading'
                   className='text-base font-semibold text-navy'
                 >
-                  Your books published by Aloskill
+                  Books you co-authored
                 </h2>
                 <p className='mt-1 text-xs leading-5 text-muted'>
-                  Aloskill uploaded these books with you as the author or a co-author. Aloskill
-                  manages and sells them, so they are not counted in your totals above. Contact
-                  Aloskill to change anything.
+                  You are listed as an author on these books, but another author owns them. Only the
+                  owner can edit them and is paid for their sales, so they are not counted in your
+                  totals above.
                 </p>
               </div>
               <div className='overflow-x-auto'>
@@ -214,9 +214,11 @@ export default async function InstructorBooksPage() {
           )}
 
           <p className='text-xs text-muted'>
-            Drafts are visible only to you: open one and choose Submit for Review when it is ready.
-            Pending books are visible only to you and administrators. They appear in the public
-            store only after an administrator approves them.
+            Books Aloskill publishes with you as the main author are added to your books above: you
+            can edit them and you are paid for their sales. Drafts are visible only to you: open one
+            and choose Submit for Review when it is ready. Pending books are visible only to you and
+            administrators. They appear in the public store only after an administrator approves
+            them.
           </p>
         </>
       )}

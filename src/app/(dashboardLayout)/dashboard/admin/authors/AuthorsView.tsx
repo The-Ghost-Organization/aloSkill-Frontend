@@ -107,7 +107,7 @@ function LinkInstructor({ author, onLinked }: { author: AdminAuthorDetails; onLi
   const link = () => {
     const instructor = candidates?.find(item => item.id === choice);
     if (!instructor) return;
-    if (!window.confirm(`Link ${author.name} to ${instructor.displayName}? Their ${author.books.length} book(s) will show in ${instructor.displayName}'s dashboard and creator page, and the author name will follow their profile. This can't be undone here.`)) return;
+    if (!window.confirm(`Link ${author.name} to ${instructor.displayName}? Their published books (where they are the main author) will become ${instructor.displayName}'s: they can edit them and are paid for future sales. Co-authored books show on their creator page. The author name will follow their profile. This can't be undone here.`)) return;
     setError("");
     startTransition(async () => {
       try {
@@ -121,7 +121,7 @@ function LinkInstructor({ author, onLinked }: { author: AdminAuthorDetails; onLi
   };
 
   return <section className='space-y-3 rounded-lg border border-slate-800 bg-slate-900 p-4'>
-    <div><h3 className='text-sm font-semibold text-white'>Link to an AloSkill instructor</h3><p className='mt-1 text-xs leading-5 text-slate-400'>If this author is a registered instructor, link them so these books show in their instructor dashboard and creator page.</p></div>
+    <div><h3 className='text-sm font-semibold text-white'>Link to an AloSkill instructor</h3><p className='mt-1 text-xs leading-5 text-slate-400'>If this author is a registered instructor, link them. Their published books then move to the instructor, who can edit them and is paid for their sales.</p></div>
     {candidates && !candidates.length ? <p className='text-xs text-slate-500'>Every approved instructor already has an author profile.</p> : <div className='flex flex-wrap gap-2'>
       <label className='min-w-0 flex-1 text-xs text-slate-400'><span className='sr-only'>Instructor</span><select value={choice} onChange={event => setChoice(event.target.value)} disabled={!candidates} className={`${fieldClass} mt-0`}><option value=''>{candidates ? "Select an approved instructor" : "Loading instructors…"}</option>{candidates?.map(item => <option key={item.id} value={item.id}>{item.displayName}</option>)}</select></label>
       <button type='button' onClick={link} disabled={!choice || pending} className='rounded bg-orange-500 px-4 py-2 text-xs font-semibold text-white disabled:opacity-50'>{pending ? "Linking…" : "Link instructor"}</button>

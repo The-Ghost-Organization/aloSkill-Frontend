@@ -441,8 +441,8 @@ export default function ProductManager({
                   ))}
                 </select>
                 <span className='mt-1 block text-xs text-slate-400'>
-                  The maker sees this product in their dashboard and on their creator page. Aloskill
-                  still sells it and keeps the sales.
+                  Listed on the maker&apos;s behalf: they own it, manage it from their dashboard and
+                  are paid for its sales. Without a maker, Aloskill owns it and keeps the sales.
                 </span>
               </label>
             ) : (
@@ -642,10 +642,12 @@ export default function ProductManager({
                       <p className='text-xs text-slate-500'>
                         {admin
                           ? product.listedByAloskill
-                            ? `Aloskill${product.makerProfile ? ` · made by ${product.makerProfile.displayName}` : ""}`
+                            ? product.makerProfile
+                              ? `Listed by Aloskill for ${product.makerProfile.displayName}`
+                              : "Aloskill's own product"
                             : product.owner?.instructorProfile?.displayName || product.owner?.email
                           : product.listedByAloskill
-                            ? `${product.category} · Listed by Aloskill, you are the maker`
+                            ? `${product.category} · Listed by Aloskill for you`
                             : product.category}
                       </p>
                       {product.reviewNote && (
@@ -699,8 +701,6 @@ export default function ProductManager({
                             Review / receive
                           </button>
                         </span>
-                      ) : product.listedByAloskill ? (
-                        <span className='text-xs text-slate-500'>Listed by Aloskill</span>
                       ) : ["DRAFT", "REJECTED"].includes(product.status) ? (
                         <button
                           className='font-semibold text-orange-600'

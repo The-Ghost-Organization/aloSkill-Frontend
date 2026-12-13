@@ -1137,8 +1137,9 @@ export default function AddBookPage() {
                       )}
                     </div>
                     <p className='mt-1.5 text-xs text-gray-500'>
-                      Registered instructors appear here too: pick one and the book shows in their
-                      instructor dashboard. Create other missing authors from the Authors page.
+                      Registered instructors appear here too. When the main author is a registered
+                      instructor, the book becomes theirs once published: they can edit it and are
+                      paid for its sales. Create other missing authors from the Authors page.
                     </p>
                   </Field>
                   <Field
