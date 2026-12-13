@@ -47,7 +47,6 @@ const PdfPreviewModal = dynamic(() => import("./PdfPreviewModal.tsx"), {
   ssr: false,
 });
 
-
 function extractBunnyUrl(payload: unknown): string {
   const candidates: unknown[] = [payload];
 
@@ -95,7 +94,9 @@ const bookSchema = z
       .min(1, "Author name is required")
       .regex(/^[^<>]*$/, "Author name must not contain any opening or closing HTML tags"),
     authorProfileId: z.uuid("Select an author profile"),
-    coAuthorIds: z.array(z.uuid()).max(MAX_CO_AUTHORS, `At most ${MAX_CO_AUTHORS} additional authors`),
+    coAuthorIds: z
+      .array(z.uuid())
+      .max(MAX_CO_AUTHORS, `At most ${MAX_CO_AUTHORS} additional authors`),
     translator: z
       .string()
       .regex(/^[^<>]*$/, "Translator name must not contain any opening or closing HTML tags")
@@ -289,7 +290,14 @@ export default function AddBookPage() {
   const [submitErrors, setSubmitErrors] = useState<string[]>([]);
   const [removeError, setRemoveError] = useState<string>("");
   const [categories, setCategories] = useState<{ id: string; name: string }[]>([]);
-  const [authors, setAuthors] = useState<{ id: string; name: string; slug: string }[]>([]);
+  const [authors, setAuthors] = useState<
+    { id: string; name: string; slug: string; instructorProfileId?: string | null }[]
+  >([]);
+  // Approved instructors without an author profile yet; picking one creates it.
+  const [instructorMatches, setInstructorMatches] = useState<{ id: string; displayName: string }[]>(
+    []
+  );
+  const [linkingInstructor, setLinkingInstructor] = useState(false);
   const [authorSearch, setAuthorSearch] = useState("");
   const [authorResultsOpen, setAuthorResultsOpen] = useState(false);
   const [authorsLoading, setAuthorsLoading] = useState(false);
@@ -346,15 +354,26 @@ export default function AddBookPage() {
       setAuthorsLoading(true);
       setAuthorSearchError("");
       try {
-        const response = await apiClient.get<{ id: string; name: string; slug: string }[]>(
-          `/book/authors?search=${encodeURIComponent(authorSearch.trim())}`
-        );
+        const query = authorSearch.trim();
+        const [response, candidates] = await Promise.all([
+          apiClient.get<
+            { id: string; name: string; slug: string; instructorProfileId?: string | null }[]
+          >(`/book/authors?search=${encodeURIComponent(query)}`),
+          apiClient.get<{ id: string; displayName: string }[]>("/book/admin/author-candidates"),
+        ]);
         if (!active) return;
         if (!response.success || !response.data) throw new Error("Unable to search authors");
         setAuthors(response.data);
+        const needle = query.toLocaleLowerCase();
+        setInstructorMatches(
+          (candidates.success && candidates.data ? candidates.data : [])
+            .filter(item => !needle || item.displayName.toLocaleLowerCase().includes(needle))
+            .slice(0, 8)
+        );
       } catch {
         if (active) {
           setAuthors([]);
+          setInstructorMatches([]);
           setAuthorSearchError("Unable to search authors. Please try again.");
         }
       } finally {
@@ -501,7 +520,10 @@ export default function AddBookPage() {
         url: extractBunnyUrl(response.data),
       };
     } catch (error: unknown) {
-      setFileUploadError(field, errorMessage(error, "The PDF could not be uploaded. Please try again."));
+      setFileUploadError(
+        field,
+        errorMessage(error, "The PDF could not be uploaded. Please try again.")
+      );
       return { name: "", url: "" };
     } finally {
       setFileLoading(null);
@@ -579,10 +601,7 @@ export default function AddBookPage() {
     );
   };
 
-  const handlePdfUpload = async (
-    e: React.ChangeEvent<HTMLInputElement>,
-    field: PdfField
-  ) => {
+  const handlePdfUpload = async (e: React.ChangeEvent<HTMLInputElement>, field: PdfField) => {
     const input = e.target;
     const file = input.files?.[0];
     // Let the same file be picked again after an error.
@@ -716,7 +735,9 @@ export default function AddBookPage() {
 
   const onInvalid = (formErrors: FieldErrors<BookFormValues>) => {
     const lines = summarizeFormErrors(formErrors);
-    showSubmitErrors(lines.length > 0 ? lines : ["Some fields need attention. Check the form and try again."]);
+    showSubmitErrors(
+      lines.length > 0 ? lines : ["Some fields need attention. Check the form and try again."]
+    );
   };
 
   const onSubmit = async (data: BookFormValues) => {
@@ -778,7 +799,9 @@ export default function AddBookPage() {
       }
       router.push("/dashboard/admin/books");
     } catch (error) {
-      showSubmitErrors([errorMessage(error, "Something went wrong while saving the book. Please try again.")]);
+      showSubmitErrors([
+        errorMessage(error, "Something went wrong while saving the book. Please try again."),
+      ]);
     }
   };
 
@@ -916,7 +939,11 @@ export default function AddBookPage() {
             {loadedStatus === "DRAFT" ? "Draft" : editBookId ? "Edit Entry" : "New Entry"}
           </div>
           <h1 className='text-3xl font-bold tracking-tight'>
-            {loadedStatus === "DRAFT" ? "Edit Draft Book" : editBookId ? "Edit Book" : "Add New Book"}
+            {loadedStatus === "DRAFT"
+              ? "Edit Draft Book"
+              : editBookId
+                ? "Edit Book"
+                : "Add New Book"}
           </h1>
           <p className='text-soft text-sm mt-1'>
             Fill in the details to list a new product in the store.
@@ -1023,27 +1050,86 @@ export default function AddBookPage() {
                             <p className='p-3 text-sm text-gray-500'>Searching authors…</p>
                           ) : authorSearchError ? (
                             <p className='p-3 text-sm text-red-600'>{authorSearchError}</p>
-                          ) : authors.length ? (
-                            authors.map(author => (
-                              <button
-                                key={author.id}
-                                type='button'
-                                role='option'
-                                aria-selected={watch("authorProfileId") === author.id}
-                                className='block w-full px-3 py-2 text-left text-sm text-gray-800 hover:bg-gray-100 focus:bg-gray-100'
-                                onMouseDown={event => event.preventDefault()}
-                                onClick={() => {
-                                  // The main author can't also be listed as a co-author.
-                                  updateCoAuthors(coAuthors.filter(item => item.id !== author.id));
-                                  setValue("authorProfileId", author.id, { shouldValidate: true });
-                                  setValue("author", author.name, { shouldValidate: true });
-                                  setAuthorSearch(author.name);
-                                  setAuthorResultsOpen(false);
-                                }}
-                              >
-                                {author.name}
-                              </button>
-                            ))
+                          ) : authors.length || instructorMatches.length ? (
+                            <>
+                              {authors.map(author => (
+                                <button
+                                  key={author.id}
+                                  type='button'
+                                  role='option'
+                                  aria-selected={watch("authorProfileId") === author.id}
+                                  className='block w-full px-3 py-2 text-left text-sm text-gray-800 hover:bg-gray-100 focus:bg-gray-100'
+                                  onMouseDown={event => event.preventDefault()}
+                                  onClick={() => {
+                                    // The main author can't also be listed as a co-author.
+                                    updateCoAuthors(
+                                      coAuthors.filter(item => item.id !== author.id)
+                                    );
+                                    setValue("authorProfileId", author.id, {
+                                      shouldValidate: true,
+                                    });
+                                    setValue("author", author.name, { shouldValidate: true });
+                                    setAuthorSearch(author.name);
+                                    setAuthorResultsOpen(false);
+                                  }}
+                                >
+                                  {author.name}
+                                  {author.instructorProfileId && (
+                                    <span className='ml-2 text-xs text-gray-500'>Instructor</span>
+                                  )}
+                                </button>
+                              ))}
+                              {!!instructorMatches.length && (
+                                <p className='border-t border-gray-100 px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-gray-500'>
+                                  Registered instructors
+                                </p>
+                              )}
+                              {instructorMatches.map(instructor => (
+                                <button
+                                  key={instructor.id}
+                                  type='button'
+                                  role='option'
+                                  aria-selected={false}
+                                  disabled={linkingInstructor}
+                                  className='block w-full px-3 py-2 text-left text-sm text-gray-800 hover:bg-gray-100 focus:bg-gray-100 disabled:opacity-50'
+                                  onMouseDown={event => event.preventDefault()}
+                                  onClick={async () => {
+                                    // Create their author profile, so the book shows in their dashboard.
+                                    setLinkingInstructor(true);
+                                    setAuthorSearchError("");
+                                    const created = await apiClient.post<{
+                                      id: string;
+                                      name: string;
+                                    }>("/book/admin/authors", {
+                                      instructorProfileId: instructor.id,
+                                    });
+                                    setLinkingInstructor(false);
+                                    if (!created.success || !created.data) {
+                                      setAuthorSearchError(
+                                        created.message ||
+                                          "Could not add this instructor as an author."
+                                      );
+                                      return;
+                                    }
+                                    const author = created.data;
+                                    updateCoAuthors(
+                                      coAuthors.filter(item => item.id !== author.id)
+                                    );
+                                    setValue("authorProfileId", author.id, {
+                                      shouldValidate: true,
+                                    });
+                                    setValue("author", author.name, { shouldValidate: true });
+                                    setAuthorSearch(author.name);
+                                    setAuthorResultsOpen(false);
+                                  }}
+                                >
+                                  {instructor.displayName}
+                                  <span className='ml-2 text-xs text-gray-500'>
+                                    Instructor · add as author
+                                  </span>
+                                </button>
+                              ))}
+                            </>
                           ) : (
                             <p className='p-3 text-sm text-gray-500'>No authors found.</p>
                           )}
@@ -1051,7 +1137,8 @@ export default function AddBookPage() {
                       )}
                     </div>
                     <p className='mt-1.5 text-xs text-gray-500'>
-                      Create missing authors from the Authors page.
+                      Registered instructors appear here too: pick one and the book shows in their
+                      instructor dashboard. Create other missing authors from the Authors page.
                     </p>
                   </Field>
                   <Field
@@ -1450,10 +1537,10 @@ export default function AddBookPage() {
                               className='text-soft'
                             />
                           </div>
-                          <p className='text-sm font-medium text-soft text-center'>
-                            Upload Cover
-                          </p>
-                          <span className='text-xs text-soft mt-1 text-center'>{BOOK_COVER_GUIDANCE}</span>
+                          <p className='text-sm font-medium text-soft text-center'>Upload Cover</p>
+                          <span className='text-xs text-soft mt-1 text-center'>
+                            {BOOK_COVER_GUIDANCE}
+                          </span>
                         </div>
                       </div>
                     )}
@@ -1461,7 +1548,12 @@ export default function AddBookPage() {
                 )}
               </Field>
               {coverNote && (
-                <p role='status' className='mt-2 text-xs text-amber-500'>{coverNote}</p>
+                <p
+                  role='status'
+                  className='mt-2 text-xs text-amber-500'
+                >
+                  {coverNote}
+                </p>
               )}
             </Card>
 
@@ -1719,7 +1811,7 @@ function Field({
   return (
     <div className='space-y-2'>
       <div className='flex justify-between items-center'>
-        <label className="block text-sm font-semibold uppercase tracking-widest text-soft">
+        <label className='block text-sm font-semibold uppercase tracking-widest text-soft'>
           {label}
         </label>
         {error && (

@@ -1,4 +1,22 @@
+/** A published book someone else (usually Aloskill) uploaded with you as an author. */
+export type LinkedBook = {
+  id: string;
+  title: string;
+  author: string;
+  formats: string[];
+  physicalRegularPrice: number | string | null;
+  physicalSalePrice: number | string | null;
+  digitalRegularPrice: number | string | null;
+  digitalSalePrice: number | string | null;
+  status: string;
+  createdAt: string;
+  role: "AUTHOR" | "CO_AUTHOR";
+  unitsSold: number;
+};
+
 export type InstructorBookState = {
+  /** Missing until the server update is deployed. */
+  linkedBooks?: LinkedBook[];
   totalBooks: number;
   totalSold: number;
   totalStock: number;

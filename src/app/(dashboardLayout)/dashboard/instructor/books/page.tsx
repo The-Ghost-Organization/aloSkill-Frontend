@@ -84,7 +84,10 @@ export default async function InstructorBooksPage() {
                       book.digitalRegularPrice ??
                       0;
                     return (
-                      <tr key={book.id} className='transition hover:bg-orange-50/30'>
+                      <tr
+                        key={book.id}
+                        className='transition hover:bg-orange-50/30'
+                      >
                         <td className='px-4 py-3'>
                           <p className='font-semibold text-navy'>{book.title}</p>
                           <p className='text-xs text-muted'>{book.author}</p>
@@ -119,7 +122,10 @@ export default async function InstructorBooksPage() {
                   })}
                   {!data.bookBreakdown.length && (
                     <tr>
-                      <td colSpan={7} className='px-4 py-12 text-center text-muted'>
+                      <td
+                        colSpan={7}
+                        className='px-4 py-12 text-center text-muted'
+                      >
                         You have not uploaded a book yet.
                       </td>
                     </tr>
@@ -128,6 +134,84 @@ export default async function InstructorBooksPage() {
               </table>
             </div>
           </div>
+
+          {!!data.linkedBooks?.length && (
+            <section
+              aria-labelledby='linked-books-heading'
+              className='overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm'
+            >
+              <div className='border-b border-slate-200 px-4 py-4'>
+                <h2
+                  id='linked-books-heading'
+                  className='text-base font-semibold text-navy'
+                >
+                  Your books published by Aloskill
+                </h2>
+                <p className='mt-1 text-xs leading-5 text-muted'>
+                  Aloskill uploaded these books with you as the author or a co-author. Aloskill
+                  manages and sells them, so they are not counted in your totals above. Contact
+                  Aloskill to change anything.
+                </p>
+              </div>
+              <div className='overflow-x-auto'>
+                <table className='w-full min-w-[640px] text-left text-sm'>
+                  <thead className='border-b border-slate-200 bg-slate-50/80 text-xs uppercase tracking-[0.08em] text-muted'>
+                    <tr>
+                      <th className='px-4 py-3'>Book</th>
+                      <th className='px-4 py-3'>Your role</th>
+                      <th className='px-4 py-3'>Formats</th>
+                      <th className='px-4 py-3'>Price</th>
+                      <th className='px-4 py-3'>Copies sold</th>
+                      <th className='px-4 py-3 text-right'>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody className='divide-y divide-slate-100'>
+                    {data.linkedBooks.map(book => (
+                      <tr
+                        key={book.id}
+                        className='transition hover:bg-orange-50/30'
+                      >
+                        <td className='px-4 py-3'>
+                          <p className='font-semibold text-navy'>{book.title}</p>
+                          <p className='text-xs text-muted'>{book.author}</p>
+                        </td>
+                        <td className='px-4 py-3'>
+                          <span className='rounded-full bg-sky-100 px-2.5 py-1 text-xs font-semibold text-sky-700'>
+                            {book.role === "AUTHOR" ? "Author" : "Co-author"}
+                          </span>
+                        </td>
+                        <td className='px-4 py-3 text-muted'>
+                          {book.formats
+                            .map(format => (format === "E_BOOK" ? "E-Book" : "Hardcover"))
+                            .join(", ")}
+                        </td>
+                        <td className='px-4 py-3 font-medium text-navy'>
+                          {money(
+                            Number(
+                              book.physicalSalePrice ??
+                                book.physicalRegularPrice ??
+                                book.digitalSalePrice ??
+                                book.digitalRegularPrice ??
+                                0
+                            )
+                          )}
+                        </td>
+                        <td className='px-4 py-3 text-muted'>{book.unitsSold}</td>
+                        <td className='px-4 py-3 text-right'>
+                          <Link
+                            href={`/books/${book.id}`}
+                            className='rounded-lg px-2.5 py-1.5 font-semibold text-orange-dark transition hover:bg-orange-50'
+                          >
+                            View
+                          </Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
 
           <p className='text-xs text-muted'>
             Drafts are visible only to you: open one and choose Submit for Review when it is ready.

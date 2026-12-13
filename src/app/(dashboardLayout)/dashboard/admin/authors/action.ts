@@ -88,6 +88,8 @@ export const updateAuthor = async (
     photoUrl?: string | null;
     websiteUrl?: string | null;
     isActive?: boolean;
+    /** Link an external author to a registered instructor (cannot be undone here). */
+    instructorProfileId?: string;
   }
 ) => {
   const result = await apiClient.patch(

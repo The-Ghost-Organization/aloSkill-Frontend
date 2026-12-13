@@ -14,6 +14,10 @@ export type Product = {
   relatedBookId?: string | null;
   commissionRate?: string | null;
   owner?: { email: string; instructorProfile: { displayName: string } | null };
+  /** The registered creator who made it, when Aloskill listed it for them. */
+  makerProfile?: { id: string; displayName: string; slug: string | null } | null;
+  /** Aloskill (an admin) owns and sells it; the instructor only sees it. */
+  listedByAloskill?: boolean;
   receipts?: {
     id: string;
     receivedQuantity: number;
@@ -27,3 +31,4 @@ export const productMoney = (value: string | number | null) =>
   value === null
     ? "Awaiting approval"
     : `৳${Number(value).toLocaleString("en-BD", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+export type ProductMaker = { id: string; displayName: string; isMaker: boolean };

@@ -6,7 +6,7 @@ import { apiClient } from "@/lib/api/client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
-import { productMoney, type Product, type ProductPage } from "./product.types";
+import { productMoney, type Product, type ProductMaker, type ProductPage } from "./product.types";
 import { PRODUCT_CATEGORIES } from "./catalog";
 
 const field =
@@ -22,6 +22,7 @@ const empty = {
   imageUrls: [] as string[],
   relatedCourseId: "",
   relatedBookId: "",
+  makerProfileId: "",
 };
 
 function uploadedUrl(payload: unknown): string {
@@ -80,6 +81,7 @@ export default function ProductManager({
   const [damaged, setDamaged] = useState("0");
   const [courses, setCourses] = useState<{ id: string; title: string }[]>([]);
   const [books, setBooks] = useState<{ id: string; title: string }[]>([]);
+  const [makers, setMakers] = useState<ProductMaker[]>([]);
 
   useEffect(() => {
     if (uploadMode) return;
@@ -105,6 +107,13 @@ export default function ProductManager({
       active = false;
     };
   }, [admin, uploadMode, revision, page, status]);
+
+  useEffect(() => {
+    if (!admin || !showForm || makers.length) return;
+    void apiClient.get<ProductMaker[]>("/product/admin/makers").then(response => {
+      if (response.success && response.data) setMakers(response.data);
+    });
+  }, [admin, showForm, makers.length]);
 
   useEffect(() => {
     if (admin) return;
@@ -176,9 +185,40 @@ export default function ProductManager({
     setBusy(true);
     setError("");
     setNotice("");
+    if (admin) {
+      // Aloskill lists it directly: live at once, sold by Aloskill, maker optional.
+      const adminPayload = {
+        title: form.title,
+        description: form.description,
+        category: form.category,
+        imageUrls: form.imageUrls,
+        price: Number(form.proposedPrice),
+        weight: Number(form.weight),
+        makerProfileId: form.makerProfileId || null,
+      };
+      const saved = editing
+        ? await apiClient.patch(`/product/admin/${editing}`, adminPayload)
+        : await apiClient.post("/product/admin", adminPayload);
+      setBusy(false);
+      if (!saved.success) {
+        setError(saved.message || "Product could not be saved.");
+        return;
+      }
+      setShowForm(false);
+      setEditing(null);
+      setForm(empty);
+      setRevision(value => value + 1);
+      setNotice(
+        editing
+          ? "Product updated."
+          : "Product is live. Record received stock from Review / receive so customers can order it."
+      );
+      return;
+    }
     const state = (event.nativeEvent as SubmitEvent).submitter?.getAttribute("value") || "PENDING";
+    const { makerProfileId: _maker, ...instructorForm } = form;
     const payload = {
-      ...form,
+      ...instructorForm,
       proposedPrice: Number(form.proposedPrice),
       weight: Number(form.weight),
       relatedCourseId: form.relatedCourseId || null,
@@ -257,10 +297,24 @@ export default function ProductManager({
           </h1>
           <p className='mt-1 max-w-2xl text-sm text-slate-500'>
             {admin
-              ? "Confirm selling prices, review submissions and receive instructor stock. Aloskill ships every order."
-              : "Submit your finished products. Aloskill confirms the price, receives your stock and ships customer orders."}
+              ? "Add Aloskill's own products, confirm selling prices, review submissions and receive stock. Aloskill ships every order."
+              : "Submit your finished products. Aloskill confirms the price, receives your stock and ships customer orders. Products Aloskill lists with you as the maker also show here."}
           </p>
         </div>
+        {admin && !showForm && (
+          <button
+            type='button'
+            className={button}
+            onClick={() => {
+              setEditing(null);
+              setForm(empty);
+              setSelected(null);
+              setShowForm(true);
+            }}
+          >
+            Add product
+          </button>
+        )}
         {!admin &&
           (uploadMode ? (
             <Link
@@ -294,10 +348,10 @@ export default function ProductManager({
           {notice}
         </p>
       )}
-      {!admin && showForm && (
+      {showForm && (
         <form
           onSubmit={submit}
-          className='space-y-4 rounded-xl border border-slate-200 bg-white p-5'
+          className={`space-y-4 rounded-xl border p-5 ${admin ? "border-slate-700 bg-slate-900" : "border-slate-200 bg-white"}`}
         >
           <h2 className='text-lg font-semibold'>{editing ? "Edit product" : "Add product"}</h2>
           <div className='grid gap-4 sm:grid-cols-2'>
@@ -324,12 +378,15 @@ export default function ProductManager({
               />
               <datalist id='product-category-suggestions'>
                 {PRODUCT_CATEGORIES.map(c => (
-                  <option key={c} value={c} />
+                  <option
+                    key={c}
+                    value={c}
+                  />
                 ))}
               </datalist>
             </label>
             <label className='text-sm'>
-              Proposed selling price (BDT)
+              {admin ? "Selling price (BDT)" : "Proposed selling price (BDT)"}
               <input
                 className={field}
                 required
@@ -364,42 +421,70 @@ export default function ProductManager({
                 onChange={e => setForm({ ...form, description: e.target.value })}
               />
             </label>
-            <label className='text-sm'>
-              Related course (optional)
-              <select
-                className={field}
-                value={form.relatedCourseId}
-                onChange={e => setForm({ ...form, relatedCourseId: e.target.value })}
-              >
-                <option value=''>No related course</option>
-                {courses.map(item => (
-                  <option
-                    key={item.id}
-                    value={item.id}
+            {admin ? (
+              <label className='text-sm sm:col-span-2'>
+                Maker (registered creator, optional)
+                <select
+                  className={`${field} ${admin ? "bg-slate-950" : ""}`}
+                  value={form.makerProfileId}
+                  onChange={e => setForm({ ...form, makerProfileId: e.target.value })}
+                >
+                  <option value=''>No maker: Aloskill&apos;s own product</option>
+                  {makers.map(maker => (
+                    <option
+                      key={maker.id}
+                      value={maker.id}
+                    >
+                      {maker.displayName}
+                      {maker.isMaker ? " (maker)" : ""}
+                    </option>
+                  ))}
+                </select>
+                <span className='mt-1 block text-xs text-slate-400'>
+                  The maker sees this product in their dashboard and on their creator page. Aloskill
+                  still sells it and keeps the sales.
+                </span>
+              </label>
+            ) : (
+              <>
+                <label className='text-sm'>
+                  Related course (optional)
+                  <select
+                    className={field}
+                    value={form.relatedCourseId}
+                    onChange={e => setForm({ ...form, relatedCourseId: e.target.value })}
                   >
-                    {item.title}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className='text-sm'>
-              Related book (optional)
-              <select
-                className={field}
-                value={form.relatedBookId}
-                onChange={e => setForm({ ...form, relatedBookId: e.target.value })}
-              >
-                <option value=''>No related book</option>
-                {books.map(item => (
-                  <option
-                    key={item.id}
-                    value={item.id}
+                    <option value=''>No related course</option>
+                    {courses.map(item => (
+                      <option
+                        key={item.id}
+                        value={item.id}
+                      >
+                        {item.title}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className='text-sm'>
+                  Related book (optional)
+                  <select
+                    className={field}
+                    value={form.relatedBookId}
+                    onChange={e => setForm({ ...form, relatedBookId: e.target.value })}
                   >
-                    {item.title}
-                  </option>
-                ))}
-              </select>
-            </label>
+                    <option value=''>No related book</option>
+                    {books.map(item => (
+                      <option
+                        key={item.id}
+                        value={item.id}
+                      >
+                        {item.title}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </>
+            )}
           </div>
           <label className='block text-sm'>
             Product photos (1–6, up to 5 MB each)
@@ -442,27 +527,40 @@ export default function ProductManager({
               </div>
             ))}
           </div>
-          <p className='text-xs text-slate-600'>
-            Stock is recorded by Aloskill after your finished items arrive. Drafts and rejected
-            submissions can be edited.
+          <p className={`text-xs ${admin ? "text-slate-400" : "text-slate-600"}`}>
+            {admin
+              ? "The product goes live as soon as you save it. Customers can order it once you record received stock."
+              : "Stock is recorded by Aloskill after your finished items arrive. Drafts and rejected submissions can be edited."}
           </p>
           <div className='flex flex-wrap gap-2'>
-            <button
-              className={button}
-              disabled={busy || !form.imageUrls.length}
-              type='submit'
-              value='PENDING'
-            >
-              {busy ? "Saving…" : "Submit for approval"}
-            </button>
-            <button
-              className='rounded-lg border px-4 py-2 text-sm'
-              disabled={busy || !form.imageUrls.length}
-              type='submit'
-              value='DRAFT'
-            >
-              Save draft
-            </button>
+            {admin ? (
+              <button
+                className={button}
+                disabled={busy || !form.imageUrls.length}
+                type='submit'
+              >
+                {busy ? "Saving…" : editing ? "Save changes" : "Publish product"}
+              </button>
+            ) : (
+              <>
+                <button
+                  className={button}
+                  disabled={busy || !form.imageUrls.length}
+                  type='submit'
+                  value='PENDING'
+                >
+                  {busy ? "Saving…" : "Submit for approval"}
+                </button>
+                <button
+                  className='rounded-lg border px-4 py-2 text-sm'
+                  disabled={busy || !form.imageUrls.length}
+                  type='submit'
+                  value='DRAFT'
+                >
+                  Save draft
+                </button>
+              </>
+            )}
             {uploadMode ? (
               <Link
                 href='/dashboard/instructor/products'
@@ -475,7 +573,11 @@ export default function ProductManager({
                 className='px-3 py-2 text-sm'
                 type='button'
                 disabled={busy}
-                onClick={() => setShowForm(false)}
+                onClick={() => {
+                  setShowForm(false);
+                  setEditing(null);
+                  setForm(empty);
+                }}
               >
                 Cancel
               </button>
@@ -539,8 +641,12 @@ export default function ProductManager({
                       <p className='font-semibold'>{product.title}</p>
                       <p className='text-xs text-slate-500'>
                         {admin
-                          ? product.owner?.instructorProfile?.displayName || product.owner?.email
-                          : product.category}
+                          ? product.listedByAloskill
+                            ? `Aloskill${product.makerProfile ? ` · made by ${product.makerProfile.displayName}` : ""}`
+                            : product.owner?.instructorProfile?.displayName || product.owner?.email
+                          : product.listedByAloskill
+                            ? `${product.category} · Listed by Aloskill, you are the maker`
+                            : product.category}
                       </p>
                       {product.reviewNote && (
                         <p className='mt-1 max-w-xs text-xs text-amber-600'>{product.reviewNote}</p>
@@ -552,19 +658,49 @@ export default function ProductManager({
                     <td className='p-3'>{product.status}</td>
                     <td className='p-3'>
                       {admin ? (
-                        <button
-                          className='font-semibold text-orange-500'
-                          onClick={() => {
-                            setSelected(product);
-                            setPrice(String(product.approvedPrice ?? product.proposedPrice));
-                            setCommission(product.commissionRate || "");
-                            setNote("");
-                            setReceived("1");
-                            setDamaged("0");
-                          }}
-                        >
-                          Review / receive
-                        </button>
+                        <span className='inline-flex flex-wrap gap-3'>
+                          {product.listedByAloskill && (
+                            <button
+                              className='font-semibold text-slate-300 hover:text-white'
+                              onClick={() => {
+                                setSelected(null);
+                                setEditing(product.id);
+                                setForm({
+                                  title: product.title,
+                                  category: product.category,
+                                  description: product.description,
+                                  proposedPrice: String(
+                                    product.approvedPrice ?? product.proposedPrice
+                                  ),
+                                  weight: String(product.weight),
+                                  imageUrls: product.imageUrls,
+                                  relatedBookId: "",
+                                  relatedCourseId: "",
+                                  makerProfileId: product.makerProfile?.id ?? "",
+                                });
+                                setShowForm(true);
+                                window.scrollTo({ top: 0, behavior: "smooth" });
+                              }}
+                            >
+                              Edit
+                            </button>
+                          )}
+                          <button
+                            className='font-semibold text-orange-500'
+                            onClick={() => {
+                              setSelected(product);
+                              setPrice(String(product.approvedPrice ?? product.proposedPrice));
+                              setCommission(product.commissionRate || "");
+                              setNote("");
+                              setReceived("1");
+                              setDamaged("0");
+                            }}
+                          >
+                            Review / receive
+                          </button>
+                        </span>
+                      ) : product.listedByAloskill ? (
+                        <span className='text-xs text-slate-500'>Listed by Aloskill</span>
                       ) : ["DRAFT", "REJECTED"].includes(product.status) ? (
                         <button
                           className='font-semibold text-orange-600'
@@ -579,6 +715,7 @@ export default function ProductManager({
                               imageUrls: product.imageUrls,
                               relatedBookId: product.relatedBookId || "",
                               relatedCourseId: product.relatedCourseId || "",
+                              makerProfileId: "",
                             });
                             setShowForm(true);
                           }}

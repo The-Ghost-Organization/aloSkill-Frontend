@@ -83,6 +83,53 @@ function AddAuthorModal({ onClose }: { onClose: () => void }) {
 }
 
 
+/** Links an external author to a registered instructor, so the books show in their dashboard. */
+function LinkInstructor({ author, onLinked }: { author: AdminAuthorDetails; onLinked: () => void }) {
+  const [candidates, setCandidates] = useState<{ id: string; displayName: string }[] | null>(null);
+  const [choice, setChoice] = useState("");
+  const [error, setError] = useState("");
+  const [pending, startTransition] = useTransition();
+
+  useEffect(() => {
+    let active = true;
+    void getAuthorCandidates().then(result => {
+      if (!active) return;
+      if (!result.success || !result.data) return setError("Could not load instructors. Please try again.");
+      setCandidates(result.data);
+      // Suggest the instructor with exactly the same name, if there is one.
+      const name = author.name.trim().toLocaleLowerCase();
+      const match = result.data.filter(item => item.displayName.trim().toLocaleLowerCase() === name);
+      if (match.length === 1 && match[0]) setChoice(match[0].id);
+    }).catch(() => { if (active) setError("Could not load instructors. Please try again."); });
+    return () => { active = false; };
+  }, [author.name]);
+
+  const link = () => {
+    const instructor = candidates?.find(item => item.id === choice);
+    if (!instructor) return;
+    if (!window.confirm(`Link ${author.name} to ${instructor.displayName}? Their ${author.books.length} book(s) will show in ${instructor.displayName}'s dashboard and creator page, and the author name will follow their profile. This can't be undone here.`)) return;
+    setError("");
+    startTransition(async () => {
+      try {
+        const result = await updateAuthor(author.id, { instructorProfileId: instructor.id });
+        if (!result.success) return setError(result.message || "Could not link the instructor.");
+        onLinked();
+      } catch {
+        setError("Could not link the instructor. Please try again.");
+      }
+    });
+  };
+
+  return <section className='space-y-3 rounded-lg border border-slate-800 bg-slate-900 p-4'>
+    <div><h3 className='text-sm font-semibold text-white'>Link to an AloSkill instructor</h3><p className='mt-1 text-xs leading-5 text-slate-400'>If this author is a registered instructor, link them so these books show in their instructor dashboard and creator page.</p></div>
+    {candidates && !candidates.length ? <p className='text-xs text-slate-500'>Every approved instructor already has an author profile.</p> : <div className='flex flex-wrap gap-2'>
+      <label className='min-w-0 flex-1 text-xs text-slate-400'><span className='sr-only'>Instructor</span><select value={choice} onChange={event => setChoice(event.target.value)} disabled={!candidates} className={`${fieldClass} mt-0`}><option value=''>{candidates ? "Select an approved instructor" : "Loading instructors…"}</option>{candidates?.map(item => <option key={item.id} value={item.id}>{item.displayName}</option>)}</select></label>
+      <button type='button' onClick={link} disabled={!choice || pending} className='rounded bg-orange-500 px-4 py-2 text-xs font-semibold text-white disabled:opacity-50'>{pending ? "Linking…" : "Link instructor"}</button>
+    </div>}
+    {error && <p role='alert' className='text-xs text-red-400'>{error}</p>}
+  </section>;
+}
+
 function AuthorDrawer({ author, startEditing, onClose }: {
   author: AdminAuthor; startEditing: boolean; onClose: () => void;
 }) {
@@ -175,6 +222,10 @@ function AuthorDrawer({ author, startEditing, onClose }: {
               <Link href={`/dashboard/admin/books/upload-books?editBookid=${book.id}`} className='shrink-0 text-xs font-semibold text-slate-300 hover:text-white'>Edit</Link>
             </div>)}</div>}
           </section>
+          {!details.instructorProfileId && <LinkInstructor author={details} onLinked={() => {
+            void getAdminAuthorDetails(author.id).then(result => { if (result.success && result.data) setDetails(result.data); });
+            router.refresh();
+          }} />}
           <section className='space-y-3 border-t border-slate-800 pt-4'><h3 className='text-sm font-semibold text-white'>Author actions</h3><div className='flex flex-wrap gap-2'><button type='button' onClick={() => setEditing(!editing)} className='inline-flex items-center gap-2 rounded border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800'><Pencil size={14} /> {editing ? "Cancel editing" : "Edit profile"}</button><button type='button' onClick={toggleStatus} disabled={pending} className={`rounded border px-3 py-2 text-xs font-semibold disabled:opacity-50 ${details.isActive ? "border-red-500/40 text-red-400" : "border-emerald-500/40 text-emerald-400"}`}>{details.isActive ? "Deactivate author" : "Activate author"}</button></div>
             {editing && <form onSubmit={save} className='space-y-3 rounded border border-slate-800 bg-slate-900 p-4'>
               {!details.instructorProfileId && <label className='block text-xs text-slate-400'>Name<input name='name' defaultValue={details.name} required minLength={2} maxLength={120} className={fieldClass} /></label>}
