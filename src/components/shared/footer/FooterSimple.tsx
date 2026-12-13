@@ -22,9 +22,13 @@ const footerLinks = {
   ],
   learning: [
     { label: "Become an Instructor or Writer", href: "/auth/creator-signup" },
-    { label: "Membership", href: "/membership" },
+    // Hidden for now: there is no /membership page yet.
+    // { label: "Membership", href: "/membership" },
   ],
-  resources: [{ label: "Latest News", href: "/news" }],
+  resources: [
+    // Hidden for now: there is no /news page yet. The column shows again once a link is added.
+    // { label: "Latest News", href: "/news" },
+  ] as { label: string; href: string }[],
   contact: [
     {
       icon: Phone,
@@ -162,7 +166,8 @@ export default function ModernFooter() {
               </ul>
             </div>
 
-            {/* Resources - 1st column on mobile (2nd row) */}
+            {/* Resources - hidden while it has no links */}
+            {footerLinks.resources.length > 0 && (
             <div className='col-span-1 lg:col-span-2'>
               <h3 className='text-sm md:text-base font-bold text-navy mb-4 sm:mb-5 uppercase tracking-wider relative inline-block'>
                 Resources
@@ -182,9 +187,12 @@ export default function ModernFooter() {
                 ))}
               </ul>
             </div>
+            )}
 
             {/* Contact Section - 2nd column on mobile (2nd row) */}
-            <div className='col-span-1 lg:col-span-2'>
+            <div
+              className={`col-span-1 ${footerLinks.resources.length > 0 ? "lg:col-span-2" : "lg:col-span-4"}`}
+            >
               <h3 className='text-sm md:text-base font-bold text-navy mb-4 sm:mb-5 uppercase tracking-wider relative inline-block'>
                 Contact
                 <span className='absolute -bottom-2 left-0 w-6 sm:w-8 h-0.5 bg-gradient-to-r from-orange to-transparent rounded-full'></span>
@@ -234,6 +242,7 @@ export default function ModernFooter() {
               >
                 Privacy Policy
               </a>
+              {/* Hidden for now: there is no /legal page yet.
               <span className='text-muted hidden sm:inline'>•</span>
               <a
                 href='/legal'
@@ -241,6 +250,7 @@ export default function ModernFooter() {
               >
                 Legal Notice
               </a>
+              */}
               <span className='text-muted hidden sm:inline'>•</span>
               <a
                 href='/terms'

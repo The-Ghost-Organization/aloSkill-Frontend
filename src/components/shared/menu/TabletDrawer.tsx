@@ -1,13 +1,17 @@
 "use client";
 
-import { BookOpen, Calendar, Home, Menu, Users, X } from "lucide-react";
+import { BookOpen, GraduationCap, Home, Menu, Package, X } from "lucide-react";
 import { useState } from "react";
 
 const quickLinks = [
   { icon: Home, label: "Home", href: "/" },
-  { icon: BookOpen, label: "Courses", href: "/courses" },
-  { icon: Users, label: "Community", href: "/community" },
-  { icon: Calendar, label: "Events", href: "/events" },
+  { icon: BookOpen, label: "Books", href: "/books" },
+  { icon: Package, label: "Bundles", href: "/bundles" },
+  { icon: GraduationCap, label: "Instructors & Writers", href: "/instructors" },
+  // Turned off for now, same as the left menu:
+  // { icon: BookOpen, label: "Courses", href: "/courses" },
+  // { icon: Users, label: "Community", href: "/community" },
+  // { icon: Calendar, label: "Events", href: "/events" },
 ];
 
 export default function TabletDrawer() {

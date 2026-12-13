@@ -187,5 +187,9 @@ function addSecurityHeaders(response: NextResponse) {
 // }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|api/auth).*)"],
+  // Public folder files (images, templates) are served without the auth check,
+  // otherwise signed-out visitors get a sign-in redirect instead of the image.
+  matcher: [
+    "/((?!_next/static|_next/image|images/|templates/|favicon.ico|robots.txt|sitemap.xml|api/auth|.*\\.(?:png|jpe?g|gif|webp|svg|ico|xlsx)$).*)",
+  ],
 };

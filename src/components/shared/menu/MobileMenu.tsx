@@ -12,21 +12,26 @@ const menuSections = [
   {
     title: "Navigation",
     items: [
-      { label: "Sign In/Up", href: "/auth" },
+      { label: "Sign In/Up", href: "/auth/signin" },
       { label: "Instructors", href: "/instructors" },
-      { label: "Students", href: "/students" },
-      { label: "Events", href: "/events" },
+      { label: "Books", href: "/books" },
+      { label: "Bundles", href: "/bundles" },
+      // Turned off for now (pages not built or features hidden):
+      // { label: "Students", href: "/students" },
+      // { label: "Events", href: "/events" },
     ],
   },
-  {
-    title: "Community",
-    items: [
-      { label: "Groups", href: "/groups" },
-      { label: "Challenge", href: "/challenge" },
-      { label: "Workshop", href: "/workshop" },
-      { label: "Learn Together", href: "/learn-together" },
-    ],
-  },
+  // Community section turned off for now: /groups, /challenge, /workshop and
+  // /learn-together have no pages yet.
+  // {
+  //   title: "Community",
+  //   items: [
+  //     { label: "Groups", href: "/groups" },
+  //     { label: "Challenge", href: "/challenge" },
+  //     { label: "Workshop", href: "/workshop" },
+  //     { label: "Learn Together", href: "/learn-together" },
+  //   ],
+  // },
 ];
 
 export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
