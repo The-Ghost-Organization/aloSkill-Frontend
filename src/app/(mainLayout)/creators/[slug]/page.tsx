@@ -451,9 +451,9 @@ export default async function CreatorPage({ params, searchParams }: PageProps) {
       />
 
       <div className='mx-auto max-w-5xl px-4 sm:px-6'>
-        {/* Hero. The layout's fixed header is taller than its top padding, so the hero clears it here. */}
+        {/* Hero. The shared header is sticky now, so no extra top padding is needed to clear it. */}
         <section
-          className='pt-[118px] md:pt-16'
+          className='pt-3'
           aria-labelledby='creator-name'
         >
           <div className='overflow-hidden rounded-[18px] border border-[#ece6dc] bg-white'>

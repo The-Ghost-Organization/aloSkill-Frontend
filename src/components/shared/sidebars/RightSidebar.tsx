@@ -32,7 +32,7 @@ const promoCards: PromoCard[] = [
 /** Right rail (xl screens): 1. instructor advert slider, 2. books, 3. stories. */
 export default function RightSidebar() {
   return (
-    <aside className='hidden xl:block sticky top-28 right-0 w-56 h-[calc(100vh-6rem)] overflow-y-auto'>
+    <aside className='hidden xl:block sticky top-(--site-header-h) right-0 w-56 shrink-0 self-start h-[calc(100dvh-var(--site-header-h))] overflow-y-auto'>
       <div className='p-4 space-y-4'>
         <CreatorAdSlider />
 
