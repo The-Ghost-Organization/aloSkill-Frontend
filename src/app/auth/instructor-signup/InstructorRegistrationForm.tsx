@@ -17,7 +17,7 @@ import {
 import { useRouter } from "next/navigation";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useSessionContext } from "../../contexts/SessionContext.tsx";
-import { loadCreatorDraft, saveCreatorDraft } from "./creatorDraft.ts";
+import { ASK_AT_SIGNUP, loadCreatorDraft, saveCreatorDraft } from "./creatorDraft.ts";
 import CreatorStepAuthor from "./CreatorStepAuthor.tsx";
 import CreatorStepMaker from "./CreatorStepMaker.tsx";
 import CreatorStepSpecialties from "./CreatorStepSpecialties.tsx";
@@ -162,8 +162,8 @@ export const InstructorRegistrationForm = ({ embedded = false }: { embedded?: bo
       { key: "personal", title: "About you", icon: User, show: true },
       { key: "professional", title: "Expertise", icon: Briefcase, show: true },
       { key: "course", title: "Courses", icon: GraduationCap, show: instructorData.specialties.includes("INSTRUCTOR") },
-      { key: "author", title: "Books", icon: BookOpen, show: instructorData.specialties.includes("AUTHOR") },
-      { key: "maker", title: "Tools", icon: Wrench, show: instructorData.specialties.includes("MAKER") },
+      { key: "author", title: "Books", icon: BookOpen, show: ASK_AT_SIGNUP.AUTHOR && instructorData.specialties.includes("AUTHOR") },
+      { key: "maker", title: "Tools", icon: Wrench, show: ASK_AT_SIGNUP.MAKER && instructorData.specialties.includes("MAKER") },
       { key: "profile", title: "Profile", icon: Award, show: true },
     ];
     return all.filter(step => step.show).map((step, number) => ({ ...step, number }));

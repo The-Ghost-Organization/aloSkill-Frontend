@@ -24,14 +24,14 @@ export const SPECIALTY_OPTIONS: {
     value: "AUTHOR",
     title: "Books",
     description: "Publish e-books or printed books.",
-    adds: "Asks about your genres and books you have published.",
+    adds: "Add your books from your dashboard after you join.",
     icon: BookOpen,
   },
   {
     value: "MAKER",
     title: "Tools and products",
     description: "Sell tools, kits and other products.",
-    adds: "Asks what you make and for a few sample photos.",
+    adds: "Add your tools and products from your dashboard after you join.",
     icon: Wrench,
   },
 ];

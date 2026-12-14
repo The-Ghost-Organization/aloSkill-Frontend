@@ -3,6 +3,13 @@ import type { FormData } from "./InstructorRegistrationForm.tsx";
 const DRAFT_KEY = "aloskill:creator-application:v1";
 
 /** The application is long, so answers are kept in this browser until it is sent. Never the password. */
+/**
+ * Whether sign-up asks for book and product details. Turned off to keep registration short:
+ * creators add their books, tools and products from the dashboard and they show on their page.
+ * Switch back on to bring the Books and Tools steps back.
+ */
+export const ASK_AT_SIGNUP: Record<"AUTHOR" | "MAKER", boolean> = { AUTHOR: false, MAKER: false };
+
 export const saveCreatorDraft = (data: FormData, step: number) => {
   try {
     const { password: _password, ...rest } = data;
@@ -41,8 +48,8 @@ const orNull = (value: string | undefined | null) => (value && value.trim() ? va
 /** Sends only the answers that belong to the picked specialties. */
 export const buildCreatorPayload = (data: FormData) => {
   const teaches = data.specialties.includes("INSTRUCTOR");
-  const writes = data.specialties.includes("AUTHOR");
-  const makes = data.specialties.includes("MAKER");
+  const writes = ASK_AT_SIGNUP.AUTHOR && data.specialties.includes("AUTHOR");
+  const makes = ASK_AT_SIGNUP.MAKER && data.specialties.includes("MAKER");
   return {
     email: data.email,
     password: data.password || undefined,
