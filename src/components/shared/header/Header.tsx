@@ -1,4 +1,7 @@
 "use client";
+
+// Not used. Every public page gets its header from
+// components/shared/layout/PublicShell.tsx. Kept only for reference.
 import { useState } from "react";
 import AnnouncementBar from "./AnnouncementBar.tsx";
 import NavBar from "./NavBar.tsx";

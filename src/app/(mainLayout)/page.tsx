@@ -17,7 +17,9 @@ import HomepageProductsSection from "../(HomePageComponents)/HomepageProductsSec
 import HomepageGameSection from "../(HomePageComponents)/HomepageGameSection";
 import StdTestimonials from "../(HomePageComponents)/StdTestimonials.tsx";
 
-const MobileMenuWrapper = dynamic(() => import("../(HomePageComponents)/MobileMenuWrapper.tsx"));
+// Turned off: the old right-side mobile menu never opened. The navbar's menu
+// button now opens the shared left menu on every page.
+// const MobileMenuWrapper = dynamic(() => import("../(HomePageComponents)/MobileMenuWrapper.tsx"));
 
 const ContactSection = dynamic(
   () => import("../(HomePageComponents)/(ContactSection)/ContactSection.tsx"),
@@ -43,7 +45,7 @@ export default function HomePage() {
       <CertificateSectionSimple />
       {/* <ContactSection /> */}
       {/* <Newsletter /> */}
-      <MobileMenuWrapper />
+      {/* <MobileMenuWrapper /> */}
       <TabletDrawer />
       <BackToTop />
     </>

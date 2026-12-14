@@ -52,6 +52,8 @@
 
 @layer base {
   html {
+    /* Height of the shared sticky header; PublicShell keeps it exact at runtime. */
+    --site-header-h: 7.5rem;
     @apply font-sans;
     scroll-behavior: smooth;
   }

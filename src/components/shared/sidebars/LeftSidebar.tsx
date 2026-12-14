@@ -309,10 +309,10 @@ export default function LeftSidebar({ isOpen = false, onClose }: LeftSidebarProp
         aria-label='Main navigation'
         className={`
           fixed lg:sticky
-          top-0 lg:top-28
+          top-0 lg:top-(--site-header-h)
           left-0
-          h-dvh lg:h-[calc(100vh-7rem)]
-          w-72 max-w-[85vw] lg:w-48
+          h-dvh lg:h-[calc(100dvh-var(--site-header-h))]
+          w-72 max-w-[85vw] lg:w-48 shrink-0 lg:self-start
           bg-white
           border-r border-gray-200
           shadow-lg lg:shadow-none
