@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import SellerSignupForm from "./SellerSignupForm";
 
 export const metadata: Metadata = {
-  title: "Join as an educational tools seller",
+  title: "Sell Educational Essentials",
   description:
     "Sell books, stationery, pens, educational toys and learning tools on Aloskill. Aloskill stocks, packs and delivers your orders.",
 };

@@ -131,7 +131,7 @@ export default function SellerSignupForm() {
     <div className='mx-auto grid max-w-5xl gap-8 lg:grid-cols-[1fr_1.2fr]'>
       <section className='rounded-2xl bg-gradient-to-br from-orange-500 to-orange-600 p-7 text-white shadow-lg'>
         <Store className='h-10 w-10' />
-        <h1 className='mt-4 text-2xl font-bold leading-tight'>Join as an educational tools seller</h1>
+        <h1 className='mt-4 text-2xl font-bold leading-tight'>Sell Educational Essentials</h1>
         <p className='mt-3 text-sm text-orange-50'>
           Sell books, stationery, pens, educational toys and learning tools to Aloskill&apos;s learners.
         </p>
@@ -259,7 +259,7 @@ export default function SellerSignupForm() {
           className='mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 py-3 text-sm font-semibold text-white transition hover:bg-orange-600 disabled:opacity-60'
         >
           {busy ? <Loader2 className='h-4 w-4 animate-spin' /> : null}
-          Join as a seller
+          Create Seller Account
         </button>
         <p className='mt-3 text-center text-xs text-slate-500'>
           By joining you agree to Aloskill&apos;s{" "}
