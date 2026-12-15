@@ -358,6 +358,10 @@ const googleDisplayName = (name: string | null | undefined, email: string | null
   return local.length >= 3 ? local.slice(0, 60) : "Aloskill learner";
 };
 
+// API messages can hold spaces, quotes or "&", so encode them for the URL.
+const signInErrorUrl = (message: string | undefined) =>
+  `/auth/signin?error=${encodeURIComponent(message || "Google sign-in failed. Please try again.")}`;
+
 // Server-only: never prefix this with NEXT_PUBLIC_, or it ships to the browser.
 const googleClientSecret = process.env["GOOGLE_CLIENT_SECRET"];
 if (!googleClientSecret) {
@@ -490,7 +494,7 @@ export const authOptions: NextAuthOptions = {
         let result;
         if (!userFromDB.success) {
           if (!userFromDB?.message?.includes("User does not exist")) {
-            return `/auth/signin?error=${userFromDB.message}`;
+            return signInErrorUrl(userFromDB.message);
           }
           // One-tap sign-up: create the account straight away. Phone and gender
           // are optional and asked for later only where needed (checkout, settings).
@@ -505,7 +509,7 @@ export const authOptions: NextAuthOptions = {
           );
 
           if (!registerResponse.success) {
-            return `/auth/signin?error=${registerResponse.message}`;
+            return signInErrorUrl(registerResponse.message);
           }
           result = registerResponse.data;
         } else {
