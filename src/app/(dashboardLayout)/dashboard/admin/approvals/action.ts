@@ -4,7 +4,14 @@ import { revalidatePath } from "next/cache";
 import { apiClient } from "../../../../../lib/api/client";
 import { authOptions } from "../../../../api/auth/[...nextauth]/route";
 
-export type ApprovalType = "book" | "course" | "instructor" | "product";
+export type ApprovalType =
+  | "book"
+  | "course"
+  | "instructor"
+  | "product"
+  | "seller"
+  /** A seller's edit to a product that is already on sale. */
+  | "change";
 async function auth() {
   const session = await getServerSession(authOptions);
   if (!session?.accessToken)
@@ -21,7 +28,7 @@ export async function getAllApprovals() {
 }
 export async function getApproval(type: ApprovalType, id: string) {
   const response = await apiClient.get<any>(
-    `/admin/approvals/${type}/${encodeURIComponent(id)}`,
+    `/admin/approvals/${type === "change" ? "product" : type}/${encodeURIComponent(id)}`,
     await auth(),
   );
   if (!response.success) return null;
@@ -41,7 +48,7 @@ export async function decideApproval(
       message: "Enter a reason of at least 5 characters.",
     };
   if (
-    type === "product" &&
+    (type === "product" || type === "change") &&
     decision === "APPROVE" &&
     (!approvedPrice ||
       !/^\d+(?:\.\d{1,2})?$/.test(approvedPrice) ||
@@ -56,7 +63,17 @@ export async function decideApproval(
   }
   try {
     const response =
-      type === "product"
+      type === "change"
+        ? await apiClient.patch(
+            `/product/admin/${encodeURIComponent(id)}/changes`,
+            {
+              decision,
+              ...(note.trim() ? { note: note.trim() } : {}),
+              ...(decision === "APPROVE" ? { approvedPrice: Number(approvedPrice) } : {}),
+            },
+            await auth(),
+          )
+        : type === "product"
         ? await apiClient.patch(
             `/product/admin/${encodeURIComponent(id)}/review`,
             {
@@ -86,11 +103,13 @@ export async function decideApproval(
     if (!response.success)
       return {
         success: false,
-        message: "Decision could not be saved. Refresh the page and try again.",
+        message:
+          response.message ||
+          "Decision could not be saved. Refresh the page and try again.",
       };
     revalidatePath("/dashboard/admin/approvals");
     revalidatePath(`/dashboard/admin/approvals/review/${type}/${id}`);
-    if (type === "product") {
+    if (type === "product" || type === "change") {
       revalidatePath("/dashboard/admin/products");
       revalidatePath("/products");
     }

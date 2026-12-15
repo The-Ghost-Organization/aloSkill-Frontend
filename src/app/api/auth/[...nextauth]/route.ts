@@ -529,7 +529,7 @@ export const authOptions: NextAuthOptions = {
       }
     },
 
-    async jwt({ token, user }) {
+    async jwt({ token, user, trigger }) {
       const now = Date.now();
 
       if (user) {
@@ -566,8 +566,11 @@ export const authOptions: NextAuthOptions = {
         return { ...token, error: "AdminSessionExpired", accessToken: null };
       }
 
+      // `update()` from the client (e.g. right after joining as a seller) refreshes
+      // at once so new roles reach the session without signing in again.
       const shouldRefresh =
-        token["accessTokenExpires"] && now > Number(token["accessTokenExpires"]) - 60 * 1000;
+        trigger === "update" ||
+        (token["accessTokenExpires"] && now > Number(token["accessTokenExpires"]) - 60 * 1000);
 
       if (shouldRefresh) {
         try {
@@ -577,6 +580,9 @@ export const authOptions: NextAuthOptions = {
           if (refreshResponse?.success && refreshResponse.data) {
             token["accessToken"] = refreshResponse.data.accessToken;
             token["refreshToken"] = refreshResponse.data.refreshToken || token["refreshToken"];
+            // Roles can change (an approved creator, a new seller); keep them current.
+            const refreshedRoles = (refreshResponse.data as { role?: unknown }).role;
+            if (Array.isArray(refreshedRoles)) token["role"] = refreshedRoles;
 
             const decodedNewToken: { exp?: number } = jwtDecode(refreshResponse.data.accessToken);
             token["accessTokenExpires"] = decodedNewToken.exp

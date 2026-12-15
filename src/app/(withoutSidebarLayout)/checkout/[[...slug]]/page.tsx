@@ -223,21 +223,31 @@ export default function CheckoutPage() {
         return;
       }
 
-      // 2. Bundle purchase: all of the bundle's courses and e-books at the bundle price.
+      // 2. Bundle purchase: all of the bundle's courses and e-books, or a
+      //    seller's product combo (exact quantities), at the bundle price.
       if (bundleIdParam) {
         const response = await apiClient.get<{
           bundle: { id: string; title: string; price: number };
           courses: OrderSummary["items"]["courses"];
           books: OrderSummary["items"]["books"];
+          products?: (OrderSummary["items"]["products"][number] & { quantity: number })[];
         }>(`/bundle/checkout/${encodeURIComponent(bundleIdParam)}`);
         if (response.success && response.data) {
           const { bundle, courses, books } = response.data;
+          const comboProducts = response.data.products ?? [];
           setBundleIds([bundle.id]);
           setOrderSummary(prev => ({
             ...prev,
-            items: { products: [], courses, books },
+            items: {
+              products: comboProducts.map(({ quantity: _quantity, ...product }) => product),
+              courses,
+              books,
+            },
             quantities: {
-              products: [],
+              products: comboProducts.map(product => ({
+                productId: product.id,
+                quantity: product.quantity,
+              })),
               courses: courses.map(course => ({ courseId: course.id, quantity: 1 })),
               books: books.map(book => ({ bookId: book.id, quantity: 1, format: "EBOOK" })),
             },

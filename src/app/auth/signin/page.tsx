@@ -344,6 +344,15 @@ export default function SignInPage() {
                       Sign up for free
                     </Link>
                   </p>
+                  <p className='text-center text-sm text-muted'>
+                    Sell books, stationery or learning tools?{" "}
+                    <Link
+                      href='/auth/seller-signup'
+                      className='font-semibold text-orange-dark hover:underline'
+                    >
+                      Join as an educational tools seller
+                    </Link>
+                  </p>
                 </div>
               </div>
             </div>

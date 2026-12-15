@@ -11,6 +11,8 @@ export default async function ApprovalsPage() {
           books={data.pendingBooks ?? []}
           courses={data.pendingCourses ?? []}
           instructors={data.pendingInstructors ?? []}
+          sellers={data.pendingSellers ?? []}
+          changes={data.productChanges ?? []}
         />
       </div>
     );

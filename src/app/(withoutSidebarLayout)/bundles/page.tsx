@@ -19,8 +19,11 @@ export default function BundlesPage() {
 }
 
 function BundlesList() {
-  // ?kind=books shows only e-book bundles (the "Books Bundle Offer" menu item).
-  const booksOnly = useSearchParams().get("kind") === "books";
+  // ?kind=books shows only e-book bundles (the "Books Bundle Offer" menu item);
+  // ?kind=products shows sellers' combo offers of physical products.
+  const kindParam = useSearchParams().get("kind");
+  const booksOnly = kindParam === "books";
+  const productsOnly = kindParam === "products";
   const [bundles, setBundles] = useState<BundleView[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [page, setPage] = useState(1);
@@ -29,11 +32,11 @@ function BundlesList() {
   useEffect(() => {
     setPage(1);
     setBundles(null);
-  }, [booksOnly]);
+  }, [booksOnly, productsOnly]);
 
   useEffect(() => {
     let stale = false;
-    const kind = booksOnly ? "&kind=books" : "";
+    const kind = booksOnly ? "&kind=books" : productsOnly ? "&kind=products" : "";
     void apiClient.get<ListResponse>(`/bundle?page=${page}&limit=24${kind}`).then(r => {
       if (stale) return;
       if (r.success && r.data) {
@@ -45,20 +48,22 @@ function BundlesList() {
     return () => {
       stale = true;
     };
-  }, [page, booksOnly]);
+  }, [page, booksOnly, productsOnly]);
 
   return (
     <main className='mx-auto w-full max-w-7xl px-4 py-8 sm:px-6'>
-      <h1 className='text-2xl font-bold text-gray-900 sm:text-3xl'>{booksOnly ? "Books Bundle Offers" : "Bundles"}</h1>
+      <h1 className='text-2xl font-bold text-gray-900 sm:text-3xl'>{booksOnly ? "Books Bundle Offers" : productsOnly ? "Combo Offers" : "Bundles"}</h1>
       <p className='mt-1 text-gray-600'>
         {booksOnly
           ? "Sets of e-books from one writer, together for less."
-          : "Courses and e-books from one instructor, together for less."}
+          : productsOnly
+            ? "Stationery, books and learning tools from one shop, together for less. Shipped by Aloskill."
+            : "Courses, e-books and product combos, together for less."}
       </p>
       <div className='mt-4 flex gap-2 text-sm'>
         <Link
           href='/bundles'
-          className={`rounded-full px-3 py-1 font-medium ${booksOnly ? "bg-gray-100 text-gray-700 hover:bg-gray-200" : "bg-orange-500 text-white"}`}
+          className={`rounded-full px-3 py-1 font-medium ${booksOnly || productsOnly ? "bg-gray-100 text-gray-700 hover:bg-gray-200" : "bg-orange-500 text-white"}`}
         >
           All bundles
         </Link>
@@ -68,6 +73,12 @@ function BundlesList() {
         >
           Book bundles
         </Link>
+        <Link
+          href='/bundles?kind=products'
+          className={`rounded-full px-3 py-1 font-medium ${productsOnly ? "bg-orange-500 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"}`}
+        >
+          Product combos
+        </Link>
       </div>
 
       {error && <p className='mt-6 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700'>{error}</p>}
@@ -75,7 +86,13 @@ function BundlesList() {
       {bundles?.length === 0 && (
         <div className='mt-10 flex flex-col items-center gap-2 text-center text-gray-500'>
           <Package size={36} className='text-gray-300' />
-          <p>{booksOnly ? "No book bundles are on offer right now." : "No bundles are on offer right now."}</p>
+          <p>
+            {booksOnly
+              ? "No book bundles are on offer right now."
+              : productsOnly
+                ? "No product combos are on offer right now."
+                : "No bundles are on offer right now."}
+          </p>
         </div>
       )}
 
@@ -89,10 +106,17 @@ function BundlesList() {
             <BundleCovers items={b.items} />
             <div className='flex flex-1 flex-col p-4'>
               <h2 className='font-semibold text-gray-900 group-hover:text-orange-600'>{b.title}</h2>
-              {b.instructorName && <p className='text-sm text-gray-500'>by {b.instructorName}</p>}
+              {b.instructorName && (
+                <p className='text-sm text-gray-500'>
+                  {b.kind === "products" ? "Sold by" : "by"} {b.instructorName}
+                </p>
+              )}
               <p className='mt-1 text-sm text-gray-600'>
-                {b.items.length} items: {b.items.filter(i => i.type === "course").length} courses,{" "}
-                {b.items.filter(i => i.type === "ebook").length} e-books
+                {b.kind === "products"
+                  ? b.items.map(i => `${i.quantity && i.quantity > 1 ? `${i.quantity} × ` : ""}${i.title}`).join(", ")
+                  : `${b.items.length} items: ${b.items.filter(i => i.type === "course").length} courses, ${
+                      b.items.filter(i => i.type === "ebook").length
+                    } e-books`}
               </p>
               <div className='mt-auto flex items-end justify-between pt-3'>
                 <div>

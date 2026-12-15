@@ -46,7 +46,11 @@ export default function BundleDetailPage() {
           ← All bundles
         </Link>
         <h1 className='mt-2 text-2xl font-bold text-gray-900 sm:text-3xl'>{bundle.title}</h1>
-        {bundle.instructorName && <p className='mt-1 text-gray-600'>by {bundle.instructorName}</p>}
+        {bundle.instructorName && (
+          <p className='mt-1 text-gray-600'>
+            {bundle.kind === "products" ? "Sold by" : "by"} {bundle.instructorName}
+          </p>
+        )}
         {bundle.description && <p className='mt-4 whitespace-pre-line text-gray-700'>{bundle.description}</p>}
 
         <h2 className='mt-8 text-lg font-semibold text-gray-900'>What you get ({bundle.items.length} items)</h2>
@@ -64,12 +68,24 @@ export default function BundleDetailPage() {
               </div>
               <div className='min-w-0 flex-1'>
                 <Link
-                  href={item.type === "course" ? `/courses/${item.id}` : `/books/${item.id}`}
+                  href={
+                    item.type === "course"
+                      ? `/courses/${item.id}`
+                      : item.type === "product"
+                        ? `/products/${item.id}`
+                        : `/books/${item.id}`
+                  }
                   className='line-clamp-2 font-medium text-gray-900 hover:text-orange-600'
                 >
                   {item.title}
                 </Link>
-                <p className='text-xs text-gray-500'>{item.type === "course" ? "Course" : "E-book"}</p>
+                <p className='text-xs text-gray-500'>
+                  {item.type === "course"
+                    ? "Course"
+                    : item.type === "product"
+                      ? `Product${item.quantity && item.quantity > 1 ? ` · ${item.quantity} pieces` : ""}`
+                      : "E-book"}
+                </p>
               </div>
               {item.price !== null && <span className='text-sm text-gray-500'>{formatTaka(item.price)}</span>}
             </li>
@@ -94,11 +110,12 @@ export default function BundleDetailPage() {
             onClick={() => router.push(`/checkout?bundleId=${bundle.id}`)}
             className='mt-4 w-full rounded-lg bg-orange-500 py-3 font-semibold text-white hover:bg-orange-600'
           >
-            Buy bundle
+            {bundle.kind === "products" ? "Buy combo" : "Buy bundle"}
           </button>
           <p className='mt-3 text-xs text-gray-500'>
-            You get every course and e-book in this bundle. If you already own one of them, buy the others
-            separately instead.
+            {bundle.kind === "products"
+              ? "Every item in this combo is packed and delivered together by Aloskill. Delivery charge is added at checkout."
+              : "You get every course and e-book in this bundle. If you already own one of them, buy the others separately instead."}
           </p>
         </div>
       </aside>

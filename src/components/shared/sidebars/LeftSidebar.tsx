@@ -4,12 +4,12 @@ import {
   BOOKS_CATALOG_HREF,
   CATALOG_PATH,
   CATALOG_TAB_PARAM,
-  PRODUCT_CATEGORIES,
   PRODUCT_CATEGORY_PARAM,
   parseCatalogTab,
   productsHref,
 } from "@/components/products/catalog";
 import { creatorHref, usePublicCreators } from "@/lib/creators/usePublicCreators";
+import { useProductCategories } from "@/lib/products/useProductCategories";
 import {
   BookOpen,
   CalendarDays,
@@ -125,6 +125,7 @@ function ProductsGroup({
   const [query, setQuery] = useState("");
   const panelId = useId();
   const Icon = item.icon;
+  const categories = useProductCategories();
 
   // Auto-expand when the user lands on a products route.
   useEffect(() => {
@@ -139,7 +140,7 @@ function ProductsGroup({
 
   const children = [
     { key: "all", label: "All Products", href: productsHref(), isActive: active && !activeCategory },
-    ...PRODUCT_CATEGORIES.map(category => ({
+    ...categories.map(category => ({
       key: category,
       label: category,
       href: productsHref({ category }),

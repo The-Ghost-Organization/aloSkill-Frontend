@@ -5,7 +5,7 @@ import { CheckCircle2, Loader2, Minus, Plus, ShoppingBag, ShoppingCart, Zap } fr
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { type Product, productMoney } from "./product.types";
+import { type Product, productMoney, productMrp } from "./product.types";
 import {
   addProductToCart,
   cartQuantityFor,
@@ -111,6 +111,11 @@ export default function ProductPurchasePanel({ product }: { product: Product }) 
             <p className='mt-1 text-3xl font-black tracking-tight text-orange-dark sm:text-4xl'>
               {productMoney(product.approvedPrice)}
             </p>
+            {productMrp(product) ? (
+              <p className='mt-0.5 text-sm text-gray-400'>
+                MRP <span className='line-through'>{productMrp(product)}</span>
+              </p>
+            ) : null}
           </div>
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-inset ${statusPill.cls}`}

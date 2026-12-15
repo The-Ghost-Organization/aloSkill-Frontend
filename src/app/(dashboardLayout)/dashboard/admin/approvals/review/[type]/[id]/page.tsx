@@ -9,7 +9,40 @@ const names: Record<ApprovalType, string> = {
   course: "Course",
   instructor: "Instructor",
   product: "Product",
+  seller: "Seller shop",
+  change: "Product change",
 };
+const CHANGE_LABELS: Record<string, string> = {
+  title: "Title",
+  description: "Description",
+  category: "Category",
+  imageUrls: "Photos",
+  proposedPrice: "Selling price",
+  mrp: "MRP",
+  weight: "Weight (g)",
+  bookAuthor: "Author",
+  bookPublisher: "Publisher",
+  isbn: "ISBN",
+};
+const CURRENT_FIELD: Record<string, string> = { proposedPrice: "approvedPrice" };
+function ChangeValue({ field, value }: { field: string; value: unknown }) {
+  if (field === "imageUrls" && Array.isArray(value)) {
+    return (
+      <div className="flex flex-wrap gap-2">
+        {value.map((url: string) => (
+          <a key={url} href={url} target="_blank" rel="noopener noreferrer">
+            <img src={url} alt="" className="h-16 w-16 rounded bg-slate-800 object-cover" />
+          </a>
+        ))}
+      </div>
+    );
+  }
+  if ((field === "proposedPrice" || field === "mrp") && value != null)
+    return <>{money(value)}</>;
+  return <span className="whitespace-pre-wrap break-words">{value == null || value === "" ? "—" : String(value)}</span>;
+}
+const shopLabel = (shop?: { shopName?: string | null; contactName?: string } | null) =>
+  shop ? shop.shopName || shop.contactName : null;
 const money = (value: unknown) =>
   value == null ? "—" : `৳ ${Number(value).toLocaleString("en-BD")}`;
 function Field({ label, value }: { label: string; value: unknown }) {
@@ -42,12 +75,18 @@ export default async function ReviewPage({
   params: Promise<{ type: string; id: string }>;
 }) {
   const { type, id } = await params;
-  if (!(["book", "course", "instructor", "product"] as string[]).includes(type))
+  if (!(["book", "course", "instructor", "product", "seller", "change"] as string[]).includes(type))
     notFound();
   const kind = type as ApprovalType;
   const data = await getApproval(kind, id);
   if (!data) notFound();
-  const title = kind === "instructor" ? data.displayName : data.title;
+  if (kind === "change" && !data.pendingChanges) notFound();
+  const title =
+    kind === "instructor"
+      ? data.displayName
+      : kind === "seller"
+        ? data.shopName || data.contactName
+        : data.title;
   return (
     <main className="min-w-0 space-y-5 text-slate-100">
       <Link
@@ -58,11 +97,15 @@ export default async function ReviewPage({
       </Link>
       <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5 sm:p-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-orange-400">
-          {names[kind]} application · Pending
+          {names[kind]}
+          {kind === "change" ? " · Waiting for review" : " application · Pending"}
         </p>
         <h1 className="mt-2 break-words text-2xl font-bold">{title}</h1>
         <p className="mt-2 text-sm text-slate-400">
-          Submitted {new Date(data.createdAt).toLocaleString("en-BD")}
+          Submitted{" "}
+          {new Date(
+            kind === "change" ? data.pendingChangesAt : data.createdAt,
+          ).toLocaleString("en-BD")}
         </p>
       </div>
       <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
@@ -82,6 +125,9 @@ export default async function ReviewPage({
                     <Field label="Title" value={data.title} />
                     <Field label="Description" value={data.description} />
                     <Field label="Category" value={data.category} />
+                    {data.bookAuthor && <Field label="Author" value={data.bookAuthor} />}
+                    {data.bookPublisher && <Field label="Publisher" value={data.bookPublisher} />}
+                    {data.isbn && <Field label="ISBN" value={data.isbn} />}
                   </dl>
                 </div>
                 {data.imageUrls?.length > 1 && (
@@ -117,6 +163,7 @@ export default async function ReviewPage({
                     label="Approved selling price"
                     value={money(data.approvedPrice)}
                   />
+                  <Field label="MRP (printed price)" value={money(data.mrp)} />
                   <Field label="Weight per unit" value={`${data.weight} g`} />
                   <Field label="Stock at Aloskill" value={data.stock} />
                 </dl>
@@ -126,17 +173,34 @@ export default async function ReviewPage({
                 </p>
               </Box>
               <Box title="Submitted by">
-                <dl>
-                  <Field label="Account email" value={data.owner?.email} />
-                  <Field
-                    label="Instructor"
-                    value={data.owner?.instructorProfile?.displayName}
-                  />
-                  <Field
-                    label="Instructor bio"
-                    value={data.owner?.instructorProfile?.bio}
-                  />
-                </dl>
+                {data.sellerProfile ? (
+                  <dl>
+                    <Field label="Seller shop" value={shopLabel(data.sellerProfile)} />
+                    <Field label="Contact name" value={data.sellerProfile.contactName} />
+                    <Field label="District" value={data.sellerProfile.district} />
+                    <Field label="Account email" value={data.owner?.email} />
+                    <Field
+                      label="Seller commission override"
+                      value={
+                        data.sellerProfile.productCommissionRate == null
+                          ? "None (global product rate)"
+                          : `${data.sellerProfile.productCommissionRate}%`
+                      }
+                    />
+                  </dl>
+                ) : (
+                  <dl>
+                    <Field label="Account email" value={data.owner?.email} />
+                    <Field
+                      label="Instructor"
+                      value={data.owner?.instructorProfile?.displayName}
+                    />
+                    <Field
+                      label="Instructor bio"
+                      value={data.owner?.instructorProfile?.bio}
+                    />
+                  </dl>
+                )}
               </Box>
               {(data.relatedCourseId || data.relatedBookId) && (
                 <Box title="Related learning content">
@@ -165,6 +229,74 @@ export default async function ReviewPage({
                 </Box>
               )}
             </>
+          )}
+          {kind === "change" && (
+            <>
+              <Box title="Requested changes">
+                <p className="mb-3 text-sm text-slate-400">
+                  This product is on sale. It stays on sale as it is now until
+                  you approve these changes. Rejecting keeps the current
+                  listing.
+                </p>
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[560px] text-left text-sm">
+                    <thead className="text-xs uppercase text-slate-500">
+                      <tr>
+                        <th className="py-2 pr-3 font-medium">Field</th>
+                        <th className="py-2 pr-3 font-medium">Now</th>
+                        <th className="py-2 font-medium">Requested</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {Object.entries(data.pendingChanges as Record<string, unknown>).map(([field, value]) => (
+                        <tr key={field} className="border-t border-slate-800 align-top">
+                          <td className="py-3 pr-3 text-slate-400">{CHANGE_LABELS[field] ?? field}</td>
+                          <td className="py-3 pr-3 text-slate-300">
+                            <ChangeValue field={field} value={data[CURRENT_FIELD[field] ?? field]} />
+                          </td>
+                          <td className="py-3 text-emerald-300">
+                            <ChangeValue field={field} value={value} />
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </Box>
+              <Box title="Seller">
+                <dl>
+                  <Field label="Shop" value={shopLabel(data.sellerProfile)} />
+                  <Field label="Account email" value={data.owner?.email} />
+                  <Field label="Stock at Aloskill" value={data.stock} />
+                </dl>
+              </Box>
+            </>
+          )}
+          {kind === "seller" && (
+            <Box title="Shop application">
+              <div className="flex flex-wrap gap-5">
+                {data.logoUrl && (
+                  <img src={data.logoUrl} alt="Shop logo" className="h-24 w-24 rounded-xl bg-slate-800 object-cover" />
+                )}
+                <dl className="min-w-0 flex-1">
+                  <Field label="Shop or company name" value={data.shopName} />
+                  <Field label="Contact name" value={data.contactName} />
+                  <Field label="Mobile number" value={data.phoneNumber} />
+                  <Field label="Email" value={data.user?.email} />
+                  <Field
+                    label="Email verified"
+                    value={data.user?.isEmailVerified ? "Yes" : "No, not yet"}
+                  />
+                  <Field label="Address" value={data.address} />
+                  <Field label="District" value={data.district} />
+                </dl>
+              </div>
+              <p className="mt-4 text-sm leading-6 text-slate-400">
+                Approving lets this seller send products for review and create
+                combo offers and coupons. Every product still needs its own
+                approval.
+              </p>
+            </Box>
           )}
           {kind === "book" && (
             <>
@@ -460,7 +592,7 @@ export default async function ReviewPage({
               </Box>
             </>
           )}
-          {(data.adminNote || data.reviewNote) && (
+          {kind !== "change" && (data.adminNote || data.reviewNote) && (
             <Box title="Previous admin note">
               <p className="whitespace-pre-wrap text-sm text-amber-300">
                 {data.adminNote || data.reviewNote}
@@ -474,7 +606,13 @@ export default async function ReviewPage({
             type={kind}
             id={id}
             title={title}
-            proposedPrice={kind === "product" ? data.proposedPrice : undefined}
+            proposedPrice={
+              kind === "product"
+                ? data.proposedPrice
+                : kind === "change"
+                  ? (data.pendingChanges?.proposedPrice ?? data.approvedPrice)
+                  : undefined
+            }
           />
         </aside>
       </div>

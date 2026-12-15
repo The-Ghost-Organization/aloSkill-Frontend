@@ -205,6 +205,9 @@ function Specifications({ product }: { product: Product }) {
   const seller = product.owner?.instructorProfile?.displayName;
   const rows: [string, string][] = [
     ["Category", product.category || "—"],
+    ...(product.bookAuthor ? ([["Author", product.bookAuthor]] as [string, string][]) : []),
+    ...(product.bookPublisher ? ([["Publisher", product.bookPublisher]] as [string, string][]) : []),
+    ...(product.isbn ? ([["ISBN", product.isbn]] as [string, string][]) : []),
     ["Weight per unit", formatWeight(product.weight)],
     [
       "Availability",
@@ -213,7 +216,8 @@ function Specifications({ product }: { product: Product }) {
         : `${status === "low-stock" ? "Low stock" : "In stock"} (${product.stock})`,
     ],
     ["Fulfilled by", "Aloskill"],
-    ...(seller ? ([["Created by", seller]] as [string, string][]) : []),
+    ...(product.soldBy ? ([["Sold by", product.soldBy.name]] as [string, string][]) : []),
+    ...(seller && !product.soldBy ? ([["Created by", seller]] as [string, string][]) : []),
   ];
   return (
     <dl className='divide-y divide-gray-100 rounded-2xl border border-gray-100 bg-white'>
@@ -378,7 +382,14 @@ export default function ProductDetails({
                   <h1 className='text-2xl font-black leading-tight tracking-tight text-navy-deep sm:text-3xl lg:text-4xl'>
                     {product.title}
                   </h1>
-                  {seller && (
+                  {product.soldBy ? (
+                    <p className='flex items-center gap-2 text-sm text-gray-500'>
+                      <UserRound className='h-4 w-4 text-gray-400' aria-hidden='true' />
+                      Sold by <span className='font-semibold text-navy'>{product.soldBy.name}</span>
+                      <span className='text-gray-400'>· Shipped by Aloskill</span>
+                    </p>
+                  ) : null}
+                  {seller && !product.soldBy && (
                     <p className='flex items-center gap-2 text-sm text-gray-500'>
                       <UserRound
                         className='h-4 w-4 text-gray-400'

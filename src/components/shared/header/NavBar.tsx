@@ -43,6 +43,7 @@ import NotificationCenter from "@/components/realtime/NotificationCenter";
 const ROLE_DASHBOARD_PATHS: Record<string, string> = {
   STUDENT: "/dashboard/student",
   INSTRUCTOR: "/dashboard/instructor",
+  SELLER: "/dashboard/seller",
   ADMIN: "/dashboard/admin",
 };
 
@@ -84,6 +85,13 @@ const ROLE_MENU_ITEMS = {
     { label: "Messages", path: "/dashboard/instructor/message", icon: MessageSquare },
     { label: "Settings", path: "/dashboard/instructor/settings", icon: Settings },
   ],
+  SELLER: [
+    { label: "Dashboard", path: "/dashboard/seller", icon: LayoutDashboard },
+    { label: "My Products", path: "/dashboard/seller/products", icon: ShoppingBag },
+    { label: "Sales", path: "/dashboard/seller/sales", icon: ReceiptText },
+    { label: "Earnings", path: "/dashboard/seller/earnings", icon: CircleDollarSign },
+    { label: "Shop settings", path: "/dashboard/seller/settings", icon: Settings },
+  ],
   ADMIN: [
     { label: "Products", path: "/dashboard/admin/products", icon: ShoppingBag },
     { label: "Dashboard", path: "/dashboard/admin", icon: LayoutDashboard },
@@ -122,6 +130,7 @@ const ROLE_MENU_ITEMS = {
 const getPreferredRole = (roles: string[]) => {
   if (roles.includes("ADMIN")) return "ADMIN";
   if (roles.includes("INSTRUCTOR")) return "INSTRUCTOR";
+  if (roles.includes("SELLER")) return "SELLER";
   if (roles.includes("STUDENT")) return "STUDENT";
   return roles[0] || "STUDENT";
 };
@@ -229,6 +238,7 @@ export default function NavBar({ onMenuToggle }: HeaderProps) {
     const labels: { [key: string]: string } = {
       STUDENT: "Student",
       INSTRUCTOR: "Instructor",
+      SELLER: "Seller",
       ADMIN: "Admin",
     };
     return labels[role] || role;

@@ -19,9 +19,12 @@ export default function DecisionPanel({
   );
   const [rate, setRate] = useState("");
   const [source, setSource] = useState("");
-  const [rateLoaded, setRateLoaded] = useState(type === "instructor");
+  // Commission is confirmed when a course, book or product is first approved.
+  const asksRate = type === "book" || type === "course" || type === "product";
+  const asksPrice = type === "product" || type === "change";
+  const [rateLoaded, setRateLoaded] = useState(!asksRate);
   useEffect(() => {
-    if (type === "instructor") return;
+    if (!asksRate) return;
     let active = true;
     apiClient
       .get<{
@@ -44,7 +47,7 @@ export default function DecisionPanel({
     return () => {
       active = false;
     };
-  }, [type, id]);
+  }, [type, id, asksRate]);
   const [note, setNote] = useState("");
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
@@ -56,7 +59,7 @@ export default function DecisionPanel({
     }
     if (
       decision === "APPROVE" &&
-      type !== "instructor" &&
+      asksRate &&
       (!rateLoaded ||
         rate.trim() === "" ||
         !/^\d+(?:\.\d{1,2})?$/.test(rate) ||
@@ -67,7 +70,7 @@ export default function DecisionPanel({
     }
     if (
       decision === "APPROVE" &&
-      type === "product" &&
+      asksPrice &&
       (!/^\d+(?:\.\d{1,2})?$/.test(price) ||
         !Number.isFinite(Number(price)) ||
         Number(price) <= 0)
@@ -90,8 +93,8 @@ export default function DecisionPanel({
         id,
         decision,
         note,
-        type !== "instructor" && decision === "APPROVE" ? rate : undefined,
-        type === "product" && decision === "APPROVE" ? price : undefined,
+        asksRate && decision === "APPROVE" ? rate : undefined,
+        asksPrice && decision === "APPROVE" ? price : undefined,
       );
       if (result.success) {
         router.push("/dashboard/admin/approvals");
@@ -106,7 +109,7 @@ export default function DecisionPanel({
         Read the submitted details before deciding. A reason is required to
         reject.
       </p>
-      {type === "product" && (
+      {asksPrice && (
         <label className="mt-4 block text-sm text-slate-300">
           Approved selling price (BDT)
           <input
@@ -124,7 +127,7 @@ export default function DecisionPanel({
           </span>
         </label>
       )}
-      {type !== "instructor" && (
+      {asksRate && (
         <label className="mt-4 block text-sm text-slate-300">
           Commission (%) · suggested from {source || "loading"}
           <input

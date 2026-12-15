@@ -91,6 +91,10 @@ export default withAuth(
       return NextResponse.redirect(new URL("/unauthorized", request.url));
     }
 
+    if (pathname.startsWith("/dashboard/seller") && !rolesArray.includes("SELLER")) {
+      return NextResponse.redirect(new URL("/unauthorized", request.url));
+    }
+
     if (pathname.startsWith("/dashboard/admin") && !rolesArray.includes("ADMIN")) {
       return NextResponse.redirect(new URL("/unauthorized", request.url));
     }

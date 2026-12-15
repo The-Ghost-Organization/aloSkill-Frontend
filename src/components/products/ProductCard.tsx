@@ -3,7 +3,7 @@
 import { PackageOpen } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { type Product, productMoney } from "./product.types";
+import { type Product, productMoney, productMrp } from "./product.types";
 import { productImages, stockStatus } from "./product.utils";
 
 /**
@@ -70,7 +70,13 @@ export default function ProductCard({ product, index = 0 }: { product: Product; 
           <div className='mt-auto pt-2'>
             <p className='text-base font-bold text-orange-dark'>
               {productMoney(product.approvedPrice)}
+              {productMrp(product) ? (
+                <span className='ml-1.5 text-xs font-medium text-slate-400 line-through'>{productMrp(product)}</span>
+              ) : null}
             </p>
+            {product.soldBy ? (
+              <p className='truncate text-[11px] text-slate-500'>Sold by {product.soldBy.name}</p>
+            ) : null}
             <p className={`mt-0.5 text-xs ${inStock ? "text-emerald-700" : "text-slate-500"}`}>
               {inStock ? "In stock · Ships from Aloskill" : "Out of stock"}
             </p>

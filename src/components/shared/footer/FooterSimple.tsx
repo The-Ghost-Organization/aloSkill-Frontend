@@ -22,6 +22,7 @@ const footerLinks = {
   ],
   learning: [
     { label: "Become an Instructor or Writer", href: "/auth/creator-signup" },
+    { label: "Join as an Educational Tools Seller", href: "/auth/seller-signup" },
     // Hidden for now: there is no /membership page yet.
     // { label: "Membership", href: "/membership" },
   ],

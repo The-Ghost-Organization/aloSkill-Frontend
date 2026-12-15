@@ -11,6 +11,8 @@ type RecordItem = {
   type: ApprovalType;
   image?: string | null;
 };
+type Shop = { id: string; shopName: string | null; contactName: string };
+const shopName = (shop: Shop) => shop.shopName || shop.contactName;
 type Props = {
   products: Array<{
     id: string;
@@ -18,6 +20,7 @@ type Props = {
     createdAt: string;
     imageUrls: string[];
     owner: { email: string; instructorProfile: { displayName: string } | null };
+    sellerProfile?: Shop | null;
   }>;
   books: Array<{
     id: string;
@@ -39,18 +42,38 @@ type Props = {
     createdAt: string;
     user?: { email: string; avatarUrl?: string | null };
   }>;
+  sellers: Array<{
+    id: string;
+    contactName: string;
+    shopName: string | null;
+    district: string;
+    createdAt: string;
+    logoUrl: string | null;
+    user: { email: string; isEmailVerified: boolean };
+  }>;
+  changes: Array<{
+    id: string;
+    title: string;
+    imageUrls: string[];
+    pendingChangesAt: string;
+    sellerProfile: Shop | null;
+  }>;
 };
 const labels: Record<ApprovalType, string> = {
   book: "Books",
   course: "Courses",
   instructor: "Instructors",
   product: "Products",
+  seller: "Sellers",
+  change: "Product changes",
 };
 export default function ApprovalQueue({
   books,
   courses,
   instructors,
   products,
+  sellers,
+  changes,
 }: Props) {
   const [tab, setTab] = useState<ApprovalType | "all">("all");
   const [search, setSearch] = useState("");
@@ -61,8 +84,10 @@ export default function ApprovalQueue({
         ...products.map((product) => ({
           id: product.id,
           title: product.title,
-          by:
-            product.owner.instructorProfile?.displayName ?? product.owner.email,
+          by: product.sellerProfile
+            ? `Seller: ${shopName(product.sellerProfile)}`
+            : (product.owner.instructorProfile?.displayName ??
+              product.owner.email),
           createdAt: product.createdAt,
           type: "product" as const,
           image: product.imageUrls[0],
@@ -91,11 +116,27 @@ export default function ApprovalQueue({
           type: "instructor" as const,
           image: i.user?.avatarUrl,
         })),
+        ...sellers.map((s) => ({
+          id: s.id,
+          title: s.shopName || s.contactName,
+          by: `${s.contactName} · ${s.district} · ${s.user.email}${s.user.isEmailVerified ? "" : " (email not verified)"}`,
+          createdAt: s.createdAt,
+          type: "seller" as const,
+          image: s.logoUrl,
+        })),
+        ...changes.map((c) => ({
+          id: c.id,
+          title: c.title,
+          by: c.sellerProfile ? `Seller: ${shopName(c.sellerProfile)}` : "Seller",
+          createdAt: c.pendingChangesAt,
+          type: "change" as const,
+          image: c.imageUrls[0],
+        })),
       ].sort(
         (a, b) =>
           new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
       ),
-    [books, courses, instructors, products],
+    [books, courses, instructors, products, sellers, changes],
   );
   const shown = items.filter(
     (i) =>
@@ -122,7 +163,7 @@ export default function ApprovalQueue({
           {items.length} pending
         </span>
       </header>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-7">
         {(
           [
             ["All", items.length],
@@ -130,6 +171,8 @@ export default function ApprovalQueue({
             ["Courses", courses.length],
             ["Instructors", instructors.length],
             ["Products", products.length],
+            ["Sellers", sellers.length],
+            ["Product changes", changes.length],
           ] as const
         ).map(([label, count]) => (
           <div
@@ -145,7 +188,7 @@ export default function ApprovalQueue({
       </div>
       <section className="overflow-hidden rounded border border-slate-800 bg-slate-900/60">
         <div className="flex flex-wrap items-center gap-2 border-b border-slate-800 p-4">
-          {(["all", "instructor", "book", "course", "product"] as const).map(
+          {(["all", "instructor", "seller", "book", "course", "product", "change"] as const).map(
             (t) => (
               <button
                 key={t}
@@ -188,8 +231,10 @@ export default function ApprovalQueue({
                   "📕"
                 ) : item.type === "course" ? (
                   "📘"
-                ) : item.type === "product" ? (
+                ) : item.type === "product" || item.type === "change" ? (
                   "📦"
+                ) : item.type === "seller" ? (
+                  "🏪"
                 ) : (
                   "👤"
                 )}

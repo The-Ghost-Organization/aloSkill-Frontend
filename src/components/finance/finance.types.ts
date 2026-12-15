@@ -40,6 +40,7 @@ export type Payout = {
   instructor?: {
     email: string;
     instructorProfile?: { displayName: string } | null;
+    sellerProfile?: { shopName: string | null; contactName: string } | null;
   };
   amount: string;
   workflowStatus: string;

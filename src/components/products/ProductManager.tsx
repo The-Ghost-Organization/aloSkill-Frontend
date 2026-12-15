@@ -82,6 +82,18 @@ export default function ProductManager({
   const [courses, setCourses] = useState<{ id: string; title: string }[]>([]);
   const [books, setBooks] = useState<{ id: string; title: string }[]>([]);
   const [makers, setMakers] = useState<ProductMaker[]>([]);
+  const [source, setSource] = useState("");
+  const [categoryNames, setCategoryNames] = useState<string[]>([...PRODUCT_CATEGORIES]);
+  useEffect(() => {
+    let active = true;
+    void apiClient.get<{ name: string }[]>("/product/categories").then(r => {
+      if (active && r.success && r.data?.length)
+        setCategoryNames([...new Set([...r.data.map(c => c.name), ...PRODUCT_CATEGORIES])]);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (uploadMode) return;
@@ -91,7 +103,11 @@ export default function ProductManager({
     void apiClient
       .get<
         Product[] | ProductPage
-      >(admin ? `/product/admin?page=${page}&pageSize=20${status ? `&status=${status}` : ""}` : "/product/instructor")
+      >(
+        admin
+          ? `/product/admin?page=${page}&pageSize=20${status ? `&status=${status}` : ""}${source ? `&source=${source}` : ""}`
+          : "/product/instructor"
+      )
       .then(response => {
         if (!active) return;
         setLoading(false);
@@ -106,7 +122,7 @@ export default function ProductManager({
     return () => {
       active = false;
     };
-  }, [admin, uploadMode, revision, page, status]);
+  }, [admin, uploadMode, revision, page, status, source]);
 
   useEffect(() => {
     if (!admin || !showForm || makers.length) return;
@@ -377,7 +393,7 @@ export default function ProductManager({
                 onChange={e => setForm({ ...form, category: e.target.value })}
               />
               <datalist id='product-category-suggestions'>
-                {PRODUCT_CATEGORIES.map(c => (
+                {categoryNames.map(c => (
                   <option
                     key={c}
                     value={c}
@@ -586,7 +602,23 @@ export default function ProductManager({
         </form>
       )}
       {admin && (
-        <label className='block max-w-xs text-sm'>
+        <div className='flex flex-wrap gap-4'>
+        <label className='block w-full max-w-xs text-sm'>
+          Sold by
+          <select
+            className={field}
+            value={source}
+            onChange={e => {
+              setSource(e.target.value);
+              setPage(1);
+            }}
+          >
+            <option value=''>Everyone</option>
+            <option value='seller'>Educational tools sellers</option>
+            <option value='creator'>Creators and Aloskill</option>
+          </select>
+        </label>
+        <label className='block w-full max-w-xs text-sm'>
           Status
           <select
             className={field}
@@ -602,6 +634,7 @@ export default function ProductManager({
             ))}
           </select>
         </label>
+        </div>
       )}
       {!uploadMode &&
         (loading ? (
@@ -641,7 +674,9 @@ export default function ProductManager({
                       <p className='font-semibold'>{product.title}</p>
                       <p className='text-xs text-slate-500'>
                         {admin
-                          ? product.listedByAloskill
+                          ? product.seller
+                            ? `Seller: ${product.seller.name}`
+                            : product.listedByAloskill
                             ? product.makerProfile
                               ? `Listed by Aloskill for ${product.makerProfile.displayName}`
                               : "Aloskill's own product"
@@ -652,6 +687,14 @@ export default function ProductManager({
                       </p>
                       {product.reviewNote && (
                         <p className='mt-1 max-w-xs text-xs text-amber-600'>{product.reviewNote}</p>
+                      )}
+                      {admin && product.pendingChanges && (
+                        <a
+                          href={`/dashboard/admin/approvals/review/change/${product.id}`}
+                          className='mt-1 inline-block text-xs font-semibold text-sky-400 underline'
+                        >
+                          Seller changes waiting for review
+                        </a>
                       )}
                     </td>
                     <td className='p-3'>{productMoney(product.proposedPrice)}</td>

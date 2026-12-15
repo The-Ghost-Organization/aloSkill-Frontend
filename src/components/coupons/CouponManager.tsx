@@ -9,7 +9,7 @@ import { apiClient } from "@/lib/api/client";
  * theme) and Instructor → Coupons (own coupons, light theme). The server
  * decides ownership and who pays for the discount.
  */
-type Mode = "admin" | "instructor";
+type Mode = "admin" | "instructor" | "seller";
 type Scope = "ALL" | "COURSES" | "BOOKS" | "PRODUCTS";
 type Coupon = {
   id: string;
@@ -30,6 +30,7 @@ type Coupon = {
   totalDiscount: number;
   owner: string;
   instructorId: string | null;
+  sellerOnly?: boolean;
 };
 type ListResponse = {
   items: Coupon[];
@@ -131,8 +132,8 @@ const fmtDate = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) : "—";
 
 export default function CouponManager({ mode }: { mode: Mode }) {
-  const t = THEMES[mode];
-  const base = mode === "admin" ? "/coupon/admin" : "/coupon/instructor";
+  const t = THEMES[mode === "admin" ? "admin" : "instructor"];
+  const base = mode === "admin" ? "/coupon/admin" : mode === "seller" ? "/coupon/seller" : "/coupon/instructor";
   const [data, setData] = useState<ListResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -232,8 +233,10 @@ export default function CouponManager({ mode }: { mode: Mode }) {
       <div className='mb-4 flex flex-wrap items-center justify-between gap-3'>
         <p className={`text-sm ${t.muted}`}>
           {mode === "admin"
-            ? "Platform coupons work on any item and the platform pays the discount. Instructor coupons are listed too."
-            : "Your coupons only work on your own courses, books and products, and the discount comes out of your earnings."}
+            ? "Platform coupons work on any item and the platform pays the discount. Instructor and seller coupons are listed too."
+            : mode === "seller"
+              ? "Your coupons only work on your own products, and the discount comes out of your earnings."
+              : "Your coupons only work on your own courses, books and products, and the discount comes out of your earnings."}
         </p>
         <button
           type='button'
@@ -299,7 +302,7 @@ export default function CouponManager({ mode }: { mode: Mode }) {
                     <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${t.state[c.state]}`}>{STATE_TEXT[c.state]}</span>
                   </td>
                   <td className='px-4 py-3'>
-                    {(mode === "instructor" || c.instructorId === null) && (
+                    {(mode !== "admin" || (c.instructorId === null && !c.sellerOnly)) && (
                       <div className='flex justify-end gap-2'>
                         <button type='button' aria-label={`Edit ${c.code}`} onClick={() => openEdit(c)} className={`rounded-lg p-1.5 ${t.ghost}`}>
                           <Pencil size={14} />
@@ -380,12 +383,12 @@ export default function CouponManager({ mode }: { mode: Mode }) {
               {editing.draft.discountType === "PERCENT" &&
                 field("Maximum discount (৳, optional)", <input className={t.input} type='number' min='0.01' step='0.01' value={editing.draft.maxDiscount} onChange={e => set("maxDiscount", e.target.value)} />)}
               {field("Minimum spend (৳, optional)", <input className={t.input} type='number' min='0.01' step='0.01' value={editing.draft.minOrderAmount} onChange={e => set("minOrderAmount", e.target.value)} />)}
-              {field(
+              {mode !== "seller" && field(
                 "Applies to",
                 <select className={t.input} value={editing.draft.scope} onChange={e => set("scope", e.target.value as Scope)}>
                   {SCOPES.map(([v, l]) => (
                     <option key={v} value={v}>
-                      {mode === "instructor" ? `My ${l.toLowerCase()}` : l}
+                      {mode === "admin" ? l : `My ${l.toLowerCase()}`}
                     </option>
                   ))}
                 </select>

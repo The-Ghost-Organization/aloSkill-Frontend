@@ -755,7 +755,9 @@ export default function FinanceWorkspace({
                     <td className='p-3'>{date(p.requestedAt)}</td>
                     {admin && (
                       <td className='p-3'>
-                        {p.instructor?.instructorProfile?.displayName}
+                        {p.instructor?.instructorProfile?.displayName ??
+                          p.instructor?.sellerProfile?.shopName ??
+                          p.instructor?.sellerProfile?.contactName}
                         <p className='text-xs text-[var(--finance-muted)]'>{p.instructor?.email}</p>
                       </td>
                     )}
@@ -1103,7 +1105,9 @@ export default function FinanceWorkspace({
                 <h2 className='text-base font-semibold'>Payout {currency(detail.amount)}</h2>
                 <Status value={detail.workflowStatus} />
                 <p>
-                  {detail.instructor?.instructorProfile?.displayName} · {detail.methodType} · ••••
+                  {detail.instructor?.instructorProfile?.displayName ??
+                    detail.instructor?.sellerProfile?.shopName ??
+                    detail.instructor?.sellerProfile?.contactName} · {detail.methodType} · ••••
                   {detail.accountLastFour}
                 </p>
                 <p className='text-sm text-[var(--finance-muted)]'>
